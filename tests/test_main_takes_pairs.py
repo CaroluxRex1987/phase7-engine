@@ -15,7 +15,8 @@ the real logs/. What they hold:
   - every pair named runs, in order, and its record names it twice: as the
     decision's symbol and as its config's SYMBOL;
   - a pair that fails writes no decision record, leaves its error in the
-    process log, and does not stop the pairs after it; the exit code is 1;
+    process log and in one record of its failure log (entry 24, 2 December
+    2026), and does not stop the pairs after it; the exit code is 1;
   - a run started from another folder writes into the engine's folder, and
     leaves the folder it was started from empty;
   - a pair's record is the same whether it runs alone or after other pairs in
@@ -47,6 +48,7 @@ under pytest when pandas_ta is absent, because the engine cannot run.
 import atexit
 import csv
 import json
+import locale
 import os
 import shutil
 import subprocess
@@ -144,6 +146,22 @@ def _process_log(engine):
         return ""
     with open(path, encoding="utf-8", errors="replace") as fh:
         return fh.read()
+
+
+def _failures(engine, symbol):
+    """Entry 24: the pair's failure records, from a run on pinned data."""
+    path = os.path.join(engine, "logs", "pinned",
+                        f"phase7_failed_runs_{symbol.lower()}.jsonl")
+    if not os.path.exists(path):
+        return []
+    with open(path, encoding="utf-8") as fh:
+        return [json.loads(line) for line in fh if line.strip()]
+
+
+def _failure_logs_under(root):
+    return sorted(os.path.relpath(os.path.join(d, f), root)
+                  for d, _, files in os.walk(root) for f in files
+                  if f.startswith("phase7_failed_runs_"))
 
 
 def _decision_logs_under(root):
@@ -256,7 +274,11 @@ def test_each_pair_named_runs_and_its_record_names_it():
             f"{rec['config']['SYMBOL']!r}: config.SYMBOL was not set for the run")
 
 
-def test_a_failed_pair_leaves_only_a_log_line_and_the_rest_still_run():
+def test_a_failed_pair_leaves_its_error_and_the_rest_still_run():
+    # Entry 24, 2 December 2026: this test was
+    # test_a_failed_pair_leaves_only_a_log_line_and_the_rest_still_run. The
+    # failed pair now leaves one failure record as well as the log line, and
+    # the two carry the same error.
     _need_engine()
     r = _runs()
     assert r["run_a"].returncode == 1, (
@@ -265,6 +287,24 @@ def test_a_failed_pair_leaves_only_a_log_line_and_the_rest_still_run():
     assert _records(r["a"], "NODATAUSDT") == [], "the failed pair wrote a decision record"
     log = _process_log(r["a"])
     assert "Engine returned error for NODATAUSDT: " in log
+    failures = _failures(r["a"], "NODATAUSDT")
+    assert len(failures) == 1, f"{len(failures)} failure records, expected 1"
+    assert failures[0]["symbol"] == "NODATAUSDT" and failures[0]["live"] is False
+    # Read here in the encoding main.py's FileHandler wrote the process log in
+    # -- given none, the locale's -- not as UTF-8, as _process_log reads it.
+    # Found on Viktor's machine at this test's first run there, 2 December
+    # 2026 (1 failed / 1030 passed): this error holds an em dash, which a
+    # cp1252 locale writes as the one byte 0x97 and UTF-8 reads as U+FFFD, so
+    # the comparison failed on Windows and passed in the Linux sandbox, whose
+    # locale is UTF-8. The record is JSON and reads the same everywhere.
+    with open(os.path.join(r["a"], "logs", "phase7_engine.log"),
+              encoding=locale.getpreferredencoding(False)) as fh:
+        as_written = fh.read()
+    assert f"Engine returned error for NODATAUSDT: {failures[0]['error']}" in as_written, (
+        "the failure record's error is not the one the process log names")
+    assert _failure_logs_under(r["a"]) == [
+        os.path.join("logs", "pinned", "phase7_failed_runs_nodatausdt.jsonl")], (
+        "a pair that decided wrote a failure record")
     assert "1 of 3 pairs failed: NODATAUSDT" in log
     assert len(_records(r["a"], "TESTUSDT")) == 1, (
         "the pair after the failed one did not run")
@@ -341,6 +381,9 @@ def test_a_malformed_pair_refuses_the_whole_command():
     assert out["exit"] == 2, f"exit code {out['exit']}, expected 2"
     written = _decision_logs_under(r["d"]) + _decision_logs_under(r["elsewhere_d"])
     assert written == [], f"the refused command wrote decision records: {written}"
+    # Entry 24: no pair ran, so there is no failed run to record either.
+    failed = _failure_logs_under(r["d"]) + _failure_logs_under(r["elsewhere_d"])
+    assert failed == [], f"the refused command wrote failure records: {failed}"
     # Imported, not run as a script, so its process log is where it was imported.
     log = _process_log(r["elsewhere_d"])
     assert "Refused, and no pair was run: " in log and "'solusdt'" in log

@@ -123,8 +123,12 @@ def run_pair(symbol):
         )
         # Check for errors in the decision object. A run that fails this way
         # writes no decision record (models/signal_router.py returns the error
-        # before decision_log.write), so this line in the process log is the
-        # only trace an unattended run leaves of it.
+        # before decision_log.write). Until entry 24 (2 December 2026) this
+        # line in the process log was the only trace an unattended run left of
+        # it; the router now also writes one record of it to the pair's
+        # failure log (core/decision_log.py, write_failure). This line stays:
+        # docs/build/count_forward_measurement.py counts refusals and failures
+        # from it.
         if decision and "error" in decision:
             logger.error(f"Engine returned error for {symbol}: {decision['error']}")
             return False

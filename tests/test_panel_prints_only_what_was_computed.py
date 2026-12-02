@@ -108,6 +108,14 @@ def test_absent_scores_print_as_absent_not_as_zero():
     to be fixed where it is made, by the list's entry 24 (round 8's Part 7
     reply, section 1(3)), and its test comes with that fix: written now, it
     would fail. What this test holds is the panel's half.
+
+    2 December 2026, entry 24: that test is
+    test_the_engines_own_default_responses_print_no_zero, below, and it was
+    not written as a fix. The redesign had removed both zeros at their
+    source before entry 24 was read: the trend readings carry no score since
+    stage 5, and entry quality's response for an input it could not read
+    has a score of None since stage 4. The paragraph above is 20 October's
+    account and is kept as it was.
     """
     panel = _render({"symbol": "TESTUSDT", "timeframe": "4h"})
 
@@ -123,6 +131,74 @@ def test_absent_scores_print_as_absent_not_as_zero():
     assert "not computed" in line, line
     assert "0.00/100" not in line, line
     assert _no_nan(panel)
+
+
+def test_the_engines_own_default_responses_print_no_zero():
+    """
+    The test round 8's Part 4 asked for: the engine's own default
+    responses, forced through the router on pinned data, print no score
+    nobody computed, and the run says it was degraded (the list for after
+    the audit, entry 24, round 8's Part 7 reply, section 1(3)).
+
+    Written 2 December 2026, with entry 24, as a guard and not as a fix. On
+    20 October the same forcing printed TREND "(Score: 0.00/100)" through
+    the trend health's response, and "0.00/100" on ENTRY QUALITY and
+    Proposed Entry through entry_model's, in a run recorded as not degraded
+    with trading authorized. Read again at `cfa7b88` in
+    Claude's Linux sandbox before this was written: the TREND and Proposed
+    Entry lines are gone, entry quality's response is None and its line
+    reads "not computed", and both runs are degraded.
+
+    Run on the golden test's trade series, whose decision candle measures an
+    entry quality near 80, so a zero cannot pass for a real reading; the
+    unforced run is the negative control.
+    """
+    try:
+        import pandas_ta  # noqa: F401
+    except Exception:
+        import pytest
+        pytest.skip("pandas_ta not installed")
+
+    from core import engine_core
+    from test_golden_path import TRADE_4H, _run
+
+    original_trend = engine_core.compute_trend_readings
+    original_quality = engine_core.calculate_entry_quality
+    try:
+        engine_core.compute_trend_readings = lambda df: original_trend(None)
+        trend_default = _run(base_name=TRADE_4H)
+    finally:
+        engine_core.compute_trend_readings = original_trend
+    try:
+        engine_core.calculate_entry_quality = (
+            lambda df, lower, upper: original_quality(None, lower, upper))
+        quality_default = _run(base_name=TRADE_4H)
+    finally:
+        engine_core.calculate_entry_quality = original_quality
+    measured = _run(base_name=TRADE_4H)
+
+    for name, decision in (("the trend readings' default", trend_default),
+                           ("entry quality's default", quality_default)):
+        assert "error" not in decision, f"{name}: {decision.get('error')}"
+        panel = _render(decision)
+        assert "0.00/100" not in panel, (
+            f"{name}: a score nobody computed printed as zero:\n"
+            + "\n".join(l for l in panel.splitlines() if "0.00/100" in l))
+        assert _no_nan(panel), name
+        degradation = decision["degradation"]
+        assert degradation["degraded"] is True, f"{name}: {degradation}"
+        assert degradation["trading_authorized"] is False, f"{name}: {degradation}"
+
+    assert quality_default["entry"]["score"] is None, quality_default["entry"]["score"]
+    line = _line(_render(quality_default), "ENTRY QUALITY")
+    assert "not computed" in line, line
+
+    # Negative control: measured, the same series prints its score.
+    assert measured["degradation"]["degraded"] is False, measured["degradation"]
+    score = measured["entry"]["score"]
+    assert isinstance(score, float) and score > 0.0, score
+    line = _line(_render(measured), "ENTRY QUALITY")
+    assert f"{score:.2f}/100" in line, line
 
 
 # N5, 9 October 2026: test_the_btc_adjusted_score_prints_as_absent_not_as_zero

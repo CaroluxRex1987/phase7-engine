@@ -374,6 +374,11 @@ def test_a_broken_pinned_request_is_not_a_live_run():
     PHASE7_PINNED_DATA naming something that is not a directory makes
     pinned_source() raise. The run fails at its fetch, as it did before B6;
     until then it must not count as live, and nothing is written anywhere.
+
+    Entry 24, 2 December 2026: nothing but the run's failure record
+    (core/decision_log.py, write_failure), and that one is filed with the
+    pinned runs, marked not live -- the router asks the engine's
+    _is_live_run, which is what this test holds to False.
     """
     if not _engine_available():
         pytest.skip("pandas_ta not installed")
@@ -404,7 +409,16 @@ def test_a_broken_pinned_request_is_not_a_live_run():
         decision = SignalRouter().route(symbol=SYMBOL, timeframe=TIMEFRAME)
 
         assert PINNED_ENV_VAR in (decision.get("error") or ""), decision.get("error")
-        assert not os.path.exists(log_dir), os.listdir(log_dir)
+        written = sorted(
+            os.path.relpath(os.path.join(d, f), log_dir).replace(os.sep, "/")
+            for d, _, files in os.walk(log_dir) for f in files)
+        failure_log = f"pinned/phase7_failed_runs_{SYMBOL.lower()}.jsonl"
+        assert written == [failure_log], written
+        with open(os.path.join(log_dir, failure_log), encoding="utf-8") as fh:
+            records = [json.loads(line) for line in fh if line.strip()]
+        assert len(records) == 1, records
+        assert records[0]["live"] is False, records[0]
+        assert records[0]["error"] == decision["error"], records[0]
     finally:
         if previous is None:
             os.environ.pop(PINNED_ENV_VAR, None)

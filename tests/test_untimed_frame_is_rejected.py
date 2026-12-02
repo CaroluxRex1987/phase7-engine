@@ -36,6 +36,7 @@ there and move its watched count.
 """
 
 import glob
+import json
 import os
 import shutil
 import tempfile
@@ -147,6 +148,10 @@ def test_an_untimed_pinned_run_is_refused_at_the_fetch():
     The auditor's reproduction, end to end: the run stops at the fetch with the
     validator's reason, and writes nothing under the log directory. Before the
     fix it stopped one frame later, in _decision_candle, with a TypeError.
+
+    Entry 24, 2 December 2026: nothing but the run's failure record, in the
+    pinned runs' folder, carrying that reason (core/decision_log.py,
+    write_failure).
     """
     if not _engine_available():
         pytest.skip("pandas_ta not installed")
@@ -177,6 +182,12 @@ def test_an_untimed_pinned_run_is_refused_at_the_fetch():
         assert "no time axis" in error, error
         written = [p for p in glob.glob(os.path.join(log_dir, "**", "*"),
                                         recursive=True) if os.path.isfile(p)]
-        assert written == [], f"a refused run wrote records: {written}"
+        failure_log = f"pinned/phase7_failed_runs_{SYMBOL.lower()}.jsonl"
+        assert [os.path.relpath(p, log_dir).replace(os.sep, "/")
+                for p in written] == [failure_log], (
+            f"a refused run wrote more than its failure record: {written}")
+        with open(os.path.join(log_dir, failure_log), encoding="utf-8") as fh:
+            records = [json.loads(line) for line in fh if line.strip()]
+        assert [r["error"] for r in records] == [error], records
     finally:
         shutil.rmtree(tmp, ignore_errors=True)

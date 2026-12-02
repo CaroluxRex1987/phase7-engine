@@ -226528,3 +226528,157 @@ Lines 7148–7174 of the version at `c89fdf3`:
   commit that writes this line", and "Before this commit" named `1d57c00`; the first
   two name `df011da` now, and the bullet this commit's base.
 ~~~~~
+
+## 2 December 2026 — the lines the rewrite of PHASE7_NEXT.md removed from its version at `cfa7b88`
+
+*Moved here on 2 December 2026 by the commit that lands entry 24, a run that returns an
+error recorded in a failure log of its own, the commit after `cfa7b88`, which landed
+entry 20, under "Ruling, 4 November 2026 — HISTORY keeps what each rewrite of
+PHASE7_NEXT.md removes, not the whole file" (DECISIONS). Below the rule, each block is
+a run of lines of the file as it stood at `cfa7b88` that the rewrite deleted or
+replaced, word for word, labelled with its line numbers in that version. "This commit"
+and "the commit that writes this line" in them name `cfa7b88`. The whole version:
+`git show cfa7b88:docs/PHASE7_NEXT.md`. Checked by
+`python docs/build/check_history_move.py`.*
+
+---
+
+
+Lines 3–22 of the version at `cfa7b88`:
+
+~~~~~
+*27 November 2026, in the session that opened at 19:54. Written by the commit that
+lands entry 20, which follows `c89fdf3`, the Engineering Notes at v1.45. One word where
+no risk regime was read: `models/risk_model.py`'s `validate_risk_parameters` returns
+"UNKNOWN RISK" where it computes no regime, the word `classify_risk_regime` and every
+default for an absent regime use, where it returned "UNKNOWN"; and a stop at or below
+zero under a positive price records the regime it is refused in, EXTREME RISK, as B7
+ruled for the two distance limits (entry 20 of "Found after 22 September"). Its shape
+is Viktor's, ruled at 20:00 by agreeing to Claude's suggestion (DECISIONS, "Ruling,
+27 November 2026 — entry 20 …"). No verdict, reason or action moves. It moves
+`code_hash` to `dee608e4…` and neither golden snapshot; its live run is recorded in its
+commit message. Chosen at this session's opening by the patch-delivery skill's
+section 10: no commit owed, nothing due by its date, no work of Claude's own left
+before the audit, and entry 20 the first still open of wave 2's entries marked Viktor
+(shape), read by entry number. **Found choosing it:** entries 5, 11 and 14, before it
+in that order, are gone with the redesign, read from the code at `c89fdf3`, and this
+file had not said so (each entry, Found after 22 September). The redesign is built and
+merged (THE REDESIGN'S BUILD, below): `master` runs it and BLESSUSDT is the default
+pair. `c89fdf3`'s landing was checked by the session that delivered it and holds (his
+message of 19:54); this session read GitHub's tip as `c89fdf3` at 19:56:49 with no
+credentials, and `master` and `origin/master` on his disk at `c89fdf3`.
+~~~~~
+
+Lines 24–32 of the version at `cfa7b88`:
+
+~~~~~
+stop at Entry #314, `008f27b`; `c89fdf3`, which regenerated them, takes none, and this
+commit has none yet, for the next regeneration (Engineering Notes, under "Where things
+stand"). The lines this
+commit removed from the version at `c89fdf3` are in HISTORY, which points to that
+whole version in git. **Next: chosen at the next session's opening by the
+patch-delivery skill's section 10;** by the same reading, the next of wave 2's entries
+marked Viktor (shape) is entry 24, the two points of round 8's Part 7 reply, not read
+against the code by this session (Claude's reading, his to correct). Viktor's open
+calls are in Open items.
+~~~~~
+
+Lines 3736–3739 of the version at `cfa7b88`:
+
+~~~~~
+  entry 20, one word where no risk regime was read and a stop at or below zero
+  recording the regime it is refused in, its shape Viktor's ruling of 20:00 on
+  27 November, and `c89fdf3`'s landing recorded, which moves `code_hash`. Before it:
+  `c89fdf3` (the Engineering Notes regenerated at v1.45, Entries #307 to #314, and
+~~~~~
+
+Lines 4177–4178 of the version at `cfa7b88`:
+
+~~~~~
+  `df011da`'s landing; and `008f27b`'s at 18:34:35 on 27 November, read by the same
+  session, which checked `008f27b`'s landing, and by the session of 18:36. That reflog
+~~~~~
+
+Line 4181 of the version at `cfa7b88`:
+
+~~~~~
+  `fef9b4a`, which did not bring it current; corrected by `49ca50c`.
+~~~~~
+
+Lines 4489–4492 of the version at `cfa7b88`:
+
+~~~~~
+- **Before this commit**, the eight files its patch modifies were staged off Viktor's
+  disk, from `E:\phase7_engine`, and matched an autocrlf checkout of `c89fdf3` byte for
+  byte, before the patch was built; it adds one, `tests/test_no_regime_has_one_word.py`.
+  (This bullet named `1d57c00` at `008f27b`, which did not bring it current; corrected
+~~~~~
+
+Lines 4497–4498 of the version at `cfa7b88`:
+
+~~~~~
+- **code_hash:** **`dee608e40a487bd21bbcb296f5d39914282eb8e507751c8a6042f9ea89ec2eed`
+  from entry 20, the commit that writes this line**: `models/risk_model.py`'s file
+~~~~~
+
+Line 4608 of the version at `cfa7b88`:
+
+~~~~~
+  this line changes `models/risk_model.py`, whose entry in `FINGERPRINTED_MODULES`
+~~~~~
+
+Lines 4752–4753 of the version at `cfa7b88`:
+
+~~~~~
+- **Test suite** — **1021 passed / 0 failed, no warnings line** with `pandas_ta`;
+  **848 passed / 169 skipped** without it; `run_tests.py` **952 passed / 0 failed /
+~~~~~
+
+Line 4758 of the version at `cfa7b88`:
+
+~~~~~
+  until `713e084` (entry 50). **Entry 20, the commit that writes this line, adds four
+~~~~~
+
+Lines 5290–5292 of the version at `cfa7b88`:
+
+~~~~~
+- **Engineering Notes:** through Entry #314 (v1.45), which covers `008f27b`; **one
+  commit is behind: entry 20, the commit that writes this line**, for the next
+  regeneration. v1.45 is `c89fdf3`, which as the
+~~~~~
+
+Lines 7191–7193 of the version at `cfa7b88`:
+
+~~~~~
+- **Ruled this session: entry 20's shape**, by Viktor at 20:00 on 27 November, by
+  agreeing to Claude's suggestion (DECISIONS, "Ruling, 27 November 2026 — entry 20
+  …"); landed by the commit that writes this line (entry 20, Found after
+~~~~~
+
+Lines 7195–7205 of the version at `cfa7b88`:
+
+~~~~~
+- **`c89fdf3`'s landing:** checked by the session that delivered it, and holding
+  (Viktor's message of 19:54 on 27 November): its four files, the index, the commit
+  object, `COMMIT_EDITMSG`, the refs and the push; pytest's `nodeids` written at
+  19:24:55, after the apply at 19:21:04, `lastfailed` `{}`;
+  `.run_tests_cache\last_run.json` 948 / 0 / 31, `filters` `[]`, finished 19:51:00;
+  GitHub's tip read as `c89fdf3` at 19:53:10 with no credentials; and the reflogs
+  (Open items, the reflog find). This session read GitHub's tip as `c89fdf3` at
+  19:56:49 with no credentials, its tree the `Verified-Tree:` line, and off his disk
+  `master` and `origin/master` at `c89fdf3`, written at 19:52:41 and 19:52:57, and no
+  delivery file in the root. The eight files this commit's patch modifies were staged
+  off his disk and matched an autocrlf checkout of `c89fdf3` byte for byte before the
+~~~~~
+
+Lines 7207–7212 of the version at `cfa7b88`:
+
+~~~~~
+- **Found choosing the work, and recorded:** entries 5, 11 and 14, before entry 20 in
+  the sort's order, are gone with the redesign, and this file had not said so (each
+  entry, Found after 22 September).
+- **Found reading entry 20's code, and fixed with it** (its part (b), ruled with it):
+  B7's docstring listed a stop at or below zero under a positive price as a case with
+  no regime; its distance is 100% or more, EXTREME RISK.
+~~~~~

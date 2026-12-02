@@ -1,35 +1,34 @@
 # Next step — read this first
 
-*27 November 2026, in the session that opened at 19:54. Written by the commit that
-lands entry 20, which follows `c89fdf3`, the Engineering Notes at v1.45. One word where
-no risk regime was read: `models/risk_model.py`'s `validate_risk_parameters` returns
-"UNKNOWN RISK" where it computes no regime, the word `classify_risk_regime` and every
-default for an absent regime use, where it returned "UNKNOWN"; and a stop at or below
-zero under a positive price records the regime it is refused in, EXTREME RISK, as B7
-ruled for the two distance limits (entry 20 of "Found after 22 September"). Its shape
-is Viktor's, ruled at 20:00 by agreeing to Claude's suggestion (DECISIONS, "Ruling,
-27 November 2026 — entry 20 …"). No verdict, reason or action moves. It moves
-`code_hash` to `dee608e4…` and neither golden snapshot; its live run is recorded in its
-commit message. Chosen at this session's opening by the patch-delivery skill's
-section 10: no commit owed, nothing due by its date, no work of Claude's own left
-before the audit, and entry 20 the first still open of wave 2's entries marked Viktor
-(shape), read by entry number. **Found choosing it:** entries 5, 11 and 14, before it
-in that order, are gone with the redesign, read from the code at `c89fdf3`, and this
-file had not said so (each entry, Found after 22 September). The redesign is built and
-merged (THE REDESIGN'S BUILD, below): `master` runs it and BLESSUSDT is the default
-pair. `c89fdf3`'s landing was checked by the session that delivered it and holds (his
-message of 19:54); this session read GitHub's tip as `c89fdf3` at 19:56:49 with no
-credentials, and `master` and `origin/master` on his disk at `c89fdf3`.
+*2 December 2026, in the session that opened at 09:57. Written by the commit that
+lands entry 24, which follows `cfa7b88`, entry 20. A run that returns an error is
+recorded: each of `models/signal_router.py`'s six returns of an error goes through a
+new method, `_failed`, which renders the error as before and appends one record to
+`phase7_failed_runs_<pair>.jsonl` beside the decision log, never into it
+(`core/decision_log.py`, `write_failure`) — when, `engine_version`, `code_hash`, the
+pair and timeframe, whether the run was live, and the error in full. Its shape is
+Viktor's, ruled at 10:02 by agreeing to Claude's suggestion, (b) of three (DECISIONS,
+"Ruling, 2 December 2026 — entry 24 …"). Entry 24's other point, §1(3), a score
+nobody computed printed as `0.00/100`, was found gone with the redesign, read at
+`cfa7b88`; its test lands as a guard. No verdict, reason, action or panel line moves.
+It moves `code_hash` to `772f029f…` and neither golden snapshot; its live run is
+recorded in its commit message. Chosen at this session's opening by the
+patch-delivery skill's section 10: no commit owed, nothing due by its date, no work of
+Claude's own left before the audit, and entry 24 the next still open of wave 2's
+entries marked Viktor (shape), read by entry number. The redesign is built and merged
+(THE REDESIGN'S BUILD, below): `master` runs it and BLESSUSDT is the default pair.
+`cfa7b88`'s landing was checked by the session that delivered it and holds (his
+message of 09:57); this session read GitHub's tip as `cfa7b88` at 10:01:52 with no
+credentials, and `master` and `origin/master` on his disk at `cfa7b88`.
 `origin/redesign` is still on GitHub: deleting it is his call. The Engineering Notes
-stop at Entry #314, `008f27b`; `c89fdf3`, which regenerated them, takes none, and this
-commit has none yet, for the next regeneration (Engineering Notes, under "Where things
-stand"). The lines this
-commit removed from the version at `c89fdf3` are in HISTORY, which points to that
-whole version in git. **Next: chosen at the next session's opening by the
-patch-delivery skill's section 10;** by the same reading, the next of wave 2's entries
-marked Viktor (shape) is entry 24, the two points of round 8's Part 7 reply, not read
-against the code by this session (Claude's reading, his to correct). Viktor's open
-calls are in Open items.
+stop at Entry #314, `008f27b`; `c89fdf3`, which regenerated them, takes none, and
+`cfa7b88` and this commit have none yet, for the next regeneration (Engineering Notes,
+under "Where things stand"). The lines this commit removed from the version at
+`cfa7b88` are in HISTORY, which points to that whole version in git. **Next: chosen at
+the next session's opening by the patch-delivery skill's section 10;** by the same
+reading, the next of wave 2's entries marked Viktor (shape) is entry 29,
+`calculate_stop_targets`'s `"NORMAL"` default, not read against the code by this
+session (Claude's reading, his to correct). Viktor's open calls are in Open items.
 This file is the project's current-state entry point: it states only what is true right
 now and what to do next, and is rewritten each session, not appended to. Standing
 rules, ratified specifications and rulings in force live in docs/PHASE7_DECISIONS.md.
@@ -3733,10 +3732,12 @@ only: no engine code, no test, no tooling; it moves no `code_hash`.
 ## Where things stand, right now
 
 - **Tip:** the commit that writes this line (a commit cannot name its own hash) —
-  entry 20, one word where no risk regime was read and a stop at or below zero
-  recording the regime it is refused in, its shape Viktor's ruling of 20:00 on
-  27 November, and `c89fdf3`'s landing recorded, which moves `code_hash`. Before it:
-  `c89fdf3` (the Engineering Notes regenerated at v1.45, Entries #307 to #314, and
+  entry 24, a run that returns an error recorded in a failure log of its own, its
+  shape Viktor's ruling of 10:02 on 2 December, and `cfa7b88`'s landing recorded,
+  which moves `code_hash`. Before it: `cfa7b88` (entry 20, one word where no risk
+  regime was read and a stop at or below zero recording the regime it is refused in,
+  its shape Viktor's ruling of 20:00 on 27 November, and `c89fdf3`'s landing
+  recorded, which moved `code_hash`); before that, `c89fdf3` (the Engineering Notes regenerated at v1.45, Entries #307 to #314, and
   `008f27b`'s landing recorded: docs only); before that, `008f27b` (entry 57,
   `run_tests.py`'s last-run record, and `df011da`'s landing recorded, with the reflog find made at it,
   which moved `code_hash`); before that, `df011da` (entries 68 and
@@ -4174,11 +4175,16 @@ only: no engine code, no test, no tooling; it moves no `code_hash`.
   of 20:40, which checked `5acbf80`'s landing; `1d57c00`'s at 22:11:01 on
   26 November, read by the session of 23:47, which checked `1d57c00`'s landing;
   `df011da`'s at 16:32:26 on 27 November, read by the session of 16:50, which checked
-  `df011da`'s landing; and `008f27b`'s at 18:34:35 on 27 November, read by the same
-  session, which checked `008f27b`'s landing, and by the session of 18:36. That reflog
+  `df011da`'s landing; `008f27b`'s at 18:34:35 on 27 November, read by the same
+  session, which checked `008f27b`'s landing, and by the session of 18:36; and
+  `c89fdf3`'s at 19:52:57 on 27 November and `cfa7b88`'s at 09:56:26 on 2 December,
+  read by the session of 09:57 on 2 December, `cfa7b88`'s landing checked by the
+  session that delivered it and holding (Viktor's message of 09:57). That reflog
   now starts on 29 October (Open items, the reflog
   find); every push this bullet names is after that. This bullet stopped at `e022337`'s push from `a2fd788` to
-  `fef9b4a`, which did not bring it current; corrected by `49ca50c`.
+  `fef9b4a`, which did not bring it current; corrected by `49ca50c`. It stopped at
+  `008f27b`'s at `c89fdf3` and `cfa7b88`; corrected by the commit that writes this
+  line.
   **The pushes of the redesign's build**: the branch's last, `4eb71aa`'s, by 11:17:05 on
   22 November (Resolved this session, in HISTORY's entry for this commit); before it
   `4200f3b`'s, by 23:45:12 on
@@ -4486,16 +4492,23 @@ only: no engine code, no test, no tooling; it moves no `code_hash`.
   The same holds for the push of the
   commit that writes this line unless it deviates. Earlier pushes and deviations are
   recorded in this file's previous versions, in HISTORY.
-- **Before this commit**, the eight files its patch modifies were staged off Viktor's
-  disk, from `E:\phase7_engine`, and matched an autocrlf checkout of `c89fdf3` byte for
-  byte, before the patch was built; it adds one, `tests/test_no_regime_has_one_word.py`.
-  (This bullet named `1d57c00` at `008f27b`, which did not bring it current; corrected
+- **Before this commit**, the fourteen files its patch modifies were staged off
+  Viktor's disk, from `E:\phase7_engine`, and matched an autocrlf checkout of
+  `cfa7b88` byte for byte, before the patch was built; it adds one,
+  `tests/test_a_failed_run_is_recorded.py`, absent from his disk. (This bullet
+  named `1d57c00` at `008f27b`, which did not bring it current; corrected
   by `c89fdf3`. It named `e022337` from
   `a2fd788` to `fef9b4a`, which did not bring it current; corrected by `49ca50c`. It
   named `9cc48d7` from `a9b83a9` to stage 7; corrected by the
   branch's last commit.)
-- **code_hash:** **`dee608e40a487bd21bbcb296f5d39914282eb8e507751c8a6042f9ea89ec2eed`
-  from entry 20, the commit that writes this line**: `models/risk_model.py`'s file
+- **code_hash:** **`772f029f19ef568fffa2ad6e7f454800210ece0f0af810469fd0078e2f1995cd`
+  from entry 24, the commit that writes this line**: `core/decision_log.py`'s file
+  fingerprint moves, `5929f7e8…` to `93bbb1de…`, and `models/signal_router.py`'s,
+  `93143999…` to `d360607d…`, and no other — `main.py`'s and `core/engine_core.py`'s
+  changes are comments — computed under Python 3.12.3 in the Linux sandbox on
+  `cfa7b88`'s tree and on the applied tree. Before it
+  **`dee608e40a487bd21bbcb296f5d39914282eb8e507751c8a6042f9ea89ec2eed`
+  from entry 20, `cfa7b88`**: `models/risk_model.py`'s file
   fingerprint moves, `400f990a…` to `bee8f1a3…`, and no other —
   `core/decision_contract.py`'s change is a comment — computed under Python 3.12.3 in
   the Linux sandbox on `c89fdf3`'s tree and on the applied tree. Before it
@@ -4605,7 +4618,9 @@ only: no engine code, no test, no tooling; it moves no `code_hash`.
 - **Golden snapshot:** **`run_hash` moved in both by the BLESS commit, `e022337`**, with the
   two archive paths named after it, four lines each and nothing else: `config.SYMBOL` is
   in `FINGERPRINTED_CONFIG`. No commit since has moved either: the commit that writes
-  this line changes `models/risk_model.py`, whose entry in `FINGERPRINTED_MODULES`
+  this line changes `core/decision_log.py` and `models/signal_router.py`, neither in
+  `FINGERPRINTED_MODULES`, and a run that decides passes none of the code it adds;
+  `cfa7b88` changes `models/risk_model.py`, whose entry in `FINGERPRINTED_MODULES`
   names ten constants, none of which it changes, and both pinned runs record NORMAL
   RISK, a regime computed, which no branch it changes returns; `c89fdf3` is docs only;
   and `008f27b` changes no module the engine imports (`run_tests.py`,
@@ -4749,13 +4764,24 @@ only: no engine code, no test, no tooling; it moves no `code_hash`.
   `22a9a35`, 4 leaves (the confirmation reason, `volume_sentiment` twice and
   `validation_note`'s volume half: VOLUME DIVERGENCE → FADING VOLUME); before that at
   `6469a67`, 8 leaves.
-- **Test suite** — **1021 passed / 0 failed, no warnings line** with `pandas_ta`;
-  **848 passed / 169 skipped** without it; `run_tests.py` **952 passed / 0 failed /
+- **Test suite** — **1031 passed / 0 failed, no warnings line** with `pandas_ta`;
+  **856 passed / 171 skipped** without it; `run_tests.py` **962 passed / 0 failed /
   31 errors**, all 31 fixture-collection `TypeError`s: the 32 of `e88e0dd` less
   `test_no_module_defaults_a_missing_risk_verdict_to_a_pass`. This is meant to be the
   one place the watched error count is written as a number (DECISIONS, "Ruling,
   15 October 2026 — Part 4's three test shapes", point 5); `README.md` wrote it too
-  until `713e084` (entry 50). **Entry 20, the commit that writes this line, adds four
+  until `713e084` (entry 50). **Entry 24, the commit that writes this line, adds ten
+  tests** — `tests/test_a_failed_run_is_recorded.py`'s nine, no fixtures, eight
+  needing no `pandas_ta`, and §1(3)'s in `tests/test_panel_prints_only_what_was_computed.py`,
+  which needs it — so ten to the first count and to `run_tests.py`'s, eight to the
+  second and two to its skips; **it rewrites four** (three that held a refused or
+  failed run to writing nothing now hold it to its failure record alone, and
+  `test_main_takes_pairs.py`'s failed-pair test, renamed
+  `test_a_failed_pair_leaves_its_error_and_the_rest_still_run`) and extends one (the
+  malformed-pair test: no failure record either), **and the error count does not
+  move**; from 1021 / 0, 848 / 169 and 952 / 0 / 31 at `cfa7b88`, counted in the
+  Linux sandbox under Python 3.12.3 on the applied tree, and `README.md`'s Tests row
+  brought to the new ones in the same commit. **Entry 20, `cfa7b88`, adds four
   tests to each** (`tests/test_no_regime_has_one_word.py`, no fixtures, needing no
   `pandas_ta`) **and rewrites one** (`test_b7_distance_limits_record_the_regime.py`'s
   `test_unknown_only_where_no_regime_can_be_computed`, to the new word and the regime
@@ -5287,9 +5313,9 @@ only: no engine code, no test, no tooling; it moves no `code_hash`.
   then run on Windows at 09:06 on 12 October: both matched (792; 721 / 0 / 32). One test,
   `test_the_commit_messages_up_to_the_tag_are_round_7s_to_the_byte`, runs `git log` up
   to the tag `round7-sent-2026-09-30`: it needs the tag, which a full clone has.
-- **Engineering Notes:** through Entry #314 (v1.45), which covers `008f27b`; **one
-  commit is behind: entry 20, the commit that writes this line**, for the next
-  regeneration. v1.45 is `c89fdf3`, which as the
+- **Engineering Notes:** through Entry #314 (v1.45), which covers `008f27b`; **two
+  commits are behind: `cfa7b88`, entry 20, and entry 24, the commit that writes this
+  line**, for the next regeneration. v1.45 is `c89fdf3`, which as the
   regeneration has no entry (a commit that regenerates the Notes cannot cover itself,
   Entry #144); every later commit adds one until the next regeneration. It covers the
   eight commits from `9708a35` to `008f27b`, one entry each, each written from its
@@ -6168,6 +6194,20 @@ the work before the audit, entry 1 apart.
   the code, not run). The test Part 4 asked for — the engine's own default responses,
   rendered through the router — would fail today, so it comes with this entry's fix,
   which also brings that test's docstring of 20 October current.
+  **2 December: §1(3) found gone, §1(5) changed**, by the commit that writes this
+  line. §1(3), read at `cfa7b88` and forced through the router on both pinned
+  series in the Linux sandbox: the trend readings' default response leaves no score
+  line to print (the TREND line went at stage 5) and the run is degraded; entry
+  quality's prints "not computed", its score None since stage 4, and the run is
+  degraded. Part 4's test lands as a guard,
+  `test_the_engines_own_default_responses_print_no_zero`, and the docstring of
+  20 October gains a paragraph saying so. §1(5), in the shape Viktor ruled at 10:02
+  that day by agreeing to Claude's suggestion (DECISIONS, "Ruling, 2 December 2026 —
+  entry 24 …"): each of the router's six returns of an error appends one record to
+  `phase7_failed_runs_<pair>.jsonl` beside the decision log, never into it, carrying
+  the error in full, so a failed fetch's record quotes the exchange (§1(5)(a)).
+  Guarded by `tests/test_a_failed_run_is_recorded.py`, which reads from the parse
+  tree that every return is the decision or the recorded failure.
 - **A longer daily window for macro** (the Freqtrade comparison, 5 October). The engine
   decides macro on 99 closed daily candles. On 99-candle windows the comparison found
   EMA-50 off by a median of 0.2% against a long history, and the close-above-EMA-50 side —
@@ -7188,28 +7228,52 @@ Each code commit is its own commit and updates this file for its own landing.
 
 ## Resolved this session
 
-- **Ruled this session: entry 20's shape**, by Viktor at 20:00 on 27 November, by
-  agreeing to Claude's suggestion (DECISIONS, "Ruling, 27 November 2026 — entry 20
-  …"); landed by the commit that writes this line (entry 20, Found after
+- **Ruled this session: entry 24's shape**, by Viktor at 10:02 on 2 December, by
+  agreeing to Claude's suggestion (DECISIONS, "Ruling, 2 December 2026 — entry 24
+  …"); landed by the commit that writes this line (entry 24, Found after
   22 September).
-- **`c89fdf3`'s landing:** checked by the session that delivered it, and holding
-  (Viktor's message of 19:54 on 27 November): its four files, the index, the commit
-  object, `COMMIT_EDITMSG`, the refs and the push; pytest's `nodeids` written at
-  19:24:55, after the apply at 19:21:04, `lastfailed` `{}`;
-  `.run_tests_cache\last_run.json` 948 / 0 / 31, `filters` `[]`, finished 19:51:00;
-  GitHub's tip read as `c89fdf3` at 19:53:10 with no credentials; and the reflogs
-  (Open items, the reflog find). This session read GitHub's tip as `c89fdf3` at
-  19:56:49 with no credentials, its tree the `Verified-Tree:` line, and off his disk
-  `master` and `origin/master` at `c89fdf3`, written at 19:52:41 and 19:52:57, and no
-  delivery file in the root. The eight files this commit's patch modifies were staged
-  off his disk and matched an autocrlf checkout of `c89fdf3` byte for byte before the
+- **`cfa7b88`'s landing:** checked by the session that delivered it, and holding
+  (Viktor's message of 09:57 on 2 December): the tree its `Verified-Tree:` line; the
+  message the delivered one less its CRs; the loose object, `COMMIT_EDITMSG`, the
+  index and both refs matching GitHub's tip; the reflogs ending in `commit:` and
+  `update by push`; the nine files the tip's; pytest's `nodeids` at 09:22:40, after
+  the apply at 09:18:35, `lastfailed` `{}`; `.run_tests_cache\last_run.json`
+  952 / 0 / 31, `filters` `[]`, finished 09:27:49; the live run of 09:43:41 on
+  BLESSUSDT; GitHub's tip read as `cfa7b88` at 09:56:42 with no credentials; no
+  delivery file in the root. This session read GitHub's tip as `cfa7b88` at 10:01:52
+  with no credentials, its tree the `Verified-Tree:` line, and off his disk `master`
+  and `origin/master` at `cfa7b88`, written at 09:56:11 and 09:56:26, and no delivery
+  file in the root. The fourteen files this commit's patch modifies were staged off
+  his disk and matched an autocrlf checkout of `cfa7b88` byte for byte before the
   patch was built.
-- **Found choosing the work, and recorded:** entries 5, 11 and 14, before entry 20 in
-  the sort's order, are gone with the redesign, and this file had not said so (each
-  entry, Found after 22 September).
-- **Found reading entry 20's code, and fixed with it** (its part (b), ruled with it):
-  B7's docstring listed a stop at or below zero under a positive price as a case with
-  no regime; its distance is 100% or more, EXTREME RISK.
+- **Found reading entry 24 against the code:** its §1(3) is gone with the redesign,
+  and this file had not said so (entry 24, Found after 22 September).
+- **Found building it, not done:** `utils/decision_log_backup.py` copies the live
+  decision logs only, by the name `phase7_decision_log_*`, so the failure logs are in
+  no backup (Open items).
+- **Found at the apply, on Windows, and fixed before the commit by a second patch:**
+  the patch's `test_a_failed_pair_leaves_its_error_and_the_rest_still_run` compared
+  the failure record's error with the process log's line read as UTF-8, and failed
+  on his machine at 10:46 (1 failed / 1030 passed; the sandbox, Linux, had passed
+  1031). The error of a missing pinned file holds an em dash, and `main.py`'s
+  `logging.FileHandler`, given no encoding, writes the locale's — the one byte 0x97
+  in cp1252, which UTF-8 reads as U+FFFD (the mechanism reproduced in the sandbox
+  with cp1252 forced; his machine's encoding not read by name). The test now reads
+  the process log in `locale.getpreferredencoding(False)`, the encoding it was
+  written in. Built on the applied tree, staged off his disk.
+- **Found reading the live record before the commit, and fixed by a third patch:**
+  `write_failure`'s docstring said a decision record carries the hash in
+  `provenance.code`; the key is `provenance.code_hash` (written without checking;
+  read in his record of 11:12:30). Corrected with it: `core/decision_log.py`'s
+  module docstring, which said nothing recorded why a run failed while the process
+  log did, and that every reader finds the decision logs by name, counting one not
+  yet written; this commit's account of 20 October in DECISIONS and in the §1(3)
+  test's docstring, which put three zeros in one run where they were in two; and
+  `test_engine_refuses_other_timeframes.py`'s docstring, which had the router ask
+  the data fetcher, where the engine asks it.
+  Docstrings only, so `code_hash` did not move (`core/code_fingerprint.py` strips
+  them), computed on both trees: the live run of 11:12:30 recorded `772f029f…`, the
+  committed tree's.
 - **By which model:** this session's work and its commit were Claude Opus 5.5's.
 
 ## Open items
@@ -7317,6 +7381,22 @@ Claude critiques it.
   of 19:54 on 27 November): each reflog gained one line, all still start at
   `3dbd8dc`'s entry, and `origin/HEAD`'s and `origin/redesign`'s are unchanged since
   16:32:11.
+- **Claude's, found 2 December building entry 24, not done — the failure logs are in
+  no backup.** `utils/decision_log_backup.py` copies the live decision logs into
+  `decision_log_backups/`, finding them by the name `phase7_decision_log_*`, which
+  `phase7_failed_runs_<pair>.jsonl` does not match, as entry 24 meant every reader of
+  the decision log to find (DECISIONS, "Ruling, 2 December 2026 — entry 24 …", "What
+  it weakens"). Whether the backup copies them too is Claude's to bring, with when the
+  backup is run; nothing waits on it.
+- **Claude's, found 2 December at entry 24's apply, not fixed — the process log is
+  written in the machine's encoding.** `main.py`'s `logging.FileHandler` is given no
+  encoding, so `logs\phase7_engine.log` is written in the locale's, cp1252 on a
+  Windows machine like his (inferred from the failure above, not read by name), and
+  `docs/build/count_forward_measurement.py` reads it as UTF-8 with errors replaced.
+  Read off his disk on 2 December: the live process log holds no byte outside ASCII,
+  so nothing read from it so far is touched. A reason holding one would be read with
+  U+FFFD in its place; refusals are found by "not yet final", which is ASCII.
+  Nothing waits on it.
 - **The engine's indicators — the document of 24 October** (outside the repository,
   "Where the project is"). Version 2's section 6 questions were ruled on 25 October
   (Ruled — in force); the redesign is entry 53, the next item. **The tooling landed**

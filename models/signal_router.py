@@ -103,12 +103,10 @@ class SignalRouter:
             # Validate inputs
             if not symbol or not isinstance(symbol, str):
                 error_obj = {"error": "Invalid symbol parameter"}
-                render_panel(error_obj)
-                return error_obj
+                return self._failed(symbol, timeframe, error_obj)
             if not timeframe or not isinstance(timeframe, str):
                 error_obj = {"error": "Invalid timeframe parameter"}
-                render_panel(error_obj)
-                return error_obj
+                return self._failed(symbol, timeframe, error_obj)
 
             # SEQUENCE ITEM 14 corrected these from the literals "Logs/Charts"
             # and "Logs" to the config paths. VIKTOR'S RULING, 2 September
@@ -165,12 +163,10 @@ class SignalRouter:
             # Validate engine output format
             if not self._validate_engine_output(raw_output):
                 error_obj = {"error": "Engine produced invalid output format"}
-                render_panel(error_obj)
-                return error_obj
+                return self._failed(symbol, timeframe, error_obj)
 
             if "error" in raw_output:
-                render_panel(raw_output)
-                return raw_output
+                return self._failed(symbol, timeframe, raw_output)
 
             # Build unified decision dictionary with dynamic decision logic
             try:
@@ -242,14 +238,54 @@ class SignalRouter:
             except Exception as e:
                 logger.error(f"Failed to build decision object: {e}")
                 error_obj = {"error": f"Decision object construction failed: {str(e)}"}
-                render_panel(error_obj)
-                return error_obj
+                return self._failed(symbol, timeframe, error_obj)
 
         except Exception as e:
             logger.error(f"Router execution failed: {e}")
             error_obj = {"error": f"Router execution failed: {str(e)}"}
-            render_panel(error_obj)
-            return error_obj
+            return self._failed(symbol, timeframe, error_obj)
+
+    def _failed(self, symbol: Any, timeframe: Any, error_obj: Dict[str, Any]) -> Dict[str, Any]:
+        """
+        Render a run's error, record it, and return it. Every return of an
+        error from route_and_execute() goes through here.
+
+        ENTRY 24, 2 December 2026 (Viktor's ruling of that day, by agreeing
+        to Claude's suggestion; docs/PHASE7_DECISIONS.md, "Ruling,
+        2 December 2026 -- entry 24 ..."). Until then each of the six
+        returns that now call this rendered the error and returned it before
+        decision_log.write, so a failed run left no record of its own: only
+        the process log main.py writes held a line of it, and a run made
+        another way -- live_trading.run_once, a direct call -- left none
+        (round 8's Part 7 reply, section 1(5)). Each now appends one record
+        to the pair's failure log (core/decision_log.py, write_failure),
+        never to its decision log, whose every line is a decision.
+
+        Live or pinned is the answer of this router's engine
+        (Phase7Engine._is_live_run, the question it asks for the run's own
+        records), asked rather than worked out again here, so that a failure
+        record and a decision record are placed by one rule. An engine that
+        cannot answer -- a stand-in, or one whose answer raises -- has the
+        record filed with the pinned runs, which keeps it out of the live
+        record.
+
+        Rendered first, as before, then recorded. If the panel raised inside
+        the try in route_and_execute(), its handler comes back here with its
+        own error, so that run is recorded once, under the handler's error.
+        tests/test_a_failed_run_is_recorded.py holds that every return in
+        route_and_execute() is the decision or a call to this method, so an
+        error path added later cannot return without its record.
+        """
+        render_panel(error_obj)
+        try:
+            live = self.engine_core._is_live_run()
+        except Exception:
+            live = False
+        written = decision_log.write_failure(
+            symbol, timeframe, error_obj.get("error"), live=live, config=config)
+        if not written:
+            logger.warning("the record of this failed run could not be written")
+        return error_obj
 
     def route(self, symbol: str, timeframe: str) -> Dict[str, Any]:
         """

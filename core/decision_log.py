@@ -84,6 +84,34 @@ live log only when its own provenance says its candles were fetched live
 state file and the archive, and records it in that same provenance field, so
 the record's statement of its source and the place it is filed cannot
 disagree.
+
+A RUN THAT RETURNS AN ERROR -- ENTRY 24, 2 DECEMBER 2026
+
+A run that ends in an error has no decision to record, and until this date it
+left nothing here: models/signal_router.py returned the error before write()
+was reached, so a day the engine could not run left no line in any record the
+engine keeps -- only a line of free text in the process log, when main.py was
+the caller (round 8's Part 7 reply, section 1(5); the list for after the
+audit, entry 24). Twelve months of paper trading will ask
+of some day what the engine did, and "it failed, and this is what it said"
+is an answer the log could not give.
+
+Viktor's ruling of 2 December 2026, by agreeing to Claude's suggestion
+(docs/PHASE7_DECISIONS.md, "Ruling, 2 December 2026 -- entry 24 ..."): such a
+run is recorded by write_failure(), in a log of its own beside this one,
+phase7_failed_runs_<symbol>.jsonl, placed live or pinned as a decision is. A
+refusal -- a candle not yet final, a timeframe other than 4h -- is a run that
+returned an error and is recorded the same way; its words say which it was.
+
+NOT IN THIS LOG, and that is the ruling's point. Every line here is a
+decision, and every reader of this file relies on it: the forward
+measurement's count, docs/build/measure_draft_gaps.py, the backup in
+utils/decision_log_backup.py, and the paper-trading verdict still to be
+written. A failure record placed among the decisions would have to be
+recognised and skipped by each of them, and a reader that did not would
+miscount without saying so. The readers written so far find the decision
+logs by their name, phase7_decision_log_<pair>.jsonl -- by a glob, or through
+log_path() -- which a failure log's name does not match.
 """
 
 import json
@@ -92,9 +120,15 @@ import math
 import os
 from datetime import datetime, timezone
 
+from core import code_fingerprint
+
 logger = logging.getLogger(__name__)
 
 LOG_FILENAME = "phase7_decision_log_{symbol}.jsonl"
+
+# Entry 24, 2 December 2026: the record of each run that returned an error
+# (write_failure, below; the module docstring has why it is a file of its own).
+FAILURE_LOG_FILENAME = "phase7_failed_runs_{symbol}.jsonl"
 
 # B6: the subdirectory of the log directory that holds every record not stated
 # to be live -- its own decision log, archive/ and Exit Watch state.
@@ -541,6 +575,80 @@ def write(decision, config, log_dir=None):
         # Deliberately swallowed and reported as None. Logging is an audit
         # concern; failing to log must not destroy an analysis that succeeded,
         # and the caller's contract is "path or nothing".
+        return None
+
+
+def failure_log_path(log_dir, symbol):
+    return os.path.join(log_dir, FAILURE_LOG_FILENAME.format(symbol=str(symbol).lower()))
+
+
+def _code_hash():
+    """core/code_fingerprint.py's hash of the source, or None if it fails."""
+    try:
+        return code_fingerprint.code_fingerprint()["code_hash"]
+    except Exception:
+        return None
+
+
+def write_failure(symbol, timeframe, error, live, config, log_dir=None):
+    """
+    Append one record of a run that returned an error. Returns the path
+    written, or None.
+
+    Entry 24, 2 December 2026 -- see the module docstring. One JSON object a
+    line, with these seven keys and no others:
+
+        logged_at       when the record was written, UTC
+        engine_version  from config, as in a decision record
+        code_hash       core/code_fingerprint.py's hash of the source that
+                        ran, the value a decision record's
+                        provenance.code_hash carries; None when it could
+                        not be taken
+        symbol          the pair the run was asked for, as given
+        timeframe       the timeframe it was asked for, as given
+        live            True only for a run on candles fetched live
+        error           the error the run returned, in full. A failed
+                        fetch's quotes the exchange's reply (finding 27),
+                        which until this record no file kept but the
+                        process log
+
+    `live` places the record as write() places a decision (records_dir):
+    the log directory itself for a live run, its pinned/ subdirectory for
+    any other. The caller answers it -- models/signal_router.py asks the
+    engine, the same question the engine asked for the run's own records --
+    and only True is live, so an answer that is not a plain True files the
+    record with the pinned runs, failing safe as is_live_record() does.
+
+    A symbol that is not a non-empty string is filed under "unknown", the
+    name write() uses for a decision with no symbol; the record still holds
+    what was given.
+
+    None on failure rather than raising, for write()'s reason: recording a
+    failed run must not become a second failure, and the caller warns.
+    """
+    try:
+        log_dir = log_dir if log_dir is not None else config.LOG_DIR
+        directory = records_dir(log_dir, live is True)
+        os.makedirs(directory, exist_ok=True)
+        name = symbol if isinstance(symbol, str) and symbol else "unknown"
+        path = failure_log_path(directory, name)
+
+        record = {
+            "logged_at": datetime.now(timezone.utc).isoformat(),
+            "engine_version": config.engine_version,
+            "code_hash": _code_hash(),
+            "symbol": symbol,
+            "timeframe": timeframe,
+            "live": live is True,
+            "error": str(error),
+        }
+
+        line = json.dumps(_json_safe(record), default=str, allow_nan=False)
+        with open(path, "a", encoding="utf-8") as f:
+            f.write(line + "\n")
+        return path
+
+    except Exception:
         return None
 
 

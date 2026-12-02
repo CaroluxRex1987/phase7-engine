@@ -9809,6 +9809,88 @@ well as from the inputs. It touches neither `models/decision_model.py` nor
 `core/panel_render.py`, so H6 to H8 are unchanged ("Ruling, 17 November 2026 — the
 held-back defects' replacements are H6, H7 and H8 …", "Who does what").
 
+## Ruling, 2 December 2026 — entry 24: a run that returns an error is recorded in a failure log of its own beside the decision log; §1(3) is gone with the redesign
+
+*New in this file on 2 December 2026. Viktor's, at 10:02 on 2 December, by agreeing to
+Claude's suggestion ("Suggestion?", then "Go with it"), not by writing his position
+first; filed by the commit that lands it, in the session that opened at 09:57 at
+`cfa7b88`. It rules the shape of the entry of PHASE7_NEXT.md's "Found after
+22 September" headed "Two points of round 8's Part 7 reply", entry 24 in "Ruling,
+19 October 2026 — the list for after the audit, sorted …", which marks it record,
+Viktor (shape), S, wave 2.*
+
+**How it was made.** Chosen at the session's opening by the patch-delivery skill's
+section 10: no commit owed, nothing due by its date, no work of Claude's own left that
+the rulings in force let land now, and entry 24 the next still open of wave 2's entries
+marked Viktor (shape), read by entry number, as `cfa7b88`'s head block had named it.
+Claude read both points against the code at `cfa7b88` in the Linux sandbox
+(Python 3.12.3, `code_hash` `dee608e4…`).
+
+- **§1(3)**, the engine's default responses printing `0.00/100`: gone with the
+  redesign. Forced through the router on both pinned series, the trend readings'
+  default response leaves no score line to print (the TREND line went at stage 5) and
+  the run is degraded, NO-TRADE (SIGNAL UNCONFIRMED); entry quality's prints "not
+  computed", its score None since stage 4, and the run is degraded, WAIT. On
+  20 October the same forcing printed `0.00/100` on TREND through trend health's
+  response, and on ENTRY QUALITY and Proposed Entry through entry_model's, in a run
+  recorded as not degraded with trading authorized. No shape was left for him to
+  rule: what remained
+  was Claude's — the test round 8's Part 4 asked for, and a test docstring that said
+  that test would fail.
+- **§1(5)**, a failed run leaving no line in the log: still so. Six returns of
+  `route_and_execute` in `models/signal_router.py` came before `decision_log.write`.
+  `main.py`'s process log held a free-text line of such a run, which
+  `docs/build/count_forward_measurement.py` already reads for refusals and failures;
+  a run made through `live_trading.run_once` or a direct call left nothing.
+
+Claude put three shapes to him, suggesting (b): (a) a failure record in the decision
+log itself; (b) a failure log of its own beside it; (c) no new record, the process
+log's line ruled to be the record. At his "Suggestion?" Claude repeated (b): (a) makes every
+reader of the decision log — the forward count, `measure_draft_gaps.py`, the backup,
+the paper-trading verdict to come — learn to skip a line that is not a decision, and
+one that does not miscounts without saying so, and an error object carries no
+provenance, so (a) would also need the live-or-pinned rule changed; (c) leaves the
+twelve-month verdict reading a free-text line with no `code_hash` and no live-or-pinned
+mark.
+
+**What was ruled.** Shape (b):
+
+1. Every return of an error from `route_and_execute` — six, by the code at `cfa7b88`
+   — appends one record to `phase7_failed_runs_<pair>.jsonl`, never to the decision
+   log. A refusal (a candle not yet final, a timeframe other than 4h) is a run that
+   returned an error and is recorded the same way; its words say which it was.
+2. The record: when it was written (UTC), `engine_version`, `code_hash`, the pair and
+   timeframe as asked, whether the run was live, and the error in full — a failed
+   fetch's quotes the exchange's reply, which until now no file kept but the process
+   log (round 8's Part 7 reply, §1(5)(a), on finding 27).
+3. It is placed as a decision is: the log directory for a live run, its `pinned/`
+   subdirectory for any other, by the answer of the router's engine
+   (`Phase7Engine._is_live_run`, the question it asks for the run's own records). An
+   engine that cannot answer, or an answer that is not a plain True, files it with the
+   pinned runs.
+4. `main.py`'s process-log line stays: the forward measurement counts from it.
+
+**What it changes.** No verdict, reason, action or panel line: a run that decides
+passes no new code, and a run that fails renders as before. `code_hash` moves
+(`core/decision_log.py`'s and `models/signal_router.py`'s file fingerprints); neither
+is a fingerprinted module, so `run_hash` and both golden snapshots do not move. A
+failed run on his machine leaves one more file in `logs\`.
+
+**What it weakens.** Nothing the engine decides. A test that held a refused or failed
+run to writing nothing now holds it to writing its failure record alone (three tests,
+named in the commit). The failure logs are not in `utils/decision_log_backup.py`'s
+backups: it copies the live decision logs only, by name; whether it should copy these
+too was not decided, and is Claude's to bring.
+
+**Who does what.** Claude lands it: `core/decision_log.py` (`write_failure`),
+`models/signal_router.py` (`_failed`, the six returns), comments in `main.py` and
+`core/engine_core.py`, `tests/test_a_failed_run_is_recorded.py`, the test of §1(3) in
+`tests/test_panel_prints_only_what_was_computed.py`, and five tests in four files
+changed. It
+touches neither `live_trading.py` nor `models/decision_model.py` nor
+`core/panel_render.py`, so H3 and H6 to H8 are unchanged ("Ruling, 17 November 2026 —
+the held-back defects' replacements are H6, H7 and H8 …").
+
 ## Working practice
 
 - **Deliver as a `.patch`, never a zip.** `git apply --check <file>.patch` first, then

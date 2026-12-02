@@ -18,6 +18,13 @@ before anything is fetched, read or written; that a config.TIMEFRAME changed
 to another is refused the same way, including through main.py; and that 4h,
 the default, still passes -- without which the guard would refuse every run.
 
+Entry 24, 2 December 2026: a refused run is a run that returned an error, so
+through the router it now leaves one record in the pair's failure log
+(core/decision_log.py, write_failure), and placing it asks the data fetcher
+one question, through the engine: whether the run was live. The engine's own
+refusal still reads and writes nothing; the test through main.py says which
+is which.
+
 No fixtures, so run_tests.py runs every test here and its watched error count
 does not move. The engine needs pandas_ta; without it the three behavioural
 tests skip, and the source test still runs.
@@ -25,6 +32,7 @@ tests skip, and the source test still runs.
 
 import ast
 import io
+import json
 import os
 import shutil
 import tempfile
@@ -160,9 +168,17 @@ def test_a_configured_timeframe_other_than_4h_is_refused_through_main():
 
     with _Isolated(timeframe_setting="1h") as box:
         direct = box.ec.Phase7Engine().run(symbol=SYMBOL, save_chart=False)
+        written_direct = box.written()
+        asked_direct = list(box.fetcher.asked)
         through_main = main.run_pair(SYMBOL)
         written = box.written()
         asked = list(box.fetcher.asked)
+        failure_log = os.path.join(box.directory, "phase7_failed_runs_testusdt.jsonl")
+        if written == [failure_log]:
+            with open(failure_log, encoding="utf-8") as fh:
+                recorded = [json.loads(line) for line in fh if line.strip()]
+        else:
+            recorded = None
 
     assert "error" in direct and direct["error"].startswith(
         "Refused: timeframe '1h'"), (
@@ -172,8 +188,21 @@ def test_a_configured_timeframe_other_than_4h_is_refused_through_main():
     assert through_main is False, (
         "main.run_pair reported success for a refused timeframe"
     )
-    assert asked == [], f"the data fetcher was used: {asked}"
-    assert written == [], f"the refused runs wrote {written}"
+    assert asked_direct == [], f"the data fetcher was used: {asked_direct}"
+    assert written_direct == [], f"the refused run wrote {written_direct}"
+    # Entry 24: through the router, the refusal is recorded. Placing the
+    # record asks the fetcher whether the run was live (Phase7Engine.
+    # _is_live_run, which the stand-in answers with None: live), and that
+    # is all it asks -- no candle is fetched.
+    assert [a for a in asked if a not in ("pinned_source", ("pinned_source", ()))] == [], (
+        f"the data fetcher was used for more than placing the record: {asked}"
+    )
+    assert written == [failure_log], (
+        f"through main.py the refused run wrote {written}, expected its "
+        f"failure record alone"
+    )
+    assert len(recorded) == 1 and recorded[0]["error"].startswith(
+        "Refused: timeframe '1h'"), recorded
 
 
 def test_4h_passes_the_guard():

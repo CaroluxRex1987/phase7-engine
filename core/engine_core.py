@@ -536,8 +536,10 @@ class Phase7Engine:
 
         # B5's guard (DECISION_TIMEFRAME, above). Before anything is read or
         # written -- the Exit Watch state, the candles, the archive -- so a
-        # refused run leaves nothing behind. The error object is the shape of
-        # a failed fetch's: the router renders it and writes no record, and
+        # refused run leaves nothing of the engine's behind. The error object
+        # is the shape of a failed fetch's: the router renders it, writes no
+        # decision record and, since entry 24 (2 December 2026), one record in
+        # the pair's failure log (core/decision_log.py, write_failure); and
         # main.py logs it and counts the pair as failed.
         if timeframe != DECISION_TIMEFRAME:
             return {
