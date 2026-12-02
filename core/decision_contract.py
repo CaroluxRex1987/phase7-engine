@@ -216,6 +216,12 @@ class RiskBlock(TypedDict):
     # F2). Since fix 3 the regime comes from volatility alone (see
     # models/risk_model.py's classify_risk_regime), and it is "UNKNOWN RISK"
     # for a volatility state that function does not know.
+    # ENTRY 20, 27 November 2026: and where validate_risk_parameters can
+    # compute no regime at all -- a price or stop that is not a finite number,
+    # a price at or below zero, its except branch -- which said "UNKNOWN"
+    # until then. One word for one meaning, the one the router, decision_model
+    # and the panel print for an absent regime. A stop at or below zero under a
+    # positive price records EXTREME RISK since the same entry.
     risk_regime: str
     # `risk_score` and `signal_strength` both held bias_score and were removed
     # at sequence item 13.

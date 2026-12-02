@@ -31,7 +31,10 @@ WHAT THESE TESTS HOLD
    regime of its volatility state.
 3. On every input the verdict and the reason are what they were before B7 --
    checked against an inline copy of the pre-B7 order.
-4. "UNKNOWN" is returned only where no regime can be computed.
+4. "UNKNOWN" is returned only where no regime can be computed. (Since
+   entry 20, 27 November 2026, the word there is "UNKNOWN RISK", and a stop
+   at or below zero under a positive price records EXTREME RISK:
+   tests/test_no_regime_has_one_word.py.)
 5. The 15% limit still refuses, with its own message and the regime computed,
    once the 8% is raised past it -- the backstop the ruling keeps it for.
 
@@ -121,18 +124,25 @@ def test_the_verdict_and_reason_are_unchanged_on_every_input():
 
 
 def test_unknown_only_where_no_regime_can_be_computed():
+    # ENTRY 20, 27 November 2026: the word where no regime can be computed is
+    # "UNKNOWN RISK", where it was "UNKNOWN", and (100.0, 0.0) left the first
+    # list: a stop at or below zero under a positive price is a distance of
+    # 100% or more, so its regime is computed, EXTREME RISK (the second loop).
+    # Until entry 20 the second loop asserted only that the regime was not
+    # "UNKNOWN"; it now asserts the regime computed.
     model = RiskModel()
     for price, stop in ((float("nan"), 90.0), (100.0, float("inf")),
-                        (0.0, 90.0), (100.0, 0.0), (-5.0, 90.0)):
+                        (0.0, 90.0), (-5.0, 90.0), (0.0, 0.0)):
         ok, _, regime = model.validate_risk_parameters(
             current_price=price, atr_stop=stop, volatility_state="MEDIUM VOLATILITY")
-        assert (ok, regime) == (False, "UNKNOWN"), (price, stop, ok, regime)
+        assert (ok, regime) == (False, "UNKNOWN RISK"), (price, stop, ok, regime)
 
     for state in STATES:
-        for stop in (99.9, 97.0, 91.0, 84.0):
+        for stop in (99.9, 97.0, 91.0, 84.0, 0.0, -5.0):
             _, _, regime = model.validate_risk_parameters(
                 current_price=100.0, atr_stop=stop, volatility_state=state)
-            assert regime != "UNKNOWN", (state, stop, regime)
+            assert regime == _expected_regime(state, abs(100.0 - stop)), (
+                state, stop, regime)
 
 
 def test_the_fifteen_percent_backstop_still_refuses_with_the_eight_raised():

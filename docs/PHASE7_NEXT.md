@@ -1,32 +1,35 @@
 # Next step — read this first
 
-*27 November 2026, in the session that opened at 18:36. Written by the commit that
-regenerates the Engineering Notes at v1.45, Entries #307 to #314, one for each of the
-eight commits from `9708a35` to `008f27b`, which this commit follows. Documentation
-only: it moves neither `code_hash` nor either golden snapshot, changes no test, and is
-not on the decision path, so it has no live run. Chosen at this session's opening by
-the patch-delivery skill's section 10: no commit owed, nothing due by its date, and no
-work of Claude's own that the rulings in force let land now is left — every entry of
-Claude's in the sort of 19 October has landed (`1d57c00`'s message), and the rest of
-Claude's wait for after the audit or are held back (read from this file, and for entry
-58 from the code at `008f27b`). The Notes stood eight behind, which the batching rule
-of 15 September counts as several (Claude's reading, his to correct). **Found
-regenerating them:** the Portfolio Document has said since `9708a35` that a guard
-refuses any timeframe but 4h, and the guard landed two days later, at `49ca50c` (Where
-things stand, the Portfolio Document). `008f27b`'s landing was checked by the session
-that delivered it and holds (his message of 18:36); this session's clone read
-GitHub's tip as `008f27b` at about 18:37, and this session read off his disk the record
-`run_tests.py` wrote and the reflogs, which `008f27b`'s commit did not rewrite (Open
-items, the reflog find). The redesign is built and merged (THE REDESIGN'S BUILD,
-below): `master` runs it and BLESSUSDT is the default pair. `origin/redesign` is still
-on GitHub: deleting it is his call. The lines this commit removed from the version at
-`008f27b` are in HISTORY, which points to that whole version in git. **Next: chosen at
-the next session's opening by the patch-delivery skill's section 10.** By this
-session's reading nothing of Claude's own is left to land before the audit, so unless
-something is owed or a new find comes first, it is an item of Viktor's: the first
-still open of wave 2's entries marked Viktor (shape) in the sort, whose shape Claude
-proposes for him to rule (Claude's reading, not checked entry by entry, his to
-correct). Viktor's open calls are in Open items.
+*27 November 2026, in the session that opened at 19:54. Written by the commit that
+lands entry 20, which follows `c89fdf3`, the Engineering Notes at v1.45. One word where
+no risk regime was read: `models/risk_model.py`'s `validate_risk_parameters` returns
+"UNKNOWN RISK" where it computes no regime, the word `classify_risk_regime` and every
+default for an absent regime use, where it returned "UNKNOWN"; and a stop at or below
+zero under a positive price records the regime it is refused in, EXTREME RISK, as B7
+ruled for the two distance limits (entry 20 of "Found after 22 September"). Its shape
+is Viktor's, ruled at 20:00 by agreeing to Claude's suggestion (DECISIONS, "Ruling,
+27 November 2026 — entry 20 …"). No verdict, reason or action moves. It moves
+`code_hash` to `dee608e4…` and neither golden snapshot; its live run is recorded in its
+commit message. Chosen at this session's opening by the patch-delivery skill's
+section 10: no commit owed, nothing due by its date, no work of Claude's own left
+before the audit, and entry 20 the first still open of wave 2's entries marked Viktor
+(shape), read by entry number. **Found choosing it:** entries 5, 11 and 14, before it
+in that order, are gone with the redesign, read from the code at `c89fdf3`, and this
+file had not said so (each entry, Found after 22 September). The redesign is built and
+merged (THE REDESIGN'S BUILD, below): `master` runs it and BLESSUSDT is the default
+pair. `c89fdf3`'s landing was checked by the session that delivered it and holds (his
+message of 19:54); this session read GitHub's tip as `c89fdf3` at 19:56:49 with no
+credentials, and `master` and `origin/master` on his disk at `c89fdf3`.
+`origin/redesign` is still on GitHub: deleting it is his call. The Engineering Notes
+stop at Entry #314, `008f27b`; `c89fdf3`, which regenerated them, takes none, and this
+commit has none yet, for the next regeneration (Engineering Notes, under "Where things
+stand"). The lines this
+commit removed from the version at `c89fdf3` are in HISTORY, which points to that
+whole version in git. **Next: chosen at the next session's opening by the
+patch-delivery skill's section 10;** by the same reading, the next of wave 2's entries
+marked Viktor (shape) is entry 24, the two points of round 8's Part 7 reply, not read
+against the code by this session (Claude's reading, his to correct). Viktor's open
+calls are in Open items.
 This file is the project's current-state entry point: it states only what is true right
 now and what to do next, and is rewritten each session, not appended to. Standing
 rules, ratified specifications and rulings in force live in docs/PHASE7_DECISIONS.md.
@@ -3730,9 +3733,12 @@ only: no engine code, no test, no tooling; it moves no `code_hash`.
 ## Where things stand, right now
 
 - **Tip:** the commit that writes this line (a commit cannot name its own hash) —
-  the Engineering Notes regenerated at v1.45, Entries #307 to #314, and `008f27b`'s
-  landing recorded: docs only. Before it: `008f27b` (entry 57, `run_tests.py`'s
-  last-run record, and `df011da`'s landing recorded, with the reflog find made at it,
+  entry 20, one word where no risk regime was read and a stop at or below zero
+  recording the regime it is refused in, its shape Viktor's ruling of 20:00 on
+  27 November, and `c89fdf3`'s landing recorded, which moves `code_hash`. Before it:
+  `c89fdf3` (the Engineering Notes regenerated at v1.45, Entries #307 to #314, and
+  `008f27b`'s landing recorded: docs only); before that, `008f27b` (entry 57,
+  `run_tests.py`'s last-run record, and `df011da`'s landing recorded, with the reflog find made at it,
   which moved `code_hash`); before that, `df011da` (entries 68 and
   70, `measure_draft_gaps.py`'s `main()` putting logging back and a comment citing the
   NaN check by its function, which did not move `code_hash`); before that, `1d57c00` (entries 45, 46 and 65, three pieces
@@ -4480,18 +4486,21 @@ only: no engine code, no test, no tooling; it moves no `code_hash`.
   The same holds for the push of the
   commit that writes this line unless it deviates. Earlier pushes and deviations are
   recorded in this file's previous versions, in HISTORY.
-- **Before this commit**, the four files its patch changes were staged off Viktor's
-  disk, from `E:\phase7_engine`, and matched an autocrlf checkout of `008f27b` byte for
-  byte, before the patch was built; it adds none. (This bullet named `1d57c00` at
-  `008f27b`, which did not bring it current; corrected by the commit that writes this
-  line. It named `e022337` from
+- **Before this commit**, the eight files its patch modifies were staged off Viktor's
+  disk, from `E:\phase7_engine`, and matched an autocrlf checkout of `c89fdf3` byte for
+  byte, before the patch was built; it adds one, `tests/test_no_regime_has_one_word.py`.
+  (This bullet named `1d57c00` at `008f27b`, which did not bring it current; corrected
+  by `c89fdf3`. It named `e022337` from
   `a2fd788` to `fef9b4a`, which did not bring it current; corrected by `49ca50c`. It
   named `9cc48d7` from `a9b83a9` to stage 7; corrected by the
   branch's last commit.)
-- **code_hash:** **`5201eac640c8f8afcc029ba168b1951a1a5665ff768f6d61430e8670a80a1c8b`
-  from entry 57, `008f27b`, unchanged by the commit that writes this line**, docs
-  only, computed under Python 3.12.3 in the Linux sandbox on `008f27b`'s tree and on
-  the applied tree. At `008f27b`, `run_tests.py`'s file fingerprint
+- **code_hash:** **`dee608e40a487bd21bbcb296f5d39914282eb8e507751c8a6042f9ea89ec2eed`
+  from entry 20, the commit that writes this line**: `models/risk_model.py`'s file
+  fingerprint moves, `400f990a…` to `bee8f1a3…`, and no other —
+  `core/decision_contract.py`'s change is a comment — computed under Python 3.12.3 in
+  the Linux sandbox on `c89fdf3`'s tree and on the applied tree. Before it
+  **`5201eac640c8f8afcc029ba168b1951a1a5665ff768f6d61430e8670a80a1c8b`
+  from entry 57, `008f27b`, unchanged by `c89fdf3`**, docs only. At `008f27b`, `run_tests.py`'s file fingerprint
   moves, `191735be…` to `172e2063…`, and no other, computed under Python 3.12.3 in the
   Linux sandbox on both trees (`run_tests.py` is inside the walk on purpose; tests/
   and docs/ are not, so the new test and `session_handover_check.py` move nothing). Before it
@@ -4596,7 +4605,10 @@ only: no engine code, no test, no tooling; it moves no `code_hash`.
 - **Golden snapshot:** **`run_hash` moved in both by the BLESS commit, `e022337`**, with the
   two archive paths named after it, four lines each and nothing else: `config.SYMBOL` is
   in `FINGERPRINTED_CONFIG`. No commit since has moved either: the commit that writes
-  this line is docs only, and `008f27b` changes no module the engine imports (`run_tests.py`,
+  this line changes `models/risk_model.py`, whose entry in `FINGERPRINTED_MODULES`
+  names ten constants, none of which it changes, and both pinned runs record NORMAL
+  RISK, a regime computed, which no branch it changes returns; `c89fdf3` is docs only;
+  and `008f27b` changes no module the engine imports (`run_tests.py`,
   `.gitignore`, `docs/build/session_handover_check.py` and a new test); at `df011da`, the
   one change in a module the engine imports is a comment in
   `indicators/indicators.py`; at `1d57c00`, `models.entry_model`'s entry in
@@ -4737,14 +4749,20 @@ only: no engine code, no test, no tooling; it moves no `code_hash`.
   `22a9a35`, 4 leaves (the confirmation reason, `volume_sentiment` twice and
   `validation_note`'s volume half: VOLUME DIVERGENCE → FADING VOLUME); before that at
   `6469a67`, 8 leaves.
-- **Test suite** — **1017 passed / 0 failed, no warnings line** with `pandas_ta`;
-  **844 passed / 169 skipped** without it; `run_tests.py` **948 passed / 0 failed /
+- **Test suite** — **1021 passed / 0 failed, no warnings line** with `pandas_ta`;
+  **848 passed / 169 skipped** without it; `run_tests.py` **952 passed / 0 failed /
   31 errors**, all 31 fixture-collection `TypeError`s: the 32 of `e88e0dd` less
   `test_no_module_defaults_a_missing_risk_verdict_to_a_pass`. This is meant to be the
   one place the watched error count is written as a number (DECISIONS, "Ruling,
   15 October 2026 — Part 4's three test shapes", point 5); `README.md` wrote it too
-  until `713e084` (entry 50). **The commit that writes this line changes no test.
-  Entry 57, `008f27b`, adds six tests to each** (`tests/test_run_tests_leaves_a_record.py`, no fixtures, needing no
+  until `713e084` (entry 50). **Entry 20, the commit that writes this line, adds four
+  tests to each** (`tests/test_no_regime_has_one_word.py`, no fixtures, needing no
+  `pandas_ta`) **and rewrites one** (`test_b7_distance_limits_record_the_regime.py`'s
+  `test_unknown_only_where_no_regime_can_be_computed`, to the new word and the regime
+  computed), **and the error count does not move**; from 1017 / 0, 844 / 169 and
+  948 / 0 / 31 at `c89fdf3`, which changed no test, counted in the Linux sandbox under
+  Python 3.12.3 on the applied tree, and `README.md`'s Tests row brought to the new
+  ones in the same commit. **Entry 57, `008f27b`, adds six tests to each** (`tests/test_run_tests_leaves_a_record.py`, no fixtures, needing no
   `pandas_ta`; one needs git), **and the error count does not move**; from 1011 / 0,
   838 / 169 and 942 / 0 / 31 at `df011da`, counted in the Linux sandbox under Python
   3.12.3 on the applied tree, and `README.md`'s Tests row brought to the new ones in
@@ -5269,8 +5287,9 @@ only: no engine code, no test, no tooling; it moves no `code_hash`.
   then run on Windows at 09:06 on 12 October: both matched (792; 721 / 0 / 32). One test,
   `test_the_commit_messages_up_to_the_tag_are_round_7s_to_the_byte`, runs `git log` up
   to the tag `round7-sent-2026-09-30`: it needs the tag, which a full clone has.
-- **Engineering Notes:** through Entry #314 (v1.45), which covers `008f27b`; **no
-  commit is behind.** v1.45 is the commit that writes this line, which as the
+- **Engineering Notes:** through Entry #314 (v1.45), which covers `008f27b`; **one
+  commit is behind: entry 20, the commit that writes this line**, for the next
+  regeneration. v1.45 is `c89fdf3`, which as the
   regeneration has no entry (a commit that regenerates the Notes cannot cover itself,
   Entry #144); every later commit adds one until the next regeneration. It covers the
   eight commits from `9708a35` to `008f27b`, one entry each, each written from its
@@ -5924,6 +5943,11 @@ the work before the audit, entry 1 apart.
   Found by Claude reading a rendered NEUTRAL panel while building finding 5,
   27 September; on this list by the 22 September ruling, not separately ruled. The
   Part 7 document's S3, not found by round 8.
+  **27 November: closed by the redesign**, read from the code at `c89fdf3` (Linux
+  sandbox, found choosing entry 20; this file had not said so): since stage 4 entry
+  quality has no side — `calculate_entry_quality` takes the frame and the band, and
+  its D and H are absolute distances — and `eq_trade_direction` is gone from
+  `core/engine_core.py`.
 - **A side that must hold for N closed candles before a trade.** What finding 18's
   text assumed the state machine did; it never did. A new trading rule, so not built
   now. If built: compute it from the closed candles in the run's own input, which the
@@ -5975,6 +5999,10 @@ the work before the audit, entry 1 apart.
   **25 October:** dropped with the EV line until backtesting measures how often T1 is
   reached before the stop (DECISIONS, "Ruling, 25 October 2026 — the engine's
   indicators …", ruling 6), in the redesign, entry 53.
+  **27 November: closed by the redesign**, read from the code at `c89fdf3` (Linux
+  sandbox, found choosing entry 20; this file had not said so): stage 5 removed
+  `_compute_ev` from `models/decision_model.py` and `ev_r` and `assumed_win_rate`
+  from the record; comments name them only as removed.
 - **Is ×0.90 enough against the macro trend? (point 4 of the 15 September PDF).**
   `models/entry_model.py:384–385` multiplies the entry score by
   `CONFLUENCE_PENALTY_MULT` (0.90) when macro opposes the trade. Since work order G it
@@ -6021,6 +6049,11 @@ the work before the audit, entry 1 apart.
   reply would class it a defect (its §3) and corrects one clause: a macro value equal
   to the trade direction ("LONG" for a long) leaves the multiplier at 1.0, not 0.90
   (its §2(3)).
+  **27 November: closed by the redesign**, read from the code at `c89fdf3` (Linux
+  sandbox, found choosing entry 20; this file had not said so): stage 4 removed the
+  macro confluence multiplier and the comparison with it, `calculate_entry_quality`
+  no longer takes `macro_bias` or `trade_direction`, and macro is gate 6, which
+  reads only BULLISH, BEARISH or NEUTRAL.
 - **The trend score barely varies (the review's B1).**
   `indicators/trend_health.py:122–123` scores the slope as `tanh(|slope| × 100) × 45`,
   which is already at 0.96 of its range at 0.02% per bar. Over 494 real 4h bars the
@@ -6072,6 +6105,16 @@ the work before the audit, entry 1 apart.
   RISK". Each branch that says "UNKNOWN" already fails `risk_valid`, so neither word
   decides anything. One word for one meaning is F8's class; B7's ruling did not reach
   it, so it is not changed. Viktor's whether it joins the batch or waits; not ruled.
+  **27 November: changed**, by the commit that writes this line, in the shape Viktor
+  ruled at 20:00 that day by agreeing to Claude's suggestion (DECISIONS, "Ruling,
+  27 November 2026 — entry 20 …"): (a) the three branches say "UNKNOWN RISK"; (b) a
+  stop at or below zero under a positive price, a distance of 100% or more, is refused
+  after the regime is classified and records EXTREME RISK, its message and place
+  unchanged — found reading the code for the shape, B7's docstring having listed it
+  as a case with no regime. No verdict, reason or action moves. Guarded by
+  `tests/test_no_regime_has_one_word.py`, which reads the one word from the source as
+  well as from the inputs, the router's, `decision_model`'s and the panel's defaults
+  among it.
 - **The BTC section's `degraded_inputs` holds only what BTC's trend health reports**
   (found filing B9, 15 October). The comment above it in `core/engine_core.py`'s BTC
   block says a BTC indicator failure "is recorded below, inside btc_context itself";
@@ -7145,33 +7188,28 @@ Each code commit is its own commit and updates this file for its own landing.
 
 ## Resolved this session
 
-- **Nothing was ruled this session.**
-- **`008f27b`'s landing:** checked by the session that delivered it, and holding
-  (Viktor's message of 18:36 on 27 November): its files, the index, the commit object,
-  `COMMIT_EDITMSG`, the refs and the push; `.run_tests_cache\last_run.json` 948 / 0 /
-  31, `filters` `[]`, finished 18:05:52. This session's clone read GitHub's tip as
-  `008f27b` at about 18:37; off his disk it read the record, unchanged, the reflogs
-  (Open items, the reflog find), and no delivery file in the root. The four files this
-  commit's patch changes were staged off his disk and matched an autocrlf checkout of
-  `008f27b` byte for byte before the patch was built.
-- **The Engineering Notes regenerated at v1.45**, Entries #307 to #314 (Where things
-  stand).
-- **Found regenerating them, not fixed:** the Portfolio Document's sentence on the 4h
-  guard, written two days before the guard existed; true since `49ca50c` (Where things
-  stand, the Portfolio Document).
-- **Found choosing the work, and corrected:** entry 58 still said its sentences round
-  as described, though the redesign's stages removed or rewrote every one (its entry);
-  and the open item on the list of settings that may be tuned after the paper-trading
-  year still said the ADX floor and the stop's 1.2 were proposed, each his yes or no.
-  He ruled yes to both at 11:00 on 11 November (DECISIONS, "Ruling, 11 November 2026 —
-  the ADX floor of 20 and the stop's 1.2 may be on the tunable list"), and the design
-  was fixed on 12 November, so the list is named: the ADX floor, the stop's ATR
-  multiple and F, as the redesign draft's §9 (version 14) records. The item is removed
-  from Open items. Whether the list must also be written somewhere the audit's package
-  carries was not checked.
-- **Left by `008f27b`, and corrected:** entries 68 and 70 said they landed "by the
-  commit that writes this line", and "Before this commit" named `1d57c00`; the first
-  two name `df011da` now, and the bullet this commit's base.
+- **Ruled this session: entry 20's shape**, by Viktor at 20:00 on 27 November, by
+  agreeing to Claude's suggestion (DECISIONS, "Ruling, 27 November 2026 — entry 20
+  …"); landed by the commit that writes this line (entry 20, Found after
+  22 September).
+- **`c89fdf3`'s landing:** checked by the session that delivered it, and holding
+  (Viktor's message of 19:54 on 27 November): its four files, the index, the commit
+  object, `COMMIT_EDITMSG`, the refs and the push; pytest's `nodeids` written at
+  19:24:55, after the apply at 19:21:04, `lastfailed` `{}`;
+  `.run_tests_cache\last_run.json` 948 / 0 / 31, `filters` `[]`, finished 19:51:00;
+  GitHub's tip read as `c89fdf3` at 19:53:10 with no credentials; and the reflogs
+  (Open items, the reflog find). This session read GitHub's tip as `c89fdf3` at
+  19:56:49 with no credentials, its tree the `Verified-Tree:` line, and off his disk
+  `master` and `origin/master` at `c89fdf3`, written at 19:52:41 and 19:52:57, and no
+  delivery file in the root. The eight files this commit's patch modifies were staged
+  off his disk and matched an autocrlf checkout of `c89fdf3` byte for byte before the
+  patch was built.
+- **Found choosing the work, and recorded:** entries 5, 11 and 14, before entry 20 in
+  the sort's order, are gone with the redesign, and this file had not said so (each
+  entry, Found after 22 September).
+- **Found reading entry 20's code, and fixed with it** (its part (b), ruled with it):
+  B7's docstring listed a stop at or below zero under a positive price as a case with
+  no regime; its distance is 100% or more, EXTREME RISK.
 - **By which model:** this session's work and its commit were Claude Opus 5.5's.
 
 ## Open items
@@ -7275,6 +7313,10 @@ Claude critiques it.
   `gc.pid` in `.git`. So whatever rewrote them at `df011da`'s commit did not run at
   `008f27b`'s; with no entry older than 30 days left, an expiry of such entries would
   have had nothing to remove (reasoned, not run).
+  **Read at `c89fdf3`'s landing** by the session that delivered it (Viktor's message
+  of 19:54 on 27 November): each reflog gained one line, all still start at
+  `3dbd8dc`'s entry, and `origin/HEAD`'s and `origin/redesign`'s are unchanged since
+  16:32:11.
 - **The engine's indicators — the document of 24 October** (outside the repository,
   "Where the project is"). Version 2's section 6 questions were ruled on 25 October
   (Ruled — in force); the redesign is entry 53, the next item. **The tooling landed**

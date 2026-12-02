@@ -226394,3 +226394,137 @@ Line 7210 of the version at `008f27b`:
 ~~~~~
   on it.
 ~~~~~
+
+## 27 November 2026 — the lines the rewrite of PHASE7_NEXT.md removed from its version at `c89fdf3`
+
+*Moved here on 27 November 2026 by the commit that lands entry 20, one word where no
+risk regime was read, the commit after `c89fdf3`, which regenerated the Engineering
+Notes at v1.45, under "Ruling, 4 November 2026 — HISTORY keeps what each rewrite of
+PHASE7_NEXT.md removes, not the whole file" (DECISIONS). Below the rule, each block is
+a run of lines of the file as it stood at `c89fdf3` that the rewrite deleted or
+replaced, word for word, labelled with its line numbers in that version. "This commit"
+and "the commit that writes this line" in them name `c89fdf3`, except in Lines
+7148–7174, where "the commit that writes this line", in quotes, is `008f27b`'s
+wording. The whole version: `git show c89fdf3:docs/PHASE7_NEXT.md`. Checked by
+`python docs/build/check_history_move.py`.*
+
+---
+
+
+Lines 3–29 of the version at `c89fdf3`:
+
+~~~~~
+*27 November 2026, in the session that opened at 18:36. Written by the commit that
+regenerates the Engineering Notes at v1.45, Entries #307 to #314, one for each of the
+eight commits from `9708a35` to `008f27b`, which this commit follows. Documentation
+only: it moves neither `code_hash` nor either golden snapshot, changes no test, and is
+not on the decision path, so it has no live run. Chosen at this session's opening by
+the patch-delivery skill's section 10: no commit owed, nothing due by its date, and no
+work of Claude's own that the rulings in force let land now is left — every entry of
+Claude's in the sort of 19 October has landed (`1d57c00`'s message), and the rest of
+Claude's wait for after the audit or are held back (read from this file, and for entry
+58 from the code at `008f27b`). The Notes stood eight behind, which the batching rule
+of 15 September counts as several (Claude's reading, his to correct). **Found
+regenerating them:** the Portfolio Document has said since `9708a35` that a guard
+refuses any timeframe but 4h, and the guard landed two days later, at `49ca50c` (Where
+things stand, the Portfolio Document). `008f27b`'s landing was checked by the session
+that delivered it and holds (his message of 18:36); this session's clone read
+GitHub's tip as `008f27b` at about 18:37, and this session read off his disk the record
+`run_tests.py` wrote and the reflogs, which `008f27b`'s commit did not rewrite (Open
+items, the reflog find). The redesign is built and merged (THE REDESIGN'S BUILD,
+below): `master` runs it and BLESSUSDT is the default pair. `origin/redesign` is still
+on GitHub: deleting it is his call. The lines this commit removed from the version at
+`008f27b` are in HISTORY, which points to that whole version in git. **Next: chosen at
+the next session's opening by the patch-delivery skill's section 10.** By this
+session's reading nothing of Claude's own is left to land before the audit, so unless
+something is owed or a new find comes first, it is an item of Viktor's: the first
+still open of wave 2's entries marked Viktor (shape) in the sort, whose shape Claude
+proposes for him to rule (Claude's reading, not checked entry by entry, his to
+correct). Viktor's open calls are in Open items.
+~~~~~
+
+Lines 3733–3735 of the version at `c89fdf3`:
+
+~~~~~
+  the Engineering Notes regenerated at v1.45, Entries #307 to #314, and `008f27b`'s
+  landing recorded: docs only. Before it: `008f27b` (entry 57, `run_tests.py`'s
+  last-run record, and `df011da`'s landing recorded, with the reflog find made at it,
+~~~~~
+
+Lines 4483–4487 of the version at `c89fdf3`:
+
+~~~~~
+- **Before this commit**, the four files its patch changes were staged off Viktor's
+  disk, from `E:\phase7_engine`, and matched an autocrlf checkout of `008f27b` byte for
+  byte, before the patch was built; it adds none. (This bullet named `1d57c00` at
+  `008f27b`, which did not bring it current; corrected by the commit that writes this
+  line. It named `e022337` from
+~~~~~
+
+Lines 4491–4494 of the version at `c89fdf3`:
+
+~~~~~
+- **code_hash:** **`5201eac640c8f8afcc029ba168b1951a1a5665ff768f6d61430e8670a80a1c8b`
+  from entry 57, `008f27b`, unchanged by the commit that writes this line**, docs
+  only, computed under Python 3.12.3 in the Linux sandbox on `008f27b`'s tree and on
+  the applied tree. At `008f27b`, `run_tests.py`'s file fingerprint
+~~~~~
+
+Line 4599 of the version at `c89fdf3`:
+
+~~~~~
+  this line is docs only, and `008f27b` changes no module the engine imports (`run_tests.py`,
+~~~~~
+
+Lines 4740–4741 of the version at `c89fdf3`:
+
+~~~~~
+- **Test suite** — **1017 passed / 0 failed, no warnings line** with `pandas_ta`;
+  **844 passed / 169 skipped** without it; `run_tests.py` **948 passed / 0 failed /
+~~~~~
+
+Lines 4746–4747 of the version at `c89fdf3`:
+
+~~~~~
+  until `713e084` (entry 50). **The commit that writes this line changes no test.
+  Entry 57, `008f27b`, adds six tests to each** (`tests/test_run_tests_leaves_a_record.py`, no fixtures, needing no
+~~~~~
+
+Lines 5272–5273 of the version at `c89fdf3`:
+
+~~~~~
+- **Engineering Notes:** through Entry #314 (v1.45), which covers `008f27b`; **no
+  commit is behind.** v1.45 is the commit that writes this line, which as the
+~~~~~
+
+Lines 7148–7174 of the version at `c89fdf3`:
+
+~~~~~
+- **Nothing was ruled this session.**
+- **`008f27b`'s landing:** checked by the session that delivered it, and holding
+  (Viktor's message of 18:36 on 27 November): its files, the index, the commit object,
+  `COMMIT_EDITMSG`, the refs and the push; `.run_tests_cache\last_run.json` 948 / 0 /
+  31, `filters` `[]`, finished 18:05:52. This session's clone read GitHub's tip as
+  `008f27b` at about 18:37; off his disk it read the record, unchanged, the reflogs
+  (Open items, the reflog find), and no delivery file in the root. The four files this
+  commit's patch changes were staged off his disk and matched an autocrlf checkout of
+  `008f27b` byte for byte before the patch was built.
+- **The Engineering Notes regenerated at v1.45**, Entries #307 to #314 (Where things
+  stand).
+- **Found regenerating them, not fixed:** the Portfolio Document's sentence on the 4h
+  guard, written two days before the guard existed; true since `49ca50c` (Where things
+  stand, the Portfolio Document).
+- **Found choosing the work, and corrected:** entry 58 still said its sentences round
+  as described, though the redesign's stages removed or rewrote every one (its entry);
+  and the open item on the list of settings that may be tuned after the paper-trading
+  year still said the ADX floor and the stop's 1.2 were proposed, each his yes or no.
+  He ruled yes to both at 11:00 on 11 November (DECISIONS, "Ruling, 11 November 2026 —
+  the ADX floor of 20 and the stop's 1.2 may be on the tunable list"), and the design
+  was fixed on 12 November, so the list is named: the ADX floor, the stop's ATR
+  multiple and F, as the redesign draft's §9 (version 14) records. The item is removed
+  from Open items. Whether the list must also be written somewhere the audit's package
+  carries was not checked.
+- **Left by `008f27b`, and corrected:** entries 68 and 70 said they landed "by the
+  commit that writes this line", and "Before this commit" named `1d57c00`; the first
+  two name `df011da` now, and the bullet this commit's base.
+~~~~~

@@ -540,6 +540,8 @@ class RiskModel:
         finite, or its close is not a finite positive number, and on each of
         those the run raises before this is called -- engine_core when the
         ATR column is absent, calculate_stop_targets otherwise.
+        validate_risk_parameters returns the same word where it can compute
+        no regime at all (entry 20, 27 November 2026).
 
         Until fix 3 the paragraph here applied "missing means missing" to
         ADX: an unmeasured ADX pushed the regime neither up nor down. The
@@ -641,12 +643,39 @@ class RiskModel:
         "UNKNOWN" is now returned only where no regime can be computed: a
         price or stop that is not a finite number, one at or below zero, and
         the except branch. Each fails risk_valid, as before.
+
+        ENTRY 20, 27 November 2026 (PHASE7_NEXT.md, "Found after
+        22 September"; its shape ruled by Viktor, agreeing to Claude's
+        suggestion: DECISIONS, "Ruling, 27 November 2026 -- entry 20 ...").
+        The paragraph above is wrong about a stop at or below zero, and the
+        word it names was a second word for one meaning.
+
+        * A stop at or below zero under a positive price is a distance of
+          100% or more, so its regime can be computed: EXTREME RISK, in every
+          volatility state, by REGIME_EXTREME_STOP_PCT. It is now classified
+          first, as B7 did for the two distance limits, and records that;
+          its message and its place before the two limits are unchanged.
+        * Where no regime can be computed -- a price or stop that is not a
+          finite number, a price at or below zero, and the except branch --
+          the regime is "UNKNOWN RISK", the word classify_risk_regime
+          returns for a volatility state it does not know and that the
+          router, decision_model and the panel print for an absent regime.
+          It said "UNKNOWN" until this entry.
+
+        No verdict and no reason moves, on any input: every one of these
+        branches fails risk_valid, as before, and AGGRESSIVE is allowed only
+        at NORMAL RISK or LOW RISK, so neither word can change a tier. On the
+        engine's own path only the first can be reached, a LONG whose stop
+        falls at or below zero, which needs an ATR of at least the close over
+        ATR_STOP_MULT x VOL_MULT_EXTREME (52% of it); a close or ATR that is
+        not a finite positive number raises in calculate_stop_targets before
+        this is called.
         """
         try:
             if not (np.isfinite(current_price) and np.isfinite(atr_stop)):
-                return False, "Price or stop level is not a finite number.", "UNKNOWN"
-            if current_price <= 0 or atr_stop <= 0:
-                return False, "Invalid price or stop levels.", "UNKNOWN"
+                return False, "Price or stop level is not a finite number.", "UNKNOWN RISK"
+            if current_price <= 0:
+                return False, "Invalid price or stop levels.", "UNKNOWN RISK"
 
             stop_dist_pct = (abs(current_price - atr_stop) / current_price) * 100.0
 
@@ -654,6 +683,14 @@ class RiskModel:
             # so a refusal on either records the regime it was refused in
             # rather than UNKNOWN. See the docstring.
             risk_regime = self.classify_risk_regime(volatility_state, stop_dist_pct)
+
+            # ENTRY 20, 27 November 2026: a stop at or below zero is refused
+            # here, after the regime is classified, with the message and the
+            # place before the two limits it had -- so it records the regime
+            # it was refused in, EXTREME RISK, where it recorded UNKNOWN.
+            # See the docstring.
+            if atr_stop <= 0:
+                return False, "Invalid price or stop levels.", risk_regime
 
             if stop_dist_pct > MAX_STOP_DISTANCE_PCT:
                 return False, (
@@ -680,4 +717,4 @@ class RiskModel:
             # Recorded rather than silently skipped so the re-audit at item 16
             # sees that both except-returns in this file were considered.
             logger.error(f"Risk validation failed: {e}")
-            return False, f"Risk validation error: {str(e)}", "UNKNOWN"
+            return False, f"Risk validation error: {str(e)}", "UNKNOWN RISK"

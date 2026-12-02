@@ -9753,6 +9753,62 @@ ground holds against the code, not only against this file.
 engine changes now. Before the send, H3, H6, H7 and H8 are re-checked at the tag, as the
 ruling of 17 November says.
 
+## Ruling, 27 November 2026 — entry 20: one word where no risk regime was read, and a stop at or below zero records the regime it is refused in
+
+*New in this file on 27 November 2026. Viktor's, at 20:00 on 27 November, by agreeing to
+Claude's suggestion ("Go"), not by writing his position first; filed by the commit that
+lands it, in the session that opened at 19:54 at `c89fdf3`. It rules the shape of the
+entry of PHASE7_NEXT.md's "Found after 22 September" headed "Two words for a regime
+that was not read" (found filing B7, 15 October), entry 20 in "Ruling, 19 October 2026
+— the list for after the audit, sorted …", which marks it label, Viktor (shape), S,
+wave 2.*
+
+**How it was made.** Chosen at the session's opening by the patch-delivery skill's
+section 10: no commit owed, nothing due by its date, no work of Claude's own left that
+the rulings in force let land now, and entry 20 the first still open of wave 2's
+entries marked Viktor (shape), read by entry number. Entries 5, 11 and 14 come before
+it and are gone with the redesign, read from the code at `c89fdf3` in the Linux
+sandbox: entry quality has no side, the EV line is gone, and so is the comparison of
+the two vocabularies. Claude put the shape to him in two parts, (a) and (b) below; at
+his "Suggestion?" Claude suggested both, in one patch, the command list held until the
+scheduled run of 22:05 had written its records.
+
+**What was ruled.**
+
+1. **(a) One word.** Where `validate_risk_parameters` computes no regime — a price or
+   stop that is not a finite number, a price at or below zero, its except branch — the
+   regime is "UNKNOWN RISK": the word `classify_risk_regime` returns for a volatility
+   state it does not know, and the one the router, `decision_model` and the panel print
+   for an absent regime. It was "UNKNOWN". One word for one meaning, F8's class.
+2. **(b) A stop at or below zero records its regime.** Under a positive price such a
+   stop is a distance of 100% or more, EXTREME RISK by `REGIME_EXTREME_STOP_PCT`. It is
+   refused after the regime is classified, as B7 ruled for the two distance limits
+   ("Ruling, 15 October 2026 — B7: the distance limits record the regime"), with its
+   message, "Invalid price or stop levels.", and its place before the two limits
+   unchanged. Found by Claude reading entry 20's code for its shape: B7's docstring
+   listed it among the cases where no regime can be computed, which was wrong.
+
+**What it changes.** No verdict, reason or action, on any input: every branch named
+fails `risk_valid`, as before, so the action is NO-TRADE (RISK TOO HIGH) either way,
+and AGGRESSIVE is allowed only at NORMAL RISK or LOW RISK, so neither word can change a
+tier. Only the regime recorded and printed on those branches moves. On the engine's
+own path only (b) can be reached, a LONG whose stop falls at or below zero, which needs
+an ATR of at least 52% of the close (`ATR_STOP_MULT` × `VOL_MULT_EXTREME`, 1.2 × 1.6;
+read from the code, not run). `code_hash` moves, so the forward measurement counts a
+new version from zero; `run_hash` and the golden snapshot do not (the commit's message
+has the evidence).
+
+**What it weakens.** Nothing the engine decides. A reader of the decision logs meets
+"UNKNOWN" in a record written before the commit and "UNKNOWN RISK" after it for the
+same case; whether any record on his disk carries "UNKNOWN" as its regime was not read.
+
+**Who does what.** Claude lands it: `models/risk_model.py`, a comment in
+`core/decision_contract.py`, the B7 test that asserted the old word rewritten, and
+`tests/test_no_regime_has_one_word.py`, which holds the one word from the source as
+well as from the inputs. It touches neither `models/decision_model.py` nor
+`core/panel_render.py`, so H6 to H8 are unchanged ("Ruling, 17 November 2026 — the
+held-back defects' replacements are H6, H7 and H8 …", "Who does what").
+
 ## Working practice
 
 - **Deliver as a `.patch`, never a zip.** `git apply --check <file>.patch` first, then
