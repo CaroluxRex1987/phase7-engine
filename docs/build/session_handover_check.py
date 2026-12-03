@@ -1,7 +1,7 @@
 """Session handover check — the mechanical half.
 
 Answers the git-answerable items from docs/PHASE7_DECISIONS.md's "Working practice"
-handover checklist (items 3, 5 and 7, plus items 8 and 9 below) by running the
+handover checklist (items 3, 5 and 7, plus items 8, 9 and 10 below) by running the
 actual commands rather than relying on anyone remembering to. It does NOT
 answer items 1, 2, 4 and 6 -- whether this session's state is written into
 PHASE7_NEXT.md, whether today's rulings are recorded (there or in
@@ -23,6 +23,13 @@ option A: a finding stops the push, he consults, and overrides with
 `git push --no-verify` if the answer is push). Section 6 below flags a
 clone where the hook is not installed, since that setting is local to
 one clone and nothing else would notice it missing.
+
+Item 10 -- the decision-log backup, added 3 December 2026 -- is section 7
+below: a live log that has held records its committed copy in
+decision_log_backups/ lacks for more than seven days, or that no longer
+begins with that copy, stops the push (Viktor's ruling of that day; the rule
+itself is utils/decision_log_backup.py's findings(), so the check and the
+script that takes the backup cannot disagree).
 
 Item 8 -- README.md currency, added 15 September 2026 -- is a partial
 exception to the "prose needs judging" rule above. Whether README.md's
@@ -53,6 +60,7 @@ answering regardless of which exit code this prints.
 
 from __future__ import annotations
 
+import importlib.util
 import subprocess
 import sys
 from pathlib import Path
@@ -298,6 +306,63 @@ def check_hooks_path(root: Path) -> list[str]:
     return problems
 
 
+_BACKUP_TOOL = "utils/decision_log_backup.py"
+
+
+def check_decision_log_backup(root: Path, now=None, module_path: Path | None = None) -> list[str]:
+    """Item 10: is every live log backed up, and has none gone more than seven
+    days with records its committed copy lacks?
+
+    Added 3 December 2026 (docs/PHASE7_DECISIONS.md, "Ruling, 3 December 2026
+    -- the backup keeps one committed copy of each live log ..."), point (c).
+    The backup command, built on 12 September, had never been run: nothing
+    ran it or asked about it. This makes the push ask.
+
+    The rule is not written here. It is findings() in the repository's own
+    utils/decision_log_backup.py, loaded from `root`, which the script that
+    takes the backup also uses. A repository with neither that file nor any
+    live log in logs/ has nothing to back up and is not flagged (the
+    throwaway repositories the hook's tests build are such). Live logs with
+    no tool to read them, or a tool that fails to load or to run, are
+    flagged: the check fails closed.
+    """
+    print()
+    print("## 7. Decision-log backup  (utils/decision_log_backup.py -- logs/ against decision_log_backups/)")
+    module_path = Path(module_path) if module_path is not None else root / _BACKUP_TOOL
+    logs = root / "logs"
+    has_live_logs = logs.is_dir() and any(
+        p.name.startswith("phase7_") and p.suffix == ".jsonl" for p in logs.iterdir()
+    )
+    if not module_path.is_file():
+        if not has_live_logs:
+            print("  no backup tool and no live logs in this repository -- nothing to check")
+            return []
+        problem = f"live logs are in logs/ but {_BACKUP_TOOL} is missing -- they cannot be checked"
+        print(" ", problem)
+        return [problem]
+    try:
+        spec = importlib.util.spec_from_file_location("phase7_decision_log_backup_check", module_path)
+        tool = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(tool)
+        states = tool.review(str(root))
+        problems = tool.findings(str(root), now)
+    except Exception as exc:  # fail closed: an unreadable backup is not a clean one
+        problem = f"the backup could not be checked: {type(exc).__name__}: {exc}"
+        print(" ", problem)
+        return [problem]
+    for problem in problems:
+        print(" ", problem)
+    current = sum(1 for s in states if s.status in (tool.CURRENT, tool.EMPTY))
+    behind = sum(1 for s in states if s.status in (tool.NEW, tool.EXTENDED))
+    refused = len(states) - current - behind
+    print(f"  {len(states)} logs: {current} backed up, {behind} with records not yet backed up, "
+          f"{refused} refused; a log is flagged past {tool.MAX_UNBACKED_DAYS} days, "
+          f"and whenever it is refused")
+    if problems:
+        print("  take the backup: decision_log_backups/README.md has the steps")
+    return problems
+
+
 def main() -> None:
     start = Path(sys.argv[1]) if len(sys.argv) > 1 else Path.cwd()
     root = _repo_root(start)
@@ -308,6 +373,7 @@ def main() -> None:
     staged = check_staged_index(root)
     check_readme_currency(root)
     hooks = check_hooks_path(root)
+    backup = check_decision_log_backup(root)
 
     print()
     print("## Still manual -- this script cannot answer these; read PHASE7_NEXT.md")
@@ -318,7 +384,7 @@ def main() -> None:
     print("  - Are the Engineering Notes current, or is the gap stated explicitly?")
     print("  - Is any evidence -- a review, a transcript, a reasoning dump -- still only in a chat window?")
 
-    flagged = bool(modified or ignored or loose or staged or hooks)
+    flagged = bool(modified or ignored or loose or staged or hooks or backup)
     print()
     print("== SUMMARY:", "one or more items above need a look" if flagged else "clean", "==")
     sys.exit(1 if flagged else 0)

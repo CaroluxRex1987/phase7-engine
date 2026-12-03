@@ -1,34 +1,32 @@
 # Next step — read this first
 
-*2 December 2026, in the session that opened at 19:28. Written by the commit that
-follows `1e8810a`, entry 24: the process log is written in UTF-8. `main.py`'s
-`logging.FileHandler` is given `encoding='utf-8'`. Given none, it wrote the
-locale's, cp1252 on Viktor's machine (inferred from the failure of 10:46 at entry
-24's apply, not read by name): an em dash reached the file as the one byte 0x97,
-which the process log's readers read as UTF-8 and so as U+FFFD, and a character
-cp1252 has no byte for made the handler raise, so that its line never reached the
-file (shown in the Linux sandbox under a cp1252 locale). `tests/test_process_log_is_utf8.py`
-reads the keyword from the parse tree, the same on both platforms;
-`tests/test_main_takes_pairs.py`'s failed-pair test reads the log as UTF-8 again,
-which fails against the defect wherever the locale is not UTF-8. No verdict, record
-or panel line moves. It moves `code_hash` to `290a3e9c…` and neither golden
-snapshot; its live run is recorded in its commit message. Chosen at this session's
-opening by the patch-delivery skill's section 10: no commit owed, nothing due by its
-date, and this Claude's own, found at entry 24's apply, which comes before the next of
-wave 2's entries marked Viktor (shape). The redesign is built and merged (THE
-REDESIGN'S BUILD, below): `master` runs it and BLESSUSDT is the default pair.
-`1e8810a`'s landing was checked by the session that delivered it and holds (his
-message of 19:28); this session read GitHub's tip as `1e8810a` at 19:30:54 with no
-credentials, and `master` and `origin/master` on his disk at `1e8810a`.
-`origin/redesign` is still on GitHub: deleting it is his call. The Engineering Notes
-stop at Entry #314, `008f27b`; `c89fdf3`, which regenerated them, takes none, and
-`cfa7b88`, `1e8810a` and this commit have none yet, for the next regeneration
-(Engineering Notes, under "Where things stand"). The lines this commit removed from
-the version at `1e8810a` are in HISTORY, which points to that whole version in git.
-**Next: chosen at the next session's opening by the patch-delivery skill's section
-10;** by the same reading, Claude's other find of entry 24's session comes first —
-whether `utils/decision_log_backup.py` copies the failure logs too, with when the
-backup is run (Open items) — and after it the next of wave 2's entries marked Viktor
+*3 December 2026, in the session that opened at 08:44. Written by the commit that
+follows `31e650b`: the backup of the live logs reshaped, Viktor's ruling of 08:49 on
+3 December, by agreeing to Claude's suggestion (DECISIONS, "Ruling, 3 December 2026 —
+the backup keeps one committed copy of each live log …"). The command built on
+12 September had never been run, so the eleven live decision logs had no second copy
+(read off his disk and in git; Open items until this commit). `utils/decision_log_backup.py`
+now keeps one copy per log in `decision_log_backups/`, replaced only when the live log
+extends it byte for byte, and stages the copies and writes the commit message with its
+`Verified-Tree:` line; `session_handover_check.py`'s section 7 stops a push when a live
+log has held records its copy lacks for more than seven days, does not begin with its
+copy, or is gone; the failure logs are backed up too, by Claude's decision, his to
+reverse. It moves `code_hash` to `36d84f7f…` and neither golden snapshot. Chosen at
+this session's opening by the patch-delivery skill's section 10: no commit owed,
+nothing due by its date, and this the find of entry 24's session that `31e650b`'s head
+block named first. **The first backup is Viktor's, in this commit's command list after
+the commit and before the push**, so the push's own check passes; that backup commit
+is recorded by the next commit made for its own reason. The redesign is built and
+merged (THE REDESIGN'S BUILD, below): `master` runs it and BLESSUSDT is the default
+pair. `31e650b`'s landing was checked by the session that delivered it and holds (his
+message of 08:44); this session read GitHub's tip as `31e650b` at 09:05:21 with no
+credentials. `origin/redesign` is still on GitHub: deleting it is his call. The
+Engineering Notes stop at Entry #314, `008f27b`; `c89fdf3`, which regenerated them,
+takes none, and `cfa7b88`, `1e8810a`, `31e650b` and this commit have none yet, for the
+next regeneration (Engineering Notes, under "Where things stand"). The lines this
+commit removed from the version at `31e650b` are in HISTORY, which points to that whole
+version in git. **Next: chosen at the next session's opening by the patch-delivery
+skill's section 10;** by the same reading, the next of wave 2's entries marked Viktor
 (shape), entry 29, `calculate_stop_targets`'s `"NORMAL"` default, not read against the
 code by this session (Claude's reading, his to correct). Viktor's open calls are in
 Open items.
@@ -3735,8 +3733,10 @@ only: no engine code, no test, no tooling; it moves no `code_hash`.
 ## Where things stand, right now
 
 - **Tip:** the commit that writes this line (a commit cannot name its own hash) —
-  the process log written in UTF-8, Claude's, found at entry 24's apply, and
-  `1e8810a`'s landing recorded, which moves `code_hash`. Before it: `1e8810a` (entry
+  the backup of the live logs reshaped, Viktor's ruling of 08:49 on 3 December, and
+  `31e650b`'s landing recorded, which moves `code_hash`. Before it: `31e650b` (the
+  process log written in UTF-8, Claude's, found at entry 24's apply, and `1e8810a`'s
+  landing recorded, which moved `code_hash`); before that, `1e8810a` (entry
   24, a run that returns an error recorded in a failure log of its own, its shape
   Viktor's ruling of 10:02 on 2 December, and `cfa7b88`'s landing recorded, which
   moved `code_hash`); before that, `cfa7b88` (entry 20, one word where no risk
@@ -4186,7 +4186,9 @@ only: no engine code, no test, no tooling; it moves no `code_hash`.
   read by the session of 09:57 on 2 December, `cfa7b88`'s landing checked by the
   session that delivered it and holding (Viktor's message of 09:57); and `1e8810a`'s
   at 12:10:21 on 2 December, read by the session that delivered it, which checked
-  `1e8810a`'s landing, holding (Viktor's message of 19:28). That reflog
+  `1e8810a`'s landing, holding (Viktor's message of 19:28); and `31e650b`'s at
+  08:42:51 on 3 December, read by the session that delivered it, which checked
+  `31e650b`'s landing, holding (Viktor's message of 08:44 on 3 December). That reflog
   now starts on 29 October (Open items, the reflog
   find); every push this bullet names is after that. This bullet stopped at `e022337`'s push from `a2fd788` to
   `fef9b4a`, which did not bring it current; corrected by `49ca50c`. It stopped at
@@ -4498,17 +4500,22 @@ only: no engine code, no test, no tooling; it moves no `code_hash`.
   The same holds for the push of the
   commit that writes this line unless it deviates. Earlier pushes and deviations are
   recorded in this file's previous versions, in HISTORY.
-- **Before this commit**, the six files its patch modifies were staged off
+- **Before this commit**, the ten files its patch modifies were staged off
   Viktor's disk, from `E:\phase7_engine`, and matched an autocrlf checkout of
-  `1e8810a` byte for byte, before the patch was built; it adds one,
-  `tests/test_process_log_is_utf8.py`, absent from his disk. (This bullet
+  `31e650b` byte for byte, before the patch was built; it adds one,
+  `tests/test_session_handover_check_backup.py`, absent from his disk. (This bullet
   named `1d57c00` at `008f27b`, which did not bring it current; corrected
   by `c89fdf3`. It named `e022337` from
   `a2fd788` to `fef9b4a`, which did not bring it current; corrected by `49ca50c`. It
   named `9cc48d7` from `a9b83a9` to stage 7; corrected by the
   branch's last commit.)
-- **code_hash:** **`290a3e9caf9fce75d7971873e6c18315a0aba6272a5795d97bc187f0abd98333`
-  from the commit that writes this line, the process log written in UTF-8**:
+- **code_hash:** **`36d84f7f85e16da85dc5eb4ac9c03f5264bdd30af8c58578f5f9db756b86746d`
+  from the commit that writes this line, the backup reshaped**:
+  `utils/decision_log_backup.py`'s file fingerprint moves, `6172b6a6…` to `f5daa8e7…`,
+  and no other, computed under Python 3.12.3 in the Linux sandbox on `31e650b`'s tree
+  and on the applied tree. Before it
+  **`290a3e9caf9fce75d7971873e6c18315a0aba6272a5795d97bc187f0abd98333`
+  from `31e650b`, the process log written in UTF-8**:
   `main.py`'s file fingerprint moves, `0697b157…` to `b8c6f15f…`, and no other,
   computed under Python 3.12.3 in the Linux sandbox on `1e8810a`'s tree and on the
   applied tree. Before it
@@ -4775,13 +4782,19 @@ only: no engine code, no test, no tooling; it moves no `code_hash`.
   `22a9a35`, 4 leaves (the confirmation reason, `volume_sentiment` twice and
   `validation_note`'s volume half: VOLUME DIVERGENCE → FADING VOLUME); before that at
   `6469a67`, 8 leaves.
-- **Test suite** — **1032 passed / 0 failed, no warnings line** with `pandas_ta`;
-  **857 passed / 171 skipped** without it; `run_tests.py` **963 passed / 0 failed /
+- **Test suite** — **1050 passed / 0 failed, no warnings line** with `pandas_ta`;
+  **875 passed / 171 skipped** without it; `run_tests.py` **981 passed / 0 failed /
   31 errors**, all 31 fixture-collection `TypeError`s: the 32 of `e88e0dd` less
   `test_no_module_defaults_a_missing_risk_verdict_to_a_pass`. This is meant to be the
   one place the watched error count is written as a number (DECISIONS, "Ruling,
   15 October 2026 — Part 4's three test shapes", point 5); `README.md` wrote it too
-  until `713e084` (entry 50). **The commit that writes this line adds one test to
+  until `713e084` (entry 50). **The commit that writes this line rewrites
+  `tests/test_decision_log_backup.py`, its eight tests replaced by nineteen, and adds
+  `tests/test_session_handover_check_backup.py`, seven** — all 26 with no fixtures,
+  needing no `pandas_ta` — so eighteen more to each count, **and the error count does
+  not move**; from 1032 / 0, 857 / 171 and 963 / 0 / 31 at `31e650b`, counted in the
+  Linux sandbox under Python 3.12.3 on the applied tree, and `README.md`'s Tests row
+  brought to the new ones in the same commit. **`31e650b` adds one test to
   each** (`tests/test_process_log_is_utf8.py`, no fixtures, needing no `pandas_ta`)
   **and rewrites one** (`test_main_takes_pairs.py`'s failed-pair test, which reads the
   process log as UTF-8 again), **and the error count does not move**; from 1031 / 0,
@@ -5330,9 +5343,10 @@ only: no engine code, no test, no tooling; it moves no `code_hash`.
   then run on Windows at 09:06 on 12 October: both matched (792; 721 / 0 / 32). One test,
   `test_the_commit_messages_up_to_the_tag_are_round_7s_to_the_byte`, runs `git log` up
   to the tag `round7-sent-2026-09-30`: it needs the tag, which a full clone has.
-- **Engineering Notes:** through Entry #314 (v1.45), which covers `008f27b`; **three
-  commits are behind: `cfa7b88`, entry 20, `1e8810a`, entry 24, and the commit that
-  writes this line**, for the next regeneration. v1.45 is `c89fdf3`, which as the
+- **Engineering Notes:** through Entry #314 (v1.45), which covers `008f27b`; **four
+  commits are behind: `cfa7b88`, entry 20, `1e8810a`, entry 24, `31e650b`, the process
+  log in UTF-8, and the commit that writes this line**, for the next regeneration (the
+  first backup commit, Viktor's, after it). v1.45 is `c89fdf3`, which as the
   regeneration has no entry (a commit that regenerates the Notes cannot cover itself,
   Entry #144); every later commit adds one until the next regeneration. It covers the
   eight commits from `9708a35` to `008f27b`, one entry each, each written from its
@@ -5442,13 +5456,15 @@ only: no engine code, no test, no tooling; it moves no `code_hash`.
   was rendered and looked at.
 - **README.md:** **`706e858` changed its "Independent audit" and "Engine code"
   rows**, for the ruling of 7 November on F2, in wording Claude wrote and put to
-  Viktor before his commit, and nothing else in it. **Its test counts are current (1032,
-  857 / 171 and 963 passed, 0 failed), last changed by the commit that writes this
-  line, which changes only the numbers, for its one new test; before it by `1e8810a`,
+  Viktor before his commit, and nothing else in it. **Its test counts are current (1050,
+  875 / 171 and 981 passed, 0 failed), last changed by the commit that writes this
+  line, for its eighteen tests more, with the layout tree's line for
+  `decision_log_backups/`; before it by `31e650b`, which changed only the numbers, for
+  its one new test; before that by `1e8810a`,
   for its ten, with the `logs/` line of the layout tree, and by `cfa7b88`, which
   changed only the numbers, for its four (this bullet gave the counts as 1017, 844 / 169
   and 948 and named `008f27b` last at `cfa7b88` and `1e8810a`, which did not bring it
-  current; corrected by the commit that writes this line); before those by `008f27b`,
+  current; corrected by `31e650b`); before those by `008f27b`,
   which changed only the numbers, for its six new tests (`c89fdf3` does not change
   `README.md`); before it by
   `df011da`,
@@ -7250,36 +7266,42 @@ Each code commit is its own commit and updates this file for its own landing.
 
 ## Resolved this session
 
-- **Done this session: the process log written in UTF-8**, Claude's, found at entry
-  24's apply (Open items until this commit); landed by the commit that writes this
-  line. Read off his disk before the patch was built: the live process log, last
-  written at 12:18:46 on 2 December, 671,374 bytes, holds no byte outside ASCII, so
-  from this commit on the file is UTF-8 throughout, with no line in another encoding.
-- **`1e8810a`'s landing:** checked by the session that delivered it, and holding
-  (Viktor's message of 19:28 on 2 December): the tree its `Verified-Tree:` line; the
+- **Done this session: the backup of the live logs**, the find of entry 24's session
+  (Open items until this commit), reshaped by Viktor's ruling of 08:49 on 3 December
+  and landed by the commit that writes this line. Read off his disk from 08:45: no
+  dated snapshot but 6 September's, eleven live decision logs (1,274 records, 12.1 MB)
+  with no second copy, no failure log yet. Run on copies of those eleven logs in the
+  Linux sandbox, staged off his disk shortly before 08:59: the script staged eleven new
+  copies, each its log's CRLF bytes, and a commit with its message went through the
+  real commit-msg hook; before it the handover check flagged all eleven (the oldest
+  record not backed up from 6 September, AERO's; the others from 17 October and, for
+  BLESSUSDT, 22 November), after it none. The live AERO log still begins with the
+  6 September snapshot byte for byte.
+- **`31e650b`'s landing:** checked by the session that delivered it, and holding
+  (Viktor's message of 08:44 on 3 December): the tree its `Verified-Tree:` line; the
   message the delivered one less its CRs, no CR in the object; the loose object,
   `COMMIT_EDITMSG`, the index and both refs matching GitHub's tip; the reflogs ending
-  in `commit:` and `update by push`; the fifteen files the tip's; pytest's `nodeids`
-  at 11:59:31, after the last apply at 11:55:15, `lastfailed` `{}`;
-  `.run_tests_cache\last_run.json` 962 / 0 / 31, `filters` `[]`, finished 12:08:05;
-  the live run of 11:12:30 on BLESSUSDT, `code_hash` `772f029f`, NO-TRADE (RISK TOO
-  HIGH), no failure log written; `check_history_move` on the tip 69 lines in 14 runs;
-  GitHub's tip read as `1e8810a` at 12:11:50 with no credentials; no delivery file in
-  the root. This session read GitHub's tip as `1e8810a` at 19:30:54 with no
-  credentials, its tree the `Verified-Tree:` line, and off his disk `master` and
-  `origin/master` at `1e8810a`, written at 12:09:56 and 12:10:21, and no delivery file
-  in the root. The six files this commit's patch modifies were staged off his disk and
-  matched an autocrlf checkout of `1e8810a` byte for byte before the patch was built.
-- **Found this session, and corrected by this commit:** six passages said "the commit
-  that writes this line" of the commit that wrote them, after later commits: four
-  written by `c89fdf3` (two in the Portfolio Document and AI-Attribution Statement
-  bullet, one in the README bullet, one in the entry on a reasoning sentence that
-  rounds a compared value across its threshold), one by `cfa7b88` (entry 20's "27 November: changed") and one by
-  `4cdad4e` (the README bullet). Each now names its commit. The README bullet's counts
-  had stopped at `008f27b`'s since `cfa7b88`; brought current. The two lists of the
-  open item of 13 November that end in "the commit that writes this line" (the commits
-  that changed no test, and the `code_hash` computations) are that item's, and are
-  left to it.
+  in `commit:` (08:42:35) and `update by push` (08:42:51); the seven files the tip's,
+  applied 07:48:21; pytest's `nodeids` at 07:52:35 holding the new test's id,
+  `lastfailed` `{}`; `.run_tests_cache\last_run.json` 963 / 0 / 31, `filters` `[]`,
+  finished 07:59:40; the live run of 08:38:07 on BLESSUSDT, `code_hash` `290a3e9c`,
+  NO-TRADE (RISK TOO HIGH), no failure log written, the process log ASCII only and
+  strict UTF-8; GitHub's tip read as `31e650b` at 08:43:22 with no credentials; no
+  delivery file in the root. This session read GitHub's tip as `31e650b` at 09:05:21
+  with no credentials. The ten files this commit's patch modifies were staged off his
+  disk and matched an autocrlf checkout of `31e650b` byte for byte before the patch was
+  built.
+- **Found this session, and corrected by this commit:** `docs/audit_change_list.md`'s
+  row for `31e650b` dated it 2 Dec; it was committed at 08:42:35 on 3 December.
+- **A wrong figure, said in chat:** Claude told Viktor the eleven live logs held
+  12.3 MB; by the device listing's sizes they hold 12,127,270 bytes, 12.1 MB (not
+  added up before it was said; caught adding them for this file). No decision rested
+  on the figure.
+- **Found this session, not fixed:** the patch-delivery skill's DECISIONS check names
+  `a3c863e` in its command while its "current as of" line names `e022337`; this session
+  ran it from `e022337`. Its section 7 gains a line for a push the backup check stops.
+  Both are in the skill update proposed in this session's chat; the skill is not in the
+  repository.
 - **By which model:** this session's work and its commit were Claude Opus 5.5's.
 
 ## Open items
@@ -7387,13 +7409,6 @@ Claude critiques it.
   of 19:54 on 27 November): each reflog gained one line, all still start at
   `3dbd8dc`'s entry, and `origin/HEAD`'s and `origin/redesign`'s are unchanged since
   16:32:11.
-- **Claude's, found 2 December building entry 24, not done — the failure logs are in
-  no backup.** `utils/decision_log_backup.py` copies the live decision logs into
-  `decision_log_backups/`, finding them by the name `phase7_decision_log_*`, which
-  `phase7_failed_runs_<pair>.jsonl` does not match, as entry 24 meant every reader of
-  the decision log to find (DECISIONS, "Ruling, 2 December 2026 — entry 24 …", "What
-  it weakens"). Whether the backup copies them too is Claude's to bring, with when the
-  backup is run; nothing waits on it.
 - **The engine's indicators — the document of 24 October** (outside the repository,
   "Where the project is"). Version 2's section 6 questions were ruled on 25 October
   (Ruled — in force); the redesign is entry 53, the next item. **The tooling landed**

@@ -683,6 +683,11 @@ still-open `.gitignore` question either way. **The tagging half of this ruling i
 built** — the live log is gitignored and machine-local, so it is outside what a git patch
 reaches, and it needs its own approach rather than being folded into the snapshot work.
 
+**Reshaped, 3 December 2026** — one committed copy per log instead of dated snapshots,
+the script preparing its own commit, a push stopping on a log seven days behind, and the
+failure logs backed up too: see "Ruling, 3 December 2026 — the backup keeps one committed
+copy of each live log …". The command built on 12 September had never been run.
+
 **3. Part 7 — fold it into round 5 rather than resending it.** `commit_messages_PART7_ONLY.md`
 was never sent to rounds 3 or 4. Rather than pay ~$1.40 to resend the package to fresh
 instances purely to learn whether it would have changed verdicts, round 5's package carries
@@ -9891,6 +9896,87 @@ touches neither `live_trading.py` nor `models/decision_model.py` nor
 `core/panel_render.py`, so H3 and H6 to H8 are unchanged ("Ruling, 17 November 2026 —
 the held-back defects' replacements are H6, H7 and H8 …").
 
+## Ruling, 3 December 2026 — the backup keeps one committed copy of each live log, writes its own commit message, and a push stops when a log goes seven days without one; the failure logs join it
+
+*New in this file on 3 December 2026. Viktor's, at 08:49 on 3 December, by agreeing to
+Claude's suggestion ("Suggestion?", then "Yes"), not by writing his position first;
+filed by the commit that lands it, in the session that opened at 08:44 at `31e650b`.
+It reshapes item 2 of "Rulings, 11 September 2026" (the live decision log's backup)
+and answers what "Ruling, 2 December 2026 — entry 24 …" left open under "What it
+weakens": whether the backup copies the failure logs too.*
+
+**How it was made.** Chosen at the session's opening by the patch-delivery skill's
+section 10: no commit owed, nothing due by its date, and this the find of entry 24's
+session that `31e650b`'s head block named first. Read off his disk over the bridge
+from 08:45, and in the clone at `31e650b`:
+
+- The command built on 12 September (`ec9941c`) had never been run.
+  `decision_log_backups\` on his disk held only the 6 September snapshot, placed by
+  hand; no other file was ever added to that folder in a commit (`git log --all
+  --diff-filter=A`); HISTORY records no run. The eleven live decision logs, 12.1 MB (12,127,270 bytes by the listing's sizes) —
+  the forward measurement's ten pairs since 17 October, BLESSUSDT since 22 November,
+  AEROUSDT since 6 September — had no second copy.
+- Nothing ran it or asked for it. Its README named session end as "the natural point";
+  `session_handover_check.py` never mentioned it. Item 2 of 11 September had asked for
+  automation if it was available.
+- A backup commit made by hand could not get through: since `a1c4218` the commit-msg
+  hook stops a message with no `Verified-Tree:` line (read in the hook's code, not
+  run), and nothing gave him the hash for one.
+- No failure log existed on his disk yet.
+- Measured in the Linux sandbox, git 2.43: eight growing copies of ADAUSDT's log
+  (1.1 MB, 118 records since 17 October) packed to 96 KiB whether each had a dated
+  name of its own or replaced the one before (788 KiB loose either way). So dated
+  copies cost git nothing more; they cost the working tree a full copy each, about
+  3 GB a year at one a week (estimated from that day's sizes, not measured).
+
+Claude decided the failure logs join the backup, and put one suggestion to him, his
+because it changes the form of item 2 of 11 September and adds a reason for a push to
+stop: (a), (b) and (c) below. At his "Suggestion?" Claude recommended all three: (a)
+because it costs git the same and the disk about 3 GB a year less, and its refusal is
+the check that would have caught 6 September; (b) because without it a backup commit
+gets past the hook only with `--no-verify`, which would turn his override into a
+routine step; (c) because the command had a natural time and in 82 days never ran, and
+a stop cannot be forgotten, at a cost of at most four commands a week. No copy by hand
+in the meantime: the first backup commit puts the logs on GitHub the same day.
+
+**What was ruled.**
+
+1. **(a) One copy per log**, under the log's own name in `decision_log_backups/`,
+   replaced only when the live log extends the copy committed at HEAD byte for byte.
+   A live log that does not begin with its committed copy is refused, and so is a
+   backed-up log whose live file is gone; the script then writes and stages nothing,
+   and `--force` goes on past the refusal after a consult. git keeps every committed
+   version with its date, so each backup commit is the dated snapshot item 2 asked for.
+2. **(b) The script prepares the commit.** It stages each copy by name, refuses when
+   anything else is staged, checks that git staged each copy as the bytes it wrote,
+   and writes `decision_log_backup_commit_message.txt` with its `Verified-Tree:` line.
+   Viktor's part: run it, `git commit -F`, `del` the message file, push.
+3. **(c) A push stops** — `session_handover_check.py`'s section 7, run by the pre-push
+   hook — when a live log has held records its committed copy lacks for more than
+   seven days, does not begin with its copy, or is gone. Seven is `MAX_UNBACKED_DAYS`,
+   Claude's number, his to tune.
+
+And Claude's decision, his to reverse: the failure logs of entry 24
+(`phase7_failed_runs_<pair>.jsonl`) are backed up as the decision logs are. Each is the
+only record of a run that ended in an error, and the reasons that gave the decision log
+a second copy hold for it word for word.
+
+**What it weakens.** The dated file names of 11 September: an earlier version is read
+with `git show <commit>:decision_log_backups/<log>` instead of opened as a file. A push
+can now stop for a log seven days behind, not only for the repository's own state.
+Copies are stored as bytes (`.gitattributes`: `decision_log_backups/*.jsonl -text`),
+not normalised as every other text file is; the 6 September snapshot keeps the
+`* text=auto` it was committed under. Nothing the engine decides: it moves `code_hash`
+(`utils/decision_log_backup.py` is one of the files it reads) and neither golden
+snapshot. Runs on pinned data (`logs/pinned/`) are still not backed up, as before.
+
+**Who does what.** Claude lands it: `utils/decision_log_backup.py` and
+`tests/test_decision_log_backup.py` rewritten, `docs/build/session_handover_check.py`'s
+section 7, `tests/test_session_handover_check_backup.py`, the `.gitattributes` rule,
+`decision_log_backups/README.md`, and item 10 under Working practice. Viktor takes the
+first backup right after the commit that lands it and before its push, so that push's
+own check passes; after that, whenever a push asks, or sooner.
+
 ## Working practice
 
 - **Deliver as a `.patch`, never a zip.** `git apply --check <file>.patch` first, then
@@ -9984,6 +10070,13 @@ the held-back defects' replacements are H6, H7 and H8 …").
      not). Since 27 October the same setting switches on `githooks/commit-msg` too (the
      two rulings of that date on the verified tree); the script checks the setting for
      both, and the file and its bit for the pre-push hook only.
+  10. Is every live log backed up? Added 3 December 2026 ("Ruling, 3 December 2026 — the
+     backup keeps one committed copy of each live log …"). The script's section 7 reads
+     each `logs/phase7_decision_log_*.jsonl` and `logs/phase7_failed_runs_*.jsonl`
+     against its copy committed in `decision_log_backups/` and flags a log that has held
+     records the copy lacks for more than seven days, that does not begin with its copy,
+     or that is gone. A flag stops the push; `decision_log_backups/README.md` has the
+     four commands that take the backup.
 
   **Ruled 19 September 2026 — what the pre-push hook does on a finding.** Asked to
   choose between (A) stop the push, consult, override with `git push --no-verify`; (B) a

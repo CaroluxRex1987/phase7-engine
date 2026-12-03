@@ -24,3 +24,14 @@ githooks/* text eol=lf
 # a verbatim record would no longer be byte-identical to what arrived. -text
 # switches normalisation off for that directory only.
 docs/audit_reports/** -text
+
+# Copies of the live logs (utils/decision_log_backup.py; Viktor's ruling of
+# 3 December 2026) must stay byte-identical to the logs they copy: a live log
+# that only grew has to begin with its committed copy exactly, on every
+# platform, and the script checks that git staged each copy as the bytes it
+# wrote. `* text=auto` above would store a CRLF log as LF and check it out as
+# CRLF again, so -text, as for the reviewer responses above.
+decision_log_backups/*.jsonl -text
+# Except the 6 September snapshot of the earlier design, committed under
+# `* text=auto`: it keeps the handling it was committed with.
+decision_log_backups/phase7_decision_log_aerousdt_20260906.jsonl text=auto
