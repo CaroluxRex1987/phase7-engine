@@ -48,7 +48,6 @@ under pytest when pandas_ta is absent, because the engine cannot run.
 import atexit
 import csv
 import json
-import locale
 import os
 import shutil
 import subprocess
@@ -290,17 +289,17 @@ def test_a_failed_pair_leaves_its_error_and_the_rest_still_run():
     failures = _failures(r["a"], "NODATAUSDT")
     assert len(failures) == 1, f"{len(failures)} failure records, expected 1"
     assert failures[0]["symbol"] == "NODATAUSDT" and failures[0]["live"] is False
-    # Read here in the encoding main.py's FileHandler wrote the process log in
-    # -- given none, the locale's -- not as UTF-8, as _process_log reads it.
-    # Found on Viktor's machine at this test's first run there, 2 December
-    # 2026 (1 failed / 1030 passed): this error holds an em dash, which a
-    # cp1252 locale writes as the one byte 0x97 and UTF-8 reads as U+FFFD, so
-    # the comparison failed on Windows and passed in the Linux sandbox, whose
-    # locale is UTF-8. The record is JSON and reads the same everywhere.
-    with open(os.path.join(r["a"], "logs", "phase7_engine.log"),
-              encoding=locale.getpreferredencoding(False)) as fh:
-        as_written = fh.read()
-    assert f"Engine returned error for NODATAUSDT: {failures[0]['error']}" in as_written, (
+    # Read as UTF-8, as _process_log reads it and as main.py's FileHandler has
+    # written it since the commit after entry 24's. Until then the handler was
+    # given no encoding and wrote the locale's, and at entry 24's commit this
+    # test read the log in the locale's encoding, after failing on Viktor's
+    # machine at its first run there (1 failed / 1030 passed): this error holds
+    # an em dash, which a cp1252 locale writes as the one byte 0x97 and UTF-8
+    # reads as U+FFFD. So on a machine whose locale is not UTF-8 this line fails
+    # if the handler loses its encoding; in the Linux sandbox, whose locale is
+    # UTF-8, it cannot, and tests/test_process_log_is_utf8.py reads the keyword
+    # itself. The record is JSON and reads the same everywhere.
+    assert f"Engine returned error for NODATAUSDT: {failures[0]['error']}" in log, (
         "the failure record's error is not the one the process log names")
     assert _failure_logs_under(r["a"]) == [
         os.path.join("logs", "pinned", "phase7_failed_runs_nodatausdt.jsonl")], (

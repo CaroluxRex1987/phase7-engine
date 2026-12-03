@@ -50,11 +50,24 @@ os.makedirs(config.LOG_DIR, exist_ok=True)
 from models.signal_router import SignalRouter
 
 # Configure logging
+#
+# 2 December 2026 -- THE PROCESS LOG IS WRITTEN IN UTF-8, whatever the
+# machine's locale. Given no encoding, logging.FileHandler writes the locale's:
+# cp1252 on Viktor's machine (inferred from the failure below, not read by
+# name), UTF-8 in the Linux sandbox. In cp1252 an em dash -- the error of a
+# missing pinned file holds one -- is the one byte 0x97, and the process log's
+# readers read it as UTF-8 (docs/build/count_forward_measurement.py, and
+# tests/test_main_takes_pairs.py), which makes 0x97 U+FFFD. A character cp1252
+# has no byte for is worse: the handler raises, logging prints the error to
+# stderr, and the line never reaches the file. Found when
+# test_main_takes_pairs.py's failed-pair test failed on his machine at entry
+# 24's apply. tests/test_process_log_is_utf8.py holds the keyword.
 logging.basicConfig(
     level=logging.INFO,
     format='%(asctime)s - %(levelname)s - %(message)s',
     handlers=[
-        logging.FileHandler(os.path.join(config.LOG_DIR, 'phase7_engine.log')),
+        logging.FileHandler(os.path.join(config.LOG_DIR, 'phase7_engine.log'),
+                            encoding='utf-8'),
         logging.StreamHandler()
     ]
 )
