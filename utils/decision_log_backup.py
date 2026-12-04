@@ -299,21 +299,28 @@ def _message(result, now):
             label = "replaced" if state.name in result.replaced else state.status
             counts[label] = counts.get(label, 0) + 1
     summary = ", ".join(f"{n} {label}" for label, n in sorted(counts.items()))
+    # The names are padded with .ljust(width), not a format spec ending in a
+    # nested field ({name:<{width}}), which writes the same text: Python 3.12.3
+    # parses that spec with one empty node more than 3.12.10, so this file's
+    # code_hash digest differed between the sandbox and Viktor's machine
+    # (docs/PHASE7_DECISIONS.md, "Correction, 4 December 2026 -- code_hash is
+    # the same only under one Python patch release ...";
+    # tests/test_no_format_spec_ends_in_a_field.py).
     width = max(len(s.name) for s in result.states)
     rows = []
     for state in result.states:
         if _rel(state.name) in result.written:
             if state.name in result.replaced:
-                rows.append(f"  REPLACED  {state.name:<{width}}  {state.live_records} records"
+                rows.append(f"  REPLACED  {state.name.ljust(width)}  {state.live_records} records"
                             f" (--force: the live log did not begin with its"
                             f" {state.backup_records}-record copy)")
             elif state.status == NEW:
-                rows.append(f"  new       {state.name:<{width}}  {state.live_records} records")
+                rows.append(f"  new       {state.name.ljust(width)}  {state.live_records} records")
             else:
-                rows.append(f"  extended  {state.name:<{width}}  {state.backup_records} -> "
+                rows.append(f"  extended  {state.name.ljust(width)}  {state.backup_records} -> "
                             f"{state.live_records} records")
         elif state.status == LIVE_GONE:
-            rows.append(f"  KEPT      {state.name:<{width}}  live log gone (--force);"
+            rows.append(f"  KEPT      {state.name.ljust(width)}  live log gone (--force);"
                         f" its {state.backup_records}-record copy is kept")
     lines = [
         f"Decision-log backup: {summary}",

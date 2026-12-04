@@ -9977,6 +9977,81 @@ section 7, `tests/test_session_handover_check_backup.py`, the `.gitattributes` r
 first backup right after the commit that lands it and before its push, so that push's
 own check passes; after that, whenever a push asks, or sooner.
 
+## Correction, 4 December 2026 — `code_hash` is the same only under one Python patch release: 3.12.3 and 3.12.10 parse a format spec that ends in a nested field differently, so `9ae39a1`'s predicted hash was the sandbox's, not Viktor's
+
+*New in this file on 4 December 2026. Claude's, filed by the commit that follows
+`7a78db5`, in the session that opened at 07:48. It corrects `9ae39a1`'s message, which
+is pushed and stays as it is, and two statements that `code_hash` holds across one
+minor version: PHASE7_NEXT.md's, under "Where things stand", and the patch-delivery
+skill's section 0, which is outside the repository. It changes no ruling.*
+
+**The deviation.** `9ae39a1`'s message and PHASE7_NEXT.md predicted `code_hash`
+`36d84f7f…` for its tree, computed under Python 3.12.3 in the Linux sandbox. Its runs
+on Viktor's machine recorded `362082f2…`: BLESSUSDT's of 09:49:08 and the scheduled
+run's of 10:05:07 on 3 December (ETHUSDT's record read). Entry 29, delivered that day
+and applied on his disk at 10:27:01 but not committed, went the same way: predicted
+`67eaed95…`, and its live run of 10:59:42 recorded `f8065c26…`. Found by the session
+that delivered entry 29, at that run's record, and left open when the session stopped;
+its cause found by the session of 4 December, before anything else.
+
+**The cause, measured.** A run's archive holds each hashed file's digest
+(`meta.code.files`) and the interpreter (`meta.code.python`, 3.12.10 on his machine).
+Read off his disk: ETHUSDT's archive of the run of 10:05:07
+(`ethusdt_4h_fe339b5faf929803`) and BLESSUSDT's of 10:59:42
+(`blessusdt_4h_b56867403868d361`, which that run rewrote over the 09:49:08 run's, as
+finding 23 describes). Against the sandbox's digests at `9ae39a1`, and at `9ae39a1`
+with entry 29 applied, 33 of the 34 files match. `utils/decision_log_backup.py` does
+not, in either: his `53fb677c…`, the sandbox's `f5daa8e7…`, and his copy of the file
+is byte for byte the tip's. That file is the first the hash reads to hold a format spec
+that ends in a nested field — `{state.name:<{width}}`, four times. CPython 3.12.3 parses
+such a spec with an empty `Constant('')` as its last part, and 3.12.10 does not
+(CPython issue gh-110309; which 3.12 release changed it is not established here).
+Removing those four nodes from 3.12.3's tree gives `53fb677c…` exactly, and with it the
+totals `362082f2…` at `9ae39a1` and `f8065c26…` with entry 29. `core/panel_render.py`
+holds eight nested specs, each with literal text after the field, which parse the same
+under both. The control: BLESSUSDT's archive of `31e650b`'s runs
+(`blessusdt_4h_8f8a101c82e57b76`, `290a3e9c…`) matches the sandbox in all 34 files.
+Installing 3.12.10 in the sandbox was refused on 3 and on 4 December, so no hash here
+was computed by 3.12.10 itself; the evidence is the digests his runs recorded, matched
+exactly.
+
+**What was wrong, and whose.** Claude's. The code that ran was the code delivered; the
+predicted hash was another interpreter's. Two statements said that could not happen
+within 3.12: the patch-delivery skill's section 0, "`code_hash` reproduces identically
+across Linux/Windows, LF/CRLF and 3.12 minor versions", and PHASE7_NEXT.md's "code_hash
+is only comparable within one Python minor version". Each held for every file the hash
+read until `9ae39a1`, and neither had been checked against a construct whose parse tree
+changes inside 3.12. `core/code_fingerprint.py`'s own account named only 3.12 against
+3.13. `9ae39a1`'s landing check, as recorded, did not compare the runs' `code_hash`
+with the prediction: the skill's landing check (section 10) does not read it, a live
+run's record is read for it only on the decision path (section 6), and the commit was
+not on it.
+
+**What the commit that files this does.** `utils/decision_log_backup.py` pads the
+names with `.ljust(width)`, which writes the same text for a `str`: the backup's commit
+message is byte for byte the same, checked in the sandbox on names of five lengths and
+all four row kinds. With that, the shape leaves the hashed files, and the two
+interpreters give one `code_hash`, `2f749fd3…`, computed under 3.12.3 and with the
+four-node removal that reproduces his. `tests/test_no_format_spec_ends_in_a_field.py`
+fails when any file the hash reads holds a format spec whose last part, empty constants
+aside, is a nested field, read from the parse tree so that it answers the same under
+both. `core/code_fingerprint.py`'s docstring says patch releases too; its digest does
+not move. PHASE7_NEXT.md's statement is corrected; the skill's section 0 comes in a
+skill update proposed in the session that files this.
+
+**What it does not do.** A guard written from a list of examples inherits the gaps in
+that list (rule 16). The test covers one difference between two patch releases, the one
+found. Another would show the same way, as a recorded `code_hash` that is not the
+predicted one while every file is the one delivered, and is found the way this one was:
+the archive's per-file digests against the sandbox's, file by file. The structural fix,
+the sandbox on 3.12.10, is not available to Claude.
+
+**What it leaves.** The records stand: each hash names the code that ran, under the
+interpreter that ran it. `9ae39a1`'s code ran on his machine as `362082f2…`, and entry
+29's uncommitted code as `f8065c26…`, from its apply to the reverse apply in this
+commit's command list; the forward measurement counts each from its first run (the
+ruling of 08:55 on 11 November). From that reverse apply to this commit his tree is
+`9ae39a1`'s code again, `362082f2…`; from this commit on, `2f749fd3…`.
 ## Working practice
 
 - **Deliver as a `.patch`, never a zip.** `git apply --check <file>.patch` first, then

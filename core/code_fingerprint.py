@@ -114,6 +114,16 @@ comparing two hashes can see whether the interpreter is the reason. Comparing
 hashes across interpreter versions is not meaningful and the record now says so
 instead of leaving it to be discovered.
 
+Nor across PATCH releases of one minor version, for at least one shape (4
+December 2026; docs/PHASE7_DECISIONS.md, "Correction, 4 December 2026 --
+code_hash is the same only under one Python patch release ..."). Python 3.12.3
+parses a format spec that ends in a nested field, f"{name:<{width}}", with one
+empty Constant more than 3.12.10 does, so utils/decision_log_backup.py, the
+first hashed file to hold one, had one digest in the sandbox and another on
+Viktor's machine. tests/test_no_format_spec_ends_in_a_field.py keeps the shape
+out of the hashed files. A difference not yet found would show the same way,
+and the per-file digests in the archive meta are how this one was found.
+
 WHAT THIS IS NOT
 
 It is not folded into `run_hash`. See core/engine_core.py at the call site for

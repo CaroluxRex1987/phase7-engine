@@ -227074,3 +227074,179 @@ Lines 7390–7396 of the version at `31e650b`:
   it weakens"). Whether the backup copies them too is Claude's to bring, with when the
   backup is run; nothing waits on it.
 ~~~~~
+
+## 4 December 2026 — the lines the rewrite of PHASE7_NEXT.md removed from its version at `7a78db5`
+
+*Moved here on 4 December 2026 by the commit that corrects the `code_hash` deviation at
+`9ae39a1`, the commit after `7a78db5`, which was Viktor's first backup of the live logs,
+under "Ruling, 4 November 2026 — HISTORY keeps what each rewrite of PHASE7_NEXT.md
+removes, not the whole file" (DECISIONS). Below the rule, each block is a run of lines of
+the file as it stood at `7a78db5` that the rewrite deleted or replaced, word for word,
+labelled with its line numbers in that version. `7a78db5` changed no line of the file,
+so "this commit" and "the commit that writes this line" in them name `9ae39a1`, which
+reshaped the backup, except where a block's line was written earlier and left: those
+this commit corrects are listed in its "Resolved this session". The whole version:
+`git show 7a78db5:docs/PHASE7_NEXT.md`. Checked by
+`python docs/build/check_history_move.py`.*
+
+---
+
+Lines 3–32 of the version at `7a78db5`:
+
+~~~~~
+*3 December 2026, in the session that opened at 08:44. Written by the commit that
+follows `31e650b`: the backup of the live logs reshaped, Viktor's ruling of 08:49 on
+3 December, by agreeing to Claude's suggestion (DECISIONS, "Ruling, 3 December 2026 —
+the backup keeps one committed copy of each live log …"). The command built on
+12 September had never been run, so the eleven live decision logs had no second copy
+(read off his disk and in git; Open items until this commit). `utils/decision_log_backup.py`
+now keeps one copy per log in `decision_log_backups/`, replaced only when the live log
+extends it byte for byte, and stages the copies and writes the commit message with its
+`Verified-Tree:` line; `session_handover_check.py`'s section 7 stops a push when a live
+log has held records its copy lacks for more than seven days, does not begin with its
+copy, or is gone; the failure logs are backed up too, by Claude's decision, his to
+reverse. It moves `code_hash` to `36d84f7f…` and neither golden snapshot. Chosen at
+this session's opening by the patch-delivery skill's section 10: no commit owed,
+nothing due by its date, and this the find of entry 24's session that `31e650b`'s head
+block named first. **The first backup is Viktor's, in this commit's command list after
+the commit and before the push**, so the push's own check passes; that backup commit
+is recorded by the next commit made for its own reason. The redesign is built and
+merged (THE REDESIGN'S BUILD, below): `master` runs it and BLESSUSDT is the default
+pair. `31e650b`'s landing was checked by the session that delivered it and holds (his
+message of 08:44); this session read GitHub's tip as `31e650b` at 09:05:21 with no
+credentials. `origin/redesign` is still on GitHub: deleting it is his call. The
+Engineering Notes stop at Entry #314, `008f27b`; `c89fdf3`, which regenerated them,
+takes none, and `cfa7b88`, `1e8810a`, `31e650b` and this commit have none yet, for the
+next regeneration (Engineering Notes, under "Where things stand"). The lines this
+commit removed from the version at `31e650b` are in HISTORY, which points to that whole
+version in git. **Next: chosen at the next session's opening by the patch-delivery
+skill's section 10;** by the same reading, the next of wave 2's entries marked Viktor
+(shape), entry 29, `calculate_stop_targets`'s `"NORMAL"` default, not read against the
+code by this session (Claude's reading, his to correct). Viktor's open calls are in
+Open items.
+~~~~~
+
+Lines 3736–3737 of the version at `7a78db5`:
+
+~~~~~
+  the backup of the live logs reshaped, Viktor's ruling of 08:49 on 3 December, and
+  `31e650b`'s landing recorded, which moves `code_hash`. Before it: `31e650b` (the
+~~~~~
+
+Line 4191 of the version at `7a78db5`:
+
+~~~~~
+  `31e650b`'s landing, holding (Viktor's message of 08:44 on 3 December). That reflog
+~~~~~
+
+Lines 4503–4506 of the version at `7a78db5`:
+
+~~~~~
+- **Before this commit**, the ten files its patch modifies were staged off
+  Viktor's disk, from `E:\phase7_engine`, and matched an autocrlf checkout of
+  `31e650b` byte for byte, before the patch was built; it adds one,
+  `tests/test_session_handover_check_backup.py`, absent from his disk. (This bullet
+~~~~~
+
+Lines 4512–4516 of the version at `7a78db5`:
+
+~~~~~
+- **code_hash:** **`36d84f7f85e16da85dc5eb4ac9c03f5264bdd30af8c58578f5f9db756b86746d`
+  from the commit that writes this line, the backup reshaped**:
+  `utils/decision_log_backup.py`'s file fingerprint moves, `6172b6a6…` to `f5daa8e7…`,
+  and no other, computed under Python 3.12.3 in the Linux sandbox on `31e650b`'s tree
+  and on the applied tree. Before it
+~~~~~
+
+Lines 4632–4635 of the version at `7a78db5`:
+
+~~~~~
+- **code_hash is only comparable within one Python minor version.** It hashes `ast.dump`
+  output, a CPython implementation detail (`core/code_fingerprint.py`, "WHAT IT DOES NOT
+  SURVIVE"). **Every `code_hash` claim about this project is computed under Python 3.12**
+  (Viktor runs 3.12.10).
+~~~~~
+
+Lines 4639–4641 of the version at `7a78db5`:
+
+~~~~~
+  this line changes `core/decision_log.py` and `models/signal_router.py`, neither in
+  `FINGERPRINTED_MODULES`, and a run that decides passes none of the code it adds;
+  `cfa7b88` changes `models/risk_model.py`, whose entry in `FINGERPRINTED_MODULES`
+~~~~~
+
+Lines 4785–4786 of the version at `7a78db5`:
+
+~~~~~
+- **Test suite** — **1050 passed / 0 failed, no warnings line** with `pandas_ta`;
+  **875 passed / 171 skipped** without it; `run_tests.py` **981 passed / 0 failed /
+~~~~~
+
+Line 4791 of the version at `7a78db5`:
+
+~~~~~
+  until `713e084` (entry 50). **The commit that writes this line rewrites
+~~~~~
+
+Line 5346 of the version at `7a78db5`:
+
+~~~~~
+- **Engineering Notes:** through Entry #314 (v1.45), which covers `008f27b`; **four
+~~~~~
+
+Lines 5348–5349 of the version at `7a78db5`:
+
+~~~~~
+  log in UTF-8, and the commit that writes this line**, for the next regeneration (the
+  first backup commit, Viktor's, after it). v1.45 is `c89fdf3`, which as the
+~~~~~
+
+Lines 5459–5462 of the version at `7a78db5`:
+
+~~~~~
+  Viktor before his commit, and nothing else in it. **Its test counts are current (1050,
+  875 / 171 and 981 passed, 0 failed), last changed by the commit that writes this
+  line, for its eighteen tests more, with the layout tree's line for
+  `decision_log_backups/`; before it by `31e650b`, which changed only the numbers, for
+~~~~~
+
+Lines 7269–7304 of the version at `7a78db5`:
+
+~~~~~
+- **Done this session: the backup of the live logs**, the find of entry 24's session
+  (Open items until this commit), reshaped by Viktor's ruling of 08:49 on 3 December
+  and landed by the commit that writes this line. Read off his disk from 08:45: no
+  dated snapshot but 6 September's, eleven live decision logs (1,274 records, 12.1 MB)
+  with no second copy, no failure log yet. Run on copies of those eleven logs in the
+  Linux sandbox, staged off his disk shortly before 08:59: the script staged eleven new
+  copies, each its log's CRLF bytes, and a commit with its message went through the
+  real commit-msg hook; before it the handover check flagged all eleven (the oldest
+  record not backed up from 6 September, AERO's; the others from 17 October and, for
+  BLESSUSDT, 22 November), after it none. The live AERO log still begins with the
+  6 September snapshot byte for byte.
+- **`31e650b`'s landing:** checked by the session that delivered it, and holding
+  (Viktor's message of 08:44 on 3 December): the tree its `Verified-Tree:` line; the
+  message the delivered one less its CRs, no CR in the object; the loose object,
+  `COMMIT_EDITMSG`, the index and both refs matching GitHub's tip; the reflogs ending
+  in `commit:` (08:42:35) and `update by push` (08:42:51); the seven files the tip's,
+  applied 07:48:21; pytest's `nodeids` at 07:52:35 holding the new test's id,
+  `lastfailed` `{}`; `.run_tests_cache\last_run.json` 963 / 0 / 31, `filters` `[]`,
+  finished 07:59:40; the live run of 08:38:07 on BLESSUSDT, `code_hash` `290a3e9c`,
+  NO-TRADE (RISK TOO HIGH), no failure log written, the process log ASCII only and
+  strict UTF-8; GitHub's tip read as `31e650b` at 08:43:22 with no credentials; no
+  delivery file in the root. This session read GitHub's tip as `31e650b` at 09:05:21
+  with no credentials. The ten files this commit's patch modifies were staged off his
+  disk and matched an autocrlf checkout of `31e650b` byte for byte before the patch was
+  built.
+- **Found this session, and corrected by this commit:** `docs/audit_change_list.md`'s
+  row for `31e650b` dated it 2 Dec; it was committed at 08:42:35 on 3 December.
+- **A wrong figure, said in chat:** Claude told Viktor the eleven live logs held
+  12.3 MB; by the device listing's sizes they hold 12,127,270 bytes, 12.1 MB (not
+  added up before it was said; caught adding them for this file). No decision rested
+  on the figure.
+- **Found this session, not fixed:** the patch-delivery skill's DECISIONS check names
+  `a3c863e` in its command while its "current as of" line names `e022337`; this session
+  ran it from `e022337`. Its section 7 gains a line for a push the backup check stops.
+  Both are in the skill update proposed in this session's chat; the skill is not in the
+  repository.
+~~~~~
