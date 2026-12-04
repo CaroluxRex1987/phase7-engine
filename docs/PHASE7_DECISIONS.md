@@ -10052,6 +10052,81 @@ interpreter that ran it. `9ae39a1`'s code ran on his machine as `362082f2…`, a
 commit's command list; the forward measurement counts each from its first run (the
 ruling of 08:55 on 11 November). From that reverse apply to this commit his tree is
 `9ae39a1`'s code again, `362082f2…`; from this commit on, `2f749fd3…`.
+
+## Ruling, 3 December 2026 — entry 29: the stop's volatility state has no default, MEDIUM VOLATILITY is named, and any other state is refused
+
+*New in this file on 4 December 2026. Viktor's, at 10:11 on 3 December, by agreeing to
+Claude's suggestion ("Suggestion?", then "Go with it"), not by writing his position
+first; filed by the commit that lands it, in the session that opened at 09:00 on
+4 December at `3cbcd36`. The session that opened at 09:51 on 3 December at `7a78db5`
+wrote it and delivered it with entry 29's first patch, which was applied on Viktor's
+disk and not committed, and taken off it by `3cbcd36`'s command list ("Correction,
+4 December 2026 — `code_hash` is the same only under one Python patch release …"). It
+rules the shape of the entry of PHASE7_NEXT.md's "Found after 22 September" headed
+"`calculate_stop_targets` still defaults `volatility_state` to `"NORMAL"`" (found by
+Claude scoping fix 3, 6 October), entry 29 in "Ruling, 19 October 2026 — the list for
+after the audit, sorted …", which marks it unreachable default, Viktor (shape), S,
+wave 2.*
+
+**How it was made.** Chosen at the opening of the session of 09:51 on 3 December by
+the patch-delivery skill's section 10: no commit owed, nothing due by its date, no
+work of Claude's own left that the rulings in force let land now (entry 69 waits for
+the audit, with H7), and entry 29 the first still open of wave 2's entries marked
+Viktor (shape), by entry number, as `9ae39a1`'s head block read it. Claude read the
+entry against the code at `7a78db5`
+and found it holds as written: the default in `calculate_stop_targets`' signature; no
+use of it by the engine, whose one call (`core/engine_core.py`) passes
+`volatility_mode`; and MEDIUM VOLATILITY given 1.0 by falling through, with every state
+not named. Claude put two shapes to him, each measured on the suite in the Linux
+sandbox: A, the default removed and nothing else (3 tests fail, each a call that
+leaves the parameter out); B, the default removed, MEDIUM VOLATILITY named and any
+other state refused (those 3, and 8 that ran on "NORMAL" for the medium factor).
+Neither moved a decision, the golden snapshot or `run_hash`. At his "Suggestion?"
+Claude suggested B.
+
+**What was ruled.**
+
+1. **No default.** `calculate_stop_targets`' `volatility_state` is required, as fix 3
+   made `validate_risk_parameters`' ("Ruling, 5 October 2026 — round 8 triaged …",
+   point 3): the stop's one volatility input is never supplied by a default.
+2. **MEDIUM VOLATILITY is named.** Its factor, 1.0, is given by name, where it came
+   from falling through: a literal, not a new constant, so `FINGERPRINTED_MODULES` and
+   `run_hash` do not change.
+3. **Any other state is refused.** A `ValueError`, after the checks on the price, the
+   ATR and the side, so their messages keep their precedence; the function's except
+   turns it into the engine's "No risk plan can be produced". A stop distance is not
+   invented for a volatility nobody measured, as none is invented for a missing ATR
+   (sequence item 9a).
+
+**What it changes.** No decision on the engine's own path. Its one call passes
+`calculate_dynamic_regime`'s state, read from the same bar of the same frame as the
+close and ATR passed with it (read from the code at `7a78db5`: in
+`core/engine_core.py` the state at line 904, the close at 1333 and the ATR at 1362,
+each from `df_struct`, each assigned once); that state is none of the four only where
+the frame has no ATR column, which `engine_core` refuses before the call, or where the
+close or ATR is not a finite positive number, which `calculate_stop_targets` refuses
+before the volatility line. `code_hash` moves, so the forward measurement counts a new
+version from zero; `run_hash` and the golden snapshot do not (the commit's message has
+the evidence).
+
+**What it weakens.** An unknown volatility state now ends the run with no risk plan,
+where it got the medium stop and could reach the risk check, which labels it UNKNOWN
+RISK: a regime that passes, with AGGRESSIVE kept out. Unreachable on the engine's path
+today; it would end live runs if `calculate_dynamic_regime` gained a state word the
+stop does not name, which a test now catches first. The two functions answer an
+unknown state differently on purpose: a label can say that nothing was measured, and a
+stop distance cannot.
+
+**Who does what.** Claude lands it: `models/risk_model.py`; the inputs of six test
+files — the three calls that left the parameter out, the five places that passed
+"NORMAL" for the medium factor, four calls that check an old keyword is refused, which
+now pass the state too so that the keyword each names is the only thing wrong with its
+call, and `tests/test_stop_is_atr_only.py`'s written-out stop, which names MEDIUM
+VOLATILITY as the function does; and `tests/test_stop_volatility_state_is_named.py`.
+It touches neither `models/decision_model.py` nor `core/panel_render.py`, so H6 to H8
+are unchanged ("Ruling, 17 November 2026 — the held-back defects' replacements are H6,
+H7 and H8 …", "Who does what").
+
 ## Working practice
 
 - **Deliver as a `.patch`, never a zip.** `git apply --check <file>.patch` first, then

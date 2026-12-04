@@ -175,7 +175,10 @@ def _plan(**overrides):
         # Stage 2 of the redesign, 14 November 2026: bias_score=40.0 stood
         # here, read for its sign; the side is passed.
         side="LONG",
-        volatility_state="NORMAL",
+        # ENTRY 29, 3 December 2026: "NORMAL" stood here, for the factor 1.0
+        # it got by falling through. It is refused now; MEDIUM VOLATILITY
+        # names the same factor, so every assertion below reads as before.
+        volatility_state="MEDIUM VOLATILITY",
     )
     kwargs.update(overrides)
     return RiskModel().calculate_stop_targets(**kwargs)

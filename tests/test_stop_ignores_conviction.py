@@ -69,7 +69,11 @@ from conftest import REPO_ROOT
 PINNED_DIR = os.path.join(REPO_ROOT, "tests", "fixtures", "pinned")
 UNREACHABLE = "http://127.0.0.1:9"
 
-VOLS = ["LOW VOLATILITY", "NORMAL", "HIGH VOLATILITY", "EXTREME VOLATILITY"]
+# ENTRY 29, 3 December 2026: "NORMAL" stood second here, for the medium
+# factor it got by falling through. calculate_stop_targets refuses it now;
+# MEDIUM VOLATILITY is the engine's word for that state.
+VOLS = ["LOW VOLATILITY", "MEDIUM VOLATILITY", "HIGH VOLATILITY",
+        "EXTREME VOLATILITY"]
 
 
 def _vol_factor(volatility_state):
@@ -113,9 +117,14 @@ def test_trend_health_is_no_longer_accepted():
     from models.risk_model import RiskModel
 
     try:
+        # ENTRY 29, 3 December 2026: volatility_state passed, since it has
+        # no default any more, so that trend_health is the only thing wrong
+        # with this call. Left out, Python still names the unexpected keyword
+        # first, and this test would pass on that order rather than on the
+        # call.
         RiskModel().calculate_stop_targets(
             trend_health=95.0, current_price=100.0, atr_val=2.0,
-            side="LONG")
+            side="LONG", volatility_state="MEDIUM VOLATILITY")
     except TypeError as exc:
         assert "trend_health" in str(exc), exc
     else:

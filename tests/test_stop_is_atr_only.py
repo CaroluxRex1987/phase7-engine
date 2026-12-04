@@ -64,12 +64,16 @@ def _expected_stop(price, atr, side, volatility_state):
     are gone; bias_score only picks the side.
     THE REDESIGN'S STAGE 2, 14 November 2026: and it no longer does that.
     The side is passed, "LONG" or "SHORT", here as to the function.
+    ENTRY 29, 3 December 2026: every state but these three got 1.0, here as
+    in the function. MEDIUM VOLATILITY is named now, in both, and any other
+    state is refused there and a KeyError here.
     """
     from models import risk_model as rm
 
-    vol = {"HIGH VOLATILITY": rm.VOL_MULT_HIGH,
+    vol = {"MEDIUM VOLATILITY": 1.0,
+           "HIGH VOLATILITY": rm.VOL_MULT_HIGH,
            "LOW VOLATILITY": rm.VOL_MULT_LOW,
-           "EXTREME VOLATILITY": rm.VOL_MULT_EXTREME}.get(volatility_state, 1.0)
+           "EXTREME VOLATILITY": rm.VOL_MULT_EXTREME}[volatility_state]
     mult = rm.ATR_STOP_MULT * vol
     assert side in ("LONG", "SHORT"), side
     return price - atr * mult if side == "LONG" else price + atr * mult
@@ -90,11 +94,16 @@ def test_a_structural_level_is_no_longer_accepted():
     # FIX 1, 5 October 2026: trend_health=60.0 stood first in this call. That
     # parameter is gone too, and left in it would raise the TypeError itself,
     # naming trend_health -- so it is gone from the call, and the message is
-    # still asserted to name structural_level.
+    # still asserted to name structural_level. ENTRY 29, 3 December 2026:
+    # volatility_state passed, since it has no default any more, so that
+    # structural_level is the only thing wrong with this call. Left out,
+    # Python still names the unexpected keyword first, and this test would
+    # pass on that order rather than on the call.
     try:
         RiskModel().calculate_stop_targets(
             current_price=PRICE, atr_val=ATR,
-            structural_level=90.0, side="LONG")
+            structural_level=90.0, side="LONG",
+            volatility_state="MEDIUM VOLATILITY")
     except TypeError as exc:
         assert "structural_level" in str(exc), exc
     else:
@@ -114,8 +123,11 @@ def test_the_stop_is_exactly_the_atr_stop():
     # FIX 1, 5 October 2026: a trend-health axis (0, 50, 100) stood here; trend
     # health no longer reaches the stop and is no longer a parameter.
     # Stage 2, 14 November 2026: six bias scores stood here, three a side;
-    # the side is passed, so the axis is the two sides.
-    vols = ["LOW VOLATILITY", "NORMAL", "HIGH VOLATILITY", "EXTREME VOLATILITY"]
+    # the side is passed, so the axis is the two sides. ENTRY 29, 3 December
+    # 2026: "NORMAL" stood second here, for the factor 1.0 it got by falling
+    # through; it is refused now, and MEDIUM VOLATILITY names that factor.
+    vols = ["LOW VOLATILITY", "MEDIUM VOLATILITY", "HIGH VOLATILITY",
+            "EXTREME VOLATILITY"]
     for plan_side, vol in itertools.product(("LONG", "SHORT"), vols):
         stop, t1, t2, t3 = rm.RiskModel().calculate_stop_targets(
             current_price=PRICE, atr_val=ATR,

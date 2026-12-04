@@ -577,10 +577,15 @@ def test_calculate_stop_targets_rejects_a_non_finite_atr():
     # THE REDESIGN'S STAGE 2, 14 November 2026: the same happened again.
     # bias_score=60.0 stood in both calls below, the parameter became `side`,
     # and this assertion failed on the TypeError rather than accept it.
+    # ENTRY 29, 3 December 2026: a third time. volatility_state lost its
+    # default, both calls below left it out, and the TypeError at the call
+    # failed this assertion. It is passed now, the state the engine names
+    # for a medium ATR.
     model = RiskModel()
     with pytest.raises(ValueError, match="Non-finite price or ATR"):
         model.calculate_stop_targets(current_price=100.0,
-                                     atr_val=float("nan"), side="LONG")
+                                     atr_val=float("nan"), side="LONG",
+                                     volatility_state="MEDIUM VOLATILITY")
 
 
 # test_a_structural_level_no_longer_masks_a_missing_atr stood here: the
@@ -597,9 +602,11 @@ def test_valid_inputs_still_produce_levels():
     from models.risk_model import RiskModel
 
     # FIX 1, 5 October 2026: trend_health=80.0 stood first here; the
-    # parameter is gone.
+    # parameter is gone. ENTRY 29, 3 December 2026: volatility_state has no
+    # default any more, and is passed.
     stop, t1, t2, t3 = RiskModel().calculate_stop_targets(
-        current_price=100.0, atr_val=2.0, side="LONG")
+        current_price=100.0, atr_val=2.0, side="LONG",
+        volatility_state="MEDIUM VOLATILITY")
 
     for value in (stop, t1, t2, t3):
         assert np.isfinite(value), (stop, t1, t2, t3)

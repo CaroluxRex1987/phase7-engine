@@ -271,7 +271,7 @@ class RiskModel:
         current_price: float,
         atr_val: float,
         side: str,
-        volatility_state: str = "NORMAL"
+        volatility_state: str
     ) -> Tuple[float, float, float, float]:
         """
         Compute volatility-adjusted ATR stop + tiered targets, on the side it
@@ -341,11 +341,39 @@ class RiskModel:
         otherwise make a call in the old positional order bind trend health
         to current_price without a word.
 
+        ENTRY 29, 3 December 2026 (PHASE7_NEXT.md, "Found after
+        22 September"; its shape ruled by Viktor at 10:11 that day, agreeing
+        to Claude's suggestion: DECISIONS, "Ruling, 3 December 2026 --
+        entry 29 ..."). volatility_state defaulted to "NORMAL", a state
+        calculate_dynamic_regime never produces, and every state but HIGH,
+        LOW and EXTREME VOLATILITY got the factor 1.0: MEDIUM VOLATILITY by
+        falling through, and any state not named with it, so an unknown
+        volatility got the medium stop. The default is gone, as fix 3
+        removed the same default from validate_risk_parameters: the stop's
+        one volatility input is never supplied by a default. MEDIUM
+        VOLATILITY's 1.0 is named, and any other state is refused -- after
+        the checks above it, so on every input they refuse their message is
+        the one given -- and the except below turns the refusal into "No
+        risk plan can be produced". A stop distance is not invented for a
+        volatility nobody measured, as none is invented for a missing ATR
+        (sequence item 9a). classify_risk_regime answers an unknown state
+        with a label, UNKNOWN RISK, where this refuses: a label can say that
+        nothing was measured, and a stop distance cannot.
+
+        On the engine's own path no decision moves. Its one call passes
+        calculate_dynamic_regime's state, read from the same bar of the same
+        frame as the close and ATR passed with it, and that state is none of
+        the four only where the frame has no ATR column, which engine_core
+        refuses before the call, or where the close or ATR is not a finite
+        positive number, which the checks above refuse first.
+
         Args:
             current_price: Current market price
             atr_val: Average True Range value
             side: "LONG" or "SHORT", the side the plan is drawn on
-            volatility_state: Current volatility regime
+            volatility_state: one of the four states calculate_dynamic_regime
+                produces, "LOW VOLATILITY", "MEDIUM VOLATILITY", "HIGH
+                VOLATILITY" or "EXTREME VOLATILITY"; anything else is refused
 
         Returns:
             Tuple of (atr_stop, target1, target2, target3)
@@ -396,13 +424,26 @@ class RiskModel:
             plan_direction = side
 
             # Volatility-adjusted modifier
-            vol_multiplier = 1.0
-            if volatility_state == "HIGH VOLATILITY":
+            #
+            # ENTRY 29, 3 December 2026: this started from 1.0 and changed it
+            # for three states, so MEDIUM VOLATILITY, the old default "NORMAL"
+            # and any word at all came out as the medium stop. MEDIUM is named
+            # now and any other state is refused. See the docstring.
+            if volatility_state == "MEDIUM VOLATILITY":
+                vol_multiplier = 1.0
+            elif volatility_state == "HIGH VOLATILITY":
                 vol_multiplier = VOL_MULT_HIGH
             elif volatility_state == "LOW VOLATILITY":
                 vol_multiplier = VOL_MULT_LOW
             elif volatility_state == "EXTREME VOLATILITY":
                 vol_multiplier = VOL_MULT_EXTREME
+            else:
+                raise ValueError(
+                    f"The volatility state is {volatility_state!r}, which is "
+                    f"not one of the four calculate_dynamic_regime produces "
+                    f"-- no stop distance is computed for a volatility that "
+                    f"was not measured."
+                )
 
             # FIX 1, 5 October 2026: trend_factor and bias_factor stood here
             # and multiplied into stop_mult -- conviction setting the stop. See

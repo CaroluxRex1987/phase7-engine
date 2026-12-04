@@ -59,12 +59,14 @@ PRICE = 100.0
 ATR = 2.0
 
 
-def _plan(side, volatility_state="NORMAL"):
+def _plan(side, volatility_state="MEDIUM VOLATILITY"):
     from models.risk_model import RiskModel
 
     # FIX 1, 5 October 2026: trend_health (default 60.0) was passed here; the
     # parameter is gone. Stage 2, 14 November 2026: bias_score was passed
-    # here; the side is.
+    # here; the side is. ENTRY 29, 3 December 2026: the default here was
+    # "NORMAL", which got the factor 1.0 by falling through and is refused
+    # now; MEDIUM VOLATILITY is the state that names the same factor.
     return RiskModel().calculate_stop_targets(
         current_price=PRICE,
         atr_val=ATR,
@@ -101,9 +103,14 @@ def test_detailed_bias_is_no_longer_accepted():
     # test would pass whatever became of detailed_bias -- so it is gone, and
     # the message is asserted to name detailed_bias. trend_health=60.0 went
     # from this call at fix 1 (5 October 2026), for the same reason.
+    # ENTRY 29, 3 December 2026: volatility_state passed, since it has no
+    # default any more, so that detailed_bias is the only thing wrong with
+    # this call. Left out, Python still names the unexpected keyword first,
+    # and this test would pass on that order rather than on the call.
     exc = _raises(lambda: RiskModel().calculate_stop_targets(
         detailed_bias="BULLISH CONFIRMED",
-        current_price=PRICE, atr_val=ATR, side="LONG"))
+        current_price=PRICE, atr_val=ATR, side="LONG",
+        volatility_state="MEDIUM VOLATILITY"))
     assert isinstance(exc, TypeError), (
         "calculate_stop_targets accepts detailed_bias again -- a parameter "
         "that reads as the direction source and is not one")
@@ -118,8 +125,11 @@ def test_bias_score_is_no_longer_accepted():
     """
     from models.risk_model import RiskModel
 
+    # ENTRY 29, 3 December 2026: volatility_state passed, as in the test
+    # above, so that bias_score is the only thing wrong with this call.
     exc = _raises(lambda: RiskModel().calculate_stop_targets(
-        current_price=PRICE, atr_val=ATR, side="LONG", bias_score=40.0))
+        current_price=PRICE, atr_val=ATR, side="LONG", bias_score=40.0,
+        volatility_state="MEDIUM VOLATILITY"))
     assert isinstance(exc, TypeError), (
         "calculate_stop_targets accepts bias_score again -- the plan's side "
         "is passed, and a score beside it decides nothing")
@@ -184,9 +194,12 @@ def test_every_plan_the_engine_can_ask_for_has_its_stop_on_the_correct_side():
     for two sides and four volatility states. bias_score was an axis here
     until stage 2 (14 November 2026), when the side replaced it; a structural
     level until finding 6 (27 September 2026) removed it from the stop; and
-    trend health until fix 1 (5 October 2026) did the same.
+    trend health until fix 1 (5 October 2026) did the same. ENTRY
+    29, 3 December 2026: "NORMAL" stood for the medium state here; the
+    engine's word for it is MEDIUM VOLATILITY, and "NORMAL" is refused.
     """
-    vols = ["LOW VOLATILITY", "NORMAL", "HIGH VOLATILITY", "EXTREME VOLATILITY"]
+    vols = ["LOW VOLATILITY", "MEDIUM VOLATILITY", "HIGH VOLATILITY",
+            "EXTREME VOLATILITY"]
 
     for side, vol in itertools.product(("LONG", "SHORT"), vols):
         plan = _plan(side, volatility_state=vol)

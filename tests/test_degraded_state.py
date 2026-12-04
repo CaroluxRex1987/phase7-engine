@@ -402,6 +402,10 @@ def test_a_failed_risk_calculation_does_not_invent_levels():
             # stood here. Left in, it raises TypeError at the call and the
             # assertion on "risk plan" below fails, as fix 1's note says.
             side="SHORT",
+            # ENTRY 29, 3 December 2026: volatility_state has no default any
+            # more. Left out, the call raises TypeError and the assertion on
+            # "risk plan" below fails, for the same reason.
+            volatility_state="MEDIUM VOLATILITY",
         )
     except Exception as e:
         raised = e

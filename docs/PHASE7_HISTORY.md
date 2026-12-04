@@ -227250,3 +227250,187 @@ Lines 7269–7304 of the version at `7a78db5`:
   Both are in the skill update proposed in this session's chat; the skill is not in the
   repository.
 ~~~~~
+
+## 4 December 2026 — the lines the rewrite of PHASE7_NEXT.md removed from its version at `3cbcd36`
+
+*Moved here on 4 December 2026 by the commit that lands entry 29, the stop's volatility
+state named, the commit after `3cbcd36`, which corrected the `code_hash` deviation at
+`9ae39a1`, under "Ruling, 4 November 2026 — HISTORY keeps what each rewrite of
+PHASE7_NEXT.md removes, not the whole file" (DECISIONS). Below the rule, each block is a
+run of lines of the file as it stood at `3cbcd36` that the rewrite deleted or replaced,
+word for word, labelled with its line numbers in that version. "This commit" and "the
+commit that writes this line" in them name `3cbcd36`, except where a block's line was
+written earlier and left. The whole version: `git show 3cbcd36:docs/PHASE7_NEXT.md`.
+Checked by `python docs/build/check_history_move.py`.*
+
+---
+
+Lines 3–29 of the version at `3cbcd36`:
+
+~~~~~
+*4 December 2026, in the session that opened at 07:48. Written by the commit that
+follows `7a78db5`: a correction, Claude's (DECISIONS, "Correction, 4 December 2026 —
+`code_hash` is the same only under one Python patch release …"). `9ae39a1` predicted
+`code_hash` `36d84f7f…`, computed under Python 3.12.3 in the Linux sandbox, and its runs
+on Viktor's 3.12.10 recorded `362082f2…`; entry 29's delivered patch went the same way,
+`67eaed95…` against `f8065c26…`. The code that ran was the code delivered: 3.12.3
+parses a format spec that ends in a nested field with one empty node more than 3.12.10,
+and `utils/decision_log_backup.py`, rewritten by `9ae39a1`, was the first file the hash
+reads to hold one. It now pads with `.ljust(width)`, the same text; a test fails on the
+shape; `code_hash` moves to `2f749fd3…`, one value under both, and neither golden
+snapshot. Chosen at this session's opening by the patch-delivery skill's section 10: a
+commit owed, the deviation. **Entry 29 was applied on Viktor's disk at 10:27:01 on
+3 December and not committed; this commit's command list takes it off first
+(`git apply -R`), and it comes back as `entry29_v2.patch` on this commit, with a live
+run of its own.** The redesign is built and merged (THE REDESIGN'S BUILD, below):
+`master` runs it and BLESSUSDT is the default pair. `9ae39a1`'s landing, with Viktor's
+first backup commit `7a78db5` after it, was checked by the session that delivered it
+and holds but for `code_hash` (Resolved this session); this session read GitHub's tip
+as `7a78db5` at 08:05:08 with no credentials. `origin/redesign` is still on GitHub:
+deleting it is his call. The Engineering Notes stop at Entry #314, `008f27b`;
+`c89fdf3`, which regenerated them, takes none, and `cfa7b88`, `1e8810a`, `31e650b`,
+`9ae39a1`, `7a78db5` and this commit have none yet, for the next regeneration
+(Engineering Notes, under "Where things stand"). The lines this commit removed from the
+version at `7a78db5` are in HISTORY, which points to that whole version in git.
+**Next: entry 29, as `entry29_v2.patch` on this commit, with its ruling of 10:11 on
+3 December** (Claude's reading of section 10: delivered work waiting on its commit).
+Viktor's open calls are in Open items.
+~~~~~
+
+Lines 3733–3734 of the version at `3cbcd36`:
+
+~~~~~
+  the `code_hash` deviation at `9ae39a1` corrected, Claude's, and `9ae39a1`'s landing
+  recorded with the first backup commit, which moves `code_hash`. Before it: `7a78db5`
+~~~~~
+
+Line 4196 of the version at `3cbcd36`:
+
+~~~~~
+  DECISIONS, "Correction, 4 December 2026 …"). That reflog
+~~~~~
+
+Lines 4508–4513 of the version at `3cbcd36`:
+
+~~~~~
+- **Before this commit**, the seven files its patch modifies were staged off Viktor's
+  disk, from `E:\phase7_engine`, before the patch was built: two matched an autocrlf
+  checkout of `7a78db5` byte for byte, and five, which entry 29's patch also changes,
+  matched that checkout with `entry29_v1.patch` applied, which this commit's command
+  list reverses first; it adds one, `tests/test_no_format_spec_ends_in_a_field.py`,
+  absent from his disk. (This bullet
+~~~~~
+
+Lines 4519–4520 of the version at `3cbcd36`:
+
+~~~~~
+- **code_hash:** **`2f749fd317921128d63fc7666651a6cbf0dbfd8ab43b282e367db91edbb39d3e`
+  from the commit that writes this line, one value under both interpreters**:
+~~~~~
+
+Line 4530 of the version at `3cbcd36`:
+
+~~~~~
+  gave only the first until the commit that writes this line):
+~~~~~
+
+Line 4654 of the version at `3cbcd36`:
+
+~~~~~
+  "minor version" until the commit that writes this line). **Every `code_hash` claim
+~~~~~
+
+Lines 4663–4664 of the version at `3cbcd36`:
+
+~~~~~
+  this line changes `utils/decision_log_backup.py`, which the engine does not import,
+  and a docstring in `core/code_fingerprint.py`; `7a78db5` changes no code; `9ae39a1`
+~~~~~
+
+Lines 4670–4671 of the version at `3cbcd36`:
+
+~~~~~
+  `9ae39a1`, which did not bring it current; corrected by the commit that writes this
+  line); `cfa7b88` changes `models/risk_model.py`, whose entry in `FINGERPRINTED_MODULES`
+~~~~~
+
+Lines 4815–4816 of the version at `3cbcd36`:
+
+~~~~~
+- **Test suite** — **1052 passed / 0 failed, no warnings line** with `pandas_ta`;
+  **877 passed / 171 skipped** without it; `run_tests.py` **983 passed / 0 failed /
+~~~~~
+
+Line 5381 of the version at `3cbcd36`:
+
+~~~~~
+- **Engineering Notes:** through Entry #314 (v1.45), which covers `008f27b`; **five
+~~~~~
+
+Lines 5383–5385 of the version at `3cbcd36`:
+
+~~~~~
+  log in UTF-8, `9ae39a1`, the backup reshaped, and the commit that writes this line,
+  `code_hash` one value under both interpreters**, for the next regeneration, with the
+  first backup commit, `7a78db5`, Viktor's, between the last two. v1.45 is `c89fdf3`, which as the
+~~~~~
+
+Lines 5495–5497 of the version at `3cbcd36`:
+
+~~~~~
+  Viktor before his commit, and nothing else in it. **Its test counts are current (1052,
+  877 / 171 and 983 passed, 0 failed), last changed by the commit that writes this
+  line, which changes only the numbers, for its two new tests; before it by `9ae39a1`,
+~~~~~
+
+Lines 7306–7352 of the version at `3cbcd36`:
+
+~~~~~
+- **Done this session: the `code_hash` deviation at `9ae39a1` and entry 29, found and
+  corrected** (DECISIONS, "Correction, 4 December 2026 — `code_hash` is the same only
+  under one Python patch release …"), the commit owed that the patch-delivery skill's
+  section 10 puts first. Read off his disk from 07:49: the BLESSUSDT and ETHUSDT
+  decision logs, three runs' archives and `utils/decision_log_backup.py`. The cause is
+  the interpreter, the sandbox's Python 3.12.3 against his 3.12.10, on a format spec
+  that ends in a nested field; the code that ran was the code delivered. Landed by the
+  commit that writes this line: `decision_log_backup.py` pads with `.ljust(width)`, the
+  same text, a test keeps the shape out of the hashed files, and `code_hash` is
+  `2f749fd3…` under both.
+- **`9ae39a1`'s landing, with the first backup commit `7a78db5`:** checked by the
+  session that delivered it, and holding (Viktor's message of 09:51 on 3 December):
+  both trees their `Verified-Tree:` lines (`43d015d9…` and `c94cf1e7…`); `9ae39a1`'s
+  message the delivered one less its CRs; both loose objects GitHub's; the index,
+  `COMMIT_EDITMSG` and both refs at `7a78db5`; the reflogs ending in the two commits
+  (09:48:15 and 09:48:36) and `update by push` (09:48:49); the eleven files applied
+  09:31:06 to 09:31:09, byte for byte the tip's; pytest's `nodeids` at 09:35:25 holding
+  the new ids, `lastfailed` `{}`; `.run_tests_cache\last_run.json` 981 / 0 / 31,
+  `filters` `[]`, finished 09:46:09; ten copies equal to their live logs, and
+  BLESSUSDT's log one record past its copy by 09:49:08; GitHub's tip read as `7a78db5`
+  at 09:49:07 with no credentials; no delivery file in the root. **Its `code_hash`
+  prediction did not hold**: its runs recorded `362082f2…`, not `36d84f7f…`; the check,
+  as recorded, did not compare them, the commit not being on the decision path (DECISIONS,
+  "Correction, 4 December 2026 …"). The session of 09:51 read GitHub's tip as `7a78db5`
+  at 09:53:46 with no credentials, and this session at 08:05:08 on 4 December. Off his
+  disk on 4 December: `master` at `7a78db5`, the index its tree, and the thirteen files
+  entry 29's patch changes byte for byte `7a78db5` with that patch applied.
+- **Entry 29, delivered by the session of 09:51 on 3 December and not committed.**
+  Ruled at 10:11, shape B, by agreeing to Claude's suggestion; `entry29_v1.patch`
+  applied on his disk at 10:27:01; pytest's `nodeids` at 10:31:38, `run_tests.py`'s
+  record 987 / 0 / 31 at 10:52:44, and the live run of 10:59:39 to 10:59:42 on
+  BLESSUSDT (NO-TRADE (RISK TOO HIGH), `code_hash` `f8065c26…`) were read; the session
+  stopped before its commit message, at the deviation. Its ruling is filed with it, not
+  here. This commit's command list takes it off his disk with `git apply -R`, checked in
+  the sandbox to leave `7a78db5`'s tree; it comes back as `entry29_v2.patch` on this
+  commit, with a live run of its own, the record of 10:59:42 having been made on code
+  before this commit's.
+- **Found this session, and corrected by this commit:** "code_hash is only comparable
+  within one Python minor version", under "Where things stand": within one patch
+  release. And the golden snapshot bullet there said "the commit that writes this line
+  changes `core/decision_log.py` and `models/signal_router.py`" at `31e650b` and
+  `9ae39a1`, which is `1e8810a`'s change (found by the session of 09:51 on 3 December,
+  in entry 29's patch, which is not committed); it now names `1e8810a`, and says what
+  `31e650b`, `9ae39a1`, `7a78db5` and this commit change.
+- **Found this session, not fixed:** the patch-delivery skill's section 0 says
+  `code_hash` reproduces across 3.12 minor versions. Its fix is in the skill update
+  proposed in this session's chat; the skill is not in the repository.
+~~~~~
