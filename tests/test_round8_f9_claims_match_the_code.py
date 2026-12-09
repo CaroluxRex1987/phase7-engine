@@ -48,7 +48,7 @@ their subject, and the tests follow:
 
 Every test here is behavioural -- each one runs the code, none of them reads a
 source file -- and none takes a pytest fixture, so run_tests.py's watched
-error count does not move.
+not-run count does not move.
 """
 
 import json

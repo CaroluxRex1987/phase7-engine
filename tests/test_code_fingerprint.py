@@ -37,9 +37,10 @@ would pass every "it moved" test in this file and be useless, so two tests
 assert that it does NOT move: on a comment, and on a docstring.
 
 NO PYTEST FIXTURES ANYWHERE IN THIS FILE. `run_tests.py` — the runner that
-works without pytest — reports a fixture-taking test as an error, and that
-count is watched; its current figure is in docs/PHASE7_NEXT.md, "Where things
-stand, right now", under "Test suite". This adds none. (Part 4's test shapes,
+works without pytest — does not run a fixture-taking test: it counts it as
+not run (as an error until entry 35, 9 December 2026), and that count is
+watched; its current figure is in docs/PHASE7_NEXT.md, "Where things stand,
+right now", under "Test suite". This adds none. (Part 4's test shapes,
 15 October 2026: this said there were 29 of those already, three short of the
 count, and the figure is no longer written here.)
 """

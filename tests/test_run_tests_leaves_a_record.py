@@ -50,8 +50,9 @@ HANDOVER_PATH = os.path.join(REPO_ROOT, "docs", "build", "session_handover_check
 PROBE_NAME = "test_p7_entry57_runner_probe"
 
 # One test of each outcome run_tests.py counts: a pass, a failing assertion,
-# and a test that takes an argument, which the runner calls with none and
-# counts as an error.
+# and a test that takes an argument, which the runner does not call and counts
+# as not run (entry 35, 9 December 2026; until then it called it with none and
+# counted it as an error).
 PROBE_BODY = (
     "def test_passes():\n"
     "    assert True\n"
@@ -114,10 +115,12 @@ def test_a_run_writes_its_finish_time_and_its_counts():
     code, work, record_path, _ = _run_probe(PROBE_BODY, ["-q"])
     after = datetime.datetime.now(datetime.timezone.utc)
     try:
-        assert code == 1, f"a run with a failure and an error returned {code}"
+        assert code == 1, f"a run with a failure returned {code}"
         record = _read(record_path)
-        assert sorted(record) == ["errors", "failed", "filters", "finished", "passed"], record
-        assert (record["passed"], record["failed"], record["errors"]) == (1, 1, 1), record
+        assert sorted(record) == [
+            "errors", "failed", "filters", "finished", "not_run", "passed"], record
+        assert (record["passed"], record["failed"], record["errors"],
+                record["not_run"]) == (1, 1, 0, 1), record
         assert record["filters"] == [], record
         finished = datetime.datetime.fromisoformat(record["finished"])
         assert finished.tzinfo is not None, (

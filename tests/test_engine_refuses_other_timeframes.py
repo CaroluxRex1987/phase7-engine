@@ -25,8 +25,8 @@ one question, through the engine: whether the run was live. The engine's own
 refusal still reads and writes nothing; the test through main.py says which
 is which.
 
-No fixtures, so run_tests.py runs every test here and its watched error count
-does not move. The engine needs pandas_ta; without it the three behavioural
+No fixtures, so run_tests.py runs every test here and its watched not-run
+count does not move. The engine needs pandas_ta; without it the three behavioural
 tests skip, and the source test still runs.
 """
 

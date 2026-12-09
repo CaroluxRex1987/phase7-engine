@@ -27,7 +27,7 @@ held work order G's removal of macro from the signal and is turned round
 test_an_opposing_macro_blocks_a_long_and_not_a_short.
 
 Every test here is fixture-free on purpose: run_tests.py calls each test_*
-function with no arguments, and a fixture would become an error there.
+function with no arguments, and a test with a fixture would not run there.
 
 The entry records in the decision tests are built by the engine's own
 generate_entry_signals, not written by hand, so the two modules are tested

@@ -227586,3 +227586,193 @@ Lines 7343–7372 of the version at `eb0819a`:
   practice", which every other entry has; the blank line is back, before the ruling
   this commit files after it.
 ~~~~~
+
+## 9 December 2026 — the lines the rewrite of PHASE7_NEXT.md removed from its version at `e0d1870`
+
+*Moved here on 9 December 2026 by the commit that lands entry 35, `run_tests.py`
+counting a test that takes arguments apart, the commit after `e0d1870`, which landed
+entry 33, under "Ruling, 4 November 2026 — HISTORY keeps what each rewrite of
+PHASE7_NEXT.md removes, not the whole file" (DECISIONS). Below the rule, each block is a
+run of lines of the file as it stood at `e0d1870` that the rewrite deleted or replaced,
+word for word, labelled with its line numbers in that version. "This commit" and "the
+commit that writes this line" in them name `e0d1870`, except where a block's line was
+written earlier and left. The whole version: `git show e0d1870:docs/PHASE7_NEXT.md`.
+Checked by `python docs/build/check_history_move.py`.*
+
+---
+
+Lines 3–33 of the version at `e0d1870`:
+
+~~~~~
+*5 December 2026, in the session that opened at 10:19 on 4 December and resumed at
+04:16 on 5 December. Written by the commit that follows `eb0819a`: entry 33, the
+fallback sweep's leftovers, in the shape Viktor ruled at 04:35 on 5 December by
+agreeing to Claude's suggestion (DECISIONS, "Ruling, 5 December 2026 — entry 33 …").
+`SignalRouter._build_decision_object`'s `exit_watch`, `degradation`, `provenance` and
+`lineage_record` have no defaults and a value of the wrong type is refused, where an
+absent one was coerced to `[]` or `{}`; `core/engine_core.py` reads the structure's,
+the trend readings' and BTC's `degraded_inputs` directly, where `.get(…, [])` read an
+absent list as nothing degraded; a failed SuperTrend's direction is `None`, saved as
+null, where it was 0.0, and Exit Watch compares neither side when either is absent;
+the failure's recorded consequence no longer names a bias factor gone since stage 5.
+No decision moves on the engine's path; it moves `code_hash` to `8f3a0e95…` (Python
+3.12.3, the Linux sandbox) and neither golden snapshot, and it has a live run of its
+own. Three finds of this session are filed with it, entries 71, 72 and 73 of the list
+for after the audit. Chosen at this session's opening by the patch-delivery skill's
+section 10: the next of wave 2's entries marked Viktor (shape), as `eb0819a`'s head
+block named it. The redesign is built and merged (THE REDESIGN'S BUILD, below):
+`master` runs it and BLESSUSDT is the default pair. `eb0819a`'s landing was checked by
+the session that delivered it and holds (his message of 10:19 on 4 December); this
+session read GitHub's tip as `eb0819a` at 10:21:58 on 4 December and at 04:35:58 on
+5 December with no credentials. `origin/redesign` is still on GitHub: deleting it is
+his call. The Engineering Notes stop at Entry #314, `008f27b`; `c89fdf3`, which
+regenerated them, takes none, and `cfa7b88`, `1e8810a`, `31e650b`, `9ae39a1`,
+`7a78db5`, `3cbcd36`, `eb0819a` and this commit have none yet, for the next
+regeneration (Engineering Notes, under "Where things stand"). The lines this commit
+removed from the version at `eb0819a` are in HISTORY, which points to that whole
+version in git. **Next: chosen at the next session's opening by the patch-delivery
+skill's section 10;** by the same reading, the next of wave 2's entries marked Viktor
+(shape), entry 35, `run_tests.py` counting a test that takes a fixture as an error, not
+read against the code by this session (Claude's reading, his to correct). Viktor's
+open calls are in Open items.
+~~~~~
+
+Lines 3737–3739 of the version at `e0d1870`:
+
+~~~~~
+  entry 33, the fallback sweep's leftovers, its shape Viktor's ruling of 04:35 on
+  5 December, and `eb0819a`'s landing recorded, which moves `code_hash`. Before it:
+  `eb0819a` (entry 29, the stop's volatility state named, its shape Viktor's ruling of
+~~~~~
+
+Line 4210 of the version at `e0d1870`:
+
+~~~~~
+  on 4 December), and by this session at about 04:45 on 5 December. That reflog
+~~~~~
+
+Lines 4522–4525 of the version at `e0d1870`:
+
+~~~~~
+- **Before this commit**, the fourteen files its patch modifies were staged off
+  Viktor's disk, from `E:\phase7_engine`, at about 04:45 on 5 December, and matched an
+  autocrlf checkout of `eb0819a` byte for byte, before the patch was generated; it adds
+  one, `tests/test_fallback_leftovers_are_not_readings.py`, absent from his disk. (This bullet
+~~~~~
+
+Lines 4531–4533 of the version at `e0d1870`:
+
+~~~~~
+- **code_hash:** **`8f3a0e95fbdade5bc094695f3b708a528fcd9da0f1b94163cf269d4943483a45`
+  from the commit that writes this line, entry 33, computed under Python 3.12.3 in the
+  Linux sandbox**: four file fingerprints move, `core/engine_core.py` `95d15c9d…` to
+~~~~~
+
+Lines 4537–4539 of the version at `e0d1870`:
+
+~~~~~
+  applied tree. The delivery's `code_hash` step prints it under 3.12.10 on his machine
+  before the commit, with a stop there if it differs; the first live record after the
+  commit is its trace. Before it
+~~~~~
+
+Line 4694 of the version at `e0d1870`:
+
+~~~~~
+  this line changes `core/engine_core.py`, `models/signal_router.py` and
+~~~~~
+
+Lines 4854–4856 of the version at `e0d1870`:
+
+~~~~~
+- **Test suite** — **1067 passed / 0 failed, no warnings line** with `pandas_ta`;
+  **887 passed / 176 skipped** without it; `run_tests.py` **998 passed / 0 failed /
+  31 errors**, all 31 fixture-collection `TypeError`s: the 32 of `e88e0dd` less
+~~~~~
+
+Lines 4858–4860 of the version at `e0d1870`:
+
+~~~~~
+  one place the watched error count is written as a number (DECISIONS, "Ruling,
+  15 October 2026 — Part 4's three test shapes", point 5); `README.md` wrote it too
+  until `713e084` (entry 50). **The commit that writes this line adds
+~~~~~
+
+Line 5440 of the version at `e0d1870`:
+
+~~~~~
+- **Engineering Notes:** through Entry #314 (v1.45), which covers `008f27b`; **seven
+~~~~~
+
+Lines 5443–5444 of the version at `e0d1870`:
+
+~~~~~
+  both interpreters, `eb0819a`, entry 29, and the commit that writes this line, entry
+  33**, for the next
+~~~~~
+
+Lines 5556–5558 of the version at `e0d1870`:
+
+~~~~~
+  Viktor before his commit, and nothing else in it. **Its test counts are current (1067,
+  887 / 176 and 998 passed, 0 failed), last changed by the commit that writes this
+  line, which changes only the numbers, for its nine new tests; before it by
+~~~~~
+
+Line 6468 of the version at `e0d1870`:
+
+~~~~~
+  **5 December: changed**, by the commit that writes this line, in the shape Viktor
+~~~~~
+
+Line 6484 of the version at `e0d1870`:
+
+~~~~~
+  (the set is H3, H6, H7 and H8), and none of those is in a file this commit changes.
+~~~~~
+
+Line 7113 of the version at `e0d1870`:
+
+~~~~~
+  the commit that writes this line). Yet `core/engine_core.py` adds every 4h indicator
+~~~~~
+
+Lines 7433–7467 of the version at `e0d1870`:
+
+~~~~~
+- **Done this session: entry 33**, the fallback sweep's leftovers, landed by the commit
+  that writes this line in the shape Viktor ruled at 04:35 on 5 December (DECISIONS,
+  "Ruling, 5 December 2026 — entry 33 …"): the next of wave 2's entries marked Viktor
+  (shape), as `eb0819a`'s head block named it. Read against the code at `eb0819a`
+  before any shape was put: two parts held as written, and the redesign had changed the
+  third (entry 33, above). Two shapes, each measured on the three suites in the Linux
+  sandbox before he ruled: A, the three `degraded_inputs` reads direct and a failed
+  SuperTrend's direction `None`, the router's coercions left to its docstring, no test
+  failing; B, A and the router's four inputs required and type-checked, 24 tests
+  failing until their 5 call sites pass them, each a `TypeError` for the missing
+  arguments (`run_tests.py` 965 / 0 / 55 in between). Neither moved a decision, the
+  golden snapshot or `run_hash`. He asked for Claude's suggestion, which was B, with
+  the stale consequence in it, and the two finds as entries 71 and 72.
+- **`eb0819a`'s landing:** checked by the session that delivered it, and holding
+  (Viktor's message of 10:19 on 4 December): the tree `2ff27b2d…`, its `Verified-Tree:`;
+  the message, the delivered one less CRs; the loose object, GitHub's;
+  `COMMIT_EDITMSG`; the index, the tip's tree; `master` and `origin/master` at
+  `eb0819a`, the reflogs' commit at 10:17:44 and push at 10:17:59; the thirteen files
+  applied at 09:53:49, byte for byte the tip's; pytest's `nodeids` at 09:58:21 holding
+  the six new ids, `lastfailed` `{}`; `.run_tests_cache\last_run.json` 989 / 0 / 31 at
+  10:04:24; GitHub's tip read at 10:18:10 with no credentials; no delivery file in the
+  root. Its `code_hash` on his machine `693bb82f…`, the sandbox's, in the live run of
+  10:13:14 (BLESSUSDT, NO-TRADE (RISK TOO HIGH)) and the scheduled runs of 10:05,
+  archive Python 3.12.10. This session read, off his disk: the reflogs, ending in
+  `eb0819a`'s commit at 10:17:44 and push at 10:17:59; no delivery file in the root;
+  `693bb82f…` in the newest record of each of the eleven live logs; and the fourteen
+  files this commit's patch modifies, staged at about 04:45 on 5 December, byte for
+  byte an autocrlf checkout of `eb0819a` before the patch was generated. GitHub's tip
+  read as `eb0819a` at 10:21:58 on 4 December and 04:35:58 on 5 December with no
+  credentials.
+- **Found this session:** entries 71, 72 and 73 (above), and three comments not so at
+  `eb0819a`, corrected by this commit: `core/engine_core.py`'s, that
+  `bias_engine.py`'s weighted blend read SuperTrend's direction, replaced, with what it
+  said; and two in `indicators/indicators.py`'s SuperTrend block, that the chart drew
+  the level and that the direction fed bias, each kept and followed by a dated note.
+~~~~~

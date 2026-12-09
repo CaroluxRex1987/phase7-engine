@@ -305,8 +305,9 @@ def test_a_structure_block_with_no_swing_level_does_not_become_the_price():
     No monkeypatch fixture, deliberately: every render_panel call in this
     module is inside route_and_execute, so _build_decision_object needs
     nothing silenced -- and run_tests.py, the runner that works without
-    pytest, calls test functions with no arguments and reports any that take
-    a fixture as an error. Two fewer of those.
+    pytest, calls test functions with no arguments and does not run any that
+    take a fixture (it counted them as errors until entry 35, 9 December
+    2026). Two fewer of those.
     """
     recorded = _decision({}, current_price=1.0)["structure"]["swing_struct"]
 

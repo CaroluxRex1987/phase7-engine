@@ -102,10 +102,10 @@ def test_a_dump_failure_midway_leaves_the_prior_state_untouched():
     Restores json.dump by hand (rather than via pytest's monkeypatch
     fixture) so this test takes no fixture arguments -- run_tests.py's own
     runner does not do pytest-style fixture injection, and a test that
-    declared one would join the existing, unrelated pile of "missing
-    required positional argument" entries that mismatch is already known
-    to produce (see the 32-error baseline this project's suite has carried
-    since before this patch), rather than reporting a real result there.
+    declared one would not be run there, rather than reporting a real
+    result. (Until entry 35, 9 December 2026, it would have joined the
+    "missing required positional argument" errors, 32 when this was
+    written.)
     """
     if not _engine_available():
         pytest.skip("pandas_ta not installed")

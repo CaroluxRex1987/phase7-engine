@@ -23,7 +23,7 @@ String constants are not scanned: test_live.py, a hand-run script, names
 AEROUSDT as the pair it runs, which is a choice of pair and not the defect
 (entry 40's commit records it as left).
 
-No fixtures, so run_tests.py runs both and its watched error count does not
+No fixtures, so run_tests.py runs both and its watched not-run count does not
 move. The run needs pandas_ta and skips without it; the scan does not.
 """
 

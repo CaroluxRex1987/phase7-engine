@@ -15,7 +15,7 @@ The first test here closes that: it asks the function which methods it
 accepts (from its own error message, so the list cannot drift from a copy
 here) and checks each one against later rows. The second proves the check
 can fail. Everything here runs without pandas_ta and without fixtures (so
-run_tests.py's error count does not move).
+run_tests.py runs it too).
 """
 
 import os

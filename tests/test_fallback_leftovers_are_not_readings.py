@@ -22,7 +22,7 @@ each a value standing for "not measured" on a path a healthy run never takes:
    redesign's stage 5 (15 November 2026); it no longer does.
 
 No test takes a fixture: run_tests.py calls each with no arguments, and its
-error count is watched. The engine runs are pinned, need pandas_ta, and write
+not-run count is watched. The engine runs are pinned, need pandas_ta, and write
 only under the suite's log directory (tests/conftest.py); the state file one
 of them changes is put back as it was.
 """

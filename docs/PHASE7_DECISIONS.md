@@ -10223,6 +10223,71 @@ held-back list …"). Entry 73, found landing it, `DecisionModel.evaluate`'s own
 `degradation` default, the same shape one call further in, is Claude's, placed after the
 audit with H6 and H8 because it is in their file; it is not ruled here.
 
+## Ruling, 9 December 2026 — entry 35: `run_tests.py` counts a test that takes arguments apart, as not run, and does not call it
+
+*New in this file on 9 December 2026. Viktor's, at 08:05 on 9 December, by agreeing to
+Claude's suggestion ("Suggestion?", then "Go"), not by writing his position first;
+filed by the commit that lands it, in the session that opened at 07:39 on 9 December
+at `e0d1870`. It rules the shape of the entry of PHASE7_NEXT.md's "Found after
+22 September" headed "`run_tests.py` counts a test that takes a fixture as an error, as
+it counts a real one", put on that list by point 5 of "Ruling, 15 October 2026 —
+Part 4's three test shapes" as (c), and entry 35 in "Ruling, 19 October 2026 — the list
+for after the audit, sorted …", which marks it tooling, Viktor (shape), S, wave 2.*
+
+**How it was made.** Chosen at the session's opening by the patch-delivery skill's
+section 10: no commit owed, nothing due by its date, and entry 35 the next of wave 2's
+entries marked Viktor (shape), as `e0d1870`'s head block read it. Claude read the entry
+against the code at `e0d1870`: `run_tests.py` calls every `test_*` with no arguments,
+and all 31 of its errors were `TypeError`s for missing arguments, from tests taking a
+pytest fixture (`monkeypatch`, `tmp_path`) or a parametrize mark's values. The entry
+held as written. Claude put two shapes to him, each measured on the three suites in the
+Linux sandbox: A, a test with a parameter that has no default is not called and is
+counted apart, as not run, in the summary line and in the last-run record; B, A and
+pytest's skip counted apart too, which changes nothing with `pandas_ta` installed and,
+without it, moves 162 skips out of the errors, a configuration none of the three runs
+uses. Under either, entry 57's test of the old record failed, on behaviour, and nothing
+else. At his "Suggestion?" Claude suggested A: it does what point 5 (c) put on the list
+and no more; B's part reaches no count anyone reads, adds a fifth number to every
+summary and record, and finds a skip by the name of a class in a private pytest module.
+
+**What was ruled.**
+
+1. **A test that takes arguments is not called.** `run_tests.py` reads each test's
+   signature; a parameter with no default, positional or keyword-only, is one it cannot
+   give, and such a test is counted as not run, named with what it takes, where it was
+   called with none and its `TypeError` counted as an error. `*args`, `**kwargs` and
+   parameters with defaults need nothing; such a test is called, as pytest calls it.
+   What is read is the signature, never an exception's message, so a `TypeError` a test
+   raises itself is still an error.
+
+2. **The count is written apart.** The summary line reads passed, failed, errors and not
+   run; the last-run record (entry 57) carries `not_run` with the other three. The errors
+   count is the real errors alone. The watched number is written, as point 5 of the
+   ruling of 15 October has it, in PHASE7_NEXT.md alone, under "Test suite": errors 0 and
+   the not-run count.
+
+3. **Skips are not part of it.** A pytest skip stays an error in `run_tests.py`, as
+   before; it occurs only without `pandas_ta`, a configuration none of the three runs
+   uses. Not on the list.
+
+**What it changes.** No decision, no record the engine writes, nothing it prints.
+`run_tests.py`'s output and its record change, and its exit code: a green run exits 0,
+where the 31 made every run exit 1. `code_hash` moves, `run_tests.py` being in its walk,
+so the forward measurement counts a new version from zero; `run_hash` and the golden
+snapshots do not (the commit's message has the evidence). The patch-delivery skill reads
+three counts in its sections 0, 6, 7 and 10; it reads four from this commit, and its
+update is proposed in the session that lands this.
+
+**What it weakens.** A test that takes arguments is no longer even attempted by
+`run_tests.py`, where it was attempted and failed on its signature: either way it ran
+only under pytest. A test whose signature cannot be read is called as before.
+
+**Who does what.** Claude lands it: `run_tests.py`,
+`tests/test_run_tests_counts_argument_tests_apart.py`, the first test of
+`tests/test_run_tests_leaves_a_record.py`, the docstrings of fourteen test files that
+said a fixture would become an error, and `README.md`'s Tests row and its paragraph
+"All tests currently pass".
+
 ## Working practice
 
 - **Deliver as a `.patch`, never a zip.** `git apply --check <file>.patch` first, then

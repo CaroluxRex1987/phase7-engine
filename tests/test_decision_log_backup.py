@@ -22,9 +22,9 @@ written with CRLF, as Viktor's are.
 
 No pytest fixtures (monkeypatch, tmp_path) are used anywhere in this file.
 run_tests.py is a fixture-free runner -- it calls every test_* function with
-no arguments -- so a fixture parameter here would not fail loudly, it would
-become a collection-time TypeError there and move the watched error count.
-tempfile gives the same isolation without one.
+no arguments -- so a fixture parameter here would not fail loudly: the test
+would not run there and would move the watched not-run count (an error until
+entry 35, 9 December 2026). tempfile gives the same isolation without one.
 """
 
 import ast

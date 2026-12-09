@@ -31,8 +31,8 @@ each with its own reason. The last was already rejected, as "not in increasing
 order" at index 0, which named the wrong defect.
 
 No pytest fixtures anywhere in this file: run_tests.py calls every test_*
-function with no arguments, so a fixture parameter would become an error
-there and move its watched count.
+function with no arguments, so a test with a fixture parameter would not run
+there and would move its watched not-run count.
 """
 
 import glob

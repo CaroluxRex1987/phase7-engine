@@ -9,7 +9,8 @@ pytest is the intended way to run this suite:
 
 This script exists so the suite also runs without pytest as the driver — it
 discovers test_*.py files in tests/, calls every test_* function directly with
-no fixtures, and reports.
+no fixtures, and reports. A test that needs arguments is not called: it is
+counted apart, as not run (entry 35, below).
 
 CORRECTED 6 September 2026 -- what "without pytest" actually means. Verified
 in this project's own environment (pytest installed, pandas_ta installed --
@@ -68,6 +69,21 @@ filter matches no file tests nothing and writes no record. A record that
 cannot be written prints one line and leaves the exit code as it was: the
 record is evidence about a run, never a reason for the run to fail.
 
+TESTS THAT TAKE ARGUMENTS, added 9 December 2026 (entry 35)
+-----------------------------------------------------------
+This runner calls every test with no arguments. A test with a parameter that
+has no default -- a pytest fixture such as tmp_path or monkeypatch, or the
+values of a parametrize mark -- could only fail on its own signature, and
+until entry 35 that TypeError was counted as an error beside the real ones,
+31 of them at e0d1870. A real error arriving in the same change that removed
+such a test left the count where it was. Now such a test is not called: it is
+counted apart, as "not run", in the summary line and in the last-run record's
+not_run, and pytest runs it. The errors count is the real errors alone, and a
+green run exits 0. The parameters are read from the test's signature, never
+from an exception's message, so a TypeError a test raises itself is still an
+error. Viktor's ruling of 9 December 2026 (docs/PHASE7_DECISIONS.md, "Ruling,
+9 December 2026 — entry 35 ...").
+
 KNOWN LIMIT: logging output is not captured. The logging handlers bind to the
 real sys.stderr when they are created, before any redirect is installed, so
 `logger.info(...)` lines still appear inline. There are only a handful of them
@@ -77,6 +93,7 @@ per run, and they are usually the ones worth seeing.
 import contextlib
 import datetime
 import importlib.util
+import inspect
 import io
 import json
 import os
@@ -138,8 +155,28 @@ def _run_one(fn, capture):
         # `except Exception` here let a skip crash the whole run instead of
         # counting as one file's problem, the first time a test skipped with
         # pytest importable but pandas_ta absent. This runner has no notion of
-        # "skipped"; it becomes an error, same as a fixture-taking test does.
+        # "skipped"; it becomes an error, as a fixture-taking test did until
+        # entry 35 (9 December 2026), which counts those apart, uncalled.
         return "error", f"{type(e).__name__}: {e}", buf.getvalue()
+
+
+def _required_arguments(fn):
+    """
+    Entry 35: the parameters a test needs and this runner cannot give it --
+    every one with no default, which pytest fills from a fixture or a
+    parametrize mark. Empty when the test can be called with no arguments.
+    *args and **kwargs need nothing. A callable whose signature cannot be
+    read is called as before.
+    """
+    try:
+        sig = inspect.signature(fn)
+    except (TypeError, ValueError):
+        return []
+    kinds = (inspect.Parameter.POSITIONAL_ONLY,
+             inspect.Parameter.POSITIONAL_OR_KEYWORD,
+             inspect.Parameter.KEYWORD_ONLY)
+    return [p.name for p in sig.parameters.values()
+            if p.kind in kinds and p.default is inspect.Parameter.empty]
 
 
 def _print_captured(output, indent="      "):
@@ -156,13 +193,14 @@ def _print_captured(output, indent="      "):
         print(f"{indent}{GREY}|{RESET} {line}")
 
 
-def _write_last_run(passed, failed, errors, filters):
+def _write_last_run(passed, failed, errors, not_run, filters):
     """Write the last-run record (entry 57). Never raises on a write error."""
     record = {
         "finished": datetime.datetime.now().astimezone().isoformat(timespec="seconds"),
         "passed": passed,
         "failed": failed,
         "errors": errors,
+        "not_run": not_run,
         "filters": list(filters),
     }
     path = LAST_RUN
@@ -209,7 +247,7 @@ def main(argv):
                   f"{' '.join(filters)}{RESET}")
             return 2
 
-    passed, failed, errors = 0, [], []
+    passed, failed, errors, not_run = 0, [], [], []
 
     for path in files:
         rel = os.path.relpath(path, ROOT)
@@ -232,6 +270,17 @@ def main(argv):
             print(f"\n{BOLD}{rel}{RESET}  {GREY}({len(fns)} tests){RESET}")
 
         for name, fn in fns:
+            needs = _required_arguments(fn)
+            if needs:
+                # Entry 35: not called. pytest runs it; called here with
+                # nothing it could only fail on its own signature, and it
+                # was counted as an error beside the real ones.
+                not_run.append((rel, name, needs))
+                if not quiet:
+                    print(f"  {GREY}NOT RUN{RESET} {name}  "
+                          f"(takes {', '.join(needs)}: pytest runs it)")
+                continue
+
             outcome, msg, output = _run_one(fn, capture)
 
             if outcome == "pass":
@@ -260,7 +309,7 @@ def main(argv):
 
     print(f"\n{BOLD}{'=' * 68}{RESET}")
     print(f"{GREEN}{passed} passed{RESET}   {RED}{len(failed)} failed{RESET}   "
-          f"{YELLOW}{len(errors)} errors{RESET}")
+          f"{YELLOW}{len(errors)} errors{RESET}   {GREY}{len(not_run)} not run{RESET}")
 
     if failed:
         print(f"\n{BOLD}Failures{RESET}")
@@ -274,7 +323,7 @@ def main(argv):
         for rel, msg, _ in errors:
             print(f"  {YELLOW}{rel}{RESET}  {msg}")
 
-    _write_last_run(passed, len(failed), len(errors), filters)
+    _write_last_run(passed, len(failed), len(errors), len(not_run), filters)
 
     return 1 if (failed or errors) else 0
 
