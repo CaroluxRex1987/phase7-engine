@@ -227776,3 +227776,133 @@ Lines 7433–7467 of the version at `e0d1870`:
   said; and two in `indicators/indicators.py`'s SuperTrend block, that the chart drew
   the level and that the direction fed bias, each kept and followed by a dated note.
 ~~~~~
+
+## 9 December 2026 — the lines the rewrite of PHASE7_NEXT.md removed from its version at `dbc239d`
+
+*Moved here on 9 December 2026 by the commit that lands entry 74,
+`tests/test_run_tests_filter_matching.py` running a copy of `run_tests.py` in a
+temporary folder, the commit after `dbc239d`, which landed entry 35, under "Ruling,
+4 November 2026 — HISTORY keeps what each rewrite of PHASE7_NEXT.md removes, not the
+whole file" (DECISIONS). Below the rule, each block is a run of lines of the file as it
+stood at `dbc239d` that the rewrite deleted or replaced, word for word, labelled with
+its line numbers in that version. "This commit" and "the commit that writes this line"
+in them name `dbc239d`, except where a block's line was written earlier and left. The
+whole version: `git show dbc239d:docs/PHASE7_NEXT.md`. Checked by
+`python docs/build/check_history_move.py`.*
+
+---
+
+Lines 3–37 of the version at `dbc239d`:
+
+~~~~~
+*9 December 2026, in the session that opened at 07:39 on 9 December. Written by the
+commit that follows `e0d1870`: entry 35, `run_tests.py` counting a test that takes
+arguments apart, in the shape Viktor ruled at 08:05 on 9 December by agreeing to
+Claude's suggestion (DECISIONS, "Ruling, 9 December 2026 — entry 35 …"). A test with a
+parameter that has no default, a fixture or a parametrize mark's values, is not called:
+it is counted as not run, in the summary line and as `not_run` in the last-run record,
+where it was called with no arguments and its `TypeError` counted as an error. The
+errors count is the real errors alone: `run_tests.py` reads 1003 / 0 / 0 and 31 not
+run, and a green run exits 0. Fourteen test files' docstrings and README's Tests row
+and its paragraph "All tests currently pass" say so; the paragraph's counts, stage 4's,
+are brought current. No decision moves; it moves `code_hash` to `5dc60b70…` (Python
+3.12.3, the Linux sandbox) and neither golden snapshot. Chosen at this session's
+opening by the patch-delivery skill's section 10: the next of wave 2's entries marked
+Viktor (shape), as `e0d1870`'s head block named it. The redesign is built and merged
+(THE REDESIGN'S BUILD, below): `master` runs it and BLESSUSDT is the default pair.
+`e0d1870`'s landing was checked by the session that delivered it and holds (his
+message of 07:39 on 9 December); this session read GitHub's tip as `e0d1870` at
+08:15:18 on 9 December with no credentials. `origin/redesign` is still on GitHub:
+deleting it is his call. The Engineering Notes stop at Entry #314, `008f27b`;
+`c89fdf3`, which regenerated them, takes none, and `cfa7b88`, `1e8810a`, `31e650b`,
+`9ae39a1`, `7a78db5`, `3cbcd36`, `eb0819a`, `e0d1870` and this commit have none yet,
+for the next regeneration (Engineering Notes, under "Where things stand"). The
+patch-delivery skill reads three of `run_tests.py`'s counts in its sections 0, 6, 7
+and 10; its update to four is proposed in this session's chat, outside the
+repository. The backup: the oldest live record no copy in `decision_log_backups/`
+holds is of 09:49:08 on 3 December (Viktor's message of 07:39 on 9 December), so a
+push after 09:49 on 10 December needs the backup's steps first (the skill's
+section 7). The lines this commit removed from the version at `e0d1870` are in
+HISTORY, which points to that whole version in git. **Next: chosen at the next
+session's opening by the patch-delivery skill's section 10;** by the same reading,
+the next of wave 2's entries marked Viktor (shape) is entry 39, the panel's prices to
+four decimals, whose substance `e022337` landed without its entry saying so (noted
+there by this commit; whether that closes it is his); then entry 42, and entry 47,
+sorted "with 33", which `e0d1870` did not take. Not read further by this session
+(Claude's reading, his to correct). Viktor's open calls are in Open items.
+~~~~~
+
+Lines 4878–4879 of the version at `dbc239d`:
+
+~~~~~
+  mark's values, which it does not call since the commit that writes this line
+  (entry 35) and pytest runs. Until then they were its 31 errors, all
+~~~~~
+
+Lines 4885–4886 of the version at `dbc239d`:
+
+~~~~~
+  (entry 50). **The commit that writes this line adds
+  `tests/test_run_tests_counts_argument_tests_apart.py`, five tests** with no
+~~~~~
+
+Line 5474 of the version at `dbc239d`:
+
+~~~~~
+- **Engineering Notes:** through Entry #314 (v1.45), which covers `008f27b`; **eight
+~~~~~
+
+Lines 5477–5478 of the version at `dbc239d`:
+
+~~~~~
+  both interpreters, `eb0819a`, entry 29, `e0d1870`, entry 33, and the commit that
+  writes this line, entry 35**, for the next
+~~~~~
+
+Line 6929 of the version at `dbc239d`:
+
+~~~~~
+  by the session of 18:36.
+~~~~~
+
+Lines 7488–7524 of the version at `dbc239d`:
+
+~~~~~
+- **Done this session: entry 35**, `run_tests.py` counting a test that takes arguments
+  apart, landed by the commit that writes this line in the shape Viktor ruled at 08:05
+  on 9 December (DECISIONS, "Ruling, 9 December 2026 — entry 35 …"): the next of wave
+  2's entries marked Viktor (shape), as `e0d1870`'s head block named it. Read against
+  the code at `e0d1870` before any shape was put: all 31 of its errors were
+  `TypeError`s for missing arguments, and the entry held as written. Two shapes, each
+  measured on the three suites in the Linux sandbox before he ruled: A, a test with a
+  parameter that has no default not called and counted as not run, `run_tests.py` 997 /
+  1 / 0 and 31 not run, the one failure entry 57's test of the old record, in all three
+  suites; B, A with pytest's skip counted apart too, the same with `pandas_ta`, and 831
+  / 1 / 0, 31 not run and 162 skipped without it, where A reads 831 / 1 / 162. Neither
+  moved a decision, the golden snapshot or `run_hash`. He asked for Claude's
+  suggestion, which was A, and said "Go".
+- **`e0d1870`'s landing:** checked by the session that delivered it, and holding
+  (Viktor's message of 07:39 on 9 December): the tree `2f97b2f5…`, its
+  `Verified-Tree:`; the message, the delivered one less CRs; the commit object,
+  GitHub's, read from the pack git wrote at 07:30:38, which had packed the loose
+  objects; `COMMIT_EDITMSG`; the index, the tip's tree; `master` and `origin/master` at
+  `e0d1870`, the reflogs' commit at 07:30:32 and push at 07:30:53; the fifteen files
+  applied at 06:20:15, byte for byte the tip's; pytest's `nodeids` at 06:24:57 holding
+  the nine new ids, `lastfailed` `{}`; `.run_tests_cache\last_run.json` 998 / 0 / 31 at
+  06:42:50; GitHub's tip read at 07:31:26 with no credentials; no delivery file in the
+  root. Its `code_hash` on his machine `8f3a0e95…`, the sandbox's, in the live run of
+  07:03:14 (BLESSUSDT, NO-TRADE (RISK TOO HIGH)), archive Python 3.12.10. This session
+  read, off his disk: the reflogs, ending in `e0d1870`'s commit at 07:30:32 and push
+  at 07:30:53; no delivery file in the root; `8f3a0e95…` in the BLESSUSDT log's newest
+  record, of 07:03:14, and `693bb82f…` in the newest of each of the other ten, of 06:05,
+  before the apply; and the twenty-one files this commit's patch modifies, staged at
+  about 08:18 on 9 December, byte for byte an autocrlf checkout of `e0d1870` before
+  the patch was generated. GitHub's tip read as `e0d1870` at 08:15:18 on 9 December
+  with no credentials.
+- **Found this session:** README's paragraph "All tests currently pass" gave stage 4's
+  counts (1061, 873 / 177) from `ebd98e5` to `e0d1870`, though "Where things stand"'s
+  README bullet called README's counts current; brought current by this commit. Entry
+  39's substance was landed by `e022337` and its entry did not say so; noted there by
+  this commit, its closing his. A pytest skip is still an error in `run_tests.py`,
+  without `pandas_ta` only; ruled not part of entry 35 (point 3), and not on the list.
+~~~~~

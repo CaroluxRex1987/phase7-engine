@@ -27,9 +27,32 @@ Run as subprocesses, deliberately: this is checking the script's own process
 exit code and stdout, not calling its functions in-process (which would not
 exercise `if __name__ == "__main__": sys.exit(main(...))` at all, and would
 leak main()'s sys.path.insert side effects into this process).
+
+AND THE SUBPROCESS WROTE THE REAL RECORD (entry 74, found 9 December 2026)
+
+Since entry 57 (`008f27b`, 27 November 2026) every run of run_tests.py that
+tests anything writes .run_tests_cache/last_run.json beside itself, and a
+landing check reads that file off Viktor's disk as the suite's run. This file
+ran the real run_tests.py in the repository's own folder, so the control
+below, whose filter matches one file, wrote a record there: one passed, its
+filter named. Under run_tests.py the outer run writes its own record last and
+covers it; under pytest nothing does, and pytest's step left a filtered record
+where the suite's had been. Found by the session that delivered `dbc239d`,
+reading the record off his disk after pytest's step: written at 14:36:11 on
+9 December. A test writing into a real record: the shape of the 28 tests that
+wrote into the live decision log (test_real_log_directory_untouched.py).
+
+So every run here is of a copy of run_tests.py, in a temporary folder with a
+tests folder of its own, and the copy writes its record there. The control's
+test file goes into that folder too, no longer into the real tests/. Each run
+checks that the real record is as it was before it -- absent, or the same
+bytes with the same modification time -- and the control checks that its own
+record is in the copy's folder, naming its filter.
 """
 
+import json
 import os
+import shutil
 import subprocess
 import sys
 import tempfile
@@ -38,16 +61,62 @@ from conftest import REPO_ROOT
 
 RUN_TESTS = os.path.join(REPO_ROOT, "run_tests.py")
 
+# Entry 74: the record the real runner writes, which no run here may touch.
+REAL_RECORD = os.path.join(REPO_ROOT, ".run_tests_cache", "last_run.json")
+
+CONTROL_NAME = "test_zzz_run_tests_control"
+CONTROL_BODY = "def test_this_always_passes():\n    assert True\n"
+
+
+def _state(path):
+    """The file's bytes and modification time, or None when it is absent."""
+    try:
+        with open(path, "rb") as f:
+            data = f.read()
+        return data, os.stat(path).st_mtime_ns
+    except FileNotFoundError:
+        return None
+
 
 def _run(args, timeout=60):
-    return subprocess.run(
-        [sys.executable, RUN_TESTS] + args,
-        cwd=REPO_ROOT, capture_output=True, text=True, timeout=timeout,
+    """
+    Run a copy of run_tests.py as its own process, in a temporary folder
+    whose tests folder holds the control file alone (entry 74).
+
+    Returns the completed process and the record the copy wrote, or None if
+    it wrote none. Fails if the real record changed while the copy ran.
+    """
+    before = _state(REAL_RECORD)
+    work = tempfile.mkdtemp(prefix="phase7_entry74_")
+    try:
+        runner = os.path.join(work, "run_tests.py")
+        shutil.copy2(RUN_TESTS, runner)
+        os.makedirs(os.path.join(work, "tests"))
+        with open(os.path.join(work, "tests", CONTROL_NAME + ".py"), "w",
+                  encoding="utf-8") as f:
+            f.write(CONTROL_BODY)
+        proc = subprocess.run(
+            [sys.executable, runner] + args,
+            cwd=work, capture_output=True, text=True, timeout=timeout,
+        )
+        record = None
+        record_path = os.path.join(work, ".run_tests_cache", "last_run.json")
+        if os.path.exists(record_path):
+            with open(record_path, encoding="utf-8") as f:
+                record = json.load(f)
+    finally:
+        shutil.rmtree(work, ignore_errors=True)
+
+    assert _state(REAL_RECORD) == before, (
+        f"{REAL_RECORD} changed while a copy of run_tests.py ran in a "
+        "temporary folder: a run here reached the record a landing check "
+        "reads as the suite's (entry 74)"
     )
+    return proc, record
 
 
 def test_a_filter_matching_nothing_exits_non_zero():
-    proc = _run(["-q", "this_matches_no_test_file_anywhere"])
+    proc, _ = _run(["-q", "this_matches_no_test_file_anywhere"])
 
     assert proc.returncode != 0, (
         "a filter matching zero test files exited 0 — the exact defect "
@@ -75,25 +144,24 @@ def test_a_filter_matching_something_still_exits_zero_and_runs_it():
     kind of thing this file exists to not do. A throwaway file with one
     trivial, dependency-free test sidesteps every real test file's own
     situation, whatever it is on whatever machine this runs on.
+
+    Since entry 74 that file is the only one in the copy's tests folder
+    (_run), and the record this run writes is read from the copy's folder:
+    that it is there, naming the filter, shows the copy is what ran.
     """
-    fd, path = tempfile.mkstemp(
-        prefix="test_zzz_run_tests_control_", suffix=".py", dir=os.path.join(REPO_ROOT, "tests"))
-    try:
-        with os.fdopen(fd, "w") as f:
-            f.write("def test_this_always_passes():\n    assert True\n")
-        marker = os.path.splitext(os.path.basename(path))[0]
+    proc, record = _run(["-q", CONTROL_NAME])
 
-        proc = _run(["-q", marker])
-
-        assert proc.returncode == 0, (
-            f"filtering to a trivial, always-passing test file did not exit "
-            f"0.\nstdout: {proc.stdout!r}\nstderr: {proc.stderr!r}"
-        )
-        assert "1 passed" in proc.stdout, (
-            f"the trivial test did not appear to run: {proc.stdout!r}"
-        )
-    finally:
-        os.remove(path)
+    assert proc.returncode == 0, (
+        f"filtering to a trivial, always-passing test file did not exit "
+        f"0.\nstdout: {proc.stdout!r}\nstderr: {proc.stderr!r}"
+    )
+    assert "1 passed" in proc.stdout, (
+        f"the trivial test did not appear to run: {proc.stdout!r}"
+    )
+    assert record is not None, (
+        "the copy of run_tests.py wrote no record in its own folder"
+    )
+    assert (record["filters"], record["passed"]) == ([CONTROL_NAME], 1), record
 
 
 def test_an_unfiltered_run_is_not_affected_by_the_zero_match_guard():
