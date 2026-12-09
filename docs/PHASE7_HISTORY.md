@@ -227906,3 +227906,200 @@ Lines 7488–7524 of the version at `dbc239d`:
   this commit, its closing his. A pytest skip is still an error in `run_tests.py`,
   without `pandas_ta` only; ruled not part of entry 35 (point 3), and not on the list.
 ~~~~~
+
+## 9 December 2026 — the lines the rewrite of PHASE7_NEXT.md removed from its version at `7a4007d`
+
+*Moved here on 9 December 2026 by the commit that regenerates the Engineering Notes at
+v1.46, Entries #315 to #324, the commit after `7a4007d`, which landed entry 74, under
+"Ruling, 4 November 2026 — HISTORY keeps what each rewrite of PHASE7_NEXT.md removes,
+not the whole file" (DECISIONS). Below the rule, each block is a run of lines of the
+file as it stood at `7a4007d` that the rewrite deleted or replaced, word for word,
+labelled with its line numbers in that version. "This commit", "this session" and "the
+commit that writes this line" in them name `7a4007d` and its session, except in the
+blocks of lines 3744–3746, 4222, 4534–4538, 4545–4550, 4715–4717, 5598–5599 and 6546,
+which `dbc239d` wrote and `7a4007d` left: there they name `dbc239d` and its session
+(the version that follows says so). The whole version:
+`git show 7a4007d:docs/PHASE7_NEXT.md`. Checked by
+`python docs/build/check_history_move.py`.*
+
+---
+
+Lines 3–40 of the version at `7a4007d`:
+
+~~~~~
+*9 December 2026, in the session that opened at 14:56 on 9 December. Written by the
+commit that follows `dbc239d`: entry 74, `tests/test_run_tests_filter_matching.py`
+running a copy of `run_tests.py` in a temporary folder. From entry 57 (`008f27b`) on,
+that file ran the real runner in the repository's own folder, so pytest's step wrote
+a filtered `.run_tests_cache/last_run.json`, one passed and its filter named, where
+the suite's record had been. Found by the session that delivered `dbc239d`, reading
+the record off Viktor's disk after pytest's step (written at 14:36:11 on 9 December;
+his message of 14:56 that day), and held in chat and in the patch-delivery skill
+only, not in the repository, so this session chose it first by the skill's
+section 10. Tests only: no count moves, and neither `code_hash` (`5dc60b70…`, Python
+3.12.3, the Linux sandbox) nor either golden snapshot. Claude's; not in the sort. The
+redesign is built and merged (THE REDESIGN'S BUILD, below): `master` runs it and
+BLESSUSDT is the default pair. `dbc239d`'s landing was checked by the session that
+delivered it and holds (his message of 14:56 on 9 December); this session read
+GitHub's tip as `dbc239d` at 14:56:56 on 9 December with no credentials. Its
+`code_hash` on his machine is `5dc60b70…` by his proceeding past its step; no live
+run has written it yet, so the scheduled run of 18:05 on 9 December is the first
+record to read. `origin/redesign` is still on GitHub: deleting it is his call. The
+Engineering Notes stop at Entry #314, `008f27b`; `c89fdf3`, which regenerated them,
+takes none, and `cfa7b88`, `1e8810a`, `31e650b`, `9ae39a1`, `7a78db5`, `3cbcd36`,
+`eb0819a`, `e0d1870`, `dbc239d` and this commit have none yet, for the next
+regeneration (Engineering Notes, under "Where things stand"). The patch-delivery
+skill this session loaded reads `run_tests.py`'s four counts; its section 10 says
+pytest's step overwrites the record, which this commit ends, so its update is
+proposed once this commit has landed, outside the repository. The backup: the oldest
+live record no copy in `decision_log_backups/` holds is of 09:49:08 on 3 December
+(Viktor's message of 14:56 on 9 December), so a push after 09:49 on 10 December needs
+the backup's steps first (the skill's section 7). The lines this commit removed from
+the version at `dbc239d` are in HISTORY, which points to that whole version in git.
+**Next: chosen at the next session's opening by the patch-delivery skill's
+section 10;** by Claude's reading of it, the Engineering Notes' regeneration comes
+first, ten commits behind with this one, which the batching rule of 15 September
+calls due; then the next of wave 2's entries marked Viktor (shape), entry 39, the
+panel's prices to four decimals, whose substance `e022337` landed without its entry
+saying so (noted there by `dbc239d`; whether that closes it is his); then entry 42,
+and entry 47, sorted "with 33", which `e0d1870` did not take. Not read further by
+this session (Claude's reading, his to correct). Viktor's open calls are in Open
+items.
+~~~~~
+
+Lines 3744–3746 of the version at `7a4007d`:
+
+~~~~~
+  entry 35, `run_tests.py` counting a test that takes arguments apart, as not run, its
+  shape Viktor's ruling of 08:05 on 9 December, and `e0d1870`'s landing recorded, which
+  moves `code_hash`. Before it: `e0d1870` (entry 33, the fallback sweep's leftovers,
+~~~~~
+
+Line 4222 of the version at `7a4007d`:
+
+~~~~~
+  9 December), and by this session at about 08:14 on 9 December. That reflog
+~~~~~
+
+Line 4226 of the version at `7a4007d`:
+
+~~~~~
+  `008f27b`'s at `c89fdf3` and `cfa7b88`; corrected by `1e8810a`.
+~~~~~
+
+Lines 4534–4538 of the version at `7a4007d`:
+
+~~~~~
+- **Before this commit**, the twenty-one files its patch modifies were staged off
+  Viktor's disk, from `E:\phase7_engine`, at about 08:18 on 9 December, and matched
+  an autocrlf checkout of `e0d1870` byte for byte, before the patch was generated; it
+  adds one, `tests/test_run_tests_counts_argument_tests_apart.py`, absent from his
+  disk. (This bullet
+~~~~~
+
+Lines 4545–4550 of the version at `7a4007d`:
+
+~~~~~
+  from the commit that writes this line, entry 35, computed under Python 3.12.3 in the
+  Linux sandbox**: `run_tests.py`'s file fingerprint moves, `172e2063…` to
+  `c29f25fe…`, and no other of the 34, on `e0d1870`'s tree and on the applied tree.
+  The delivery's `code_hash` step prints it under 3.12.10 on his machine before the
+  commit, with a stop there if it differs; the first live record after the commit is
+  its trace. Before it
+~~~~~
+
+Lines 4715–4717 of the version at `7a4007d`:
+
+~~~~~
+  this line changes `run_tests.py`, which the engine does not import and neither
+  `FINGERPRINTED_MODULES` nor `FINGERPRINTED_CONFIG` names (both snapshots unchanged on
+  the applied tree, Linux sandbox); `e0d1870` changes `core/engine_core.py`,
+~~~~~
+
+Line 4888 of the version at `7a4007d`:
+
+~~~~~
+  (entry 50). **The commit that writes this line changes one test file,
+~~~~~
+
+Lines 5481–5489 of the version at `7a4007d`:
+
+~~~~~
+- **Engineering Notes:** through Entry #314 (v1.45), which covers `008f27b`; **nine
+  commits are behind: `cfa7b88`, entry 20, `1e8810a`, entry 24, `31e650b`, the process
+  log in UTF-8, `9ae39a1`, the backup reshaped, `3cbcd36`, `code_hash` one value under
+  both interpreters, `eb0819a`, entry 29, `e0d1870`, entry 33, `dbc239d`, entry 35, and
+  the commit that writes this line, entry 74**, for the next
+  regeneration, with the first backup commit, `7a78db5`, Viktor's, between `9ae39a1`
+  and `3cbcd36`. v1.45 is `c89fdf3`, which as the
+  regeneration has no entry (a commit that regenerates the Notes cannot cover itself,
+  Entry #144); every later commit adds one until the next regeneration. It covers the
+~~~~~
+
+Line 5521 of the version at `7a4007d`:
+
+~~~~~
+  `bc250fc`, `9db4ae2`, `82b824d`, `4cdad4e` and `a2fd788` are
+~~~~~
+
+Line 5548 of the version at `7a4007d`:
+
+~~~~~
+  exactly (the session of 18:36 on 27 November).
+~~~~~
+
+Lines 5598–5599 of the version at `7a4007d`:
+
+~~~~~
+  892 / 176 and 1003 passed, 0 failed, 0 errors), last changed by the commit that
+  writes this line, for its five new tests, with its Tests row's and its paragraph "All
+~~~~~
+
+Line 6546 of the version at `7a4007d`:
+
+~~~~~
+  **9 December: changed**, by the commit that writes this line, in the shape Viktor
+~~~~~
+
+Line 7218 of the version at `7a4007d`:
+
+~~~~~
+  **Landed by the commit that writes this line:** each run in that file is of a copy
+~~~~~
+
+Lines 7511–7521 of the version at `7a4007d`:
+
+~~~~~
+- **Done this session: entry 74**, pytest's step writing over `run_tests.py`'s
+  last-run record, found by the session that delivered `dbc239d` and held in chat and
+  in the patch-delivery skill only; landed by the commit that writes this line, chosen
+  first at this session's opening by the skill's section 10 as evidence owed to the
+  repository. Read against the code at `dbc239d` before any change: the control in
+  `tests/test_run_tests_filter_matching.py` is the only test that runs the real
+  `run_tests.py` in the repository's folder (each other runner test loads a copy and
+  points it at a temporary folder), and pytest's run of the unchanged tree in the
+  Linux sandbox left the filtered record.
+- **`dbc239d`'s landing:** checked by the session that delivered it, and holding
+  (Viktor's message of 14:56 on 9 December): the tree `d5826e9c…`, its
+~~~~~
+
+Lines 7524–7526 of the version at `7a4007d`:
+
+~~~~~
+  `origin/master` at `dbc239d`, the reflogs' commit at 14:53:23 and push at 14:53:38;
+  the twenty-two files applied at 14:32:59, byte for byte the tip's; pytest's
+  `nodeids` at 14:37:28 holding the five new ids, `lastfailed` `{}`;
+~~~~~
+
+Lines 7528–7535 of the version at `7a4007d`:
+
+~~~~~
+  14:51:01; GitHub's tip read at 14:53:50 with no credentials; no delivery file in the
+  root. Its `code_hash` printed by step 6 on his machine, and he proceeded; no live run
+  since. He stopped the first run of step 5, whose log lines, now the last thing above
+  the summary, looked wrong; the rerun matched. This session read, off his disk:
+  `last_run.json`, 14:51:01; the four files this commit's patch modifies, staged on
+  9 December, byte for byte an autocrlf checkout of `dbc239d` before the patch was
+  generated; no stray control file in `tests/`. GitHub's
+  tip read as `dbc239d` at 14:56:56 on 9 December with no credentials.
+~~~~~
