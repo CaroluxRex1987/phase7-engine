@@ -137,6 +137,9 @@ def _route(side, macro, health=60.0, entry_score=60.0, score=60.0,
         macro_bias=macro,
         macro_note="The higher timeframe is neutral.",
         chart_path="",
+        # Entry 33, 5 December 2026: no defaults for these four any more; a
+        # clean run says so.
+        exit_watch=[], degradation=[], provenance={}, lineage_record={},
     )
     return out
 

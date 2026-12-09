@@ -633,6 +633,10 @@ def add_technical_indicators(df: pd.DataFrame, inplace: bool = False):
             # on the chart and read by plotting; the direction feeds bias and
             # Exit Watch. Both are now checked the same way, at the decision
             # bar, before either is written.
+            # ENTRY 33, 5 December 2026: the last sentence but one is not so
+            # at eb0819a. utils/plotting.py does not name SuperTrend, and the
+            # direction feeds Exit Watch alone since the redesign's stage 5
+            # (15 November 2026). Comment only; the check is unchanged.
             level = clean_series(st_df.iloc[:, 0], method="forward_fill")
             direction = clean_series(st_df.iloc[:, 1], method="forward_fill")
 
@@ -657,9 +661,17 @@ def add_technical_indicators(df: pd.DataFrame, inplace: bool = False):
         # bias_engine reads supertrend_direction as one of its factors and
         # build_exit_watch compares it against the previous run to raise a
         # "SuperTrend flipped" flag. Both were being fed a constant.
+        #
+        # ENTRY 33, 5 December 2026: bias_engine has read nothing of it since
+        # the redesign's stage 5 (15 November 2026), and the consequence said
+        # "bias loses its SuperTrend factor and Exit Watch cannot detect a
+        # SuperTrend flip against the previous run" -- a factor that no
+        # longer existed, recorded in every degraded run's list. The next run
+        # now finds this run's direction saved as null, not 0.0, so it
+        # cannot compare either, and the consequence says so.
         failed("SuperTrend", e,
-               "bias loses its SuperTrend factor and Exit Watch cannot detect "
-               "a SuperTrend flip against the previous run")
+               "Exit Watch cannot detect a SuperTrend flip against the "
+               "previous run, and the next run cannot either")
 
     # SEQUENCE ITEM 5a: Typical_Price removed — written once, read nowhere.
     # It is the classic (H+L+C)/3 input to VWAP and CCI, neither of which this

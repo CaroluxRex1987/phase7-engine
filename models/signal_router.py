@@ -313,11 +313,11 @@ class SignalRouter:
         macro_bias: str,
         macro_note: str,
         chart_path: str,
-        exit_watch: Optional[List[Any]] = None,
+        exit_watch: List[Any],
+        degradation: List[str],
+        provenance: Dict[str, Any],
+        lineage_record: Dict[str, Any],
         btc_context: Optional[Dict[str, Any]] = None,
-        degradation: Optional[List[str]] = None,
-        provenance: Optional[Dict[str, Any]] = None,
-        lineage_record: Optional[Dict[str, Any]] = None,
     ) -> Dict[str, Any]:
         """
         Convert engine output into a unified trade decision object.
@@ -326,10 +326,29 @@ class SignalRouter:
         15 November 2026) comes from
         self.decision_model.evaluate(). (btc_adjusted was on that list until
         N5, 9 October 2026.)
+
+        ENTRY 33, 5 December 2026 (DECISIONS, "Ruling, 5 December 2026 --
+        entry 33 ..."): exit_watch, degradation, provenance and
+        lineage_record have no defaults, and a value of the wrong type is
+        refused with a TypeError naming it. Each defaulted to None and was
+        coerced to [] or {}, and an exit_watch that was not a list was
+        recorded as []. The engine's call above passes all four by
+        subscript, so none of that could fire on its path; it served direct
+        callers, which are tests, and there an absent degradation read as []
+        told the decision model the run was complete -- the shape the
+        fallback sweep removed from the call. A caller now says "nothing
+        degraded" by passing [].
         """
-        degradation = list(degradation) if isinstance(degradation, list) else []
-        provenance = dict(provenance) if isinstance(provenance, dict) else {}
-        lineage_record = dict(lineage_record) if isinstance(lineage_record, dict) else {}
+        for name, value, kind in (("exit_watch", exit_watch, list),
+                                  ("degradation", degradation, list),
+                                  ("provenance", provenance, dict),
+                                  ("lineage_record", lineage_record, dict)):
+            if not isinstance(value, kind):
+                raise TypeError(f"{name} must be a {kind.__name__}, "
+                                f"got {type(value).__name__}")
+        degradation = list(degradation)
+        provenance = dict(provenance)
+        lineage_record = dict(lineage_record)
 
         try:
             # SEQUENCE ITEM 9a: degradation is passed INTO the decision model
@@ -602,8 +621,10 @@ class SignalRouter:
 
                 # C3 BUILD: advisory-only Exit Watch flags, passed straight
                 # through from engine_core.py -- see exit_model.py's
-                # build_exit_watch() for what feeds into this.
-                "exit_watch": list(exit_watch) if isinstance(exit_watch, list) else [],
+                # build_exit_watch() for what feeds into this. Entry 33,
+                # 5 December 2026: a list by the check at the top of this
+                # method; one that was not was recorded as [] until then.
+                "exit_watch": list(exit_watch),
 
                 # SEQUENCE ITEM 9a: what this analysis was computed without,
                 # and whether that blocks it from authorizing a trade.

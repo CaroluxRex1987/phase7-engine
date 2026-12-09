@@ -70,7 +70,7 @@ def build_exit_watch(
     structure: Dict[str, Any],
     bias: Dict[str, Any],
     current_price: float,
-    supertrend_direction: float,
+    supertrend_direction: Optional[float],
     target_t1: float,
     prior_state: Optional[Dict[str, Any]] = None,
 ) -> List[str]:
@@ -177,8 +177,14 @@ def build_exit_watch(
             )
 
         # --- SuperTrend flip since the last run (needs prior_state) ---
+        # ENTRY 33, 5 December 2026: supertrend_direction is None when this
+        # run's SuperTrend failed, and a prior run's failure is saved as
+        # null, so either side can be absent; there is then no flip to read,
+        # and none is compared. Until then the run's absence came as 0.0 and
+        # was skipped by its sign, and a None would have been skipped only by
+        # the TypeError below.
         prior_supertrend = prior_state.get("supertrend_direction")
-        if prior_supertrend is not None:
+        if prior_supertrend is not None and supertrend_direction is not None:
             try:
                 prior_supertrend = float(prior_supertrend)
                 current_sign = 1 if supertrend_direction > 0 else (-1 if supertrend_direction < 0 else 0)

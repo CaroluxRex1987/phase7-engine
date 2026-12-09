@@ -775,7 +775,13 @@ class Phase7Engine:
                 # and reported nothing, so a run with a crashed detector was
                 # indistinguishable from a clean one and still authorised a
                 # trade.
-                degradation.extend(structure_obj.get("degraded_inputs", []))
+                # ENTRY 33, 5 December 2026: read directly, where it was
+                # .get("degraded_inputs", []). Every return of
+                # calculate_structure carries the key, so the default could
+                # not fire; had one lost it, an absent list would have read
+                # as "nothing degraded". Now the KeyError ends the run in the
+                # handler below, named.
+                degradation.extend(structure_obj["degraded_inputs"])
 
             except Exception as e:
                 logger.error(f"Structure analysis failed: {e}")
@@ -826,7 +832,13 @@ class Phase7Engine:
             # (models/entry_model.py, MIN_TREND_ADX), so the guard now names
             # the value the run actually depends on. Its absence still means
             # the module broke its return contract.
-            if not isinstance(trend, dict) or "adx" not in trend:
+            # ENTRY 33, 5 December 2026: "degraded_inputs" is checked too, and
+            # read directly below, where it was .get("degraded_inputs", []).
+            # Every return of compute_trend_readings carries it, so the
+            # default could not fire; a return without it would have read as
+            # "nothing degraded". It is the same contract, so the same error.
+            if (not isinstance(trend, dict) or "adx" not in trend
+                    or "degraded_inputs" not in trend):
                 logger.error("Trend reading engine returned an invalid format")
                 decision_object = {
                     "symbol": symbol,
@@ -846,14 +858,20 @@ class Phase7Engine:
             # that list is ADX and RSI now; the two EMA slopes left it with
             # the score, and the EMA columns the direction reads are degraded
             # by direction_from_emas below.
-            degradation.extend(trend.get("degraded_inputs", []))
+            degradation.extend(trend["degraded_inputs"])
 
             # 5. BIAS ENGINE
-            # Roadmap Layer 2: bias_engine.py's weighted blend now uses three
-            # more factors that were already available here but never passed
-            # through -- structure_regime, volume_sentiment, and macro_bias
-            # (all computed above), plus SuperTrend direction (extracted here).
-            supertrend_direction = float(df_struct["ST_Direction"].iloc[-1]) if "ST_Direction" in df_struct.columns else 0.0
+            # ENTRY 33, 5 December 2026 (DECISIONS, "Ruling, 5 December 2026
+            # -- entry 33 ..."): SuperTrend's direction is read for Exit
+            # Watch's flip check and the state the next run compares against,
+            # and for nothing else. It is None when the column is absent -- a
+            # failed SuperTrend, named in the degradation list above -- where
+            # it was 0.0: a number standing for "not measured", saved as the
+            # next run's prior state. This comment said bias_engine's
+            # weighted blend read it, with structure_regime, volume_sentiment
+            # and macro_bias; nothing has since the redesign's stage 5,
+            # 15 November 2026, which removed that call.
+            supertrend_direction = float(df_struct["ST_Direction"].iloc[-1]) if "ST_Direction" in df_struct.columns else None
 
             # THE REDESIGN'S STAGE 5, 15 November 2026: the call to
             # bias_engine.calculate_dynamic_bias stood here, filling
@@ -1027,7 +1045,13 @@ class Phase7Engine:
                         # (Stage 2 of the redesign, 14 November 2026: a
                         # failed BTC SuperTrend is one of them again. See
                         # the note below.)
-                        btc_degraded_inputs = list(btc_trend.get("degraded_inputs", []) or [])
+                        # ENTRY 33, 5 December 2026: read directly, where it
+                        # was .get("degraded_inputs", []) or []. The function
+                        # is the asset's, whose every return carries the key;
+                        # one without it now makes the section unavailable
+                        # through the handler below, where it read as BTC
+                        # with nothing degraded.
+                        btc_degraded_inputs = list(btc_trend["degraded_inputs"])
 
                         # THE REDESIGN'S STAGE 2, 14 November 2026. BTC's
                         # direction is the asset's rule on BTC's own candles

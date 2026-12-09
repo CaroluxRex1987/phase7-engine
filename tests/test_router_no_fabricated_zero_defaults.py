@@ -94,6 +94,9 @@ def _build(entry=None, risk=None, exit_data=None):
         risk=risk if risk is not None else {},
         exit_data=exit_data if exit_data is not None else {},
         macro_bias="NEUTRAL", macro_note="The higher timeframe is neutral.", chart_path="",
+        # Entry 33, 5 December 2026: no defaults for these four any more; a
+        # clean run says so.
+        exit_watch=[], degradation=[], provenance={}, lineage_record={},
     )
 
 

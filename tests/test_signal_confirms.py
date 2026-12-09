@@ -321,6 +321,9 @@ def test_an_opposing_macro_blocks_a_long_and_not_a_short():
                   "targets": targets},
             exit_data={"current_price": 1.0},
             macro_bias=macro, macro_note="The higher timeframe is neutral.", chart_path="",
+            # Entry 33, 5 December 2026: no defaults for these four any
+            # more; a clean run says so.
+            exit_watch=[], degradation=[], provenance={}, lineage_record={},
         )
 
     long_against = routed("BULLISH", "BULLISH TREND", "BEARISH", [1.1, 1.2, 1.3])

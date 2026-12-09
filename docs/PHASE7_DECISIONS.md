@@ -10127,6 +10127,102 @@ It touches neither `models/decision_model.py` nor `core/panel_render.py`, so H6 
 are unchanged ("Ruling, 17 November 2026 — the held-back defects' replacements are H6,
 H7 and H8 …", "Who does what").
 
+## Ruling, 5 December 2026 — entry 33: the router's four inputs have no defaults, `degraded_inputs` is read directly, and a failed SuperTrend's direction is null; entries 71 and 72 placed
+
+*New in this file on 5 December 2026. Viktor's, at 04:35 on 5 December, by agreeing to
+Claude's suggestion ("Suggestion?", then "I agree"), not by writing his position first;
+filed by the commit that lands it, in the session that opened at 10:19 on 4 December at
+`eb0819a` and resumed at 04:16 on 5 December. It rules the shape of the entry of
+PHASE7_NEXT.md's "Found after 22 September" headed "Found by the fallback sweep, not
+changed by it" ("Ruling, 13 October 2026 — the fallback sweep …", last section), entry
+33 in "Ruling, 19 October 2026 — the list for after the audit, sorted …", which marks it
+record, Viktor (shape), S, wave 2, and it places two finds made reading it.*
+
+**How it was made.** Chosen at the session's opening by the patch-delivery skill's
+section 10: no commit owed, nothing due by its date, and entry 33 the next of wave 2's
+entries marked Viktor (shape), as `eb0819a`'s head block read it. Claude read the entry
+against the code at `eb0819a`. Its first part held as written:
+`SignalRouter._build_decision_object` coerced a missing `degradation`, `provenance` or
+`lineage_record` to `[]` or `{}` and recorded an `exit_watch` that was not a list as
+`[]`, while the engine's one call passes all four by subscript, so only direct callers
+relied on it, tests at five call sites. Its second held: `core/engine_core.py` read the
+structure's, the trend readings' and BTC's trend readings' `degraded_inputs` with
+`.get(…, [])`, unreachable, every return of `calculate_structure` and
+`compute_trend_readings` carrying the key. The redesign had changed its third: the
+`lineage.bias_components` residue left with stage 5, while the 0.0 a failed SuperTrend's
+direction was read as was still saved as the next run's prior state (run in the Linux
+sandbox on the pinned set). Claude put two shapes to him, each measured on the three
+suites in the Linux sandbox: A, the three reads direct and the SuperTrend's absence
+`None`, the router's coercions left to its docstring, no test failing; B, A and the
+router's four inputs required and type-checked, 24 tests failing until their 5 call
+sites pass the four, each a `TypeError` for the missing arguments and none on behaviour.
+Neither moved a decision, the golden snapshot or `run_hash`. Reading it, Claude found
+three things outside the entry and put them with the shapes: F1, a failed 4h SuperTrend
+refuses a trade though only Exit Watch reads it; F2, that failure's recorded consequence
+still saying "bias loses its SuperTrend factor", a factor gone since stage 5; F3, read
+and not run, Exit Watch reporting a bias change into and out of a direction that was not
+measured. At his "Suggestion?" Claude suggested B with F2 in it; F1 as entry 71, not
+held back, fixed after the audit with entries 67 and 61 in one patch, not in the sort;
+F3 as entry 72, on its own and not in this patch.
+
+**What was ruled.**
+
+1. **The router's four inputs have no defaults.** `exit_watch`, `degradation`,
+   `provenance` and `lineage_record` are required, and a value of the wrong type is
+   refused with a `TypeError` naming it, where it was coerced to an empty one. A caller
+   says "nothing degraded" by passing `[]`; no default says it for the run, as entry 29
+   ruled for the stop's volatility state.
+
+2. **`degraded_inputs` is read directly** in `core/engine_core.py`: the structure's, the
+   trend readings' and BTC's trend readings'. A structure result without it ends the run
+   in the structure handler, named; the trend readings' guard checks it with `adx`, so a
+   result without it ends the run as the same contract error; BTC's makes BTC's section
+   unavailable, through its handler. No path a run takes today changes.
+
+3. **A failed SuperTrend's direction is `None`, saved as null**, where it was 0.0, and
+   Exit Watch compares neither side when either is absent, as a first run, with no prior
+   state, already does.
+
+4. **Its recorded consequence is true.** It says Exit Watch cannot detect a flip against
+   the previous run, and the next run cannot either, where it said bias loses its
+   SuperTrend factor. On the daily frame's line the sentence stays as untrue as every
+   daily consequence; entry 67's patch settles those.
+
+5. **Entry 71, F1:** not held back, the ruling of 25 November having chosen no held-back
+   defect that can move a reading, and this one moves `trading_authorized`; fixed after
+   the audit with entries 67 and 61 in one patch, which answer the same question on the
+   daily frame, which indicator failures may refuse a trade. Not in the sort.
+
+6. **Entry 72, F3:** on its own, not in this patch; its shape and when it lands are
+   decided once it has been run, since a fix changes what Exit Watch prints. Not in the
+   sort.
+
+**What it changes.** No decision on the engine's own path. The router's call passes all
+four inputs by subscript, each of its type (read from the code at `eb0819a`; every
+pinned run in the suite goes through it, in the Linux sandbox), and every return of the
+two functions carries `degraded_inputs`. A run whose SuperTrend failed records the same
+degradation and the same refusal; its state file holds null where it held 0.0, so the
+next run's `lineage.prior_state` records null where it recorded 0.0. Exit Watch prints
+what it printed: a `None` was skipped before too, by an `except TypeError`. `code_hash`
+moves, so the forward measurement counts a new version from zero; `run_hash` and the
+golden snapshots do not (the commit's message has the evidence).
+
+**What it weakens.** A direct caller that leaves one of the four inputs out, or passes
+`None`, gets a `TypeError` where it got a record built as if the run were complete; the
+24 tests that did so pass them now. A structure, trend or BTC result without
+`degraded_inputs` ends the run or the BTC section where it was read as nothing degraded:
+unreachable today, it would end live runs if one of the two functions dropped the key,
+which a test now catches first.
+
+**Who does what.** Claude lands it: `models/signal_router.py`, `core/engine_core.py`,
+`models/exit_model.py` and `indicators/indicators.py`; one call in each of five test
+files; and `tests/test_fallback_leftovers_are_not_readings.py`. It touches none of
+`models/decision_model.py`, `core/panel_render.py` and `live_trading.py`, so H3 and H6
+to H8 are unchanged ("Ruling, 25 November 2026 — the daily-frame find does not join the
+held-back list …"). Entry 73, found landing it, `DecisionModel.evaluate`'s own
+`degradation` default, the same shape one call further in, is Claude's, placed after the
+audit with H6 and H8 because it is in their file; it is not ruled here.
+
 ## Working practice
 
 - **Deliver as a `.patch`, never a zip.** `git apply --check <file>.patch` first, then

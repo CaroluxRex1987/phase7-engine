@@ -227434,3 +227434,155 @@ Lines 7306–7352 of the version at `3cbcd36`:
   `code_hash` reproduces across 3.12 minor versions. Its fix is in the skill update
   proposed in this session's chat; the skill is not in the repository.
 ~~~~~
+
+## 5 December 2026 — the lines the rewrite of PHASE7_NEXT.md removed from its version at `eb0819a`
+
+*Moved here on 5 December 2026 by the commit that lands entry 33, the fallback sweep's
+leftovers, the commit after `eb0819a`, which landed entry 29, under "Ruling,
+4 November 2026 — HISTORY keeps what each rewrite of PHASE7_NEXT.md removes, not the
+whole file" (DECISIONS). Below the rule, each block is a run of lines of the file as it
+stood at `eb0819a` that the rewrite deleted or replaced, word for word, labelled with
+its line numbers in that version. "This commit" and "the commit that writes this line"
+in them name `eb0819a`, except where a block's line was written earlier and left. The
+whole version: `git show eb0819a:docs/PHASE7_NEXT.md`. Checked by
+`python docs/build/check_history_move.py`.*
+
+---
+
+Lines 3–29 of the version at `eb0819a`:
+
+~~~~~
+*4 December 2026, in the session that opened at 09:00. Written by the commit that
+follows `3cbcd36`: entry 29, `calculate_stop_targets`' volatility state named, in the
+shape Viktor ruled at 10:11 on 3 December by agreeing to Claude's suggestion
+(DECISIONS, "Ruling, 3 December 2026 — entry 29 …"). The parameter has no default,
+where it defaulted to "NORMAL", a state the engine never produces; MEDIUM VOLATILITY's
+factor, 1.0, is named, where it came from falling through with every state not named;
+any other state is refused, as "No risk plan can be produced". No decision moves on
+the engine's path; it moves `code_hash` to `693bb82f…`, one value under both
+interpreters, and neither golden snapshot. Its code and tests are those of
+`entry29_v1.patch`, delivered on 3 December on `7a78db5`, applied on Viktor's disk and
+not committed, and taken off it by `3cbcd36`'s command list; its documents are written
+on `3cbcd36`, and it has a live run of its own. Chosen at this session's opening by the
+patch-delivery skill's section 10: delivered work waiting on its commit, as
+`3cbcd36`'s head block named it. The redesign is built and merged (THE REDESIGN'S
+BUILD, below): `master` runs it and BLESSUSDT is the default pair. `3cbcd36`'s landing
+was checked by the session that delivered it and holds (his message of 09:00 on
+4 December); this session read GitHub's tip as `3cbcd36` at 09:40:04 with no
+credentials. `origin/redesign` is still on GitHub: deleting it is his call. The
+Engineering Notes stop at Entry #314, `008f27b`; `c89fdf3`, which regenerated them,
+takes none, and `cfa7b88`, `1e8810a`, `31e650b`, `9ae39a1`, `7a78db5`, `3cbcd36` and
+this commit have none yet, for the next regeneration (Engineering Notes, under "Where
+things stand"). The lines this commit removed from the version at `3cbcd36` are in
+HISTORY, which points to that whole version in git. **Next: chosen at the next
+session's opening by the patch-delivery skill's section 10;** by the same reading, the
+next of wave 2's entries marked Viktor (shape), entry 33, the fallback sweep's
+leftovers, not read against the code by this session (Claude's reading, his to
+correct). Viktor's open calls are in Open items.
+~~~~~
+
+Lines 3733–3735 of the version at `eb0819a`:
+
+~~~~~
+  entry 29, the stop's volatility state named, its shape Viktor's ruling of 10:11 on
+  3 December, and `3cbcd36`'s landing recorded, which moves `code_hash`. Before it:
+  `3cbcd36` (the `code_hash` deviation at `9ae39a1` corrected, Claude's, and
+~~~~~
+
+Line 4202 of the version at `eb0819a`:
+
+~~~~~
+  09:00. That reflog
+~~~~~
+
+Lines 4514–4517 of the version at `eb0819a`:
+
+~~~~~
+- **Before this commit**, the twelve files its patch modifies were staged off Viktor's
+  disk, from `E:\phase7_engine`, and matched an autocrlf checkout of `3cbcd36` byte for
+  byte, before the patch was built; it adds one,
+  `tests/test_stop_volatility_state_is_named.py`, absent from his disk. (This bullet
+~~~~~
+
+Lines 4523–4525 of the version at `eb0819a`:
+
+~~~~~
+- **code_hash:** **`693bb82fb88537754c0f37a6f8822a6409a72004773cdbe3c00fd299db507d57`
+  from the commit that writes this line, entry 29, one value under both
+  interpreters**: `models/risk_model.py`'s file fingerprint moves, `bee8f1a3…` to
+~~~~~
+
+Lines 4675–4676 of the version at `eb0819a`:
+
+~~~~~
+  this line changes `models/risk_model.py`, whose entry in `FINGERPRINTED_MODULES`
+  names ten constants, none of which it changes, and both pinned runs' volatility
+~~~~~
+
+Lines 4831–4832 of the version at `eb0819a`:
+
+~~~~~
+- **Test suite** — **1058 passed / 0 failed, no warnings line** with `pandas_ta`;
+  **883 passed / 171 skipped** without it; `run_tests.py` **989 passed / 0 failed /
+~~~~~
+
+Line 5406 of the version at `eb0819a`:
+
+~~~~~
+- **Engineering Notes:** through Entry #314 (v1.45), which covers `008f27b`; **six
+~~~~~
+
+Line 5409 of the version at `eb0819a`:
+
+~~~~~
+  both interpreters, and the commit that writes this line, entry 29**, for the next
+~~~~~
+
+Lines 5521–5523 of the version at `eb0819a`:
+
+~~~~~
+  Viktor before his commit, and nothing else in it. **Its test counts are current (1058,
+  883 / 171 and 989 passed, 0 failed), last changed by the commit that writes this
+  line, which changes only the numbers, for its six new tests; before it by `3cbcd36`,
+~~~~~
+
+Line 6367 of the version at `eb0819a`:
+
+~~~~~
+  **4 December: changed**, by the commit that writes this line, in the shape Viktor
+~~~~~
+
+Lines 7343–7372 of the version at `eb0819a`:
+
+~~~~~
+- **Done this session: entry 29**, `calculate_stop_targets`' `"NORMAL"` default, landed
+  by the commit that writes this line in the shape Viktor ruled at 10:11 on 3 December
+  (DECISIONS, "Ruling, 3 December 2026 — entry 29 …"): the delivered work waiting on
+  its commit that `3cbcd36`'s head block named next. Its code and tests are, byte for
+  byte, those of `entry29_v1.patch`, built on `7a78db5` by the session of 09:51 on
+  3 December and taken off his disk by `3cbcd36`'s command list; its documents are
+  rebuilt on `3cbcd36`. That session read the entry against the code at `7a78db5` and
+  found it held as written, and put two shapes to him, each measured on the suite in
+  the Linux sandbox before he ruled: A, the default removed and nothing else, 3 tests
+  failing, each a call that left the parameter out; B, the default removed, MEDIUM
+  VOLATILITY named and any other state refused, those 3 and 8 that ran on "NORMAL" for
+  the medium factor. Neither moved a decision, the golden snapshot or `run_hash`. He
+  asked for Claude's suggestion, which was B.
+- **`3cbcd36`'s landing:** checked by the session that delivered it, and holding
+  (Viktor's message of 09:00 on 4 December): the tree `22b6fd85…`, the message, the
+  loose object, the refs and the reflogs; the eight files applied at 08:34:07; pytest's
+  `nodeids` at 08:38:57 holding the two new ids; `.run_tests_cache\last_run.json` 983 /
+  0 / 31 at 08:43:40; GitHub's tip read as `3cbcd36` at 08:57:15 with no credentials.
+  Its `code_hash` step printed `3.12.10 2f749fd3…`, the sandbox's value, confirmed by
+  his proceeding past it; no run had happened since the commit when this session
+  opened. This session read, off his disk: `origin/master`'s reflog ending in
+  `3cbcd36`'s `update by push` at 08:46:19; `models\risk_model.py` written at 08:34:01,
+  byte for byte `3cbcd36`'s, entry 29's first patch off it; and the twelve files this
+  commit's patch modifies, staged at 09:39:50 to 09:39:53, byte for byte an autocrlf
+  checkout of `3cbcd36` before the patch was built. GitHub's tip read as `3cbcd36` at
+  09:40:04 with no credentials.
+- **Found this session, and corrected by this commit:** DECISIONS' "Correction,
+  4 December 2026 …", filed by `3cbcd36`, ended with no blank line before "## Working
+  practice", which every other entry has; the blank line is back, before the ruling
+  this commit files after it.
+~~~~~

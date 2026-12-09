@@ -174,6 +174,8 @@ def test_a_failed_assembly_still_carries_the_runs_lineage():
         bias={}, trend={}, structure={}, entry={}, risk={}, exit_data={},
         macro_bias="NEUTRAL", macro_note="The higher timeframe is neutral.", chart_path="",
         provenance=provenance, lineage_record=lineage,
+        # Entry 33, 5 December 2026: no defaults for these two any more.
+        exit_watch=[], degradation=[],
     )
 
     assert "error" in out
