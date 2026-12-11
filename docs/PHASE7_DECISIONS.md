@@ -10288,6 +10288,49 @@ only under pytest. A test whose signature cannot be read is called as before.
 said a fixture would become an error, and `README.md`'s Tests row and its paragraph
 "All tests currently pass".
 
+## Ruling, 9 December 2026 — entry 39: the panel's prices are closed by `e022337`, which landed them on 22 November; nothing more is built
+
+*New in this file on 11 December 2026. Viktor's, at 16:30 on 9 December, by agreeing to
+Claude's suggestion ("Suggestion?", then "Yes"), not by writing his position first;
+filed by the commit after `65c3626`, made on 11 December in the session that opened at
+16:27 on 9 December. It rules the shape of the entry of PHASE7_NEXT.md's "Found after 22 September" headed
+"The panel prints prices to four decimals", put on that list by the ruling of
+22 September, and entry 39 in "Ruling, 19 October 2026 — the list for after the audit,
+sorted …", which marks it panel, Viktor (shape), S, wave 2.*
+
+**How it was made.** Chosen at the session's opening by the patch-delivery skill's
+section 10: no commit owed; the records of the scheduled run of 18:05 on 9 December
+first by their time, and not yet written at 16:27; entry 39 the next of wave 2's
+entries marked Viktor (shape), as `65c3626`'s head block read it. The session of 07:39
+on 9 December had found the entry's substance landed by `e022337`, the BLESS commit of
+22 November, which did not mark it, and left whether that closes it to him. Claude read
+the code and the tests at `65c3626`: the six price lines the entry names (SWING STRUCT,
+EMA BAND, DECISION CLOSE, LIVE PRICE, STOP LOSS and the TARGET lines) print with the
+decimals `_price_decimals` in `core/panel_render.py` gives, at least four significant
+figures and never fewer than four decimals, the decision close the reference; every
+`${…}` in that file is printed so but one in a docstring quoting the old code, and the
+one other `:.4f` there is an ATR distance, not a price; and
+`tests/test_panel_price_decimals_follow_the_price.py` checks each of the six lines, at a
+BLESS-sized price and at a price of ten cents or more. Claude did not run that test;
+his pytest run of 16:18 on 9 December, at `65c3626`, recorded no failure (his message of
+16:27). Claude put it to him as closed with nothing to build; at his "Suggestion?",
+Claude suggested that: the defect the entry describes cannot occur on any line it
+names, a test pins each, and closing it brings the list level with the code, which it
+had not been since 22 November.
+
+**What was ruled.** Entry 39 is closed by `e022337`, and nothing is built for it. The
+rule the panel follows (four significant figures, a floor of four decimals) stays
+Claude's, his to reverse, as `_price_decimals`'s docstring has said since `e022337`.
+
+**What it changes.** The list's record only: entry 39's paragraph in PHASE7_NEXT.md is
+marked closed. No code, no test, no count; `code_hash`, `run_hash` and the golden
+snapshots do not move. No procedure the patch-delivery skill describes changes.
+
+**What it weakens.** Nothing in force. The closure rests on Claude's reading of the code
+and the test, and on his pytest run, not on a run of the test by Claude.
+
+**Who does what.** Claude files it: this entry and entry 39's paragraph.
+
 ## Working practice
 
 - **Deliver as a `.patch`, never a zip.** `git apply --check <file>.patch` first, then
