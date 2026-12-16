@@ -1,40 +1,40 @@
 # Next step — read this first
 
-*11 December 2026, in the session that opened at 16:27 on 9 December and resumed at
-18:05 on 11 December. Written by the commit that follows `65c3626`: it files Viktor's
-ruling of 16:30 on 9 December, by agreeing to Claude's suggestion, that entry 39, the
-panel's prices to four decimals, is closed by `e022337`, which landed its substance on
-22 November (DECISIONS, "Ruling, 9 December 2026 — entry 39 …"), and records `65c3626`'s
-landing and the first live records of `dbc239d`'s `code_hash` on his machine.
-Documentation only: no count moves, and neither `code_hash` (`5dc60b70…`) nor either
-golden snapshot. Chosen at the session's opening by the patch-delivery skill's section
-10, as `65c3626`'s head block named it: no commit owed; the records of the run of 18:05
-first by their time, not yet written at 16:27; then entry 39, Viktor (shape), put to him
-with Claude's suggestion. The redesign is built and merged (THE REDESIGN'S BUILD,
-below): `master` runs it and BLESSUSDT is the default pair. `65c3626`'s landing was
-checked by the session that delivered it and holds (his message of 16:27 on 9 December);
-this session read GitHub's tip as `65c3626` at 16:28:21 on 9 December with no
-credentials. `code_hash` `5dc60b70…`, which `dbc239d` moved and nothing since has, is
-read off his machine under Python 3.12.10: first in his BLESSUSDT run of 16:43:06 on 9
-December, then in every record of the six scheduled runs from 10:05 on 10 December to
-18:05 on 11 December, ten pairs each; the scheduled run of 18:05 on 9 December, which
-this session first waited for, left no record. `origin/redesign` is still on GitHub:
+*11 December 2026, in the session that opened at 18:54 on 11 December. Written by the
+commit that follows `4160d27`: it lands entry 42 by Viktor's ruling of 19:19 that day,
+by agreeing to Claude's suggestion — a record names the pair its run was for, whatever
+started the run (DECISIONS, "Ruling, 11 December 2026 — entry 42 …").
+`core/decision_log.py`'s `config_snapshot` takes the run's pair and records it as
+SYMBOL, where it recorded `config.SYMBOL`, which only `main.py` set to the pair it ran;
+a run `main.py` starts records and hashes as before. It moves `code_hash`,
+`5dc60b70…` to `692c1f7e…` under Python 3.12.3 in the Linux sandbox, so the scheduled
+task's count starts again from zero; both golden snapshots move four lines each,
+`run_hash` and the archive paths named after it; five new tests, so 1077, 895 / 178
+and 1008 / 0 / 0 with 31 not run. The live run before the commit is read in this
+commit's message, not here: this file is in the patch, delivered before the run.
+Chosen at the session's opening by the patch-delivery skill's section 10, as
+`2fed6cd`'s head block named it: no commit owed, nothing due by its date, entry 42 the
+next of wave 2's entries marked Viktor (shape), put to him with Claude's suggestion.
+The redesign is built and merged (THE REDESIGN'S BUILD, below): `master` runs it and
+BLESSUSDT is the default pair. `2fed6cd`'s landing and that of `4160d27`, the backup
+commit after it, were checked by the session that delivered them and hold (his message
+of 18:54 on 11 December); this session read off his disk `master` and `origin/master`
+at `4160d27`, their reflogs ending in the commits at 18:51:28 and 18:51:48 and the push
+at 18:52:01, and no delivery file in the root, and read GitHub's tip as `4160d27` at
+19:00:33 on 11 December with no credentials. `origin/redesign` is still on GitHub:
 deleting it is his call. The Engineering Notes are current through Entry #324,
-`7a4007d`; `65c3626`, the regeneration, takes none, and the commit that writes this line
-is the one commit they are behind. The patch-delivery skill this session loaded is
-current with DECISIONS at `dbc239d`; the ruling this commit files changes no procedure
-in it, so no update is proposed, and the next session's check of DECISIONS shows that
-entry alone. The backup: the oldest live record no copy in `decision_log_backups/` held
-was of 09:49:08 on 3 December (Viktor's message of 16:27 on 9 December), so this
-commit's push, after 09:49 on 10 December, carries a backup commit Viktor makes after it
-with the message `utils/decision_log_backup.py` writes (the skill's section 7); the next
-session's landing check reads both. The lines this commit removed from the version at
-`65c3626` are in HISTORY, which points to that whole version in git. **Next: chosen at
-the next session's opening by the patch-delivery skill's section 10;** by Claude's
-reading of it, entry 42 comes first, a run that does not go through `main.py` recording
-`config.SYMBOL`, the next of wave 2's entries marked Viktor (shape); then entry 47,
-sorted "with 33", which `e0d1870` did not take. Not read further by this session
-(Claude's reading, his to correct). Viktor's open calls are in Open items.
+`7a4007d`, and three commits behind: `2fed6cd`, `4160d27` and the commit that writes
+this line. The patch-delivery skill this session loaded is current with DECISIONS at
+`dbc239d`; neither the ruling `2fed6cd` filed nor the one this commit files changes a
+procedure in it, so no update is proposed, and the next session's check of DECISIONS
+shows those two entries. The backup: the copies at `4160d27` hold every live record
+through the scheduled run of 18:05 on 11 December, so this commit's push is not seven
+days behind them. The lines this commit removed from the version at `4160d27` are in
+HISTORY, which points to that whole version in git. **Next: chosen at the next
+session's opening by the patch-delivery skill's section 10;** by Claude's reading of
+it, entry 47 comes first, sorted "with 33", which `e0d1870` did not take, the next of
+wave 2's entries; not read further by this session (Claude's reading, his to correct).
+Viktor's open calls are in Open items.
 This file is the project's current-state entry point: it states only what is true right
 now and what to do next, and is rewritten each session, not appended to. Standing
 rules, ratified specifications and rulings in force live in docs/PHASE7_DECISIONS.md.
@@ -3738,8 +3738,12 @@ only: no engine code, no test, no tooling; it moves no `code_hash`.
 ## Where things stand, right now
 
 - **Tip:** the commit that writes this line (a commit cannot name its own hash) —
-  entry 39 closed by `e022337`, Viktor's ruling of 16:30 on 9 December, filed, and
-  `65c3626`'s landing recorded: docs only. Before it: `65c3626` (the Engineering Notes
+  entry 42, a record naming the pair its run was for, its shape Viktor's ruling of
+  19:19 on 11 December, and the landings of `2fed6cd` and `4160d27` recorded, which
+  moves `code_hash`. Before it: `4160d27` (the backup commit, Viktor's, the eleven
+  copies in `decision_log_backups/` extended and nothing else); before that, `2fed6cd`
+  (entry 39 closed by `e022337`, Viktor's ruling of 16:30 on 9 December, filed, and
+  `65c3626`'s landing recorded: docs only); before that, `65c3626` (the Engineering Notes
   regenerated at v1.46, Entries #315 to #324, and `7a4007d`'s landing recorded: docs
   only; this bullet still named entry 35 as the tip at `7a4007d`, which did not bring
   it current, corrected by `65c3626`); before that, `7a4007d` (entry 74, the filter test running a copy of
@@ -4178,9 +4182,14 @@ only: no engine code, no test, no tooling; it moves no `code_hash`.
   `542085f`, `b874ec1`, `82ea40e`, `9db4ae2` and `7dac328` changed no test; `340ee8d`
   added two tests to `tests/test_measure_draft_gaps.py`, for computation 7, with a
   dated paragraph in that file's docstring, neither taking a fixture or needing
-  `pandas_ta`, and changed no other test's code, removing and renaming none; `82b824d`, `6bb82cc`, `e4363d5`, `a60d66b`, `4cdad4e` and `9cc48d7` changed no test; and the
-  commit that writes this line changes no test.
-  (This file at `b990c93` still said
+  `pandas_ta`, and changed no other test's code, removing and renaming none; `82b824d`, `6bb82cc`, `e4363d5`, `a60d66b`, `4cdad4e` and `9cc48d7` changed no test; and
+  `a9b83a9`, the commit that wrote this sentence, changed no test. This list stops there;
+  the test changes of later commits are under "Test suite", below (not checked by the
+  commit that writes this line to name every one). (This sentence said "the commit that
+  writes this line changes no test" from `66b5c50` to `4160d27`, many of those commits
+  adding or changing tests, as Open items' entry "Claude's, found 13 November" has
+  recorded since; named by the commit that writes this line, the first since to change
+  a test of its own.) (This file at `b990c93` still said
   there that the commit writing the line changed no test, carried from `7b93769`;
   corrected on 4 November.)
 - **Where the project lives, from 26 September:** `E:\phase7_engine` on Viktor's machine;
@@ -4229,13 +4238,18 @@ only: no engine code, no test, no tooling; it moves no `code_hash`.
   checked `7a4007d`'s landing, holding (Viktor's message of 15:50 on 9 December), and
   by the session of 15:50 at about 15:54; and `65c3626`'s at 16:25:39 on 9 December,
   read by the session that delivered it, which checked `65c3626`'s landing, holding
-  (Viktor's message of 16:27 on 9 December), and by this session at about 16:34 on 9 December and again at about 18:06 on
+  (Viktor's message of 16:27 on 9 December), and by the session of 16:27 at about 16:34 on 9 December and again at about 18:06 on
+  11 December; and `2fed6cd`'s and `4160d27`'s, in one push at 18:52:01 on 11 December,
+  read by the session that delivered them, which checked both landings, holding
+  (Viktor's message of 18:54 on 11 December), and by this session at about 19:44 on
   11 December. That reflog
   now starts on 29 October (Open items, the reflog
   find); every push this bullet names is after that. This bullet stopped at `e022337`'s push from `a2fd788` to
   `fef9b4a`, which did not bring it current; corrected by `49ca50c`. It stopped at
   `008f27b`'s at `c89fdf3` and `cfa7b88`; corrected by `1e8810a`. It stopped at
   `e0d1870`'s at `7a4007d`, which did not bring it current; corrected by `65c3626`.
+  It called the session of 16:27 on 9 December "this session" at `2fed6cd`; named by
+  the commit that writes this line.
   **The pushes of the redesign's build**: the branch's last, `4eb71aa`'s, by 11:17:05 on
   22 November (Resolved this session, in HISTORY's entry for this commit); before it
   `4200f3b`'s, by 23:45:12 on
@@ -4543,17 +4557,26 @@ only: no engine code, no test, no tooling; it moves no `code_hash`.
   The same holds for the push of the
   commit that writes this line unless it deviates. Earlier pushes and deviations are
   recorded in this file's previous versions, in HISTORY.
-- **Before this commit**, the three files its patch modifies were staged off Viktor's
-  disk, from `E:\phase7_engine`, at about 18:07 on 11 December, and matched an
-  autocrlf checkout of `65c3626` byte for byte, before the patch was generated; it adds
-  none. (This bullet named `dbc239d`'s twenty-one files at `7a4007d`, which did not
+- **Before this commit**, the eleven files its patch modifies were staged off Viktor's
+  disk, from `E:\phase7_engine`, at about 19:44 on 11 December, and matched an
+  autocrlf checkout of `4160d27` byte for byte, before the patch was generated; it adds
+  one, `tests/test_a_record_names_its_own_pair.py`. (This bullet named `dbc239d`'s twenty-one files at `7a4007d`, which did not
   bring it current; corrected by `65c3626`. It
   named `1d57c00` at `008f27b`, which did not bring it current; corrected
   by `c89fdf3`. It named `e022337` from
   `a2fd788` to `fef9b4a`, which did not bring it current; corrected by `49ca50c`. It
   named `9cc48d7` from `a9b83a9` to stage 7; corrected by the
   branch's last commit.)
-- **code_hash:** **`5dc60b70a3628302dfa9f669a0334ce3750a52f9e70eb8577b38f89eee1b7c8c`
+- **code_hash:** **`692c1f7ecb45a8d8b1ecbe4c536dde4d7492b33b53527f692af185b50ae8fb8b`
+  from the commit that writes this line, entry 42, computed under Python 3.12.3 in the
+  Linux sandbox**: the file fingerprints of `core/decision_log.py` and
+  `core/engine_core.py` move, and no other of the 34, on `4160d27`'s tree and on the
+  applied tree; `main.py`'s change is a docstring, which the fingerprint strips. Its
+  delivery's `code_hash` step prints it under 3.12.10 on his machine before the commit,
+  and the live run before the commit records it; that run is read in this commit's
+  message. It starts a new version for the scheduled task, whose count starts from zero
+  (the rulings of 17 October and 11 November). Before it
+  **`5dc60b70a3628302dfa9f669a0334ce3750a52f9e70eb8577b38f89eee1b7c8c`
   from `dbc239d`, entry 35, computed under Python 3.12.3 in the Linux sandbox**:
   `run_tests.py`'s file fingerprint moves, `172e2063…` to `c29f25fe…`, and no other
   of the 34, on `e0d1870`'s tree and on the applied tree. Its delivery's `code_hash`
@@ -4564,9 +4587,9 @@ only: no engine code, no test, no tooling; it moves no `code_hash`.
   record of the six scheduled runs from 10:05 on 10 December to 18:05 on 11 December,
   ten pairs each, the newest ETHUSDT record's archive naming 3.12.10 too; the scheduled
   run of 18:05 on 9 December left no record.
-  `7a4007d`, tests only, `65c3626`, docs only, and the commit that writes this line,
-  docs only, do not move it: computed by this session under 3.12.3 on `dbc239d`'s,
-  `7a4007d`'s, `65c3626`'s and the applied tree, not assumed. (This bullet named
+  `7a4007d`, tests only, `65c3626` and `2fed6cd`, docs only, and `4160d27`, backup
+  copies only, do not move it: computed under 3.12.3 on each of those trees, not
+  assumed, `4160d27`'s by the session that opened at 18:54 on 11 December. (This bullet named
   entry 35 "the commit that writes this line" at `7a4007d`, which did not bring it
   current; corrected by `65c3626`.) Before it
   **`8f3a0e95fbdade5bc094695f3b708a528fcd9da0f1b94163cf269d4943483a45`
@@ -4704,7 +4727,7 @@ only: no engine code, no test, no tooling; it moves no `code_hash`.
   `542085f`'s, `b874ec1`'s, `82ea40e`'s, `9db4ae2`'s, `7dac328`'s and `340ee8d`'s
   computed on 7 November, `82b824d`'s, `6bb82cc`'s, `e4363d5`'s and `a60d66b`'s on
   9 November, `4cdad4e`'s on 10 November and again on 11 November, and `9cc48d7`'s
-  and the applied tree of the commit that writes this line on 11 November,
+  and the applied tree of `a9b83a9`, the commit that wrote this sentence, on 11 November,
   under Python 3.12.3); on
   6 November it was computed again on
   each of `67f6ec1` and the twenty-four trees `0491b84` to `b8f88d8`, for the Notes'
@@ -4730,10 +4753,19 @@ only: no engine code, no test, no tooling; it moves no `code_hash`.
   `tests/test_no_format_spec_ends_in_a_field.py`. Another would show as a recorded
   `code_hash` that is not the predicted one, and the per-file digests in that run's
   archive (`meta.code.files`) against the sandbox's name the file.
-- **Golden snapshot:** **`run_hash` moved in both by the BLESS commit, `e022337`**, with the
+- **Golden snapshot:** **`run_hash` moved in both by the commit that writes this line,
+  entry 42**, with the two archive paths named after it, four lines each and nothing
+  else, re-baselined with `PHASE7_UPDATE_SNAPSHOT=1` and CRLF restored by hand: the
+  pinned runs are TESTUSDT's, and SYMBOL in the settings `run_hash` is computed from is
+  now the run's pair, where it was `config.SYMBOL`'s BLESSUSDT. `b18a2e88…` becomes
+  `51564bab…` and `421647ed…` becomes `a4828d0a…`, each the value `4160d27`'s code
+  computes with `config.SYMBOL` set to TESTUSDT, as `main.py` would set it (Linux
+  sandbox, Python 3.12.3). Before it, **`run_hash` moved in both by the BLESS commit,
+  `e022337`**, with the
   two archive paths named after it, four lines each and nothing else: `config.SYMBOL` is
-  in `FINGERPRINTED_CONFIG`. No commit since has moved either: the commit that writes
-  this line and `65c3626` are docs only (both snapshots unchanged on each applied tree,
+  in `FINGERPRINTED_CONFIG`. No commit between them moved either: `4160d27` changes
+  backup copies only (the golden tests passed on its tree in this session's baseline,
+  Linux sandbox); `2fed6cd` and `65c3626` are docs only (both snapshots unchanged on each applied tree,
   Linux sandbox); `7a4007d` changes one test file; `dbc239d` changes `run_tests.py`,
   which the engine does not import and neither `FINGERPRINTED_MODULES` nor
   `FINGERPRINTED_CONFIG` names (this bullet said that of "the commit that writes this
@@ -4898,8 +4930,8 @@ only: no engine code, no test, no tooling; it moves no `code_hash`.
   `22a9a35`, 4 leaves (the confirmation reason, `volume_sentiment` twice and
   `validation_note`'s volume half: VOLUME DIVERGENCE → FADING VOLUME); before that at
   `6469a67`, 8 leaves.
-- **Test suite** — **1072 passed / 0 failed, no warnings line** with `pandas_ta`;
-  **892 passed / 176 skipped** without it; `run_tests.py` **1003 passed / 0 failed /
+- **Test suite** — **1077 passed / 0 failed, no warnings line** with `pandas_ta`;
+  **895 passed / 178 skipped** without it; `run_tests.py` **1008 passed / 0 failed /
   0 errors, 31 not run**: the 31 tests that take arguments, a fixture or a parametrize
   mark's values, which it does not call since `dbc239d` (entry 35) and pytest
   runs. Until then they were its 31 errors, all
@@ -4908,9 +4940,26 @@ only: no engine code, no test, no tooling; it moves no `code_hash`.
   one place the watched counts are written as numbers (DECISIONS, "Ruling,
   15 October 2026 — Part 4's three test shapes", point 5, and "Ruling, 9 December
   2026 — entry 35 …", point 2); `README.md` wrote the error count too until `713e084`
-  (entry 50). **The commit that writes this line and `65c3626` change no test and
-  move no count** (docs only; the three counted in the Linux sandbox under Python
-  3.12.3 on each applied tree). **`7a4007d` changes one test file,
+  (entry 50). **The commit that writes this line, entry 42, adds
+  `tests/test_a_record_names_its_own_pair.py`, five tests** with no fixtures, two of
+  them needing `pandas_ta` (pinned engine runs), so five more with it, three more
+  passed and two more skipped without it, and five more passed in `run_tests.py`, the
+  not-run count unmoved; **and changes one test,
+  `tests/test_explicit_configuration.py`'s
+  `test_a_missing_fingerprinted_name_is_recorded_not_dropped`**, whose call of
+  `config_snapshot` now names a pair, and which fails against the new code without
+  that change on the missing argument, a `TypeError`, not on behaviour; from 1072 / 0,
+  892 / 176 and 1003 / 0 / 0 with 31 not run at `4160d27`, counted in the Linux sandbox
+  under Python 3.12.3 on `4160d27`'s tree and on the applied tree; `README.md`'s Tests
+  row and its paragraph "All tests currently pass" brought to the new counts in the same
+  commit. Against `4160d27`'s code all five new tests fail: three on behaviour (the
+  record names BLESSUSDT for a decision on another pair, twice, and the two ways of
+  running give different `run_hash`es), one on the signature (`config_snapshot` takes
+  no pair) and one on the missing argument, a `TypeError`. **`2fed6cd`, `4160d27` and
+  `65c3626` change no test and move no count** (docs and backup copies only; counted in
+  the Linux sandbox under Python 3.12.3 on `65c3626`'s and `2fed6cd`'s applied trees by
+  the sessions that delivered them, and on `4160d27`'s tree by the session that opened
+  at 18:54 on 11 December). **`7a4007d` changes one test file,
   `tests/test_run_tests_filter_matching.py`** (entry 74), its three tests the same
   in number and name, each now running a copy of `run_tests.py` in a temporary folder,
   **and moves no count**: the same three at `dbc239d` and on the applied tree, counted
@@ -5503,8 +5552,11 @@ only: no engine code, no test, no tooling; it moves no `code_hash`.
   then run on Windows at 09:06 on 12 October: both matched (792; 721 / 0 / 32). One test,
   `test_the_commit_messages_up_to_the_tag_are_round_7s_to_the_byte`, runs `git log` up
   to the tag `round7-sent-2026-09-30`: it needs the tag, which a full clone has.
-- **Engineering Notes:** through Entry #324 (v1.46), which covers `7a4007d`; **one
-  commit is behind: the commit that writes this line.** v1.46 is `65c3626`, which as
+- **Engineering Notes:** through Entry #324 (v1.46), which covers `7a4007d`; **three
+  commits are behind: `2fed6cd`, `4160d27`, a backup commit, which gets an entry of its
+  own as `7a78db5` did, and the commit that writes this line.** (This bullet said one,
+  "the commit that writes this line", at `2fed6cd`, true then; `4160d27` and the commit
+  that writes this line added two.) v1.46 is `65c3626`, which as
   the regeneration has no entry (a commit that regenerates the Notes cannot cover itself, Entry #144); every
   later commit adds one until the next regeneration. It covers the ten commits from
   `cfa7b88` to `7a4007d`, one entry each: `cfa7b88`, entry 20, `1e8810a`, entry 24,
@@ -5638,8 +5690,11 @@ only: no engine code, no test, no tooling; it moves no `code_hash`.
   was rendered and looked at.
 - **README.md:** **`706e858` changed its "Independent audit" and "Engine code"
   rows**, for the ruling of 7 November on F2, in wording Claude wrote and put to
-  Viktor before his commit, and nothing else in it. **Its test counts are current (1072,
-  892 / 176 and 1003 passed, 0 failed, 0 errors), last changed by `dbc239d` (this
+  Viktor before his commit, and nothing else in it. **Its test counts are current (1077,
+  895 / 178 and 1008 passed, 0 failed, 0 errors), last changed by the commit that
+  writes this line, entry 42, which changes only the numbers, for its five new tests,
+  in its Tests row and its paragraph "All tests currently pass"; before it by
+  `dbc239d` (this
   bullet said "the commit that writes this line" of it at `7a4007d`, which did not
   bring it current; corrected by `65c3626`), for its five new
   tests, with its Tests row's and its paragraph "All
@@ -6701,7 +6756,16 @@ the work before the audit, entry 1 apart.
   records `config.SYMBOL`, which only `main.py` sets to the run's pair, since
   `0491b84`. `live_trading.py`'s `run_once(symbol)` and the tests pass a
   symbol without setting it, so their records say AEROUSDT. It distinguishes `run_hash`
-  more, not less; it misleads a reader. Changes no trade.
+  more, not less; it misleads a reader. Changes no trade. **11 December: landed**, by
+  the commit after `4160d27`, its shape Viktor's ruling of 19:19 that day, by agreeing
+  to Claude's suggestion, shape A (DECISIONS, "Ruling, 11 December 2026 — entry 42 …"):
+  `config_snapshot` takes the run's pair, with no default value, and records it as
+  SYMBOL, so a record and the settings its `run_hash` is computed from name the pair
+  the run was for, whatever started it; a run `main.py` starts records and hashes as
+  before (`tests/test_a_record_names_its_own_pair.py`). From `e022337` to this landing
+  the default these records named was BLESSUSDT. None of the 1480 live records in the
+  backup copies at `4160d27` named another pair than its decision's (read in the Linux
+  sandbox): every real record was made through `main.py`.
 - **A flat candle can be credited to the wrong volume bin** (found 18 October, read at
   `fbd7877`, by a search of the files a scoped package on Items 2, 3, 6 and 18 would
   carry, made to find a held-back defect). `indicators/volume_profile.py`,
@@ -7560,35 +7624,36 @@ Each code commit is its own commit and updates this file for its own landing.
 
 ## Resolved this session
 
-- **Done this session: entry 39 closed**, the panel's prices to four decimals, by
-  Viktor's ruling of 16:30 on 9 December, by agreeing to Claude's suggestion
-  ("Suggestion?", then "Yes"), filed by the commit that writes this line (DECISIONS,
-  "Ruling, 9 December 2026 — entry 39 …"; "Found after 22 September", entry 39). Chosen
-  at this session's opening by the skill's section 10, after the records of the
-  scheduled run of 18:05, first by their time and not yet written at 16:27.
-- **`5dc60b70…` on his machine:** the scheduled run of 18:05 on 9 December, which this
-  session first waited for, left no record, and the bridge could not reach his PC at
-  18:12. The session resumed at 18:05 on 11 December and read his disk at about 18:06:
-  every live record written after `65c3626`'s push carries `5dc60b70…`, 61 in all —
-  his BLESSUSDT run of 16:43:06 on 9 December first, then the six scheduled runs from
-  10:05 on 10 December to 18:05 on 11 December, ten pairs each; the archives of the
-  BLESSUSDT run and of the newest ETHUSDT record name Python 3.12.10.
-- **`65c3626`'s landing:** checked by the session that delivered it, and holding
-  (Viktor's message of 16:27 on 9 December): the tree `d7529e59…`, its
-  `Verified-Tree:`; the message, the delivered one less CRs; the loose commit object,
-  GitHub's, with no CR; `COMMIT_EDITMSG`; the index, the tip's tree; `master` and
-  `origin/master` at `65c3626`, the reflogs' commit at 16:25:23 and push at 16:25:39;
-  the four files applied at 16:13:34, byte for byte the tip's; pytest's `nodeids` at
-  16:18:02, `lastfailed` `{}`; `.run_tests_cache\last_run.json` 1003 / 0 / 0 and 31
-  not run, `filters` `[]`, at 16:23:40; `check_history_move` on the tip, 95 lines in
-  17 runs; GitHub's tip read at 16:25:51 with no credentials; no delivery file in the
-  root. Its `code_hash` does not move; `dbc239d`'s `code_hash` step printed `5dc60b70…`
-  on his machine before he proceeded. This session read, off his disk: `master` and
-  `origin/master` at `65c3626`, their reflogs' last lines the commit at 16:25:23 and
-  the push at 16:25:39; no delivery file in the root; `docs\PHASE7_NEXT.md`, written
-  at 16:13:34, byte for byte the tip's; and, before the patch was generated, the three
-  files this commit's patch modifies, byte for byte an autocrlf checkout of `65c3626`.
-  GitHub's tip read as `65c3626` at 16:28:21 on 9 December with no credentials.
+- **Done this session: entry 42 landed**, a record naming the pair its run was for, by
+  Viktor's ruling of 19:19 on 11 December, by agreeing to Claude's suggestion
+  ("Suggestion?", then "We go with that. Proceed."), shape A, filed by the commit that
+  writes this line (DECISIONS, "Ruling, 11 December 2026 — entry 42 …"; "Found after
+  22 September", entry 42). Chosen at this session's opening by the skill's section 10.
+  It moves `code_hash`; its live run before the commit is read in the commit's message.
+- **Two sentences named:** the list of test changes under "The freeze is lifted" said
+  "the commit that writes this line changes no test", and the `code_hash` computations
+  "the applied tree of the commit that writes this line on 11 November", both written
+  by `a9b83a9` and carried since; this commit changes a test and was not applied on
+  11 November, so both now name `a9b83a9`. Open items' entry "Claude's, found
+  13 November" stays open: neither passage lists the commits since.
+- **The landings of `2fed6cd` and `4160d27`:** checked by the session that delivered
+  them, and holding (Viktor's message of 18:54 on 11 December): `2fed6cd`'s tree
+  `6eba3e87…`, its `Verified-Tree:`, its message the delivered one less CRs;
+  `4160d27`'s parent `2fed6cd`, its tree `242616bf…`, its `Verified-Tree:`, its diff
+  only the eleven copies in `decision_log_backups/`, each the start of its live log;
+  both loose commit objects GitHub's, with no CR; `COMMIT_EDITMSG` `4160d27`'s; the
+  index, the tip's tree; `master` and `origin/master` at `4160d27`, the reflogs'
+  commits at 18:51:28 and 18:51:48 and push at 18:52:01; the three documents applied at
+  18:18:12, byte for byte the tip's; pytest's `nodeids` at 18:22:43, `lastfailed`
+  `{}`; `.run_tests_cache\last_run.json` 1003 / 0 / 0 and 31 not run, `filters` `[]`,
+  at 18:30:20; `check_history_move` on the tip, 101 lines in 15 runs; GitHub's tip read
+  at 18:52:33 with no credentials; no delivery file in the root. Neither moves
+  `code_hash`. This session read, off his disk: `master` and `origin/master` at
+  `4160d27`, the reflogs' last lines the commits at 18:51:28 and 18:51:48 and the push
+  at 18:52:01; no delivery file in the root; and, before the patch was generated, the
+  eleven files this commit's patch modifies, byte for byte an autocrlf checkout of
+  `4160d27`. GitHub's tip read as `4160d27` at 19:00:33 on 11 December with no
+  credentials.
 - **By which model:** this session's work and its commit were Claude Opus 5.5's.
 
 ## Open items
@@ -7628,7 +7693,11 @@ Claude critiques it.
   the `code_hash` computations and the golden snapshot, which list commits up to
   `9cc48d7` and then "the commit that writes this line"; still not brought current, a
   read of every commit since `9cc48d7` that changed no code. The three bullets read on
-  25 November are brought current by `49ca50c`.
+  25 November are brought current by `49ca50c`. **11 December:** the "changed no test"
+  passage and the `code_hash` computations' "the commit that writes this line" name
+  `a9b83a9`, which wrote them, from the commit after `4160d27`, which changes a test and
+  was not applied on 11 November; the changed-no-test passage now says it stops at
+  `a9b83a9`. Neither lists the commits since: the item stays open.
 - **Viktor's call, when the paper account's size is set — F against his slice**
   (its time ruled at 10:08 on 11 November:
   (DECISIONS, "Ruling, 11 November 2026 — the redesign's trigger is the candle that closes beyond its open and the previous close …")).

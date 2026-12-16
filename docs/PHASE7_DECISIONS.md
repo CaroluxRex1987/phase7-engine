@@ -10331,6 +10331,60 @@ and the test, and on his pytest run, not on a run of the test by Claude.
 
 **Who does what.** Claude files it: this entry and entry 39's paragraph.
 
+## Ruling, 11 December 2026 — entry 42: a record names the pair its run was for, whatever started the run
+
+*New in this file on 11 December 2026. Viktor's, at 19:19 on 11 December, by agreeing to
+Claude's suggestion ("Suggestion?", then "We go with that. Proceed."), not by writing his
+position first; filed by the commit after `4160d27`, made in the session that opened at
+18:54 on 11 December. It rules the shape of the entry of PHASE7_NEXT.md's "Found after
+22 September" headed "A run on another pair that does not go through `main.py` records
+`config.SYMBOL` as AEROUSDT", and entry 42 in "Ruling, 19 October 2026 — the list for
+after the audit, sorted …", which marks it record, Viktor (shape), S, wave 2.*
+
+**How it was made.** Chosen at the session's opening by the patch-delivery skill's
+section 10: no commit owed; nothing due by its date; entry 42 the next of wave 2's
+entries marked Viktor (shape), as `2fed6cd`'s head block read it. Claude read the code
+at `4160d27`: `core/decision_log.py`'s `config_snapshot` recorded `config.SYMBOL`
+among the settings that change a decision, in the decision log's record and, through
+`core/engine_core.py`, in the settings `run_hash` is computed from and the archive's
+`meta`; only `main.py`'s `run_pair` set `config.SYMBOL` to the pair it ran, so a run
+started any other way — `live_trading.py`'s `run_once`, a direct
+`SignalRouter().route`, the tests — recorded the default, BLESSUSDT since `e022337`,
+beside a decision on another pair, and its `run_hash` was computed from that default.
+In the Linux sandbox, none of the 1480 records in the eleven copies in
+`decision_log_backups/` at `4160d27`, which hold every live record through the
+scheduled run of 18:05 on 11 December, has a config SYMBOL other than its decision's
+pair: every real record was made through `main.py`. Claude put four shapes to him: A,
+the snapshot records the run's own pair; B, `run_once` sets `config.SYMBOL` as
+`main.py` does; C, SYMBOL leaves `FINGERPRINTED_CONFIG`; D, the entry closed with
+nothing built. At his "Suggestion?" Claude suggested A: the record is true whatever
+starts the run, the structural form, where B mends one caller and leaves every other
+to remember; a run `main.py` starts keeps its record and its `run_hash`, where C moves
+`run_hash` for every run, live ones included; and D leaves a record that would mislead
+the next caller. Its cost was stated with it: A moves `code_hash`, which starts a new
+version for the scheduled task, whose count starts from zero (the rulings of
+17 October and 11 November), and `5dc60b70…` had counted since 9 December; B moves it
+too, `live_trading.py` being hashed.
+
+**What was ruled.** Shape A: a record names the pair its run was for. `config_snapshot`
+takes the run's pair, with no default value, and records it as SYMBOL; the engine
+passes its run's pair, and `decision_log.write` the decision's. `main.py`'s setting and
+restoring of `config.SYMBOL` for each run stays, Claude's call, his to reverse.
+
+**What it changes.** The config SYMBOL of a record, and of the settings its `run_hash`
+is computed from, for a run `main.py` did not start: the pinned and test runs, and any
+run of `live_trading.py`. A run `main.py` starts records and hashes as before. Both
+golden snapshots move `run_hash` and the archive paths named after it, four lines each,
+each new value the one `4160d27`'s code computes with `config.SYMBOL` set to TESTUSDT.
+`code_hash` moves (`core/decision_log.py` and `core/engine_core.py`), a new version for
+the scheduled task. No decision moves. No procedure the patch-delivery skill describes
+changes.
+
+**What it weakens.** Nothing in force.
+
+**Who does what.** Claude builds it and files it: this entry, the code, its tests and
+entry 42's paragraph. Viktor runs the commands.
+
 ## Working practice
 
 - **Deliver as a `.patch`, never a zip.** `git apply --check <file>.patch` first, then

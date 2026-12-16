@@ -1598,7 +1598,9 @@ class Phase7Engine:
                 "macro": lineage.frame_hash(raw_macro),
                 "btc": lineage.frame_hash(raw_btc),
             }
-            config_fingerprint = decision_log.config_snapshot(config)
+            # Entry 42 (11 December 2026): the snapshot records this run's
+            # pair, not config.SYMBOL, which only main.py set to the pair run.
+            config_fingerprint = decision_log.config_snapshot(config, symbol)
             module_fingerprint = decision_log.module_snapshot()
 
             # KIMI FINDING 3 (Item 5). The two fingerprints above are lists of

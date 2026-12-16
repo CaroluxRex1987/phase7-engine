@@ -234,7 +234,7 @@ def test_a_missing_fingerprinted_name_is_recorded_not_dropped():
         setattr(stub, name, getattr(config, name))
     absent = decision_log.FINGERPRINTED_CONFIG[-1]
 
-    snapshot = decision_log.config_snapshot(stub)
+    snapshot = decision_log.config_snapshot(stub, "TESTUSDT")
 
     assert absent in snapshot, (
         f"{absent} is missing from config and the snapshot dropped it rather "

@@ -119,11 +119,15 @@ def run_pair(symbol):
     One engine run for one pair, with a router of its own. True on success.
 
     config.SYMBOL is the pair for the length of the run, and restored after it.
-    The decision log records config.SYMBOL among the settings that change a
-    decision (core/decision_log.py, FINGERPRINTED_CONFIG), so left at the default
-    every other pair's record would say it was configured for the default's pair.
-    Restored, so that a caller running main() in-process -- the tests -- gets
-    config back as it was.
+    Until entry 42 (11 December 2026) this was what kept a record true: the
+    decision log recorded config.SYMBOL among the settings that change a
+    decision (core/decision_log.py, FINGERPRINTED_CONFIG), so left at the
+    default every other pair's record said it was configured for the default's
+    pair. The log now records the run's own pair whatever started the run
+    (decision_log.config_snapshot), so no record depends on this any more. It
+    is kept so that config.SYMBOL, read anywhere during the run, names the pair
+    being run. Restored, so that a caller running main() in-process -- the
+    tests -- gets config back as it was.
     """
     original = config.SYMBOL
     config.SYMBOL = symbol

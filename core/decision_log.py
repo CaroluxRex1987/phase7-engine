@@ -152,6 +152,8 @@ PINNED_DIRNAME = "pinned"
 # rather than by shortening the list, because a run's identity really does
 # depend on them. tests/test_explicit_configuration.py holds it true.
 FINGERPRINTED_CONFIG = [
+    # SYMBOL is recorded as the run's own pair, not config.SYMBOL's value
+    # (config_snapshot, below; entry 42, 11 December 2026).
     "SYMBOL", "TIMEFRAME", "MACRO_TIMEFRAME",
     # AUDIT FINDING 6 (Item 5): the endpoint decides WHICH candles a
     # run saw, so two runs against different exchanges were previously
@@ -174,16 +176,28 @@ FINGERPRINTED_CONFIG = [
 MISSING = "<not defined in config>"
 
 
-def config_snapshot(config):
+def config_snapshot(config, symbol):
     """
-    The subset of config that can change a decision.
+    The subset of config that can change a decision, for a run on `symbol`.
 
     A name this list declares but config does not define is RECORDED as absent
     rather than omitted. Skipping it would leave a record that looks complete
     and is not — the reader has no way to tell a knob that was missing from one
     that was never fingerprinted.
+
+    SYMBOL is `symbol`, the pair the run is for, and not config.SYMBOL (entry
+    42; Viktor's ruling of 11 December 2026, DECISIONS). config.SYMBOL is the
+    pair a run uses when none is named, and only main.py set it to the pair it
+    ran, so a run started any other way -- live_trading.py's run_once, the
+    tests -- recorded the default beside another pair's decision, and its
+    run_hash was computed from that default. `symbol` has no default value: a
+    caller cannot take the snapshot without saying which pair the run is for.
+    A run that main.py starts sets config.SYMBOL to its pair, so its snapshot,
+    and its run_hash, are what they were before.
     """
-    return {name: getattr(config, name, MISSING) for name in FINGERPRINTED_CONFIG}
+    snapshot = {name: getattr(config, name, MISSING) for name in FINGERPRINTED_CONFIG}
+    snapshot["SYMBOL"] = symbol
+    return snapshot
 
 
 # AUDIT FINDING 6 (Item 5). The audit's required action asks for "all
@@ -555,7 +569,10 @@ def write(decision, config, log_dir=None):
         record = {
             "logged_at": datetime.now(timezone.utc).isoformat(),
             "engine_version": config.engine_version,
-            "config": config_snapshot(config),
+            # Entry 42: the decision's own pair, the one the engine computed
+            # run_hash with (core/engine_core.py). Not `symbol` above, which
+            # names the file and reads "unknown" for a decision with no pair.
+            "config": config_snapshot(config, decision.get("symbol")),
             "decision": decision,
         }
 
