@@ -28,7 +28,8 @@ from models.exit_model import build_exit_watch
 from core import lineage
 from core import decision_log
 from core import code_fingerprint
-from models.btc_context import compute_correlation_beta, classify_correlation, classify_stress
+from models.btc_context import (compute_correlation_beta, classify_correlation,
+                                classify_stress, name_missing_readings)
 from models.decision_model import asset_name
 from utils.plotting import plot_engine_chart
 
@@ -965,7 +966,7 @@ class Phase7Engine:
             # above -- per the explicit requirement this was built to: BTC
             # context is additive, never a replacement or distortion of the
             # traded asset's own analysis. It reuses the exact same,
-            # already-tested indicators/structure/trend_health/bias_engine
+            # already-tested indicators/structure/bias_engine
             # functions above, just run a second time on BTC's own data, plus
             # a correlation + beta reading between the asset and BTC. Wrapped
             # end-to-end so any failure here (bad fetch, bad data) can never
@@ -989,17 +990,17 @@ class Phase7Engine:
                             df_btc, lookback=config.STRUCT_LOOKBACK,
                             volume_profile_bins=config.VOLUME_PROFILE_BINS
                         )
+                        # ENTRY 47, 16 December 2026: read, where nothing read
+                        # it, and directly, as entry 33 reads the asset's. A
+                        # BTC structure failure reached neither the record nor
+                        # the log. Each is warned of here, as the indicators'
+                        # are above; the regime, the one of the five readings
+                        # a line of BTC's section prints, is named in the
+                        # record as well, below. A result without the key
+                        # makes the section unavailable through the handler.
+                        for f in btc_structure_obj["degraded_inputs"]:
+                            logger.warning(f"BTC context structure failure: {f}")
                         df_btc_struct = btc_structure_obj.get("df", df_btc)
-                        # Stage 5, 15 November 2026: this call is kept for
-                        # its degraded_inputs alone, which btc_context records
-                        # below. What that list can now name is ADX and RSI --
-                        # the inputs of the readings this module still takes.
-                        # It named the two EMA slopes as well until this
-                        # stage; BTC's EMA columns are read by subscript by
-                        # the direction (stage 2), so a missing one raises and
-                        # this block's handler reports BTC unavailable, which
-                        # is a stronger answer than naming it in a list.
-                        btc_trend = compute_trend_readings(df_btc_struct)
                         # RULING, 12 September 2026 (Viktor). SWEEP ITEM 11 (8
                         # September) fed BTC-side trend degradations into
                         # AERO's OWN degradation list -- the one
@@ -1021,37 +1022,27 @@ class Phase7Engine:
                         # gone, by Viktor's ruling of 5 October; the BTC block
                         # is reference only, and still never a gate.)
                         #
-                        # Item 11's own motivation stands, though: a BTC
-                        # indicator failure should not be silently dropped
-                        # with nothing but a log line. So what BTC's trend
-                        # health reports is recorded below, inside
-                        # btc_context itself (reaches the decision log for
-                        # anyone auditing a run later) -- never appended to
-                        # the shared `degradation` list, and never rendered
-                        # on the live panel (panel_render.py does not read
-                        # this field; confirmed nothing there needs to
-                        # change).
+                        # Item 11's own motivation stands, though: a reading
+                        # BTC's section went without should not be silently
+                        # dropped with nothing but a log line. So it is
+                        # recorded below, inside btc_context itself (reaches
+                        # the decision log for anyone auditing a run later) --
+                        # never appended to the shared `degradation` list, and
+                        # never rendered on the live panel (panel_render.py
+                        # does not read this field).
                         #
-                        # 20 October 2026 (entry 21 of the list for after the
-                        # audit): this said a BTC indicator failure is
-                        # recorded below. Only trend health's own
-                        # degraded_inputs is. A failed BTC indicator that
-                        # trend health does not read reaches only the log
-                        # line above ("BTC context indicator failure"), and
-                        # btc_structure_obj's degraded_inputs is not recorded
-                        # either. Since B9 a failed BTC SuperTrend makes the
-                        # section unavailable, so it is not one of them.
-                        # Comment only; what is recorded is unchanged.
-                        # (Stage 2 of the redesign, 14 November 2026: a
-                        # failed BTC SuperTrend is one of them again. See
-                        # the note below.)
-                        # ENTRY 33, 5 December 2026: read directly, where it
-                        # was .get("degraded_inputs", []) or []. The function
-                        # is the asset's, whose every return carries the key;
-                        # one without it now makes the section unavailable
-                        # through the handler below, where it read as BTC
-                        # with nothing degraded.
-                        btc_degraded_inputs = list(btc_trend["degraded_inputs"])
+                        # ENTRY 47, 16 December 2026 (Viktor's ruling of that
+                        # day, shape B): what is recorded is the readings the
+                        # section's own lines lacked, name_missing_readings in
+                        # models/btc_context.py. Until then it was
+                        # compute_trend_readings's list, run here on BTC for
+                        # that list alone since the redesign's stage 5: it
+                        # named ADX and RSI, which no line of the section
+                        # reads, and not the regime or the volatility, which
+                        # it prints. The call is gone with it. A failed BTC
+                        # indicator that no line reads -- ADX, RSI, SuperTrend
+                        # -- reaches the log line above ("BTC context
+                        # indicator failure") and nothing else.
 
                         # THE REDESIGN'S STAGE 2, 14 November 2026. BTC's
                         # direction is the asset's rule on BTC's own candles
@@ -1133,12 +1124,14 @@ class Phase7Engine:
                             "broad_market_stress": classify_stress(btc_volatility_mode),
                             "n_observations": n_obs,
                             # RULING, 12 September 2026 (Viktor) -- see the
-                            # comment at btc_trend above. Recorded here, not
+                            # comment above the direction. Recorded here, not
                             # in `degradation`: visible to an auditor reading
                             # the decision log, invisible to AERO's own
                             # confidence/trading_authorized gate and to the
                             # live panel.
-                            "degraded_inputs": btc_degraded_inputs,
+                            "degraded_inputs": name_missing_readings(
+                                btc_dynamic_regime, btc_volatility_mode,
+                                correlation),
                         }
             except Exception as e:
                 # ENTRY 40, 26 November 2026: this line said "AERO analysis

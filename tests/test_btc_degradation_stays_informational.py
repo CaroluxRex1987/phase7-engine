@@ -111,43 +111,48 @@ def _run():
         shutil.rmtree(tmp, ignore_errors=True)
 
 
-def _fail_only_the_btc_call(real_fn):
+def _fail_only_the_btc_regime(monkeypatch):
     """
-    engine_core.py calls compute_trend_readings twice per run: once for AERO's
-    own df_struct, once for BTC's df_btc_struct. This returns the real value
-    for the first call and a degraded value for the second (BTC's) -- so
-    AERO's own trend_health is completely real and only BTC's is missing
-    ADX, the same shape requested-run 4 used.
-    """
-    state = {"n": 0}
+    BTC's structure regime raises, and the asset's does not: the two frames
+    are told apart by price, the synthetic BTC closing above 60,000 and the
+    asset below one dollar.
 
-    def _inner(df):
-        state["n"] += 1
-        if state["n"] >= 2:
-            real = real_fn(df)
-            degraded = dict(real)
-            degraded["degraded_inputs"] = list(real.get("degraded_inputs") or []) + ["ADX (column absent)"]
-            return degraded
-        return real_fn(df)
-    return _inner
+    ENTRY 47, 16 December 2026. This patched compute_trend_readings to report
+    a missing ADX on its second call, which was BTC's. The engine no longer
+    makes that call: BTC's degraded_inputs names what the section's printed
+    lines lacked, and none of them reads ADX. Left as it was, the first test
+    below would have passed with nothing failing, so each test now also checks
+    that the failure happened.
+    """
+    from structure.structure import StructureEngine
+
+    real = StructureEngine._detect_regime
+
+    def _inner(self, df):
+        if float(df["close"].iloc[-1]) > 1000.0:
+            raise RuntimeError("simulated BTC regime failure")
+        return real(self, df)
+
+    monkeypatch.setattr(StructureEngine, "_detect_regime", _inner)
+
+
+NAMED = "structure regime (BTC REGIME not measured)"
 
 
 def test_a_btc_only_indicator_failure_does_not_move_aeros_confidence_or_gate(monkeypatch):
     if not _engine_available():
         pytest.skip("pandas_ta not installed")
 
-    import indicators.trend_readings as th
-
     control = _run()
     assert "error" not in control, control.get("error")
 
-    real_compute_trend_readings = th.compute_trend_readings
-    monkeypatch.setattr(
-        "core.engine_core.compute_trend_readings",
-        _fail_only_the_btc_call(real_compute_trend_readings),
-    )
+    _fail_only_the_btc_regime(monkeypatch)
     degraded_run = _run()
     assert "error" not in degraded_run, degraded_run.get("error")
+    assert degraded_run["btc_context"]["degraded_inputs"] == [NAMED], (
+        "the BTC failure this test is about did not happen: "
+        f"{degraded_run['btc_context']!r}"
+    )
 
     # THE REDESIGN'S STAGE 5, 15 November 2026: this compared AERO's own
     # risk.confidence_score across the two runs, which was the number
@@ -184,20 +189,14 @@ def test_the_btc_only_failure_is_still_visible_in_the_record(monkeypatch):
     if not _engine_available():
         pytest.skip("pandas_ta not installed")
 
-    import indicators.trend_readings as th
-
-    real_compute_trend_readings = th.compute_trend_readings
-    monkeypatch.setattr(
-        "core.engine_core.compute_trend_readings",
-        _fail_only_the_btc_call(real_compute_trend_readings),
-    )
+    _fail_only_the_btc_regime(monkeypatch)
     degraded_run = _run()
     assert "error" not in degraded_run, degraded_run.get("error")
 
     btc = degraded_run["btc_context"]
     assert btc["available"] is True
-    assert "ADX (column absent)" in btc["degraded_inputs"], (
-        "the BTC indicator failure was not recorded anywhere -- silently "
+    assert btc["degraded_inputs"] == [NAMED], (
+        "the BTC failure was not recorded anywhere -- silently "
         "dropped again, the exact problem SWEEP ITEM 11 was meant to fix."
     )
 

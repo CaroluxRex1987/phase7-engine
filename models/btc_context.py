@@ -1,6 +1,6 @@
 import numpy as np
 import pandas as pd
-from typing import Tuple
+from typing import List, Optional, Tuple
 
 # ============================================================
 # BTC RELATIONSHIP ENGINE -- the traded asset against BTC (new feature, V1)
@@ -10,10 +10,11 @@ from typing import Tuple
 # reading that sits alongside the traded asset's own analysis and never
 # replaces or distorts it. This module only computes the relationship
 # metrics (correlation, beta, and a volatility-based stress classifier);
-# BTC's own bias/trend/regime reuses the exact same, already-tested
-# bias_engine.py / trend_readings.py / structure.py functions engine_core.py
+# BTC's own direction, regime and volatility reuse the exact same,
+# already-tested bias_engine.py / structure.py functions engine_core.py
 # already runs for the traded asset -- just called a second time on BTC's own
-# data.
+# data. (trend_readings.py was named here until entry 47, 16 December 2026:
+# no line of BTC's section reads ADX or RSI, so it is not run on BTC.)
 #
 # N5, 9 October 2026: the BTC-Adjusted prediction itself -- DecisionModel's
 # BTC-adjusted confidence -- is gone (Viktor's ruling of 5 October, point 7:
@@ -198,11 +199,51 @@ def classify_correlation(r: float) -> str:
     return f"{strength} {direction}"
 
 
-def classify_stress(btc_volatility_mode: str) -> bool:
+def classify_stress(btc_volatility_mode: str) -> Optional[bool]:
     """
     V1 broad-market-stress proxy: BTC itself sitting in an elevated
     volatility regime. Simple and reuses an already-tested classifier
     (calculate_dynamic_regime in bias_engine.py) rather than inventing a
     new stress metric for this first version.
+
+    ENTRY 47, 16 December 2026 (Viktor's ruling of that day, shape B). None
+    when the volatility was not measured. This returned False for every state
+    but the two elevated ones, UNKNOWN included, so a run whose BTC ATR had
+    failed recorded a calm market and the panel printed "BROAD MARKET STRESS:
+    No" beside "Vol: UNKNOWN". The two calm states are named now, and any
+    other is not a reading.
     """
-    return str(btc_volatility_mode).upper() in ("EXTREME VOLATILITY", "HIGH VOLATILITY")
+    state = str(btc_volatility_mode).upper()
+    if state in ("EXTREME VOLATILITY", "HIGH VOLATILITY"):
+        return True
+    if state in ("MEDIUM VOLATILITY", "LOW VOLATILITY"):
+        return False
+    return None
+
+
+def name_missing_readings(regime: str, volatility: str,
+                          correlation: float) -> List[str]:
+    """
+    What the lines of BTC's section were printed without: the record's
+    btc_context["degraded_inputs"].
+
+    ENTRY 47, 16 December 2026 (Viktor's ruling of that day, shape B). The
+    list was compute_trend_readings's, run on BTC for the list alone, so it
+    named ADX and RSI, which no line of the section reads, and left out the
+    regime and the volatility, which it prints. It is decided here by the
+    values the section prints, so a line that says UNKNOWN or NOT MEASURED is
+    named and nothing else is. BTC BIAS is not in it: a direction that could
+    not be measured makes the whole section unavailable (core/engine_core.py).
+
+    The reason a reading failed is in the process log, where engine_core
+    warns of every BTC indicator and structure failure; this list says which
+    reading the section went without.
+    """
+    missing = []
+    if str(regime).upper().startswith("UNKNOWN"):
+        missing.append("structure regime (BTC REGIME not measured)")
+    if classify_stress(volatility) is None:
+        missing.append("ATR (BTC's volatility and BROAD MARKET STRESS not measured)")
+    if classify_correlation(correlation) == NOT_MEASURED_LABEL:
+        missing.append("paired returns (CORRELATION and BTC SENSITIVITY not measured)")
+    return missing

@@ -15,6 +15,8 @@ each a value standing for "not measured" on a path a healthy run never takes:
    when the key was absent. Every return of both functions carries the key,
    so none could fire. They are read directly now, and a return without the
    key ends the run (structure, trend) or the BTC section (BTC), named.
+   (Entry 47, 16 December 2026: BTC's is its structure's list now; the
+   engine no longer takes BTC's trend readings.)
 3. A failed SuperTrend's direction was read as 0.0 and saved as the next
    run's prior state. It is None now, saved as null, and Exit Watch compares
    neither side when either is absent. The failure's recorded consequence
@@ -182,28 +184,32 @@ def test_a_trend_result_without_degraded_inputs_ends_the_run():
     assert decision["error"].startswith("Trend readings failed"), decision["error"]
 
 
-def test_a_btc_trend_result_without_degraded_inputs_makes_btc_unavailable():
+def test_a_btc_structure_result_without_degraded_inputs_makes_btc_unavailable():
     """
-    The asset's trend readings are the first call and BTC's the second (the
-    engine computes BTC's section after the asset's). Were that order to
-    change, the asset's call would lose the key and the run would end in the
-    trend error, which fails the first assertion below rather than passing
-    for another reason.
+    The asset's structure is the first call and BTC's the second (the engine
+    computes BTC's section after the asset's). Were that order to change, the
+    asset's call would lose the key and the run would end in the structure
+    error, which fails the first assertion below rather than passing for
+    another reason.
+
+    Entry 47, 16 December 2026: this was BTC's trend readings. The engine no
+    longer takes them, and reads the list of BTC's structure, which it had
+    read nowhere.
     """
     if not _engine_available():
         pytest.skip("pandas_ta not installed")
     import core.engine_core as ec
-    real = ec.compute_trend_readings
-    ec.compute_trend_readings, calls = _without_the_key(real, {2})
+    real = ec.calculate_structure
+    ec.calculate_structure, calls = _without_the_key(real, {2})
     try:
         decision = _pinned_run()
     finally:
-        ec.compute_trend_readings = real
+        ec.calculate_structure = real
 
     assert "error" not in decision, decision.get("error")
-    assert len(calls) == 2, f"compute_trend_readings was called {len(calls)} time(s)"
+    assert len(calls) == 2, f"calculate_structure was called {len(calls)} time(s)"
     assert decision["btc_context"]["available"] is False, (
-        "BTC's trend readings without degraded_inputs left the section "
+        "BTC's structure without degraded_inputs left the section "
         "available, read as BTC with nothing degraded")
 
 

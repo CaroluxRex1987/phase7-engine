@@ -289,17 +289,21 @@ class BtcContextBlock(_BtcContextRequired, total=False):
     correlation: float
     correlation_label: str
     beta: float
-    broad_market_stress: bool
+    # Entry 47, 16 December 2026: None when BTC's volatility was not measured,
+    # where it was False -- a market nobody classified, recorded as calm.
+    broad_market_stress: Any      # bool, or None when not measured
     n_observations: int
     # N5, 9 October 2026: btc_adjusted_confidence (float) and reasons
     # (List[str]) stood here, both from DecisionModel's BTC-adjusted
     # confidence, removed by Viktor's ruling of 5 October (point 7: Bitcoin is
     # reference only). The block now carries only what engine_core measured.
-    # RULING, 12 September 2026 (Viktor). BTC's own indicator failures
-    # (compute_trend_readings's degraded_inputs) are recorded here for the
-    # decision log, and deliberately go no further: never appended to the
-    # top-level `degradation` block, never read by panel_render.py. See
-    # engine_core.py's comment at the btc_context assembly for why.
+    # RULING, 12 September 2026 (Viktor). What BTC's section went without is
+    # recorded here for the decision log, and deliberately goes no further:
+    # never appended to the top-level `degradation` block, never read by
+    # panel_render.py. See engine_core.py's comment in the BTC block for why.
+    # Entry 47, 16 December 2026: the readings the section's own lines lacked
+    # (models/btc_context.py, name_missing_readings), where it was
+    # compute_trend_readings's list, ADX and RSI, which no line reads.
     degraded_inputs: List[str]
 
 

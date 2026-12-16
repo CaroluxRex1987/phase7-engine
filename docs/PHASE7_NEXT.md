@@ -1,40 +1,42 @@
 # Next step — read this first
 
-*11 December 2026, in the session that opened at 18:54 on 11 December. Written by the
-commit that follows `4160d27`: it lands entry 42 by Viktor's ruling of 19:19 that day,
-by agreeing to Claude's suggestion — a record names the pair its run was for, whatever
-started the run (DECISIONS, "Ruling, 11 December 2026 — entry 42 …").
-`core/decision_log.py`'s `config_snapshot` takes the run's pair and records it as
-SYMBOL, where it recorded `config.SYMBOL`, which only `main.py` set to the pair it ran;
-a run `main.py` starts records and hashes as before. It moves `code_hash`,
-`5dc60b70…` to `692c1f7e…` under Python 3.12.3 in the Linux sandbox, so the scheduled
-task's count starts again from zero; both golden snapshots move four lines each,
-`run_hash` and the archive paths named after it; five new tests, so 1077, 895 / 178
-and 1008 / 0 / 0 with 31 not run. The live run before the commit is read in this
-commit's message, not here: this file is in the patch, delivered before the run.
-Chosen at the session's opening by the patch-delivery skill's section 10, as
-`2fed6cd`'s head block named it: no commit owed, nothing due by its date, entry 42 the
-next of wave 2's entries marked Viktor (shape), put to him with Claude's suggestion.
-The redesign is built and merged (THE REDESIGN'S BUILD, below): `master` runs it and
-BLESSUSDT is the default pair. `2fed6cd`'s landing and that of `4160d27`, the backup
-commit after it, were checked by the session that delivered them and hold (his message
-of 18:54 on 11 December); this session read off his disk `master` and `origin/master`
-at `4160d27`, their reflogs ending in the commits at 18:51:28 and 18:51:48 and the push
-at 18:52:01, and no delivery file in the root, and read GitHub's tip as `4160d27` at
-19:00:33 on 11 December with no credentials. `origin/redesign` is still on GitHub:
-deleting it is his call. The Engineering Notes are current through Entry #324,
-`7a4007d`, and three commits behind: `2fed6cd`, `4160d27` and the commit that writes
-this line. The patch-delivery skill this session loaded is current with DECISIONS at
-`dbc239d`; neither the ruling `2fed6cd` filed nor the one this commit files changes a
-procedure in it, so no update is proposed, and the next session's check of DECISIONS
-shows those two entries. The backup: the copies at `4160d27` hold every live record
-through the scheduled run of 18:05 on 11 December, so this commit's push is not seven
-days behind them. The lines this commit removed from the version at `4160d27` are in
-HISTORY, which points to that whole version in git. **Next: chosen at the next
-session's opening by the patch-delivery skill's section 10;** by Claude's reading of
-it, entry 47 comes first, sorted "with 33", which `e0d1870` did not take, the next of
-wave 2's entries; not read further by this session (Claude's reading, his to correct).
-Viktor's open calls are in Open items.
+*16 December 2026, in the session that opened at 22:18 on 16 December. Written by the
+commit that follows `b4c5bce`: it lands entry 47 by Viktor's ruling of 22:30 that day,
+by agreeing to Claude's suggestion — BTC's section of the record names the readings its
+own printed lines went without, and a market stress nobody could measure is recorded as
+not measured and prints UNKNOWN, where it printed "No" (DECISIONS, "Ruling, 16 December
+2026 — entry 47 …"). BTC's trend readings, ADX and RSI, which no line of the section
+reads, are no longer taken. Bitcoin is reference only: no decision moves, and both
+golden snapshots are unchanged. It moves `code_hash`, `692c1f7e…` to `b224923f…` under
+Python 3.12.3 in the Linux sandbox, so the scheduled task's count starts again from
+zero; ten new tests, so 1087, 900 / 183 and 1018 / 0 / 0 with 31 not run. The live run
+before the commit is read in this commit's message, not here: this file is in the patch,
+delivered before the run. Chosen at the session's opening by the patch-delivery skill's
+section 10, as `b4c5bce`'s head block named it: no commit owed, nothing due by its date,
+entry 47 the next of wave 2's entries, put to him with three shapes and Claude's
+suggestion. The redesign is built and merged (THE REDESIGN'S BUILD, below): `master`
+runs it and BLESSUSDT is the default pair. `b4c5bce`'s landing was checked by the
+session that delivered it and holds (his message of 22:18 on 16 December); this session
+read off his disk `master` and `origin/master` at `b4c5bce`, their reflogs ending in the
+commit at 22:16:03 and the push at 22:16:19 on 16 December, and no delivery file in the
+root, and read GitHub's tip as `b4c5bce` at 22:19:49 that day with no credentials.
+`origin/redesign` is still on GitHub: deleting it is his call. The Engineering Notes are
+current through Entry #324, `7a4007d`, and four commits behind: `2fed6cd`, `4160d27`,
+`b4c5bce` and the commit that writes this line. The patch-delivery skill this session
+loaded is current with DECISIONS at `dbc239d`; none of the rulings filed since, by
+`2fed6cd`, `b4c5bce` and this commit, changes a procedure in it, so no update is
+proposed, and the next session's check of DECISIONS shows those three entries. **The
+backup:** the copies at `4160d27` hold every live record through the scheduled run of
+18:05 on 11 December, and the BLESSUSDT log has been ahead of its copy since 20:31:47
+that day, so a push after 20:31:47 on 18 December stops for the backup first. The lines
+this commit removed from the version at `b4c5bce` are in HISTORY, which points to that
+whole version in git. **Next: chosen at the next session's opening by the patch-delivery
+skill's section 10;** by Claude's reading of it, entry 41 comes first, the last of wave
+2's entries not marked closed: the quantity it names, TRADE QUALITY's Proposed Entry,
+went with the redesign's stage 5, so whether anything is left of it is what that session
+reads (a text search of `core/` and `models/` finds the name only in comments; Claude's
+reading, his to correct); then wave 3, the renames. Viktor's open calls are in Open
+items.
 This file is the project's current-state entry point: it states only what is true right
 now and what to do next, and is rewritten each session, not appended to. Standing
 rules, ratified specifications and rulings in force live in docs/PHASE7_DECISIONS.md.
@@ -3738,9 +3740,12 @@ only: no engine code, no test, no tooling; it moves no `code_hash`.
 ## Where things stand, right now
 
 - **Tip:** the commit that writes this line (a commit cannot name its own hash) —
-  entry 42, a record naming the pair its run was for, its shape Viktor's ruling of
-  19:19 on 11 December, and the landings of `2fed6cd` and `4160d27` recorded, which
-  moves `code_hash`. Before it: `4160d27` (the backup commit, Viktor's, the eleven
+  entry 47, BTC's section naming the readings its own lines went without, its shape
+  Viktor's ruling of 22:30 on 16 December, and `b4c5bce`'s landing recorded, which moves
+  `code_hash`. Before it: `b4c5bce` (entry 42, a record naming the pair its run was for,
+  its shape Viktor's ruling of 19:19 on 11 December, and the landings of `2fed6cd` and
+  `4160d27` recorded, which moved `code_hash`; committed on 16 December); before that,
+  `4160d27` (the backup commit, Viktor's, the eleven
   copies in `decision_log_backups/` extended and nothing else); before that, `2fed6cd`
   (entry 39 closed by `e022337`, Viktor's ruling of 16:30 on 9 December, filed, and
   `65c3626`'s landing recorded: docs only); before that, `65c3626` (the Engineering Notes
@@ -4241,15 +4246,18 @@ only: no engine code, no test, no tooling; it moves no `code_hash`.
   (Viktor's message of 16:27 on 9 December), and by the session of 16:27 at about 16:34 on 9 December and again at about 18:06 on
   11 December; and `2fed6cd`'s and `4160d27`'s, in one push at 18:52:01 on 11 December,
   read by the session that delivered them, which checked both landings, holding
-  (Viktor's message of 18:54 on 11 December), and by this session at about 19:44 on
-  11 December. That reflog
+  (Viktor's message of 18:54 on 11 December), and by the session of 18:54 at about 19:44
+  on 11 December; and `b4c5bce`'s at 22:16:19 on 16 December, read by the session that
+  delivered it, which checked `b4c5bce`'s landing, holding (Viktor's message of 22:18 on
+  16 December), and by this session at about 22:19 on 16 December. That reflog
   now starts on 29 October (Open items, the reflog
   find); every push this bullet names is after that. This bullet stopped at `e022337`'s push from `a2fd788` to
   `fef9b4a`, which did not bring it current; corrected by `49ca50c`. It stopped at
   `008f27b`'s at `c89fdf3` and `cfa7b88`; corrected by `1e8810a`. It stopped at
   `e0d1870`'s at `7a4007d`, which did not bring it current; corrected by `65c3626`.
-  It called the session of 16:27 on 9 December "this session" at `2fed6cd`; named by
-  the commit that writes this line.
+  It called the session of 16:27 on 9 December "this session" at `2fed6cd`, named by
+  `b4c5bce`, and the session of 18:54 on 11 December so at `b4c5bce`, named by the commit
+  that writes this line.
   **The pushes of the redesign's build**: the branch's last, `4eb71aa`'s, by 11:17:05 on
   22 November (Resolved this session, in HISTORY's entry for this commit); before it
   `4200f3b`'s, by 23:45:12 on
@@ -4557,25 +4565,34 @@ only: no engine code, no test, no tooling; it moves no `code_hash`.
   The same holds for the push of the
   commit that writes this line unless it deviates. Earlier pushes and deviations are
   recorded in this file's previous versions, in HISTORY.
-- **Before this commit**, the eleven files its patch modifies were staged off Viktor's
-  disk, from `E:\phase7_engine`, at about 19:44 on 11 December, and matched an
-  autocrlf checkout of `4160d27` byte for byte, before the patch was generated; it adds
-  one, `tests/test_a_record_names_its_own_pair.py`. (This bullet named `dbc239d`'s twenty-one files at `7a4007d`, which did not
+- **Before this commit**, the twelve files its patch modifies were staged off Viktor's
+  disk, from `E:\phase7_engine`, at about 22:39 on 16 December, and matched an
+  autocrlf checkout of `b4c5bce` byte for byte, before the patch was generated; it adds
+  one, `tests/test_btc_section_names_what_it_lacked.py`. (This bullet named `dbc239d`'s twenty-one files at `7a4007d`, which did not
   bring it current; corrected by `65c3626`. It
   named `1d57c00` at `008f27b`, which did not bring it current; corrected
   by `c89fdf3`. It named `e022337` from
   `a2fd788` to `fef9b4a`, which did not bring it current; corrected by `49ca50c`. It
   named `9cc48d7` from `a9b83a9` to stage 7; corrected by the
   branch's last commit.)
-- **code_hash:** **`692c1f7ecb45a8d8b1ecbe4c536dde4d7492b33b53527f692af185b50ae8fb8b`
-  from the commit that writes this line, entry 42, computed under Python 3.12.3 in the
-  Linux sandbox**: the file fingerprints of `core/decision_log.py` and
-  `core/engine_core.py` move, and no other of the 34, on `4160d27`'s tree and on the
-  applied tree; `main.py`'s change is a docstring, which the fingerprint strips. Its
-  delivery's `code_hash` step prints it under 3.12.10 on his machine before the commit,
-  and the live run before the commit records it; that run is read in this commit's
-  message. It starts a new version for the scheduled task, whose count starts from zero
-  (the rulings of 17 October and 11 November). Before it
+- **code_hash:** **`b224923f9b8311623725b450df96465af0e10310834c29b7fbc46b2377fd60ce`
+  from the commit that writes this line, entry 47, computed under Python 3.12.3 in the
+  Linux sandbox**: the file fingerprints of `core/decision_contract.py`,
+  `core/engine_core.py`, `models/btc_context.py` and `models/signal_router.py` move, and
+  no other of the 34, on `b4c5bce`'s tree and on the applied tree. Its delivery's
+  `code_hash` step prints it under 3.12.10 on his machine before the commit, and the live
+  run before the commit records it; that run is read in this commit's message. It starts
+  a new version for the scheduled task, whose count starts from zero (the rulings of
+  17 October and 11 November). Before it
+  **`692c1f7ecb45a8d8b1ecbe4c536dde4d7492b33b53527f692af185b50ae8fb8b`
+  from `b4c5bce`, entry 42, computed under Python 3.12.3 in the Linux sandbox**: the file
+  fingerprints of `core/decision_log.py` and `core/engine_core.py` move, and no other of
+  the 34, on `4160d27`'s tree and on the applied tree; `main.py`'s change is a docstring,
+  which the fingerprint strips. All 131 live records written between its apply and 14:05
+  on 16 December carry it under 3.12.10, his live run of 20:31:47 on 11 December and the
+  scheduled runs from 22:05 that day, which ran the applied tree before the commit
+  (Viktor's message of 22:18 on 16 December, from the session that checked its landing).
+  Before it
   **`5dc60b70a3628302dfa9f669a0334ce3750a52f9e70eb8577b38f89eee1b7c8c`
   from `dbc239d`, entry 35, computed under Python 3.12.3 in the Linux sandbox**:
   `run_tests.py`'s file fingerprint moves, `172e2063…` to `c29f25fe…`, and no other
@@ -4753,7 +4770,10 @@ only: no engine code, no test, no tooling; it moves no `code_hash`.
   `tests/test_no_format_spec_ends_in_a_field.py`. Another would show as a recorded
   `code_hash` that is not the predicted one, and the per-file digests in that run's
   archive (`meta.code.files`) against the sandbox's name the file.
-- **Golden snapshot:** **`run_hash` moved in both by the commit that writes this line,
+- **Golden snapshot:** **unchanged by the commit that writes this line, entry 47**, both
+  of them, on the applied tree (Linux sandbox, Python 3.12.3): their BTC sections have
+  every reading, so the list is empty and the stress a boolean, as before. **`run_hash`
+  moved in both by `b4c5bce`,
   entry 42**, with the two archive paths named after it, four lines each and nothing
   else, re-baselined with `PHASE7_UPDATE_SNAPSHOT=1` and CRLF restored by hand: the
   pinned runs are TESTUSDT's, and SYMBOL in the settings `run_hash` is computed from is
@@ -4764,8 +4784,8 @@ only: no engine code, no test, no tooling; it moves no `code_hash`.
   `e022337`**, with the
   two archive paths named after it, four lines each and nothing else: `config.SYMBOL` is
   in `FINGERPRINTED_CONFIG`. No commit between them moved either: `4160d27` changes
-  backup copies only (the golden tests passed on its tree in this session's baseline,
-  Linux sandbox); `2fed6cd` and `65c3626` are docs only (both snapshots unchanged on each applied tree,
+  backup copies only (the golden tests passed on its tree in the baseline of the session
+  that opened at 18:54 on 11 December, Linux sandbox); `2fed6cd` and `65c3626` are docs only (both snapshots unchanged on each applied tree,
   Linux sandbox); `7a4007d` changes one test file; `dbc239d` changes `run_tests.py`,
   which the engine does not import and neither `FINGERPRINTED_MODULES` nor
   `FINGERPRINTED_CONFIG` names (this bullet said that of "the commit that writes this
@@ -4930,8 +4950,8 @@ only: no engine code, no test, no tooling; it moves no `code_hash`.
   `22a9a35`, 4 leaves (the confirmation reason, `volume_sentiment` twice and
   `validation_note`'s volume half: VOLUME DIVERGENCE → FADING VOLUME); before that at
   `6469a67`, 8 leaves.
-- **Test suite** — **1077 passed / 0 failed, no warnings line** with `pandas_ta`;
-  **895 passed / 178 skipped** without it; `run_tests.py` **1008 passed / 0 failed /
+- **Test suite** — **1087 passed / 0 failed, no warnings line** with `pandas_ta`;
+  **900 passed / 183 skipped** without it; `run_tests.py` **1018 passed / 0 failed /
   0 errors, 31 not run**: the 31 tests that take arguments, a fixture or a parametrize
   mark's values, which it does not call since `dbc239d` (entry 35) and pytest
   runs. Until then they were its 31 errors, all
@@ -4940,7 +4960,28 @@ only: no engine code, no test, no tooling; it moves no `code_hash`.
   one place the watched counts are written as numbers (DECISIONS, "Ruling,
   15 October 2026 — Part 4's three test shapes", point 5, and "Ruling, 9 December
   2026 — entry 35 …", point 2); `README.md` wrote the error count too until `713e084`
-  (entry 50). **The commit that writes this line, entry 42, adds
+  (entry 50).
+  **The commit that writes this line, entry 47, adds
+  `tests/test_btc_section_names_what_it_lacked.py`, ten tests** with no fixtures, five
+  of them needing `pandas_ta` (pinned engine runs), so ten more with it, five more
+  passed and five more skipped without it, and ten more passed in `run_tests.py`, the
+  not-run count unmoved; **and changes three tests in two files**, none added or
+  removed: `tests/test_btc_degradation_stays_informational.py`'s two failure tests,
+  whose BTC-only failure was a missing ADX on the trend readings' second call, a call
+  the engine no longer makes, and is now BTC's structure regime, each checking that it
+  happened; and `tests/test_fallback_leftovers_are_not_readings.py`'s BTC test, of the
+  structure's list where it was the trend readings', renamed with it. Without those
+  changes two of the three fail against the new code, one on behaviour (ADX not named,
+  as ruled) and one on the count of calls, and the third passes with nothing failing in
+  it, which is why it now checks. Docstrings only in `tests/test_no_trend_no_trade.py`.
+  From 1077 / 0, 895 / 178 and 1008 / 0 / 0 with 31 not run at `b4c5bce`, counted in the
+  Linux sandbox under Python 3.12.3 on `b4c5bce`'s tree and on the applied tree;
+  `README.md`'s Tests row and its paragraph "All tests currently pass" brought to the
+  new counts in the same commit. Against `b4c5bce`'s code nine of the ten new tests
+  fail: seven on behaviour, one on the parse tree (the trend readings are called twice)
+  and one on an `ImportError`, `name_missing_readings` being new; the tenth is the
+  healthy run, the control. The three changed tests fail there too, on behaviour.
+  **`b4c5bce`, entry 42, adds
   `tests/test_a_record_names_its_own_pair.py`, five tests** with no fixtures, two of
   them needing `pandas_ta` (pinned engine runs), so five more with it, three more
   passed and two more skipped without it, and five more passed in `run_tests.py`, the
@@ -5552,11 +5593,9 @@ only: no engine code, no test, no tooling; it moves no `code_hash`.
   then run on Windows at 09:06 on 12 October: both matched (792; 721 / 0 / 32). One test,
   `test_the_commit_messages_up_to_the_tag_are_round_7s_to_the_byte`, runs `git log` up
   to the tag `round7-sent-2026-09-30`: it needs the tag, which a full clone has.
-- **Engineering Notes:** through Entry #324 (v1.46), which covers `7a4007d`; **three
+- **Engineering Notes:** through Entry #324 (v1.46), which covers `7a4007d`; **four
   commits are behind: `2fed6cd`, `4160d27`, a backup commit, which gets an entry of its
-  own as `7a78db5` did, and the commit that writes this line.** (This bullet said one,
-  "the commit that writes this line", at `2fed6cd`, true then; `4160d27` and the commit
-  that writes this line added two.) v1.46 is `65c3626`, which as
+  own as `7a78db5` did, `b4c5bce` and the commit that writes this line.** v1.46 is `65c3626`, which as
   the regeneration has no entry (a commit that regenerates the Notes cannot cover itself, Entry #144); every
   later commit adds one until the next regeneration. It covers the ten commits from
   `cfa7b88` to `7a4007d`, one entry each: `cfa7b88`, entry 20, `1e8810a`, entry 24,
@@ -5690,10 +5729,11 @@ only: no engine code, no test, no tooling; it moves no `code_hash`.
   was rendered and looked at.
 - **README.md:** **`706e858` changed its "Independent audit" and "Engine code"
   rows**, for the ruling of 7 November on F2, in wording Claude wrote and put to
-  Viktor before his commit, and nothing else in it. **Its test counts are current (1077,
-  895 / 178 and 1008 passed, 0 failed, 0 errors), last changed by the commit that
-  writes this line, entry 42, which changes only the numbers, for its five new tests,
-  in its Tests row and its paragraph "All tests currently pass"; before it by
+  Viktor before his commit, and nothing else in it. **Its test counts are current (1087,
+  900 / 183 and 1018 passed, 0 failed, 0 errors), last changed by the commit that
+  writes this line, entry 47, which changes only the numbers, for its ten new tests, in
+  its Tests row and its paragraph "All tests currently pass"; before it by `b4c5bce`, the
+  same, for its five; before it by
   `dbc239d` (this
   bullet said "the commit that writes this line" of it at `7a4007d`, which did not
   bring it current; corrected by `65c3626`), for its five new
@@ -6437,7 +6477,8 @@ the work before the audit, entry 1 apart.
   (`ed005a0` left this sentence saying "the commit that writes this line"; corrected
   the same day): it says what is recorded — trend health's own `degraded_inputs`
   and no other BTC failure — with a dated note on what it said. Found doing it: entry
-  47, at the end of this list.
+  47, at the end of this list, whose landing on 16 December replaced that list and the
+  note.
 - **Thresholds fixed for 4h (the review's B5).** The volatility bands (ATR/price over 1%,
   2% and 4%), the stop limits (0.2%, 8% and 15%), the structure threshold (0.15%) and the
   VWMA and HVN bands are percentages of price whatever the timeframe. On AERO 1d, ATR/price
@@ -6819,6 +6860,18 @@ the work before the audit, entry 1 apart.
   `structure_obj`'s list). Reference only: BTC changes no trade (N5). Not changed.
   Entry 47; not in the sort of 19 October. Claude's suggestion, his to change: record,
   Viktor (shape), S, wave 2, with 33.
+  **16 December: landed**, by the commit after `b4c5bce`, its shape Viktor's ruling of
+  22:30 that day, by agreeing to Claude's suggestion, shape B (DECISIONS, "Ruling, 16
+  December 2026 — entry 47 …"). Read again at `b4c5bce` first: the redesign had removed
+  the BTC bias this entry names as the reader, and what was left of it was the regime,
+  the one structure reading a line of BTC's section prints. Found with it: a failed BTC
+  ATR printed BROAD MARKET STRESS: No beside Vol: UNKNOWN, and the list named ADX and
+  RSI, which no BTC line reads. `btc_context.degraded_inputs` now names the readings the
+  section's own lines went without (`models/btc_context.py`, `name_missing_readings`),
+  the stress is null and prints UNKNOWN when the volatility was not measured, BTC's
+  structure failures are logged, and BTC's trend readings are no longer taken
+  (`tests/test_btc_section_names_what_it_lacked.py`). None of the 1478 BTC sections in
+  the backup copies at `4160d27` had a reading missing (read in the Linux sandbox).
 - **`test_the_location_check_can_fail` reads `models/risk_model.py` from the working
   tree** (`tests/test_send_round8_fix_verification.py`; found 20 October, landing entry
   28). It needs `stop_mult = ATR_STOP_MULT * vol_multiplier` at line 400, so any change
@@ -7335,6 +7388,17 @@ the work before the audit, entry 1 apart.
   of `run_tests.py` in a temporary folder with a tests folder of its own, which holds
   the control's file (no longer written into the real `tests/`), and fails if the real
   record changed while it ran; the control reads its own record in the copy's folder.
+- **BTC's indicator warnings state the asset's consequences** (found 16 December,
+  landing entry 47; run in the Linux sandbox at `b4c5bce`). `add_technical_indicators`
+  ends each failure with what the asset's run loses by it, and `core/engine_core.py`'s
+  BTC block logs the same text for BTC's frame: with BTC's ADX failing alone the process
+  log said "BTC context indicator failure: ADX: … — the confirmation gate refuses both
+  sides, since no trade is taken without an ADX reading", on a run whose gate had read
+  the asset's ADX and refused nothing for it. Log only: it reaches neither the record
+  nor the panel. No such line is in the live process log from 6 September to 14:05 on 16
+  December. A fix moves `code_hash`. Entry 75; not in the sort. Claude's suggestion, his
+  to change: label, Claude, S, with the next change of `core/engine_core.py`'s BTC block
+  made for another reason.
 
 ## Work order — Claude's, under Viktor's delegation
 
@@ -7624,36 +7688,31 @@ Each code commit is its own commit and updates this file for its own landing.
 
 ## Resolved this session
 
-- **Done this session: entry 42 landed**, a record naming the pair its run was for, by
-  Viktor's ruling of 19:19 on 11 December, by agreeing to Claude's suggestion
-  ("Suggestion?", then "We go with that. Proceed."), shape A, filed by the commit that
-  writes this line (DECISIONS, "Ruling, 11 December 2026 — entry 42 …"; "Found after
-  22 September", entry 42). Chosen at this session's opening by the skill's section 10.
-  It moves `code_hash`; its live run before the commit is read in the commit's message.
-- **Two sentences named:** the list of test changes under "The freeze is lifted" said
-  "the commit that writes this line changes no test", and the `code_hash` computations
-  "the applied tree of the commit that writes this line on 11 November", both written
-  by `a9b83a9` and carried since; this commit changes a test and was not applied on
-  11 November, so both now name `a9b83a9`. Open items' entry "Claude's, found
-  13 November" stays open: neither passage lists the commits since.
-- **The landings of `2fed6cd` and `4160d27`:** checked by the session that delivered
-  them, and holding (Viktor's message of 18:54 on 11 December): `2fed6cd`'s tree
-  `6eba3e87…`, its `Verified-Tree:`, its message the delivered one less CRs;
-  `4160d27`'s parent `2fed6cd`, its tree `242616bf…`, its `Verified-Tree:`, its diff
-  only the eleven copies in `decision_log_backups/`, each the start of its live log;
-  both loose commit objects GitHub's, with no CR; `COMMIT_EDITMSG` `4160d27`'s; the
-  index, the tip's tree; `master` and `origin/master` at `4160d27`, the reflogs'
-  commits at 18:51:28 and 18:51:48 and push at 18:52:01; the three documents applied at
-  18:18:12, byte for byte the tip's; pytest's `nodeids` at 18:22:43, `lastfailed`
-  `{}`; `.run_tests_cache\last_run.json` 1003 / 0 / 0 and 31 not run, `filters` `[]`,
-  at 18:30:20; `check_history_move` on the tip, 101 lines in 15 runs; GitHub's tip read
-  at 18:52:33 with no credentials; no delivery file in the root. Neither moves
-  `code_hash`. This session read, off his disk: `master` and `origin/master` at
-  `4160d27`, the reflogs' last lines the commits at 18:51:28 and 18:51:48 and the push
-  at 18:52:01; no delivery file in the root; and, before the patch was generated, the
-  eleven files this commit's patch modifies, byte for byte an autocrlf checkout of
-  `4160d27`. GitHub's tip read as `4160d27` at 19:00:33 on 11 December with no
-  credentials.
+- **Done this session: entry 47 landed**, BTC's section naming the readings its own
+  lines went without, by Viktor's ruling of 22:30 on 16 December, by agreeing to
+  Claude's suggestion ("We go with B"), shape B, filed by the commit that writes this
+  line (DECISIONS, "Ruling, 16 December 2026 — entry 47 …"; "Found after 22 September",
+  entry 47). Chosen at this session's opening by the skill's section 10. It moves
+  `code_hash`; its live run before the commit is read in the commit's message. Found
+  doing it, and fixed with it: the stress line's "No" for a volatility nobody measured.
+  Found and not fixed: entry 75.
+- **`b4c5bce`'s landing:** checked by the session that delivered it, and holding
+  (Viktor's message of 22:18 on 16 December): committed at 22:16:03 and pushed at
+  22:16:19 on 16 December; its tree `3b9eac90…`, its `Verified-Tree:`; its message the
+  delivered one less CRs; its loose commit object GitHub's, with no CR; `COMMIT_EDITMSG`
+  the message; the index the tip's tree; `master` and `origin/master` at `b4c5bce`; its
+  twelve files applied at 20:17:56 on 11 December, byte for byte the tip's; pytest's
+  `nodeids` at 20:22:27 that day with the five new ids, `lastfailed` `{}`;
+  `.run_tests_cache\last_run.json` 1008 / 0 / 0 and 31 not run, `filters` `[]`, at
+  20:29:45; `check_history_move` on the tip, 92 lines in 18 runs; GitHub's tip read at
+  22:16:35 on 16 December with no credentials; no delivery file in the root; `code_hash`
+  `692c1f7e…` under 3.12.10 in all 131 live records since the apply, each naming its own
+  pair and each `run_hash` recomputing from its record. This session read, off his disk:
+  `master` and `origin/master` at `b4c5bce` and the reflogs' last lines;
+  `last_run.json`, the same; no delivery file in the root; and, before the patch was
+  generated, the twelve files this commit's patch modifies, byte for byte an autocrlf
+  checkout of `b4c5bce`. GitHub's tip read as `b4c5bce` at 22:19:49 on 16 December with
+  no credentials.
 - **By which model:** this session's work and its commit were Claude Opus 5.5's.
 
 ## Open items
@@ -7728,8 +7787,8 @@ Claude critiques it.
   closed at `t` (entry 26)"), his to reverse. Entry 31, the other, was ruled by Viktor
   on 27 October, by agreeing to Claude's suggestion (DECISIONS, "Ruling, 27 October
   2026 — a backtest decides through the live path (entry 31)").
-  **Viktor's, only if he wants it:** entry 47's place in the sort, if he changes
-  Claude's suggestion.
+  Entry 47's place in the sort, his if he wanted it, is settled by its landing on
+  16 December, as Claude had suggested it.
 - **Claude's, found at `df011da`'s landing, cause not established — every reflog in
   `.git\logs` rewritten in the commit's second.** Found by Viktor on 27 November;
   measured by Claude the same day, off his disk over the bridge. At 16:32:11.587–.592,

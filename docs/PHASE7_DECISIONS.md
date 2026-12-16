@@ -10385,6 +10385,95 @@ changes.
 **Who does what.** Claude builds it and files it: this entry, the code, its tests and
 entry 42's paragraph. Viktor runs the commands.
 
+## Ruling, 16 December 2026 — entry 47: BTC's record names the readings its own lines went without, and a stress nobody measured is not "No"
+
+*New in this file on 16 December 2026. Viktor's, at 22:30 on 16 December, by agreeing to
+Claude's suggestion ("We go with B"), not by writing his position first; filed by the
+commit after `b4c5bce`, made in the session that opened at 22:18 that day. It rules the
+shape of the entry of PHASE7_NEXT.md's "Found after 22 September" headed "BTC
+structure's degradations are neither recorded nor logged", entry 47, which is not in the
+sort of 19 October and which Claude had suggested as record, Viktor (shape), S, wave 2,
+with entry 33.*
+
+**How it was made.** Chosen at the session's opening by the patch-delivery skill's
+section 10: no commit owed; nothing due by its date; entry 47 the next of wave 2's
+entries, as `b4c5bce`'s head block read it. The entry was written at `391c338`, before
+the redesign, when BTC's structure fed a BTC bias; that bias is gone, so Claude read the
+section again at `b4c5bce` and made BTC's readings fail one at a time in the Linux
+sandbox, on the pinned set. What was found:
+
+- *The regime.* It is the one of BTC's five structure readings a line of the section
+  prints. Failing, it printed BTC REGIME : UNKNOWN STRUCTURE, which is right, and
+  `btc_context.degraded_inputs` was empty, with nothing logged: `core/engine_core.py`
+  never read that list from BTC's structure, which is the entry as written. The other
+  four failing changed nothing in the section and were not logged either.
+- *The ATR.* Failing, it printed Vol: UNKNOWN, which is right, beside **BROAD MARKET
+  STRESS: No**, recorded `false`: `classify_stress` answered False for every state but
+  the two elevated ones, UNKNOWN included. New, and on no list: the fallback sweep of 13
+  October had made an absent flag print UNKNOWN, and this flag was never absent. The
+  failure reached the log and not the record.
+- *ADX and RSI.* Either failing was named in the record, though no line of BTC's section
+  reads it. The list was `compute_trend_readings`'s, the call kept for that list alone
+  since the redesign's stage 5 (reading 9 of "Decision, 15 November 2026 — stage 5 …").
+  ADX was run before the ruling; RSI, put to him as read in the code, was run after it.
+- *The records.* None of the 1478 available BTC sections in the eleven copies in
+  `decision_log_backups/`, every live record through 18:05 on 11 December, has an
+  unknown regime, an unknown volatility, an unmeasured correlation or a name in the
+  list.
+
+Claude put three shapes to him. A, the entry as written: BTC's structure failures join
+the list, four of the five naming readings no line uses, and the stress line becomes an
+entry of its own. B: the list names what the section's printed lines lacked and nothing
+else, a stress nobody could classify is recorded as not measured and prints UNKNOWN, and
+ADX and RSI leave the list with the call that reads them for BTC. C: closed, nothing
+built. Claude suggested B: it makes the list true in both directions, removes a
+calculation nothing uses, and fixes the stress line in the same patch, so `code_hash`
+moves once instead of twice. Its cost was stated with it: `code_hash` moves, so the
+scheduled task's count starts again from zero, `692c1f7e…` having counted since 11
+December; and it narrows his ruling of 12 September, a failed BTC ADX or RSI reaching
+only the log.
+
+**What was ruled.** Shape B. `btc_context.degraded_inputs` names the readings the BTC
+section's own lines went without, and nothing else. `broad_market_stress` is `null` when
+BTC's volatility was not measured, and the panel prints UNKNOWN for it. The engine no
+longer takes the trend readings of BTC.
+
+**What the patch read into the rule — Claude's, Viktor's to reverse.**
+
+- The list is decided by the values the section prints, in one function beside the
+  stress label (`models/btc_context.py`, `name_missing_readings`), so a line that says
+  UNKNOWN or NOT MEASURED is named whatever the cause. It gives the reading, not the
+  reason; the reason is in the process log's warning of the same run.
+- An unmeasured correlation is named too. The shape as put to him listed the regime and
+  the ATR; "what the printed lines were missing" covers the CORRELATION and BTC
+  SENSITIVITY lines as well, which say NOT MEASURED when the two series cannot be
+  paired.
+- All five of BTC's structure failures are logged, as its indicator failures are, the
+  four no line reads included.
+- BTC BIAS is not in the list: since the redesign's stage 2 a direction that could not
+  be measured makes the whole section unavailable, which is the stronger answer.
+- `classify_stress` names the two calm states and answers "not measured" for any other,
+  where it named the two elevated ones and called the rest calm. A test walks every
+  volatility the engine can measure, so a renamed or added tier fails it.
+
+**What it changes.** The record and the panel of a run on which one of those BTC
+readings failed, and nothing on any other: both golden snapshots are unchanged.
+`code_hash` moves (`core/engine_core.py`, `core/decision_contract.py`,
+`models/btc_context.py`, `models/signal_router.py`), a new version for the scheduled
+task. No decision moves; Bitcoin is reference only (the ruling of 5 October, point 7),
+and tests hold that each of the two failures leaves the asset's own analysis as it was.
+No procedure the patch-delivery skill describes changes.
+
+**What it weakens.** The ruling of 12 September 2026 that a BTC indicator failure stays
+visible in the record, for ADX and RSI: a failure of either now reaches the process log
+alone, as a failed BTC SuperTrend has since the redesign's stage 2. What that ruling
+protects is unchanged: BTC's failures never reach the asset's own degradation, and a
+reading BTC's section went without is in the record. A record made from this commit on
+and one made before it use the same key for two lists; `code_hash` tells them apart.
+
+**Who does what.** Claude builds it and files it: this entry, the code, its tests and
+entry 47's paragraph. Viktor runs the commands.
+
 ## Working practice
 
 - **Deliver as a `.patch`, never a zip.** `git apply --check <file>.patch` first, then

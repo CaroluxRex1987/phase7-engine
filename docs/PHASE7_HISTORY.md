@@ -228491,3 +228491,199 @@ Line 7631 of the version at `4160d27`:
 ~~~~~
   25 November are brought current by `49ca50c`.
 ~~~~~
+
+## 16 December 2026 — the lines the rewrite of PHASE7_NEXT.md removed from its version at `b4c5bce`
+
+*Moved here on 16 December 2026 by the commit that lands entry 47 under Viktor's ruling
+of 22:30 that day, the commit after `b4c5bce`, under "Ruling, 4 November 2026 — HISTORY
+keeps what each rewrite of PHASE7_NEXT.md removes, not the whole file" (DECISIONS).
+Below the rule, each block is a run of lines of the file as it stood at `b4c5bce` that
+the rewrite deleted or replaced, word for word, labelled with its line numbers in that
+version. "This commit", "this session" and "the commit that writes this line" in them
+name `b4c5bce` and its session, which opened at 18:54 on 11 December. The whole version:
+`git show b4c5bce:docs/PHASE7_NEXT.md`. Checked by
+`python docs/build/check_history_move.py`.*
+
+---
+
+Lines 3–37 of the version at `b4c5bce`:
+
+~~~~~
+*11 December 2026, in the session that opened at 18:54 on 11 December. Written by the
+commit that follows `4160d27`: it lands entry 42 by Viktor's ruling of 19:19 that day,
+by agreeing to Claude's suggestion — a record names the pair its run was for, whatever
+started the run (DECISIONS, "Ruling, 11 December 2026 — entry 42 …").
+`core/decision_log.py`'s `config_snapshot` takes the run's pair and records it as
+SYMBOL, where it recorded `config.SYMBOL`, which only `main.py` set to the pair it ran;
+a run `main.py` starts records and hashes as before. It moves `code_hash`,
+`5dc60b70…` to `692c1f7e…` under Python 3.12.3 in the Linux sandbox, so the scheduled
+task's count starts again from zero; both golden snapshots move four lines each,
+`run_hash` and the archive paths named after it; five new tests, so 1077, 895 / 178
+and 1008 / 0 / 0 with 31 not run. The live run before the commit is read in this
+commit's message, not here: this file is in the patch, delivered before the run.
+Chosen at the session's opening by the patch-delivery skill's section 10, as
+`2fed6cd`'s head block named it: no commit owed, nothing due by its date, entry 42 the
+next of wave 2's entries marked Viktor (shape), put to him with Claude's suggestion.
+The redesign is built and merged (THE REDESIGN'S BUILD, below): `master` runs it and
+BLESSUSDT is the default pair. `2fed6cd`'s landing and that of `4160d27`, the backup
+commit after it, were checked by the session that delivered them and hold (his message
+of 18:54 on 11 December); this session read off his disk `master` and `origin/master`
+at `4160d27`, their reflogs ending in the commits at 18:51:28 and 18:51:48 and the push
+at 18:52:01, and no delivery file in the root, and read GitHub's tip as `4160d27` at
+19:00:33 on 11 December with no credentials. `origin/redesign` is still on GitHub:
+deleting it is his call. The Engineering Notes are current through Entry #324,
+`7a4007d`, and three commits behind: `2fed6cd`, `4160d27` and the commit that writes
+this line. The patch-delivery skill this session loaded is current with DECISIONS at
+`dbc239d`; neither the ruling `2fed6cd` filed nor the one this commit files changes a
+procedure in it, so no update is proposed, and the next session's check of DECISIONS
+shows those two entries. The backup: the copies at `4160d27` hold every live record
+through the scheduled run of 18:05 on 11 December, so this commit's push is not seven
+days behind them. The lines this commit removed from the version at `4160d27` are in
+HISTORY, which points to that whole version in git. **Next: chosen at the next
+session's opening by the patch-delivery skill's section 10;** by Claude's reading of
+it, entry 47 comes first, sorted "with 33", which `e0d1870` did not take, the next of
+wave 2's entries; not read further by this session (Claude's reading, his to correct).
+Viktor's open calls are in Open items.
+~~~~~
+
+Lines 3741–3743 of the version at `b4c5bce`:
+
+~~~~~
+  entry 42, a record naming the pair its run was for, its shape Viktor's ruling of
+  19:19 on 11 December, and the landings of `2fed6cd` and `4160d27` recorded, which
+  moves `code_hash`. Before it: `4160d27` (the backup commit, Viktor's, the eleven
+~~~~~
+
+Lines 4244–4245 of the version at `b4c5bce`:
+
+~~~~~
+  (Viktor's message of 18:54 on 11 December), and by this session at about 19:44 on
+  11 December. That reflog
+~~~~~
+
+Lines 4251–4252 of the version at `b4c5bce`:
+
+~~~~~
+  It called the session of 16:27 on 9 December "this session" at `2fed6cd`; named by
+  the commit that writes this line.
+~~~~~
+
+Lines 4560–4563 of the version at `b4c5bce`:
+
+~~~~~
+- **Before this commit**, the eleven files its patch modifies were staged off Viktor's
+  disk, from `E:\phase7_engine`, at about 19:44 on 11 December, and matched an
+  autocrlf checkout of `4160d27` byte for byte, before the patch was generated; it adds
+  one, `tests/test_a_record_names_its_own_pair.py`. (This bullet named `dbc239d`'s twenty-one files at `7a4007d`, which did not
+~~~~~
+
+Lines 4570–4578 of the version at `b4c5bce`:
+
+~~~~~
+- **code_hash:** **`692c1f7ecb45a8d8b1ecbe4c536dde4d7492b33b53527f692af185b50ae8fb8b`
+  from the commit that writes this line, entry 42, computed under Python 3.12.3 in the
+  Linux sandbox**: the file fingerprints of `core/decision_log.py` and
+  `core/engine_core.py` move, and no other of the 34, on `4160d27`'s tree and on the
+  applied tree; `main.py`'s change is a docstring, which the fingerprint strips. Its
+  delivery's `code_hash` step prints it under 3.12.10 on his machine before the commit,
+  and the live run before the commit records it; that run is read in this commit's
+  message. It starts a new version for the scheduled task, whose count starts from zero
+  (the rulings of 17 October and 11 November). Before it
+~~~~~
+
+Line 4756 of the version at `b4c5bce`:
+
+~~~~~
+- **Golden snapshot:** **`run_hash` moved in both by the commit that writes this line,
+~~~~~
+
+Lines 4767–4768 of the version at `b4c5bce`:
+
+~~~~~
+  backup copies only (the golden tests passed on its tree in this session's baseline,
+  Linux sandbox); `2fed6cd` and `65c3626` are docs only (both snapshots unchanged on each applied tree,
+~~~~~
+
+Lines 4933–4934 of the version at `b4c5bce`:
+
+~~~~~
+- **Test suite** — **1077 passed / 0 failed, no warnings line** with `pandas_ta`;
+  **895 passed / 178 skipped** without it; `run_tests.py` **1008 passed / 0 failed /
+~~~~~
+
+Line 4943 of the version at `b4c5bce`:
+
+~~~~~
+  (entry 50). **The commit that writes this line, entry 42, adds
+~~~~~
+
+Line 5555 of the version at `b4c5bce`:
+
+~~~~~
+- **Engineering Notes:** through Entry #324 (v1.46), which covers `7a4007d`; **three
+~~~~~
+
+Lines 5557–5559 of the version at `b4c5bce`:
+
+~~~~~
+  own as `7a78db5` did, and the commit that writes this line.** (This bullet said one,
+  "the commit that writes this line", at `2fed6cd`, true then; `4160d27` and the commit
+  that writes this line added two.) v1.46 is `65c3626`, which as
+~~~~~
+
+Lines 5693–5696 of the version at `b4c5bce`:
+
+~~~~~
+  Viktor before his commit, and nothing else in it. **Its test counts are current (1077,
+  895 / 178 and 1008 passed, 0 failed, 0 errors), last changed by the commit that
+  writes this line, entry 42, which changes only the numbers, for its five new tests,
+  in its Tests row and its paragraph "All tests currently pass"; before it by
+~~~~~
+
+Line 6440 of the version at `b4c5bce`:
+
+~~~~~
+  47, at the end of this list.
+~~~~~
+
+Lines 7627–7656 of the version at `b4c5bce`:
+
+~~~~~
+- **Done this session: entry 42 landed**, a record naming the pair its run was for, by
+  Viktor's ruling of 19:19 on 11 December, by agreeing to Claude's suggestion
+  ("Suggestion?", then "We go with that. Proceed."), shape A, filed by the commit that
+  writes this line (DECISIONS, "Ruling, 11 December 2026 — entry 42 …"; "Found after
+  22 September", entry 42). Chosen at this session's opening by the skill's section 10.
+  It moves `code_hash`; its live run before the commit is read in the commit's message.
+- **Two sentences named:** the list of test changes under "The freeze is lifted" said
+  "the commit that writes this line changes no test", and the `code_hash` computations
+  "the applied tree of the commit that writes this line on 11 November", both written
+  by `a9b83a9` and carried since; this commit changes a test and was not applied on
+  11 November, so both now name `a9b83a9`. Open items' entry "Claude's, found
+  13 November" stays open: neither passage lists the commits since.
+- **The landings of `2fed6cd` and `4160d27`:** checked by the session that delivered
+  them, and holding (Viktor's message of 18:54 on 11 December): `2fed6cd`'s tree
+  `6eba3e87…`, its `Verified-Tree:`, its message the delivered one less CRs;
+  `4160d27`'s parent `2fed6cd`, its tree `242616bf…`, its `Verified-Tree:`, its diff
+  only the eleven copies in `decision_log_backups/`, each the start of its live log;
+  both loose commit objects GitHub's, with no CR; `COMMIT_EDITMSG` `4160d27`'s; the
+  index, the tip's tree; `master` and `origin/master` at `4160d27`, the reflogs'
+  commits at 18:51:28 and 18:51:48 and push at 18:52:01; the three documents applied at
+  18:18:12, byte for byte the tip's; pytest's `nodeids` at 18:22:43, `lastfailed`
+  `{}`; `.run_tests_cache\last_run.json` 1003 / 0 / 0 and 31 not run, `filters` `[]`,
+  at 18:30:20; `check_history_move` on the tip, 101 lines in 15 runs; GitHub's tip read
+  at 18:52:33 with no credentials; no delivery file in the root. Neither moves
+  `code_hash`. This session read, off his disk: `master` and `origin/master` at
+  `4160d27`, the reflogs' last lines the commits at 18:51:28 and 18:51:48 and the push
+  at 18:52:01; no delivery file in the root; and, before the patch was generated, the
+  eleven files this commit's patch modifies, byte for byte an autocrlf checkout of
+  `4160d27`. GitHub's tip read as `4160d27` at 19:00:33 on 11 December with no
+  credentials.
+~~~~~
+
+Lines 7731–7732 of the version at `b4c5bce`:
+
+~~~~~
+  **Viktor's, only if he wants it:** entry 47's place in the sort, if he changes
+  Claude's suggestion.
+~~~~~

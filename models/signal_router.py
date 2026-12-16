@@ -818,8 +818,13 @@ class SignalRouter:
         # into an error, which is how an optional Bitcoin field once did
         # exactly that (KIMI ROUND 4, FINDING 1, below). Bitcoin is
         # reference only (Viktor's ruling, 5 October 2026, point 7).
+        # Entry 47, 16 December 2026: None is carried as None. It is
+        # classify_stress's "not measured", and bool(None) is False, the calm
+        # market the function no longer reports for it.
         try:
-            broad_market_stress = bool(btc_context["broad_market_stress"])
+            broad_market_stress = btc_context["broad_market_stress"]
+            if broad_market_stress is not None:
+                broad_market_stress = bool(broad_market_stress)
             degraded_inputs = list(btc_context["degraded_inputs"])
         except (KeyError, TypeError) as e:
             logger.warning(f"BTC context block is missing a field ({e}); "
