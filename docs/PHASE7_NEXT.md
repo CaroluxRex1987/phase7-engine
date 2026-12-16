@@ -1,42 +1,36 @@
 # Next step — read this first
 
-*16 December 2026, in the session that opened at 22:18 on 16 December. Written by the
-commit that follows `b4c5bce`: it lands entry 47 by Viktor's ruling of 22:30 that day,
-by agreeing to Claude's suggestion — BTC's section of the record names the readings its
-own printed lines went without, and a market stress nobody could measure is recorded as
-not measured and prints UNKNOWN, where it printed "No" (DECISIONS, "Ruling, 16 December
-2026 — entry 47 …"). BTC's trend readings, ADX and RSI, which no line of the section
-reads, are no longer taken. Bitcoin is reference only: no decision moves, and both
-golden snapshots are unchanged. It moves `code_hash`, `692c1f7e…` to `b224923f…` under
-Python 3.12.3 in the Linux sandbox, so the scheduled task's count starts again from
-zero; ten new tests, so 1087, 900 / 183 and 1018 / 0 / 0 with 31 not run. The live run
-before the commit is read in this commit's message, not here: this file is in the patch,
-delivered before the run. Chosen at the session's opening by the patch-delivery skill's
-section 10, as `b4c5bce`'s head block named it: no commit owed, nothing due by its date,
-entry 47 the next of wave 2's entries, put to him with three shapes and Claude's
-suggestion. The redesign is built and merged (THE REDESIGN'S BUILD, below): `master`
-runs it and BLESSUSDT is the default pair. `b4c5bce`'s landing was checked by the
-session that delivered it and holds (his message of 22:18 on 16 December); this session
-read off his disk `master` and `origin/master` at `b4c5bce`, their reflogs ending in the
-commit at 22:16:03 and the push at 22:16:19 on 16 December, and no delivery file in the
-root, and read GitHub's tip as `b4c5bce` at 22:19:49 that day with no credentials.
+*16 December 2026, in the session that opened at 23:16 on 16 December. Written by the
+commit that follows `96d9abe`: it files Viktor's ruling of 23:16 that day, by agreeing
+to Claude's suggestion, that the stop stays as it is, ATR(14) × 1.2 × the volatility
+factor, its 1.2 judged after the paper-trading year (DECISIONS, "Ruling, 16 December
+2026 — the stop stays as it is …"), records as his open call that BLESSUSDT, the
+default pair, has been refused on every run (Open items), and records `96d9abe`'s
+landing. Documentation only: no count moves, and neither `code_hash` (`b224923f…`) nor
+either golden snapshot. It came first as a commit owed, a ruling of his to file (the
+patch-delivery skill's section 10). The redesign is built and merged (THE REDESIGN'S
+BUILD, below): `master` runs it. `96d9abe`'s landing was checked by the session that
+delivered it and holds (his message of 23:16 on 16 December); this session read off his
+disk `master` and `origin/master` at `96d9abe`, their reflogs ending in the commit at
+23:08:25 and the push at 23:08:40 on 16 December, and no delivery file in the root, and
+read GitHub's tip as `96d9abe` at 23:18:18 that day with no credentials.
 `origin/redesign` is still on GitHub: deleting it is his call. The Engineering Notes are
-current through Entry #324, `7a4007d`, and four commits behind: `2fed6cd`, `4160d27`,
-`b4c5bce` and the commit that writes this line. The patch-delivery skill this session
-loaded is current with DECISIONS at `dbc239d`; none of the rulings filed since, by
-`2fed6cd`, `b4c5bce` and this commit, changes a procedure in it, so no update is
-proposed, and the next session's check of DECISIONS shows those three entries. **The
-backup:** the copies at `4160d27` hold every live record through the scheduled run of
-18:05 on 11 December, and the BLESSUSDT log has been ahead of its copy since 20:31:47
+current through Entry #324, `7a4007d`, and five commits behind: `2fed6cd`, `4160d27`,
+`b4c5bce`, `96d9abe` and the commit that writes this line. The patch-delivery skill this
+session loaded is current with DECISIONS at `dbc239d`; none of the rulings filed since,
+by `2fed6cd`, `b4c5bce`, `96d9abe` and this commit, changes a procedure in it, so no
+update is proposed, and the next session's check of DECISIONS shows those four entries.
+**The backup:** the copies at `4160d27` hold every live record through the scheduled run
+of 18:05 on 11 December, and the BLESSUSDT log has been ahead of its copy since 20:31:47
 that day, so a push after 20:31:47 on 18 December stops for the backup first. The lines
-this commit removed from the version at `b4c5bce` are in HISTORY, which points to that
+this commit removed from the version at `96d9abe` are in HISTORY, which points to that
 whole version in git. **Next: chosen at the next session's opening by the patch-delivery
 skill's section 10;** by Claude's reading of it, entry 41 comes first, the last of wave
 2's entries not marked closed: the quantity it names, TRADE QUALITY's Proposed Entry,
 went with the redesign's stage 5, so whether anything is left of it is what that session
-reads (a text search of `core/` and `models/` finds the name only in comments; Claude's
-reading, his to correct); then wave 3, the renames. Viktor's open calls are in Open
-items.
+reads (a text search of `core/` and `models/` by the session of 22:18 found the name
+only in comments; Claude's reading, his to correct); then wave 3, the renames. Viktor's
+open calls are in Open items.
 This file is the project's current-state entry point: it states only what is true right
 now and what to do next, and is rewritten each session, not appended to. Standing
 rules, ratified specifications and rulings in force live in docs/PHASE7_DECISIONS.md.
@@ -3018,6 +3012,16 @@ only: no engine code, no test, no tooling; it moves no `code_hash`.
 
 ## Ruled — in force
 
+- **New, 16 December, 23:16 — Viktor's, by agreeing to Claude's suggestion: the stop
+  stays as it is, ATR(14) × 1.2 × the volatility factor**
+  (DECISIONS, "Ruling, 16 December 2026 — the stop stays as it is, ATR(14) × 1.2 × the volatility factor; the 1.2 is judged after the paper-trading year").
+  The factor is 0.85, 1.0, 1.35 or 1.6, from low volatility to extreme. A base of 1.5
+  was suggested and withdrawn; a stop behind the last swing was not chosen and not
+  measured. On the ten pairs' 460 records from the merge to 18:05 on 11 December, the
+  406 not at extreme volatility have stops of 1.66% to 6.47%, median 4.05%. Which base
+  wins more often is not known. The 1.2 stays on the tunable list, judged after the
+  paper-trading year.
+
 - **New, 13 November, 01:15 — Viktor's, by agreeing to Claude's suggestion "B": the
   redesign's code is built on a `redesign` branch in a second worktree and reaches
   `master` in one merge**
@@ -3740,9 +3744,11 @@ only: no engine code, no test, no tooling; it moves no `code_hash`.
 ## Where things stand, right now
 
 - **Tip:** the commit that writes this line (a commit cannot name its own hash) —
-  entry 47, BTC's section naming the readings its own lines went without, its shape
-  Viktor's ruling of 22:30 on 16 December, and `b4c5bce`'s landing recorded, which moves
-  `code_hash`. Before it: `b4c5bce` (entry 42, a record naming the pair its run was for,
+  Viktor's ruling of 23:16 on 16 December filed, the stop staying as it is, his open
+  call on BLESSUSDT and `96d9abe`'s landing recorded: docs only. Before it: `96d9abe`
+  (entry 47, BTC's section naming the readings its own lines went without, its shape
+  Viktor's ruling of 22:30 on 16 December, and `b4c5bce`'s landing recorded, which moved
+  `code_hash`); before that, `b4c5bce` (entry 42, a record naming the pair its run was for,
   its shape Viktor's ruling of 19:19 on 11 December, and the landings of `2fed6cd` and
   `4160d27` recorded, which moved `code_hash`; committed on 16 December); before that,
   `4160d27` (the backup commit, Viktor's, the eleven
@@ -4249,15 +4255,19 @@ only: no engine code, no test, no tooling; it moves no `code_hash`.
   (Viktor's message of 18:54 on 11 December), and by the session of 18:54 at about 19:44
   on 11 December; and `b4c5bce`'s at 22:16:19 on 16 December, read by the session that
   delivered it, which checked `b4c5bce`'s landing, holding (Viktor's message of 22:18 on
-  16 December), and by this session at about 22:19 on 16 December. That reflog
+  16 December), and by the session of 22:18 at about 22:19 on 16 December; and
+  `96d9abe`'s at 23:08:40 on 16 December, read by the session that delivered it, which
+  checked `96d9abe`'s landing, holding (Viktor's message of 23:16 on 16 December), and
+  by this session at about 23:18 on 16 December. That reflog
   now starts on 29 October (Open items, the reflog
   find); every push this bullet names is after that. This bullet stopped at `e022337`'s push from `a2fd788` to
   `fef9b4a`, which did not bring it current; corrected by `49ca50c`. It stopped at
   `008f27b`'s at `c89fdf3` and `cfa7b88`; corrected by `1e8810a`. It stopped at
   `e0d1870`'s at `7a4007d`, which did not bring it current; corrected by `65c3626`.
   It called the session of 16:27 on 9 December "this session" at `2fed6cd`, named by
-  `b4c5bce`, and the session of 18:54 on 11 December so at `b4c5bce`, named by the commit
-  that writes this line.
+  `b4c5bce`, the session of 18:54 on 11 December so at `b4c5bce`, named by `96d9abe`,
+  and the session of 22:18 on 16 December so at `96d9abe`, named by the commit that
+  writes this line.
   **The pushes of the redesign's build**: the branch's last, `4eb71aa`'s, by 11:17:05 on
   22 November (Resolved this session, in HISTORY's entry for this commit); before it
   `4200f3b`'s, by 23:45:12 on
@@ -4565,10 +4575,10 @@ only: no engine code, no test, no tooling; it moves no `code_hash`.
   The same holds for the push of the
   commit that writes this line unless it deviates. Earlier pushes and deviations are
   recorded in this file's previous versions, in HISTORY.
-- **Before this commit**, the twelve files its patch modifies were staged off Viktor's
-  disk, from `E:\phase7_engine`, at about 22:39 on 16 December, and matched an
-  autocrlf checkout of `b4c5bce` byte for byte, before the patch was generated; it adds
-  one, `tests/test_btc_section_names_what_it_lacked.py`. (This bullet named `dbc239d`'s twenty-one files at `7a4007d`, which did not
+- **Before this commit**, the three files its patch modifies were staged off Viktor's
+  disk, from `E:\phase7_engine`, at about 23:20 on 16 December, and matched an
+  autocrlf checkout of `96d9abe` byte for byte, before the patch was generated; it adds
+  none. (This bullet named `dbc239d`'s twenty-one files at `7a4007d`, which did not
   bring it current; corrected by `65c3626`. It
   named `1d57c00` at `008f27b`, which did not bring it current; corrected
   by `c89fdf3`. It named `e022337` from
@@ -4576,14 +4586,15 @@ only: no engine code, no test, no tooling; it moves no `code_hash`.
   named `9cc48d7` from `a9b83a9` to stage 7; corrected by the
   branch's last commit.)
 - **code_hash:** **`b224923f9b8311623725b450df96465af0e10310834c29b7fbc46b2377fd60ce`
-  from the commit that writes this line, entry 47, computed under Python 3.12.3 in the
-  Linux sandbox**: the file fingerprints of `core/decision_contract.py`,
+  from `96d9abe`, entry 47, computed under Python 3.12.3 in the Linux
+  sandbox**: the file fingerprints of `core/decision_contract.py`,
   `core/engine_core.py`, `models/btc_context.py` and `models/signal_router.py` move, and
-  no other of the 34, on `b4c5bce`'s tree and on the applied tree. Its delivery's
-  `code_hash` step prints it under 3.12.10 on his machine before the commit, and the live
-  run before the commit records it; that run is read in this commit's message. It starts
-  a new version for the scheduled task, whose count starts from zero (the rulings of
-  17 October and 11 November). Before it
+  no other of the 34, on `b4c5bce`'s tree and on the applied tree. His live run of
+  23:03:40 on 16 December, before the commit, records it (read off his disk by this
+  session), under 3.12.10 (his message of 23:16 that day). It starts a new version for
+  the scheduled task, whose count starts from zero (the rulings of 17 October and
+  11 November). The commit that writes this line, docs only, does not move it: computed
+  under 3.12.3 on `96d9abe`'s tree and on the applied tree, not assumed. Before it
   **`692c1f7ecb45a8d8b1ecbe4c536dde4d7492b33b53527f692af185b50ae8fb8b`
   from `b4c5bce`, entry 42, computed under Python 3.12.3 in the Linux sandbox**: the file
   fingerprints of `core/decision_log.py` and `core/engine_core.py` move, and no other of
@@ -4770,9 +4781,10 @@ only: no engine code, no test, no tooling; it moves no `code_hash`.
   `tests/test_no_format_spec_ends_in_a_field.py`. Another would show as a recorded
   `code_hash` that is not the predicted one, and the per-file digests in that run's
   archive (`meta.code.files`) against the sandbox's name the file.
-- **Golden snapshot:** **unchanged by the commit that writes this line, entry 47**, both
-  of them, on the applied tree (Linux sandbox, Python 3.12.3): their BTC sections have
-  every reading, so the list is empty and the stress a boolean, as before. **`run_hash`
+- **Golden snapshot:** **unchanged by the commit that writes this line**, docs only,
+  and by `96d9abe`, entry 47, both of them, on each applied tree (Linux sandbox, Python
+  3.12.3): at `96d9abe` their BTC sections have every reading, so the list is empty and
+  the stress a boolean, as before. **`run_hash`
   moved in both by `b4c5bce`,
   entry 42**, with the two archive paths named after it, four lines each and nothing
   else, re-baselined with `PHASE7_UPDATE_SNAPSHOT=1` and CRLF restored by hand: the
@@ -4961,7 +4973,9 @@ only: no engine code, no test, no tooling; it moves no `code_hash`.
   15 October 2026 — Part 4's three test shapes", point 5, and "Ruling, 9 December
   2026 — entry 35 …", point 2); `README.md` wrote the error count too until `713e084`
   (entry 50).
-  **The commit that writes this line, entry 47, adds
+  **The commit that writes this line changes no test and moves no count** (docs only;
+  the three counted in the Linux sandbox under Python 3.12.3 on the applied tree).
+  **`96d9abe`, entry 47, adds
   `tests/test_btc_section_names_what_it_lacked.py`, ten tests** with no fixtures, five
   of them needing `pandas_ta` (pinned engine runs), so ten more with it, five more
   passed and five more skipped without it, and ten more passed in `run_tests.py`, the
@@ -5593,9 +5607,9 @@ only: no engine code, no test, no tooling; it moves no `code_hash`.
   then run on Windows at 09:06 on 12 October: both matched (792; 721 / 0 / 32). One test,
   `test_the_commit_messages_up_to_the_tag_are_round_7s_to_the_byte`, runs `git log` up
   to the tag `round7-sent-2026-09-30`: it needs the tag, which a full clone has.
-- **Engineering Notes:** through Entry #324 (v1.46), which covers `7a4007d`; **four
+- **Engineering Notes:** through Entry #324 (v1.46), which covers `7a4007d`; **five
   commits are behind: `2fed6cd`, `4160d27`, a backup commit, which gets an entry of its
-  own as `7a78db5` did, `b4c5bce` and the commit that writes this line.** v1.46 is `65c3626`, which as
+  own as `7a78db5` did, `b4c5bce`, `96d9abe` and the commit that writes this line.** v1.46 is `65c3626`, which as
   the regeneration has no entry (a commit that regenerates the Notes cannot cover itself, Entry #144); every
   later commit adds one until the next regeneration. It covers the ten commits from
   `cfa7b88` to `7a4007d`, one entry each: `cfa7b88`, entry 20, `1e8810a`, entry 24,
@@ -5730,8 +5744,8 @@ only: no engine code, no test, no tooling; it moves no `code_hash`.
 - **README.md:** **`706e858` changed its "Independent audit" and "Engine code"
   rows**, for the ruling of 7 November on F2, in wording Claude wrote and put to
   Viktor before his commit, and nothing else in it. **Its test counts are current (1087,
-  900 / 183 and 1018 passed, 0 failed, 0 errors), last changed by the commit that
-  writes this line, entry 47, which changes only the numbers, for its ten new tests, in
+  900 / 183 and 1018 passed, 0 failed, 0 errors), last changed by `96d9abe`,
+  entry 47, which changed only the numbers, for its ten new tests, in
   its Tests row and its paragraph "All tests currently pass"; before it by `b4c5bce`, the
   same, for its five; before it by
   `dbc239d` (this
@@ -6766,8 +6780,10 @@ the work before the audit, entry 1 apart.
   `tests/test_panel_price_decimals_follow_the_price.py`, and this entry was not marked
   then. **9 December, 16:30: closed** by `e022337`, by Viktor's ruling of that time,
   by agreeing to Claude's suggestion (DECISIONS, "Ruling, 9 December 2026 — entry 39
-  …"), filed by the commit that writes this line; nothing more is built. Read by this
-  session against the code and the test at `65c3626`, not run: every price line the
+  …"), filed by `2fed6cd`; nothing more is built (this paragraph said "the commit that
+  writes this line" and "this session" of it from `2fed6cd` to `96d9abe`; named by the
+  commit after `96d9abe`). Read by the session that opened at 16:27 on 9 December
+  against the code and the test at `65c3626`, not run: every price line the
   entry names prints with `_price_decimals`; his pytest run of 16:18 on 9 December
   recorded no failure. The rule stays Claude's, his to reverse.
 - **"AERO" in names and one log line, whatever the pair** (found the same way):
@@ -7688,31 +7704,30 @@ Each code commit is its own commit and updates this file for its own landing.
 
 ## Resolved this session
 
-- **Done this session: entry 47 landed**, BTC's section naming the readings its own
-  lines went without, by Viktor's ruling of 22:30 on 16 December, by agreeing to
-  Claude's suggestion ("We go with B"), shape B, filed by the commit that writes this
-  line (DECISIONS, "Ruling, 16 December 2026 — entry 47 …"; "Found after 22 September",
-  entry 47). Chosen at this session's opening by the skill's section 10. It moves
-  `code_hash`; its live run before the commit is read in the commit's message. Found
-  doing it, and fixed with it: the stress line's "No" for a volatility nobody measured.
-  Found and not fixed: entry 75.
-- **`b4c5bce`'s landing:** checked by the session that delivered it, and holding
-  (Viktor's message of 22:18 on 16 December): committed at 22:16:03 and pushed at
-  22:16:19 on 16 December; its tree `3b9eac90…`, its `Verified-Tree:`; its message the
+- **Done this session: the stop's ruling filed**, Viktor's, of 23:16 on 16 December, by
+  agreeing to Claude's suggestion ("i agree"): the stop stays as it is (DECISIONS,
+  "Ruling, 16 December 2026 — the stop stays as it is …"; Ruled — in force). Owed from
+  the session of 22:18, so it came first by the skill's section 10. Its figures were
+  computed again from the 460 records, and the BLESSUSDT figures from the live log's 33
+  records as staged off his disk at about 23:17 on 16 December; all are as his message
+  gave them. Found doing it, and stated with his open call: the 8% stop limit refuses
+  BLESSUSDT too, so the 4% boundary is not the only rule in its way (Open items).
+- **`96d9abe`'s landing:** checked by the session that delivered it, and holding
+  (Viktor's message of 23:16 on 16 December): committed at 23:08:25 and pushed at
+  23:08:40 on 16 December; its tree `955f22ea…`, its `Verified-Tree:`; its message the
   delivered one less CRs; its loose commit object GitHub's, with no CR; `COMMIT_EDITMSG`
-  the message; the index the tip's tree; `master` and `origin/master` at `b4c5bce`; its
-  twelve files applied at 20:17:56 on 11 December, byte for byte the tip's; pytest's
-  `nodeids` at 20:22:27 that day with the five new ids, `lastfailed` `{}`;
-  `.run_tests_cache\last_run.json` 1008 / 0 / 0 and 31 not run, `filters` `[]`, at
-  20:29:45; `check_history_move` on the tip, 92 lines in 18 runs; GitHub's tip read at
-  22:16:35 on 16 December with no credentials; no delivery file in the root; `code_hash`
-  `692c1f7e…` under 3.12.10 in all 131 live records since the apply, each naming its own
-  pair and each `run_hash` recomputing from its record. This session read, off his disk:
-  `master` and `origin/master` at `b4c5bce` and the reflogs' last lines;
-  `last_run.json`, the same; no delivery file in the root; and, before the patch was
-  generated, the twelve files this commit's patch modifies, byte for byte an autocrlf
-  checkout of `b4c5bce`. GitHub's tip read as `b4c5bce` at 22:19:49 on 16 December with
-  no credentials.
+  the message; the index the tip's tree; `master` and `origin/master` at `96d9abe`; its
+  thirteen files applied at 22:46:47, byte for byte the tip's; pytest's `nodeids` at
+  22:51:41 with the ten new ids, `lastfailed` `{}`; `.run_tests_cache\last_run.json`
+  1018 / 0 / 0 and 31 not run, `filters` `[]`, at 23:01:06; `check_history_move` on the
+  tip, 102 lines in 16 runs; GitHub's tip read at 23:09:16 with no credentials; no
+  delivery file in the root; `code_hash` `b224923f…` under 3.12.10 in the live run of
+  23:03:40. Its message has no `Claude-Session:` line, that session having been given no
+  link. This session read, off his disk: `master` and `origin/master` at `96d9abe` and
+  the reflogs' last lines; `last_run.json`, the same; no delivery file in the root; and,
+  before the patch was generated, the three files this commit's patch modifies, byte for
+  byte an autocrlf checkout of `96d9abe`. GitHub's tip read as `96d9abe` at 23:18:18 on
+  16 December with no credentials.
 - **By which model:** this session's work and its commit were Claude Opus 5.5's.
 
 ## Open items
@@ -7722,6 +7737,23 @@ Claude critiques it.
 
 - **Owed to the next commit:** nothing, unless this commit's push deviates from its
   prediction (ruling on proposal (b), 27 September).
+- **Viktor's call: BLESSUSDT, the default pair, is refused on every run — change the
+  pair, or the rule that refuses it.** Recorded on 16 December at his asking; not ruled.
+  All 33 of its records, from 22 November to 23:03 on 16 December, are EXTREME
+  VOLATILITY and NO-TRADE (RISK TOO HIGH). In the 30 since the merge the stop is 18% to
+  33% from the decision close. Its ATR was 9.4% of the price on 16 December, the lowest
+  of the 33, and any pair whose ATR is over 4% is refused, whatever its stop
+  (`calculate_dynamic_regime`, then `classify_risk_regime`). What bears on it, Claude's,
+  computed in the Linux sandbox from the records:
+  - *The rule.* Moving the 4% boundary alone would change none of the 33. The 8% stop
+    limit refuses them too: at the smallest factor, 0.85, the nearest stop would still
+    be 9.6% away. That limit is in his ruling of 28 September (point 2) and closed to
+    tuning (30 October, point 3). A change to either rule moves `code_hash`, and the
+    scheduled task's count starts again from zero.
+  - *The pair.* On the ten pairs the task runs, 54 of 460 records from the merge to
+    18:05 on 11 December were at extreme volatility: 15 of 46 on AEROUSDT, 6 on SUIUSDT,
+    5 on DOGEUSDT, 4 on each of the other seven. Another pair by command moves no
+    `code_hash`; another default does (`core/config.py`).
 - **Viktor's call: whether to delete `origin/redesign`** on GitHub. The local branch
   and the worktree are gone (Resolved this session); nothing reads the remote branch.
 - **Viktor's, when he reads it: stage 2's three readings, stage 3's four, stage

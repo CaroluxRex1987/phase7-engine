@@ -10474,6 +10474,62 @@ and one made before it use the same key for two lists; `code_hash` tells them ap
 **Who does what.** Claude builds it and files it: this entry, the code, its tests and
 entry 47's paragraph. Viktor runs the commands.
 
+## Ruling, 16 December 2026 — the stop stays as it is, ATR(14) × 1.2 × the volatility factor; the 1.2 is judged after the paper-trading year
+
+*New in this file on 16 December 2026. Viktor's, at 23:16 on 16 December, by agreeing to
+Claude's suggestion ("i agree"), not by writing his position first; made in the session
+that opened at 22:18 that day, after `96d9abe`'s landing was checked, and filed by the
+commit after `96d9abe`, made in the session that opened at 23:16. How it was made is
+taken from Viktor's message opening the filing session, which did not read the exchange;
+the figures are that message's, and the filing session computed them again and got the
+same. No earlier entry is edited (the ruling of 20 September).*
+
+**How it was made.** At 23:04 Viktor asked for the engine's stop on a standard level. At
+23:14 he said he meant what is considered standard, not a stop 20 to 30% away. Claude
+first suggested a base of 1.5 if he meant the usual size, then withdrew it: 1.5 for 1.2
+widens every stop by 25%, and the suggestion had not counted the runs whose stop is
+already of the usual size. Claude then suggested leaving the stop as it is.
+
+**What was ruled.** The stop's distance stays ATR(14) × 1.2 × the volatility factor:
+0.85 at low volatility, 1.0 at medium, 1.35 at high and 1.6 at extreme
+(`models/risk_model.py`, `ATR_STOP_MULT` and the `VOL_MULT_*`; `core/config.py`,
+`ATR_LENGTH`). The 1.2 stays on the list of settings that may be tuned after the
+paper-trading year ("Ruling, 11 November 2026 — the ADX floor of 20 and the stop's 1.2
+may be on the tunable list"). A stop behind the last swing was not chosen, and not
+measured.
+
+**The evidence.** The ten pairs' 460 records from the merge to the scheduled run of
+18:05 on 11 December, 46 a pair, the first of the run of 18:05 on 22 November; read in
+the Linux sandbox from the copies in `decision_log_backups/`. In all 460 the recorded
+stop is the formula's.
+
+- *The size.* 406 runs were not at extreme volatility: stops 1.66% to 6.47% from the
+  decision close, median 4.05%. At high volatility, 320 of them, the stop is 1.62 ATR,
+  inside the 1.5 to 3 ATR the guides Claude checked mostly use. At medium, 86, it is
+  1.2 ATR, under that range. No record was at low volatility. The range is the earlier
+  session's reading; the guides are not named in Viktor's message, and the filing
+  session did not check it.
+- *The risk check.* It refuses extreme volatility, an ATR over 4% of the close, and any
+  stop over 8%. At a base of 1.2 it refuses 54 of the 460, every one for extreme
+  volatility; at 1.5, 58; at 2.0, 140.
+- *Not measured:* which base wins more often. No trade's outcome is in these records.
+
+**What it changes.** Nothing in the engine: no code, no test, no count; `code_hash`,
+`run_hash` and the golden snapshots do not move. The ruling of 5 October (point 1)
+decided what the stop depends on and carried the 1.2 from the code as it stood (the
+decision of 30 October); the number itself is now ruled, until the tuning round. No
+procedure the patch-delivery skill describes changes.
+
+**What it weakens.** Nothing in force. What it accepts: at medium volatility the stop is
+tighter than the usual range, and a tighter stop is reached by smaller moves; whether
+that costs trades is not known. The evidence covers nineteen days.
+
+**Not ruled, and his:** BLESSUSDT, the default pair, has been refused on every run, and
+whether to change the pair or the rule that refuses it is his call (PHASE7_NEXT.md, Open
+items).
+
+**Who does what.** Claude files it: this entry and PHASE7_NEXT.md.
+
 ## Working practice
 
 - **Deliver as a `.patch`, never a zip.** `git apply --check <file>.patch` first, then

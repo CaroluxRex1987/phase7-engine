@@ -228687,3 +228687,190 @@ Lines 7731–7732 of the version at `b4c5bce`:
   **Viktor's, only if he wants it:** entry 47's place in the sort, if he changes
   Claude's suggestion.
 ~~~~~
+
+## 16 December 2026 — the lines the rewrite of PHASE7_NEXT.md removed from its version at `96d9abe`
+
+*Moved here on 16 December 2026 by the commit that files Viktor's ruling of 23:16 that
+day on the stop, the commit after `96d9abe`, under "Ruling, 4 November 2026 — HISTORY
+keeps what each rewrite of PHASE7_NEXT.md removes, not the whole file" (DECISIONS).
+Below the rule, each block is a run of lines of the file as it stood at `96d9abe` that
+the rewrite deleted or replaced, word for word, labelled with its line numbers in that
+version. "This commit", "this session" and "the commit that writes this line" in them
+name `96d9abe` and its session, which opened at 22:18 on 16 December, except in entry
+39's paragraph, where they name `2fed6cd` and the session that opened at 16:27 on
+9 December. The whole version: `git show 96d9abe:docs/PHASE7_NEXT.md`. Checked by
+`python docs/build/check_history_move.py`.*
+
+---
+
+Lines 3–22 of the version at `96d9abe`:
+
+~~~~~
+*16 December 2026, in the session that opened at 22:18 on 16 December. Written by the
+commit that follows `b4c5bce`: it lands entry 47 by Viktor's ruling of 22:30 that day,
+by agreeing to Claude's suggestion — BTC's section of the record names the readings its
+own printed lines went without, and a market stress nobody could measure is recorded as
+not measured and prints UNKNOWN, where it printed "No" (DECISIONS, "Ruling, 16 December
+2026 — entry 47 …"). BTC's trend readings, ADX and RSI, which no line of the section
+reads, are no longer taken. Bitcoin is reference only: no decision moves, and both
+golden snapshots are unchanged. It moves `code_hash`, `692c1f7e…` to `b224923f…` under
+Python 3.12.3 in the Linux sandbox, so the scheduled task's count starts again from
+zero; ten new tests, so 1087, 900 / 183 and 1018 / 0 / 0 with 31 not run. The live run
+before the commit is read in this commit's message, not here: this file is in the patch,
+delivered before the run. Chosen at the session's opening by the patch-delivery skill's
+section 10, as `b4c5bce`'s head block named it: no commit owed, nothing due by its date,
+entry 47 the next of wave 2's entries, put to him with three shapes and Claude's
+suggestion. The redesign is built and merged (THE REDESIGN'S BUILD, below): `master`
+runs it and BLESSUSDT is the default pair. `b4c5bce`'s landing was checked by the
+session that delivered it and holds (his message of 22:18 on 16 December); this session
+read off his disk `master` and `origin/master` at `b4c5bce`, their reflogs ending in the
+commit at 22:16:03 and the push at 22:16:19 on 16 December, and no delivery file in the
+root, and read GitHub's tip as `b4c5bce` at 22:19:49 that day with no credentials.
+~~~~~
+
+Lines 24–30 of the version at `96d9abe`:
+
+~~~~~
+current through Entry #324, `7a4007d`, and four commits behind: `2fed6cd`, `4160d27`,
+`b4c5bce` and the commit that writes this line. The patch-delivery skill this session
+loaded is current with DECISIONS at `dbc239d`; none of the rulings filed since, by
+`2fed6cd`, `b4c5bce` and this commit, changes a procedure in it, so no update is
+proposed, and the next session's check of DECISIONS shows those three entries. **The
+backup:** the copies at `4160d27` hold every live record through the scheduled run of
+18:05 on 11 December, and the BLESSUSDT log has been ahead of its copy since 20:31:47
+~~~~~
+
+Line 32 of the version at `96d9abe`:
+
+~~~~~
+this commit removed from the version at `b4c5bce` are in HISTORY, which points to that
+~~~~~
+
+Lines 37–39 of the version at `96d9abe`:
+
+~~~~~
+reads (a text search of `core/` and `models/` finds the name only in comments; Claude's
+reading, his to correct); then wave 3, the renames. Viktor's open calls are in Open
+items.
+~~~~~
+
+Lines 3743–3745 of the version at `96d9abe`:
+
+~~~~~
+  entry 47, BTC's section naming the readings its own lines went without, its shape
+  Viktor's ruling of 22:30 on 16 December, and `b4c5bce`'s landing recorded, which moves
+  `code_hash`. Before it: `b4c5bce` (entry 42, a record naming the pair its run was for,
+~~~~~
+
+Line 4252 of the version at `96d9abe`:
+
+~~~~~
+  16 December), and by this session at about 22:19 on 16 December. That reflog
+~~~~~
+
+Lines 4259–4260 of the version at `96d9abe`:
+
+~~~~~
+  `b4c5bce`, and the session of 18:54 on 11 December so at `b4c5bce`, named by the commit
+  that writes this line.
+~~~~~
+
+Lines 4568–4571 of the version at `96d9abe`:
+
+~~~~~
+- **Before this commit**, the twelve files its patch modifies were staged off Viktor's
+  disk, from `E:\phase7_engine`, at about 22:39 on 16 December, and matched an
+  autocrlf checkout of `b4c5bce` byte for byte, before the patch was generated; it adds
+  one, `tests/test_btc_section_names_what_it_lacked.py`. (This bullet named `dbc239d`'s twenty-one files at `7a4007d`, which did not
+~~~~~
+
+Lines 4579–4580 of the version at `96d9abe`:
+
+~~~~~
+  from the commit that writes this line, entry 47, computed under Python 3.12.3 in the
+  Linux sandbox**: the file fingerprints of `core/decision_contract.py`,
+~~~~~
+
+Lines 4582–4586 of the version at `96d9abe`:
+
+~~~~~
+  no other of the 34, on `b4c5bce`'s tree and on the applied tree. Its delivery's
+  `code_hash` step prints it under 3.12.10 on his machine before the commit, and the live
+  run before the commit records it; that run is read in this commit's message. It starts
+  a new version for the scheduled task, whose count starts from zero (the rulings of
+  17 October and 11 November). Before it
+~~~~~
+
+Lines 4773–4775 of the version at `96d9abe`:
+
+~~~~~
+- **Golden snapshot:** **unchanged by the commit that writes this line, entry 47**, both
+  of them, on the applied tree (Linux sandbox, Python 3.12.3): their BTC sections have
+  every reading, so the list is empty and the stress a boolean, as before. **`run_hash`
+~~~~~
+
+Line 4964 of the version at `96d9abe`:
+
+~~~~~
+  **The commit that writes this line, entry 47, adds
+~~~~~
+
+Line 5596 of the version at `96d9abe`:
+
+~~~~~
+- **Engineering Notes:** through Entry #324 (v1.46), which covers `7a4007d`; **four
+~~~~~
+
+Line 5598 of the version at `96d9abe`:
+
+~~~~~
+  own as `7a78db5` did, `b4c5bce` and the commit that writes this line.** v1.46 is `65c3626`, which as
+~~~~~
+
+Lines 5733–5734 of the version at `96d9abe`:
+
+~~~~~
+  900 / 183 and 1018 passed, 0 failed, 0 errors), last changed by the commit that
+  writes this line, entry 47, which changes only the numbers, for its ten new tests, in
+~~~~~
+
+Lines 6769–6770 of the version at `96d9abe`:
+
+~~~~~
+  …"), filed by the commit that writes this line; nothing more is built. Read by this
+  session against the code and the test at `65c3626`, not run: every price line the
+~~~~~
+
+Lines 7691–7701 of the version at `96d9abe`:
+
+~~~~~
+- **Done this session: entry 47 landed**, BTC's section naming the readings its own
+  lines went without, by Viktor's ruling of 22:30 on 16 December, by agreeing to
+  Claude's suggestion ("We go with B"), shape B, filed by the commit that writes this
+  line (DECISIONS, "Ruling, 16 December 2026 — entry 47 …"; "Found after 22 September",
+  entry 47). Chosen at this session's opening by the skill's section 10. It moves
+  `code_hash`; its live run before the commit is read in the commit's message. Found
+  doing it, and fixed with it: the stress line's "No" for a volatility nobody measured.
+  Found and not fixed: entry 75.
+- **`b4c5bce`'s landing:** checked by the session that delivered it, and holding
+  (Viktor's message of 22:18 on 16 December): committed at 22:16:03 and pushed at
+  22:16:19 on 16 December; its tree `3b9eac90…`, its `Verified-Tree:`; its message the
+~~~~~
+
+Lines 7703–7715 of the version at `96d9abe`:
+
+~~~~~
+  the message; the index the tip's tree; `master` and `origin/master` at `b4c5bce`; its
+  twelve files applied at 20:17:56 on 11 December, byte for byte the tip's; pytest's
+  `nodeids` at 20:22:27 that day with the five new ids, `lastfailed` `{}`;
+  `.run_tests_cache\last_run.json` 1008 / 0 / 0 and 31 not run, `filters` `[]`, at
+  20:29:45; `check_history_move` on the tip, 92 lines in 18 runs; GitHub's tip read at
+  22:16:35 on 16 December with no credentials; no delivery file in the root; `code_hash`
+  `692c1f7e…` under 3.12.10 in all 131 live records since the apply, each naming its own
+  pair and each `run_hash` recomputing from its record. This session read, off his disk:
+  `master` and `origin/master` at `b4c5bce` and the reflogs' last lines;
+  `last_run.json`, the same; no delivery file in the root; and, before the patch was
+  generated, the twelve files this commit's patch modifies, byte for byte an autocrlf
+  checkout of `b4c5bce`. GitHub's tip read as `b4c5bce` at 22:19:49 on 16 December with
+  no credentials.
+~~~~~
