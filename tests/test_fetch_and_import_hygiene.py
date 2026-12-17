@@ -177,7 +177,7 @@ def test_a_well_formed_response_still_becomes_a_frame(monkeypatch):
 
     base = 1700000000000
     step = 4 * 60 * 60 * 1000
-    rows = [[base + i * step, "1.00", "1.10", "0.90", "1.05", "100",
+    rows = [[base + i * step, "1.05", "1.10", "0.90", "1.05", "100",
              base + (i + 1) * step - 1, "105"] for i in range(60)]
 
     monkeypatch.setattr(fetcher_module.requests, "get",

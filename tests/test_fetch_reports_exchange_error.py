@@ -91,7 +91,7 @@ def test_an_empty_list_is_reported_as_no_candles():
 def test_a_list_of_candles_is_not_an_error():
     """The control: a well-formed reply still becomes a frame."""
     base, step = 1700000000000, 4 * 60 * 60 * 1000
-    rows = [[base + i * step, "1.00", "1.10", "0.90", "1.05", "100",
+    rows = [[base + i * step, "1.05", "1.10", "0.90", "1.05", "100",
              base + (i + 1) * step - 1, "105"] for i in range(30)]
     original_validate = fetcher_module.validate_ohlcv
     fetcher_module.validate_ohlcv = lambda *a, **k: None   # fixed past candles

@@ -10,7 +10,7 @@ import traceback
 from . import config
 from data.data_fetcher import data_fetcher
 from data import validation
-from indicators.indicators import add_technical_indicators
+from indicators.indicators import add_technical_indicators, unbacked_candle
 from structure.structure import calculate_structure
 from indicators.trend_readings import compute_trend_readings
 from models.bias_engine import (
@@ -699,6 +699,12 @@ class Phase7Engine:
             try:
                 df, indicator_failures = add_technical_indicators(df)
                 degradation.extend(str(f) for f in indicator_failures)
+
+                # ENTRY 2, 17 December 2026: on this frame alone, the candles
+                # the decision is made on. See unbacked_candle's docstring.
+                unbacked = unbacked_candle(df)
+                if unbacked is not None:
+                    degradation.append(str(unbacked))
 
                 # SEQUENCE ITEM 9a: this used to require all five indicators
                 # and raise if any were missing — which, now that a failed

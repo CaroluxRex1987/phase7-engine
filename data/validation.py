@@ -113,6 +113,21 @@ indicators/indicators.py for the detection and core/engine_core.py's
 `degradation` list for where it surfaces. This module still rejects nothing
 over a spike — Item 3's "reject or degrade" is satisfied one layer down.
 
+ENTRY 2, 17 DECEMBER 2026: A POSSIBLE CANDLE CAN STILL BE WRONG
+
+Ruled by Viktor, 17 December 2026 (PHASE7_DECISIONS.md, "Ruling, 17 December
+2026 -- entry 2 ..."). On price, this module rejected NaN, inf, non-positive
+values and impossible candles, and nothing else, so a wrong price that still
+made a possible candle passed. Three checks read for it, in three places,
+because they are three different claims:
+
+  - here, the turnover against the prices: true of any candle of any market;
+  - data_fetcher.fetch_ohlc, each candle's open against the close before it:
+    true of MEXC, which writes the two as one number, and not of every market;
+  - indicators.unbacked_candle, a range far over the usual with no volume
+    behind it: a judgement and not an impossibility, so it degrades the run,
+    as the isolated volume spike above does, and rejects nothing.
+
 **Row count.** engine_core._validate_dataframe already requires 20 rows and
 reports its own message. Duplicating it here would mean two thresholds to keep
 in agreement.
@@ -130,6 +145,18 @@ OHLCV = ["open", "high", "low", "close", "volume"]
 # checked exactly as `volume` is -- a number, finite, not negative, and not
 # zero on every candle.
 QUOTE_VOLUME = "quote_volume"
+
+# ENTRY 2, 17 December 2026 (Viktor's ruling of that day; DECISIONS, "Ruling,
+# 17 December 2026 -- entry 2 ..."). A candle's turnover divided by its volume
+# is the average price its trades were made at, and an average of prices lies
+# between the lowest and the highest of them. This is the step the exchange's
+# two figures are rounded to, and the check below allows each of them that much
+# and nothing more. 0.01 is the coarsest step seen: volumes come with two to
+# eight decimals and turnovers with two to six, on the 8,254 candles of eleven
+# pairs and BTC it was read on (August to December 2026, archived runs). Like
+# FINALITY_GRACE_SECONDS below, it decides whether a run happens at all, not
+# what it decides, so it is not in the fingerprint.
+ROUNDING_STEP = 0.01
 
 # FINDING 16, 26 September 2026. How long after a candle's close it is still
 # treated as not yet final. The grace is for exchange delay: in the first
@@ -351,6 +378,29 @@ def validate_ohlcv(df, timeframe=None, now=None):
                 f"open={row['open']}, high={row['high']}, low={row['low']}, "
                 f"close={row['close']}. The high must be the highest of the "
                 f"four and the low the lowest.")
+
+    # ENTRY 2, 17 December 2026: the turnover must agree with the prices, when
+    # the frame carries it. See ROUNDING_STEP. Written as a product and not as
+    # quote_volume / volume, so that a candle nothing traded on needs no case
+    # of its own: zero volume with zero turnover passes, and either of the two
+    # without the other does not. It catches a volume, a turnover or a whole
+    # candle that is not the one the exchange recorded. It cannot catch a price
+    # the exchange did record, however far off: that trade is in all three
+    # figures. indicators.unbacked_candle reads for those.
+    if QUOTE_VOLUME in df.columns:
+        least = prices["low"] * (volume - ROUNDING_STEP) - ROUNDING_STEP
+        most = prices["high"] * (volume + ROUNDING_STEP) + ROUNDING_STEP
+        apart = (quote_volume < least) | (quote_volume > most)
+        n_apart = int(apart.sum())
+        if n_apart:
+            i = int(apart.to_numpy().argmax())
+            row = prices.iloc[i]
+            return (f"{n_apart} candle(s) whose turnover does not fit their "
+                    f"prices; first at index {i}: quote_volume "
+                    f"{float(quote_volume.iloc[i])} on volume "
+                    f"{float(volume.iloc[i])}, with low={row['low']} and "
+                    f"high={row['high']}. Turnover divided by volume is the "
+                    f"average price paid, and must lie between the two.")
 
     # --- the time axis ---------------------------------------------------
     #

@@ -68,14 +68,17 @@ class _Reply:
 def _rows(n=30, quote=None):
     """
     n closed 4h candles and one forming, the forming one opening at BOUNDARY.
-    Candle i's quote_volume is 1000 + i, as MEXC sends it: a string. `quote`
-    replaces the cell of the candle whose position it names.
+    Candle i's quote_volume is 95 + i, as MEXC sends it: a string. `quote`
+    replaces the cell of the candle whose position it names. (Entry 2,
+    17 December 2026: it was 1000 + i, an average price of 10 and more on
+    candles between 0.90 and 1.30, and each candle opened at 1.00 after a
+    close of 1.05. Neither is a candle MEXC would send.)
     """
     out = []
     for i in range(n + 1):
         open_ms = BOUNDARY_MS - (n - i) * STEP_MS
-        out.append([open_ms, "1.00", "1.30", "0.90", "1.05", "100",
-                    open_ms + STEP_MS, str(1000 + i)])
+        out.append([open_ms, "1.05", "1.30", "0.90", "1.05", "100",
+                    open_ms + STEP_MS, str(95 + i)])
     for position, cell in (quote or {}).items():
         out[position][7] = cell
     return out
@@ -111,15 +114,15 @@ def test_the_live_fetch_keeps_quote_volume_as_the_exchange_sent_it():
     assert not isinstance(out, dict), out
     assert list(out.columns) == SIX, list(out.columns)
     assert out["quote_volume"].dtype.kind == "f", out["quote_volume"].dtype
-    # Each closed candle keeps its own cell: 1000 + its position.
-    assert list(out["quote_volume"]) == [float(1000 + i) for i in range(30)]
+    # Each closed candle keeps its own cell: 95 + its position.
+    assert list(out["quote_volume"]) == [float(95 + i) for i in range(30)]
 
 
 def test_the_forming_candles_quote_volume_does_not_reach_the_frame():
     out = _fetch(_rows())
     assert not isinstance(out, dict), out
     assert len(out) == 30
-    assert 1030.0 not in set(out["quote_volume"]), (
+    assert 125.0 not in set(out["quote_volume"]), (
         "the forming candle's turnover is in the frame -- finding 16's drop "
         "has to cover the new column too"
     )
@@ -171,9 +174,15 @@ def test_validation_checks_quote_volume_as_it_checks_volume():
 
 
 def test_one_zero_quote_volume_candle_is_a_measurement_not_a_defect():
-    """As with volume: zero on every candle is an absence, zero on one is not."""
+    """
+    As with volume: zero on every candle is an absence, zero on one is not --
+    on a candle nothing traded on. MOVED by entry 2, 17 December 2026: this
+    set the turnover to zero and left the candle's volume, which passed until
+    the turnover was read against the prices. A candle that traded and has no
+    turnover is refused now (tests/test_wrong_candles_are_read_for.py).
+    """
     df = _with_quote_volume(_clean_frame())
-    df.loc[df.index[77], "quote_volume"] = 0.0
+    df.loc[df.index[77], ["volume", "quote_volume"]] = 0.0
     assert validate_ohlcv(df, timeframe="4h") is None
 
 
@@ -212,7 +221,7 @@ def _pinned_frame(header, row_cells):
 
 def test_the_pinned_loader_keeps_quote_volume_when_the_file_has_it():
     df = _pinned_frame(["timestamp"] + SIX,
-                       lambda i: [1.0, 1.3, 0.9, 1.05, 100, 2000 + i])
+                       lambda i: [1.0, 1.3, 0.9, 1.05, 2000, 2000 + i])
     assert df.attrs.get("fetch_error") is None, df.attrs.get("fetch_error")
     assert list(df.columns) == SIX, list(df.columns)
     assert list(df["quote_volume"]) == [float(2000 + i) for i in range(40)]

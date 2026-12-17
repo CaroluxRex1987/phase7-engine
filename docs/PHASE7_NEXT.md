@@ -1,44 +1,42 @@
 # Next step — read this first
 
-*17 December 2026, in the session that opened at 23:56 on 16 December. Written by the
-commit that follows `deddb2e`: it lands wave 3, the renames, by Viktor's ruling of 00:18
-on 17 December, by agreeing to Claude's suggestion — `REGIME_DEAD_BAND`,
-`price_rsi_disagreement`, `disagreement_direction` and `VOLUME_SPIKE_WINDOW`, for
-`REGIME_HYSTERESIS_THRESHOLD`, `momentum_divergence`, `divergence_direction` and
-`VWMA_LENGTH` (DECISIONS, "Ruling, 17 December 2026 — wave 3 …"). Names only: no value,
-score, gate or action moves. Both golden snapshots move seven lines each, the renamed
-keys, `run_hash` and the archive paths. It moves `code_hash`, `b224923f…` to
-`a8297ba6…` under Python 3.12.3 in the Linux sandbox, so the scheduled task's count
-starts again from zero; no scheduled run had recorded `b224923f…` when it was ruled.
-Eight new tests, so 1095, 907 / 184 and 1026 / 0 / 0 with 31 not run. The live run
-before the commit is read in this commit's message, not here: this file is in the patch,
-delivered before the run. **Waves 2 and 3 are closed with it:** entry 41 was found gone
-with the redesign's stage 5 and entry 7 with its stage 2; entries 15, 19 and 30, in wave
-4, were found gone too, and are marked ("Found after 22 September"). Chosen at the
-session's opening by the patch-delivery skill's section 10, as `deddb2e`'s head block
-named it: no commit owed, nothing due by its date. The redesign is built and merged (THE
-REDESIGN'S BUILD, below): `master` runs it and BLESSUSDT is the default pair.
-`deddb2e`'s landing was checked by the session that delivered it and holds (his message
-of 23:56 on 16 December); this session read off his disk `master` and `origin/master` at
-`deddb2e`, their reflogs ending in the commit at 23:50:16 and the push at 23:50:31 on 16
-December, and no delivery file in the root, and read GitHub's tip as `deddb2e` at
-00:27:50 on 17 December with no credentials. `origin/redesign` is still on GitHub:
-deleting it is his call. The Engineering Notes are current through Entry #324,
-`7a4007d`, and six commits behind: `2fed6cd`, `4160d27`, `b4c5bce`, `96d9abe`, `deddb2e`
-and the commit that writes this line. The patch-delivery skill this session loaded is
-current with DECISIONS at `dbc239d`; none of the rulings filed since, by `2fed6cd`,
-`b4c5bce`, `96d9abe`, `deddb2e` and this commit, changes a procedure in it, so no update
-is proposed, and the next session's check of DECISIONS shows those five entries. **The
-backup:** the copies at `4160d27` hold every live record through the scheduled run of
-18:05 on 11 December, and the BLESSUSDT log has been ahead of its copy since 20:31:47
-that day, so a push after 20:31:47 on 18 December stops for the backup first. The lines
-this commit removed from the version at `deddb2e` are in HISTORY, which points to that
-whole version in git. **Next: chosen at the next session's opening by the patch-delivery
-skill's section 10;** by Claude's reading of it, wave 4 comes next, the trading rules,
-every one of them Viktor's to rule: entry 2 first, candles not checked for bad data, the
-one of them that is a data check; then 3, 4, 6, 9, 16, 17 and 25, of which 3 and 9 are
-measured before they are ruled (not read further by this session; Claude's reading, his
-to correct). Viktor's open calls are in Open items.
+*17 December 2026, in the session that opened at 19:00 that day. Written by the commit
+that follows `5459a91`: it lands entry 2, candles read for bad data, by Viktor's ruling
+of 19:57 that day, by agreeing to Claude's suggestion, course B (DECISIONS, "Ruling,
+17 December 2026 — entry 2 …"). Two exact checks refuse a series: each candle must open
+at the close before it, the forming one at the decision close, and turnover divided by
+volume must lie between the low and the high. A third degrades the run, so no trade: a 4h
+candle in the last twenty ranging over 5 times the usual on under 2 times the usual
+volume. Measured on his archived candles first: none of the three refuses a real candle,
+and the new version decides all 3,860 replayed runs as the old one did (Linux sandbox).
+It moves `code_hash`, `a8297ba6…` to `5d86c30b…` under Python 3.12.3, so the scheduled
+task's count starts again from zero, and `run_hash`; both golden snapshots move in
+`run_hash`, the archive paths and the three new numbers alone. Twenty-seven new tests, so
+1122, 921 / 197 and 1053 / 0 / 0 with 31 not run. The live run before the commit is read
+in this commit's message, not here: this file is in the patch, delivered before the run.
+**Filed with it, ruled in the same answer:** entries 61 and 67 are fixed right after
+entry 2 and not after the audit, entry 67 having refused a trade on 25 November
+(DECISIONS, "Ruling, 17 December 2026 — entries 61 and 67 …"). The redesign is built and
+merged (THE REDESIGN'S BUILD, below): `master` runs it and BLESSUSDT is the default pair.
+`5459a91`'s landing was checked by the session that delivered it and holds (his message
+of 19:00 on 17 December); this session read off his disk `master` and `origin/master` at
+`5459a91`, the reflog of `HEAD` ending in its commit, and no delivery file in the root,
+and read GitHub's tip as `5459a91` at 20:18:35 that day with no credentials.
+`origin/redesign` is still on GitHub: deleting it is his call. The Engineering Notes are
+current through Entry #324, `7a4007d`, and seven commits behind: `2fed6cd`, `4160d27`,
+`b4c5bce`, `96d9abe`, `deddb2e`, `5459a91` and the commit that writes this line. The
+patch-delivery skill this session loaded is current with DECISIONS at `dbc239d`; none of
+the rulings filed since, by `2fed6cd`, `b4c5bce`, `96d9abe`, `deddb2e`, `5459a91` and this
+commit, changes a procedure in it, so no update is proposed, and the next session's check
+of DECISIONS shows those seven entries. **The backup:** the copies at `4160d27` hold every
+live record through the scheduled run of 18:05 on 11 December, and the BLESSUSDT log has
+been ahead of its copy since 20:31:47 that day, so a push after 20:31:47 on 18 December
+stops for the backup first. The lines this commit removed from the version at `5459a91`
+are in HISTORY, which points to that whole version in git. **Next: entries 61 and 67, in
+one patch, ruled;** their shape is in the ruling's entry. After them wave 4 goes on, every
+one of it Viktor's to rule: 3, 4, 6, 9, 16, 17 and 25, of which 3 and 9 are measured
+before they are ruled (Claude's reading, his to correct). Viktor's open calls are in Open
+items.
 This file is the project's current-state entry point: it states only what is true right
 now and what to do next, and is rewritten each session, not appended to. Standing
 rules, ratified specifications and rulings in force live in docs/PHASE7_DECISIONS.md.
@@ -207,7 +205,8 @@ suggestion and not by writing his position first:
   **Searched again by stage 7, in the tree as it will merge, and one was put to
   Viktor; ruled at 16:26 on 25 November not to join the list** (DECISIONS, "Ruling,
   25 November 2026 — the daily-frame find does not join the held-back list …"): it
-  touches Item 3, so it is entry 67 on the list, fixed after the audit with entry 61,
+  touches Item 3, so it is entry 67 on the list, to be fixed with entry 61 (after the
+  audit, until the ruling of 17 December put both right after entry 2),
   and the set stays H3, H6, H7 and H8, with the gap recorded.
 
 **Ruled on 21 and 22 November, in the merge session** — both Viktor's, each by agreeing
@@ -3021,6 +3020,23 @@ only: no engine code, no test, no tooling; it moves no `code_hash`.
 
 ## Ruled — in force
 
+- **New, 17 December, 19:57 — Viktor's, by agreeing to Claude's suggestion: entry 2, a
+  candle that is possible and still wrong is read for**
+  (DECISIONS, "Ruling, 17 December 2026 — entry 2: a candle that is possible and still wrong is read for, by two exact checks and by a range with no volume behind it").
+  A live series is refused when a candle does not open at the close before it, the
+  forming one at the decision close; any series is when its turnover divided by its
+  volume is not between the low and the high. The asset's 4h run is degraded while one of
+  its last twenty closed candles ranges over 5 times the median of the twenty before it
+  on under 2 times their median volume. 5 and 2 are starting values. **Its code is in the
+  commit that writes this line.**
+
+- **New, 17 December, 19:57 — Viktor's, by agreeing to Claude's suggestion: entries 61
+  and 67 are fixed right after entry 2, not after the audit**
+  (DECISIONS, "Ruling, 17 December 2026 — entries 61 and 67 are fixed right after entry 2, not after the audit").
+  In one patch: a daily problem refuses a trade only when it is in the last close or
+  `EMA_50`, and a daily frame under 50 candles has no `EMA_50`. Amends point 2 of the
+  ruling of 25 November. **Not built yet.**
+
 - **New, 17 December, 00:18 — Viktor's, by agreeing to Claude's suggestion: wave 3, four
   names say what the engine measures**
   (DECISIONS, "Ruling, 17 December 2026 — wave 3: four names say what the engine measures").
@@ -3758,14 +3774,17 @@ only: no engine code, no test, no tooling; it moves no `code_hash`.
   5 sigma** (DECISIONS, "Ruling, 27 September 2026 — indicator values are no longer
   replaced beyond 5 sigma (finding 7)"). The replacement is removed from
   `clean_series`; the inf-to-NaN step stays; checking the candles for bad data goes on
-  the list for after the audit. **Its code landed at `57f0521`.**
+  the list for after the audit (entry 2, ruled and built on 17 December, the first entry
+  of this section). **Its code landed at `57f0521`.**
 
 ## Where things stand, right now
 
 - **Tip:** the commit that writes this line (a commit cannot name its own hash) —
-  wave 3, four names saying what the engine measures, Viktor's ruling of 00:18 on 17
-  December, and `deddb2e`'s landing recorded, which moves `code_hash`. Before it:
-  `deddb2e` (Viktor's ruling of 23:16 on 16 December filed, the stop staying as it is,
+  entry 2, candles read for bad data, Viktor's ruling of 19:57 on 17 December, his ruling
+  of the same minute on entries 61 and 67 filed, and `5459a91`'s landing recorded, which
+  moves `code_hash`. Before it: `5459a91` (wave 3, four names saying what the engine
+  measures, his ruling of 00:18 on 17 December, and `deddb2e`'s landing recorded, which
+  moved `code_hash`); before that, `deddb2e` (Viktor's ruling of 23:16 on 16 December filed, the stop staying as it is,
   his open call on BLESSUSDT and `96d9abe`'s landing recorded: docs only); before that, `96d9abe`
   (entry 47, BTC's section naming the readings its own lines went without, its shape
   Viktor's ruling of 22:30 on 16 December, and `b4c5bce`'s landing recorded, which moved
@@ -4281,8 +4300,10 @@ only: no engine code, no test, no tooling; it moves no `code_hash`.
   checked `96d9abe`'s landing, holding (Viktor's message of 23:16 on 16 December), and
   by the session of 23:16 at about 23:18 on 16 December; and `deddb2e`'s at 23:50:31 on
   16 December, read by the session that delivered it, which checked `deddb2e`'s landing,
-  holding (Viktor's message of 23:56 on 16 December), and by this session at about 00:27
-  on 17 December. That reflog
+  holding (Viktor's message of 23:56 on 16 December), and by the session of 23:56 at
+  about 00:27 on 17 December; and `5459a91`'s at 18:57:52 on 17 December, read by the
+  session that delivered it, which checked `5459a91`'s landing, holding (Viktor's message
+  of 19:00 on 17 December). That reflog
   now starts on 29 October (Open items, the reflog
   find); every push this bullet names is after that. This bullet stopped at `e022337`'s push from `a2fd788` to
   `fef9b4a`, which did not bring it current; corrected by `49ca50c`. It stopped at
@@ -4290,9 +4311,9 @@ only: no engine code, no test, no tooling; it moves no `code_hash`.
   `e0d1870`'s at `7a4007d`, which did not bring it current; corrected by `65c3626`.
   It called the session of 16:27 on 9 December "this session" at `2fed6cd`, named by
   `b4c5bce`, the session of 18:54 on 11 December so at `b4c5bce`, named by `96d9abe`,
-  the session of 22:18 on 16 December so at `96d9abe`, named by `deddb2e`, and the
-  session of 23:16 on 16 December so at `deddb2e`, named by the commit that writes this
-  line.
+  the session of 22:18 on 16 December so at `96d9abe`, named by `deddb2e`, the
+  session of 23:16 on 16 December so at `deddb2e`, named by `5459a91`, and the session of
+  23:56 on 16 December so at `5459a91`, named by the commit that writes this line.
   **The pushes of the redesign's build**: the branch's last, `4eb71aa`'s, by 11:17:05 on
   22 November (Resolved this session, in HISTORY's entry for this commit); before it
   `4200f3b`'s, by 23:45:12 on
@@ -4600,27 +4621,36 @@ only: no engine code, no test, no tooling; it moves no `code_hash`.
   The same holds for the push of the
   commit that writes this line unless it deviates. Earlier pushes and deviations are
   recorded in this file's previous versions, in HISTORY.
-- **Before this commit**, the thirty-five files its patch modifies were staged off
-  Viktor's disk, from `E:\phase7_engine`, at about 00:27 on 17 December, and matched an
-  autocrlf checkout of `deddb2e` byte for byte, before the patch was generated; it adds
-  one, `tests/test_names_say_what_they_measure.py`. (This bullet named `dbc239d`'s twenty-one files at `7a4007d`, which did not
+- **Before this commit**, the seventeen files its patch modifies were staged off
+  Viktor's disk, from `E:\phase7_engine`, at about 20:19 on 17 December, and matched an
+  autocrlf checkout of `5459a91` byte for byte, before the patch was generated; it adds
+  one, `tests/test_wrong_candles_are_read_for.py`. (This bullet named `dbc239d`'s twenty-one files at `7a4007d`, which did not
   bring it current; corrected by `65c3626`. It
   named `1d57c00` at `008f27b`, which did not bring it current; corrected
   by `c89fdf3`. It named `e022337` from
   `a2fd788` to `fef9b4a`, which did not bring it current; corrected by `49ca50c`. It
   named `9cc48d7` from `a9b83a9` to stage 7; corrected by the
   branch's last commit.)
-- **code_hash:** **`a8297ba690591a1650388fb774889b5cece12b7e7644fdf6af8350616116ad8f`
-  from the commit that writes this line, wave 3, computed under Python 3.12.3 in the
+- **code_hash:** **`5d86c30bf145c087bb3af9fef7a957538994d5eb47b1e3337c46dc92e638ccd6`
+  from the commit that writes this line, entry 2, computed under Python 3.12.3 in the
+  Linux sandbox**: the file fingerprints of `core/decision_log.py`,
+  `core/engine_core.py`, `data/data_fetcher.py`, `data/validation.py` and
+  `indicators/indicators.py` move, and no other of the 34, on `5459a91`'s tree and on the
+  applied tree. Its delivery's `code_hash` step prints it under 3.12.10 on his machine
+  before the commit, and the live run before the commit records it; that run is read in
+  this commit's message. It starts a new version for the scheduled task, whose count
+  starts from zero (the rulings of 17 October and 11 November); `a8297ba6…` has thirty
+  scheduled records, 02:05, 14:05 and 18:05 on 17 December. Before it
+  **`a8297ba690591a1650388fb774889b5cece12b7e7644fdf6af8350616116ad8f`
+  from `5459a91`, wave 3, computed under Python 3.12.3 in the
   Linux sandbox**: the file fingerprints of `core/config.py`,
   `core/decision_contract.py`, `core/decision_log.py`, `core/engine_core.py`,
   `indicators/indicators.py`, `indicators/trend_readings.py`, `models/entry_model.py`,
   `models/exit_model.py`, `models/signal_router.py` and `structure/structure.py` move,
-  and no other of the 34, on `deddb2e`'s tree and on the applied tree. Its delivery's
-  `code_hash` step prints it under 3.12.10 on his machine before the commit, and the live
-  run before the commit records it; that run is read in this commit's message. It starts
-  a new version for the scheduled task, whose count starts from zero (the rulings of
-  17 October and 11 November). Before it
+  and no other of the 34, on `deddb2e`'s tree and on the applied tree. His live run of
+  00:46:43 on 17 December, before the commit, records it, under 3.12.10, as do the thirty
+  scheduled records of that day (his message of 19:00). It started a new version for the
+  scheduled task. Before it
   **`b224923f9b8311623725b450df96465af0e10310834c29b7fbc46b2377fd60ce`
   from `96d9abe`, entry 47, computed under Python 3.12.3 in the Linux
   sandbox**: the file fingerprints of `core/decision_contract.py`,
@@ -4818,7 +4848,12 @@ only: no engine code, no test, no tooling; it moves no `code_hash`.
   `tests/test_no_format_spec_ends_in_a_field.py`. Another would show as a recorded
   `code_hash` that is not the predicted one, and the per-file digests in that run's
   archive (`meta.code.files`) against the sandbox's name the file.
-- **Golden snapshot:** **both moved by the commit that writes this line, wave 3**, seven
+- **Golden snapshot:** **both moved by the commit that writes this line, entry 2**, by the
+  three numbers `provenance.module_constants` gains for `indicators.indicators`, `run_hash`
+  twice and the archive path named after it twice, and nothing else, re-baselined with
+  `PHASE7_UPDATE_SNAPSHOT=1` and CRLF restored by hand: `c5bc551c…` becomes `0d55eb85…` and
+  `488cdd23…` becomes `71d13c94…` (Linux sandbox, Python 3.12.3). No reading, gate or
+  action moves in either. **Both moved by `5459a91`, wave 3**, seven
   lines each and nothing else, re-baselined with `PHASE7_UPDATE_SNAPSHOT=1` and CRLF
   restored by hand: `trend`'s two keys and `provenance.module_constants`' key for the
   dead band, each with the value it had, `run_hash` twice and the archive path named
@@ -5005,8 +5040,8 @@ only: no engine code, no test, no tooling; it moves no `code_hash`.
   `22a9a35`, 4 leaves (the confirmation reason, `volume_sentiment` twice and
   `validation_note`'s volume half: VOLUME DIVERGENCE → FADING VOLUME); before that at
   `6469a67`, 8 leaves.
-- **Test suite** — **1095 passed / 0 failed, no warnings line** with `pandas_ta`;
-  **907 passed / 184 skipped** without it; `run_tests.py` **1026 passed / 0 failed /
+- **Test suite** — **1122 passed / 0 failed, no warnings line** with `pandas_ta`;
+  **921 passed / 197 skipped** without it; `run_tests.py` **1053 passed / 0 failed /
   0 errors, 31 not run**: the 31 tests that take arguments, a fixture or a parametrize
   mark's values, which it does not call since `dbc239d` (entry 35) and pytest
   runs. Until then they were its 31 errors, all
@@ -5016,7 +5051,21 @@ only: no engine code, no test, no tooling; it moves no `code_hash`.
   15 October 2026 — Part 4's three test shapes", point 5, and "Ruling, 9 December
   2026 — entry 35 …", point 2); `README.md` wrote the error count too until `713e084`
   (entry 50).
-  **The commit that writes this line, wave 3, adds
+  **The commit that writes this line, entry 2, adds
+  `tests/test_wrong_candles_are_read_for.py`, twenty-seven tests** with no fixtures,
+  thirteen of them needing `pandas_ta` (the third check and the engine path), so
+  twenty-seven more with it, fourteen more passed and thirteen more skipped without it,
+  and twenty-seven more passed in `run_tests.py`, the not-run count unmoved; **and changes
+  five test files**, none added to or taken from: the made-up candles of four opened at
+  1.00 after a close of 1.05, and two held a turnover their prices could not have. From
+  1095 / 0, 907 / 184 and 1026 / 0 / 0 with 31 not run at `5459a91`, counted in the Linux
+  sandbox under Python 3.12.3; `README.md`'s Tests row and its paragraph "All tests
+  currently pass" brought to the new counts in the same commit. Against `5459a91`'s code
+  nineteen of the twenty-seven fail: nine because a new name is not there (seven
+  `ImportError`s, one `AttributeError`, one `KeyError`) and ten on behaviour; the other
+  eight are controls that hold on both. The live path of its engine tests is
+  `fetch_ohlc` reading replies built from the pinned series: none of them reaches MEXC.
+  **`5459a91`, wave 3, added
   `tests/test_names_say_what_they_measure.py`, eight tests** with no fixtures, one of
   them needing `pandas_ta` (the volume-spike guard), so eight more with it, seven more
   passed and one more skipped without it, and eight more passed in `run_tests.py`, the
@@ -5665,10 +5714,10 @@ only: no engine code, no test, no tooling; it moves no `code_hash`.
   then run on Windows at 09:06 on 12 October: both matched (792; 721 / 0 / 32). One test,
   `test_the_commit_messages_up_to_the_tag_are_round_7s_to_the_byte`, runs `git log` up
   to the tag `round7-sent-2026-09-30`: it needs the tag, which a full clone has.
-- **Engineering Notes:** through Entry #324 (v1.46), which covers `7a4007d`; **six
+- **Engineering Notes:** through Entry #324 (v1.46), which covers `7a4007d`; **seven
   commits are behind: `2fed6cd`, `4160d27`, a backup commit, which gets an entry of its
-  own as `7a78db5` did, `b4c5bce`, `96d9abe`, `deddb2e` and the commit that writes this
-  line.** v1.46 is `65c3626`, which as
+  own as `7a78db5` did, `b4c5bce`, `96d9abe`, `deddb2e`, `5459a91` and the commit that
+  writes this line.** v1.46 is `65c3626`, which as
   the regeneration has no entry (a commit that regenerates the Notes cannot cover itself, Entry #144); every
   later commit adds one until the next regeneration. It covers the ten commits from
   `cfa7b88` to `7a4007d`, one entry each: `cfa7b88`, entry 20, `1e8810a`, entry 24,
@@ -5802,10 +5851,11 @@ only: no engine code, no test, no tooling; it moves no `code_hash`.
   was rendered and looked at.
 - **README.md:** **`706e858` changed its "Independent audit" and "Engine code"
   rows**, for the ruling of 7 November on F2, in wording Claude wrote and put to
-  Viktor before his commit, and nothing else in it. **Its test counts are current (1095,
-  907 / 184 and 1026 passed, 0 failed, 0 errors), last changed by the commit that
-  writes this line, wave 3, which changes only the numbers, for its eight new tests, in
-  its Tests row and its paragraph "All tests currently pass"; before it by `96d9abe`, the
+  Viktor before his commit, and nothing else in it. **Its test counts are current (1122,
+  921 / 197 and 1053 passed, 0 failed, 0 errors), last changed by the commit that
+  writes this line, entry 2, which changes only the numbers, for its twenty-seven new
+  tests, in its Tests row and its paragraph "All tests currently pass"; before it by
+  `5459a91`, the same, for its eight; before it by `96d9abe`, the
   same, for its ten; before it by `b4c5bce`, the
   same, for its five; before it by
   `dbc239d` (this
@@ -6346,7 +6396,11 @@ the work before the audit, entry 1 apart.
   inf, non-positive values and impossible candles, nothing else, so an extreme but
   internally consistent print reaches the indicators; since finding 7 nothing erases
   it downstream either. **Ruled for after the audit** (Viktor, 27 September, point 3 of
-  the finding 7 ruling).
+  the finding 7 ruling). **17 December: ruled and built** (DECISIONS, "Ruling,
+  17 December 2026 — entry 2 …"), by the commit after `5459a91`: two exact checks, each
+  candle's open against the close before it and the turnover against the prices, refuse a
+  series, and a range over 5 times the usual on under 2 times the usual volume degrades
+  the run. No bad candle was found in the candles archived since September.
 - **Entering at the EMA band (option B of finding 4).** The plan becomes a limit order
   at the band's edge, with stop, targets and R:R measured from there, and an expiry if
   price does not reach it. It changes which trades are taken. Claude noted, unmeasured,
@@ -7340,7 +7394,10 @@ the work before the audit, entry 1 apart.
   indicator) is settled with that patch. Its severity is not ruled. **Fixed after the
   audit together with entry 67** (DECISIONS, "Ruling, 25 November 2026 — the
   daily-frame find does not join the held-back list …"): both reach the decision
-  through the macro block's indicator pass, and one patch settles both.
+  through the macro block's indicator pass, and one patch settles both. **17 December:
+  brought forward**, to right after entry 2 (DECISIONS, "Ruling, 17 December 2026 —
+  entries 61 and 67 …"): `EMA_50` is recorded as missing on a daily frame of fewer than
+  50 candles, and the run takes no trade.
 - **`_safe_float` is defined and nothing calls it** (found 16 November by a search of
   the engine's parse tree at `f6fff24a`, made for the held-back defects' replacements).
   `models/decision_model.py`, line 20: six call sites at `e69d5bb`, the last of them
@@ -7396,7 +7453,13 @@ the work before the audit, entry 1 apart.
   25 November 2026 — the daily-frame find does not join the held-back list …"): its
   main trigger is Item 3's spike guard, so it fails the held-back condition on Items 2,
   3, 6 and 18. **Fixed after the audit together with entry 61** (above), in one patch,
-  its shape settled with that patch.
+  its shape settled with that patch. **17 December: it has fired since, and refused a
+  trade.** A daily volume spike degraded 69 scheduled runs from 24 November to 2 December,
+  23 each on AVAXUSDT, LINKUSDT and SUIUSDT, and on LINKUSDT at 10:05 on 25 November it
+  made a CONSERVATIVE SHORT a NO-TRADE (DEGRADED INPUT) (read from the logs staged off
+  Viktor's disk). **Brought forward**, to right after entry 2 (DECISIONS, "Ruling,
+  17 December 2026 — entries 61 and 67 …"): a daily problem refuses a trade only when it
+  is in the last close or `EMA_50`.
 - **A test leaves logging switched off for every test after it** (found 26 November,
   landing entry 40: its log-line test passed alone and failed in the full suite, in
   pytest and in `run_tests.py`). `docs/build/measure_draft_gaps.py`'s `main()` calls
@@ -7809,30 +7872,30 @@ Each code commit is its own commit and updates this file for its own landing.
 
 ## Resolved this session
 
-- **Done this session: wave 3 landed**, four names saying what the engine measures, by
-  Viktor's ruling of 00:18 on 17 December, by agreeing to Claude's suggestion ("Agree"),
-  filed by the commit that writes this line (DECISIONS, "Ruling, 17 December 2026 — wave
-  3 …"; "Found after 22 September", entries 18 and 32; THE REDESIGN'S BUILD, "Found by
-  stage 7, and not fixed"). Chosen at this session's opening by the skill's section 10.
-  It moves `code_hash`; its live run before the commit is read in the commit's message.
-  Found doing it, and fixed with it: the RSI failure's sentence, which still said
-  divergence. Closed as gone with the redesign: entries 7, 15, 19, 30 and 41. Found and
-  not fixed: entry 76.
-- **`deddb2e`'s landing:** checked by the session that delivered it, and holding
-  (Viktor's message of 23:56 on 16 December): committed at 23:50:16 and pushed at
-  23:50:31 on 16 December; its tree `e6ab690c…`, its `Verified-Tree:`; its message the
+- **Done this session: entry 2 built**, by Viktor's ruling of 19:57 on 17 December, by
+  agreeing to Claude's suggestion ("Alright lets go"), filed by the commit that writes
+  this line with his ruling of the same answer on entries 61 and 67 (DECISIONS, the two
+  entries of 17 December after wave 3's; "Found after 22 September", entries 2, 61 and
+  67). He named it at the session's opening. Measured on 62 of his archived runs and his
+  eleven logs, staged off his disk with read access alone, before the shape was put to
+  him. It moves `code_hash`; its live run before the commit is read in the commit's
+  message. The measuring scripts are not in the repository: what they found is in the
+  ruling's entry, and the candles are in his `logs\archive`.
+- **`5459a91`'s landing:** checked by the session that delivered it, and holding
+  (Viktor's message of 19:00 on 17 December): committed at 18:57:36 and pushed at
+  18:57:52 on 17 December; its tree `d3c6dac3…`, its `Verified-Tree:`; its message the
   delivered one less CRs; its loose commit object GitHub's, with no CR; `COMMIT_EDITMSG`
-  the message; the index the tip's tree; `master` and `origin/master` at `deddb2e`; its
-  three files applied at 23:40:09, byte for byte the tip's; pytest's `nodeids` at
-  23:44:54, `lastfailed` `{}`; `.run_tests_cache\last_run.json` 1018 / 0 / 0 and 31 not
-  run, `filters` `[]`, at 23:49:37; `check_history_move` on the tip, 82 lines in 18 runs;
-  GitHub's tip read at 23:50:53 with no credentials; no delivery file in the root. Its
-  message has no `Claude-Session:` line, that session having been given no link. This
-  session read, off his disk: `master` and `origin/master` at `deddb2e` and the reflogs'
-  last lines; `last_run.json`, the same; no delivery file in the root; and, before the
-  patch was generated, the thirty-five files this commit's patch modifies, byte for byte
-  an autocrlf checkout of `deddb2e`. GitHub's tip read as `deddb2e` at 00:27:50 on
-  17 December with no credentials.
+  the message; the index the tip's tree; `master` and `origin/master` at `5459a91`; its
+  thirty-six files applied at 00:37:47, byte for byte the tip's; pytest's `nodeids` at
+  00:42:13, with the eight new ids, `lastfailed` `{}`; `.run_tests_cache\last_run.json`
+  1026 / 0 / 0 and 31 not run, `filters` `[]`, at 00:46:13; `check_history_move` on the
+  tip, 85 lines in 23 runs; GitHub's tip read at 18:58:02 with no credentials; no delivery
+  file in the root. Its message has no `Claude-Session:` line, that session having been
+  given no link. This session read, off his disk: `master` and `origin/master` at
+  `5459a91`; `HEAD`'s reflog, ending in its commit; `last_run.json`, the same; no delivery
+  file in the root; and, before the patch was generated, the seventeen files this
+  commit's patch modifies, byte for byte an autocrlf checkout of `5459a91`. GitHub's tip
+  read as `5459a91` at 20:18:35 on 17 December with no credentials.
 - **By which model:** this session's work and its commit were Claude Opus 5.5's.
 
 ## Open items

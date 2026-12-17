@@ -10609,6 +10609,152 @@ the spike guard's window should be wider (entry 16) are trading rules, his, in w
 **Who does what.** Claude builds it and files it: this entry, the code, its tests and the
 entries' paragraphs. Viktor runs the commands.
 
+## Ruling, 17 December 2026 — entry 2: a candle that is possible and still wrong is read for, by two exact checks and by a range with no volume behind it
+
+*New in this file on 17 December 2026. Viktor's, at 19:57 on 17 December, by agreeing to
+Claude's suggestion ("Alright lets go"), not by writing his position first; filed by the
+commit after `5459a91`, made in the session that opened at 19:00 that day. It rules
+entry 2 in "Ruling, 19 October 2026 — the list for after the audit, sorted …", which
+marks it data check, Viktor, M, wave 4, and which point 3 of "Ruling, 27 September 2026 —
+indicator values are no longer replaced beyond 5 sigma (finding 7)" had put on the list.*
+
+**How it was made.** He asked for it at the session's opening: read the code, measure
+what a check would refuse, and bring the shape with a suggestion. Claude read
+`data/validation.py`, `data/data_fetcher.py` and `indicators/indicators.py` at `5459a91`.
+On price, validation rejected NaN, inf, non-positive values and impossible candles, and
+nothing else, so a wrong price that still made a possible candle passed.
+
+*What the real candles say* (Linux sandbox; 62 of the 1,589 archived runs on his disk,
+eleven pairs and BTC, 11,674 distinct 4h and daily candles, 12 June to 17 December):
+
+- No bad candle was found. A candle fetched again later never differed: 50,140
+  comparisons.
+- Every candle opens at exactly the close before it, 11,651 of 11,651; and the candle
+  still forming opened at the decision candle's close on the 48 kept in archives from
+  before finding 16, the only ones there are.
+- Turnover divided by volume lies between the low and the high on all 8,254 candles that
+  carry a turnover.
+- Of the 9,683 4h candles with twenty before them, 94 ranged over 5 times the median of
+  those twenty, and every one on at least 2.18 times their median volume.
+
+*What a wrong price does.* The engine at `5459a91` was replayed on 3,860 decision
+candles, ten pairs without BLESSUSDT, 17 October to 17 December: 41 trades. A check of
+the replay against the log matched the action and seven readings on 114 of 114 runs.
+Wrong prices were then planted in the replayed candles:
+
+- A false wick 8 times the usual range, on one of the last fourteen candles, left the
+  trade standing 74% of the time, its stop a median 1.33 times as far away and at most
+  2.0 times. No trade changed side. On the decision candle of 350 runs that took no
+  trade, above the market and below it, it made 14 trades in 700.
+- A false close 3, 5 or 8 times the usual range away, on those same decision candles,
+  made none in 2,100.
+
+Three courses were put to him: **A**, two exact checks; **B**, A and a block on a range
+over 5 times the usual with under 2 times the usual volume; **C**, A and the same block
+on size alone. On the replayed runs A and B refused none; C refused 424 of 3,860, 4 of
+the 41 trades among them, each over a candle with at least twice its usual volume. Claude
+suggested B, first in the report and again at 19:56 when he asked for the suggestion
+alone.
+
+**What was ruled: B.**
+
+1. **Each candle must open at the close of the candle before it**, exactly, and the
+   candle still forming at the decision candle's close. A live series that does not is
+   refused.
+2. **Turnover divided by volume must lie between the candle's low and its high.** A
+   series that carries a turnover and does not meet it is refused.
+3. **A 4h candle of the asset whose true range is over 5 times the median of the twenty
+   before it, on under 2 times their median volume, degrades the run** while it is among
+   the last twenty closed candles. No trade is authorised; the candle is used as it is.
+
+**What the patch read into the rule — Claude's, Viktor's to reverse.**
+
+- The first check is in `data/data_fetcher.py` and asks live data only: it is how MEXC
+  writes a candle, not a fact about every market. A pinned file is not held to it; the
+  golden test's own BTC series does not follow it.
+- It runs after `validate_ohlcv`, so a missing, repeated or misplaced candle is named as
+  that and not as a broken chain.
+- When MEXC sends no forming candle, the decision close cannot be confirmed and the run
+  goes on. The record already says so: `forming_candles_dropped` is 0. It was 1 in all
+  1,595 records that carry it.
+- The second check allows each of the two figures 0.01 of rounding, the coarsest step
+  seen. A candle with volume and no turnover, or turnover and no volume, is refused; with
+  neither, it passes. Until now a candle that traded and had no turnover passed, and one
+  test held that; the test now holds the candle nothing traded on.
+- What a refusal costs is what a failed fetch has always cost: on the asset's 4h candles
+  the run ends with its error; on the daily ones the run is degraded; on BTC's, BTC's
+  section is unavailable and nothing else.
+- The third check is asked of the asset's 4h frame alone. Two of 1,531 real daily candles
+  would meet it, and the daily frame decides by its close and `EMA_50` only. Its three
+  numbers are `UNBACKED_RANGE_RATIO`, `UNBACKED_VOLUME_RATIO` and `UNBACKED_LOOKBACK` in
+  `indicators/indicators.py`, in the fingerprint. The last is the volume-spike guard's 20
+  by value and not by name, so that entry 16's answer does not move it.
+
+**What it changes.** `data/validation.py`, `data/data_fetcher.py`,
+`indicators/indicators.py`, `core/engine_core.py` and `core/decision_log.py`.
+`code_hash` and `run_hash` move. Both golden snapshots move in `run_hash`, the archive
+paths and the three new numbers alone. Replayed on the same 3,860 decision candles, the
+new version gives the same action, stop and readings on every one. No procedure the
+patch-delivery skill describes changes.
+
+**What it weakens.**
+
+- 5 and 2 were chosen on the candles they were measured on. The nearest real candle is
+  BLESSUSDT's of 00:00 UTC on 17 November, 13 times the usual range on 2.18 times the
+  volume. A real move on a quiet candle would block that pair for twenty candles.
+- If MEXC changes how it builds a candle, every live run ends with the first check's
+  message until this is changed.
+- It is a guard against something not seen in the data there is.
+
+**What it does not catch.** In a test of 4,000 single planted errors of 2, 5 or 20%, the
+checks in force until now saw 40% and these see 84%; what is left is mostly a high or a
+low that is wrong alone. Point 3 caught 759 of the 957 planted prints of 5 times the
+range or more that widened a stop by over a quarter, and 13 of the 21 of that size that
+made a trade; a print on a candle that was busy anyway is not told from a move. Comparing
+each day's six 4h candles with the daily one, which agreed on all 1,476 days there were,
+would bring the 84% to 92%; it was not put to him, and is not built.
+
+**Who does what.** Claude builds it and files it: this entry, the code, its tests and the
+entry's paragraph. Viktor runs the commands.
+
+## Ruling, 17 December 2026 — entries 61 and 67 are fixed right after entry 2, not after the audit
+
+*New in this file on 17 December 2026. Viktor's, in the same answer, at 19:57 on
+17 December, by agreeing to Claude's suggestion; filed by the commit after `5459a91`. It
+amends point 2 of "Ruling, 25 November 2026 — the daily-frame find does not join the
+held-back list …", which put both after the audit. Points 1 and 3 of that ruling stand,
+and that entry is not edited (the ruling of 20 September).*
+
+**How it was made.** The entry of 25 November said the daily frame's failures had never
+refused a trade, in the 948 forward records staged on 21 November. Measuring entry 2,
+Claude read the logs through 18:05 on 17 December and found that they since have. A daily
+volume spike degraded 69 scheduled runs from 18:05 on 24 November to 22:05 on 2 December,
+23 each on AVAXUSDT, LINKUSDT and SUIUSDT. On LINKUSDT at 10:05 on 25 November it made
+the action NO-TRADE (DEGRADED INPUT); the record says it would have been CONSERVATIVE
+SHORT. The replay of entry 2 has two more on AVAXUSDT, at the candles of 00:00 UTC on
+25 November and 12:00 UTC on 2 December, on which the log has no run. Claude suggested
+fixing it now: it touches Item 3, whose rating is one of the four that open backtesting,
+and it is better fixed before Amazon's audit than found by it.
+
+**What was ruled.** Entries 61 and 67 are fixed in one patch of their own, right after
+entry 2's, in the shape put to him:
+
+1. **A daily problem refuses a trade only if it is in what the daily frame is read for**,
+   its last close and `EMA_50`. A daily volume spike, or a daily RSI, ADX, SuperTrend or
+   ATR that cannot be read, does not.
+2. **A daily frame too short for `EMA_50`**, fewer than 50 candles, has no `EMA_50`: it is
+   recorded as missing and the run takes no trade, where today an average over the
+   candles there are is read under that name.
+
+Claude had read the code for both and built nothing. How the 4h and BTC frames answer a
+short frame is settled with the patch.
+
+**What it weakens.** A strange daily volume no longer stops a trade by itself. The same
+guard on the 4h candles stays.
+
+**Who does what.** Claude builds it next. Nothing of it is in the commit that files this
+entry.
+
 ## Working practice
 
 - **Deliver as a `.patch`, never a zip.** `git apply --check <file>.patch` first, then

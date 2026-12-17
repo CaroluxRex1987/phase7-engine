@@ -68,14 +68,17 @@ def _rows(last_open_ms, n=30, close_offset_ms=0, forming_open_ms=None):
     not read from its documentation; both 0 and -1 ms are exercised below.
     Every candle closes at CLOSED_CLOSE, except the one opening at
     forming_open_ms, which closes at FORMING_CLOSE -- so a test can tell which
-    candle a price came from.
+    candle a price came from. Each opens at the close before it, as MEXC's do
+    (entry 2, 17 December 2026; until then they all opened at 1.00).
     """
     out = []
+    previous_close = CLOSED_CLOSE
     for i in range(n):
         open_ms = last_open_ms - (n - 1 - i) * STEP_MS
         close = FORMING_CLOSE if open_ms == forming_open_ms else CLOSED_CLOSE
-        out.append([open_ms, "1.00", "1.30", "0.90", close, "100",
+        out.append([open_ms, previous_close, "1.30", "0.90", close, "100",
                     open_ms + STEP_MS + close_offset_ms, "105"])
+        previous_close = close
     return out
 
 
@@ -207,7 +210,7 @@ def test_an_unlisted_timeframe_is_split_by_the_exchange_close_time():
     for i, o in enumerate(opens):
         end = opens[i + 1] if i + 1 < len(opens) else o + pd.DateOffset(months=1)
         close = FORMING_CLOSE if i == len(opens) - 1 else CLOSED_CLOSE
-        rows.append([int(o.value // 1_000_000), "1.00", "1.30", "0.90", close, "100",
+        rows.append([int(o.value // 1_000_000), CLOSED_CLOSE, "1.30", "0.90", close, "100",
                      int(pd.Timestamp(end).value // 1_000_000), "105"])
     now = opens[-1] + pd.Timedelta(days=3)
     out = _fetch(rows, now, timeframe="1M")

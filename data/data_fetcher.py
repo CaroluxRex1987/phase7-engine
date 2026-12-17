@@ -357,6 +357,45 @@ class DataFetcher:
             keep -= 1
         return df.iloc[:keep], df.iloc[keep:]
 
+    @staticmethod
+    def _broken_chain(closed, dropped):
+        """
+        ENTRY 2, 17 December 2026: the first candle that does not open at the
+        close of the candle before it, as a one-line reason, or None.
+
+        MEXC writes a candle's open as the previous candle's close. Read on
+        11,651 consecutive candles of eleven pairs and BTC, 4h and 1d, June to
+        December 2026 (archived runs): equal on every one, to the last digit.
+        So the comparison is exact, and a break means one of the two numbers
+        is not the one MEXC recorded.
+
+        The candle still forming is read for its open and nothing else: it is
+        what confirms the DECISION candle's close, the one close with no later
+        closed candle to confirm it. Equal on the 48 forming candles kept in
+        archives from before finding 16, the only ones there are. When the
+        exchange has sent no forming candle that close goes unconfirmed, and
+        the record already says so: forming_candles_dropped is 0.
+
+        A fact about MEXC and not about markets, so it is checked here, where
+        MEXC's replies are read, and not in validation.py: a pinned file is
+        not held to it. If MEXC ever changes how it builds a candle, every
+        live run fails with this message.
+        """
+        chain = pd.concat([closed, dropped.iloc[:1]])
+        opens = chain["open"].to_numpy()
+        closes = chain["close"].to_numpy()
+        apart = opens[1:] != closes[:-1]
+        if not apart.any():
+            return None
+        i = int(apart.argmax()) + 1
+        forming = (" It is the candle still forming, so the close in doubt is "
+                   "the decision candle's." if i == len(closed) else "")
+        return (f"{int(apart.sum())} candle(s) that do not open where the "
+                f"candle before closed; first the one opened "
+                f"{chain.index[i]}, at {opens[i]}, after a close of "
+                f"{closes[i - 1]}.{forming} MEXC writes the two as one "
+                f"number, so one of them is not what it recorded.")
+
     def fetch_ohlc(self, symbol, timeframe, limit=300, now=None):
         """
         Fetch OHLCV candles from MEXC API.
@@ -531,6 +570,13 @@ class DataFetcher:
         # FINDING 16: validated AFTER the forming candle has gone, so the
         # staleness check measures the candle the engine decides on.
         problem = validate_ohlcv(df, timeframe=timeframe, now=now_ts)
+        if problem:
+            return {"error": f"API data for {symbol} {timeframe} failed validation: {problem}"}
+
+        # ENTRY 2, 17 December 2026: after validate_ohlcv, so that a missing,
+        # repeated or misplaced candle is named as that and not as a broken
+        # chain, which each of them also is.
+        problem = self._broken_chain(closed, dropped)
         if problem:
             return {"error": f"API data for {symbol} {timeframe} failed validation: {problem}"}
 

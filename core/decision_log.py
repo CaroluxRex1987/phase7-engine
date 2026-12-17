@@ -405,7 +405,12 @@ FINGERPRINTED_MODULES = {
     # Kimi Finding 3's six unnameable literals, closed the same way as the
     # entry multipliers above: promoted to a named constant at the one place
     # each already lived, value unchanged.
-    "indicators.indicators": ["SPIKE_RATIO"],
+    #
+    # ENTRY 2, 17 December 2026: the three numbers of unbacked_candle. Each
+    # decides which runs may trade, so each is in the run-hash payload; adding
+    # them moves run_hash, and with it the archive's file name.
+    "indicators.indicators": ["SPIKE_RATIO", "UNBACKED_RANGE_RATIO",
+                              "UNBACKED_VOLUME_RATIO", "UNBACKED_LOOKBACK"],
     "models.btc_context": ["CORRELATION_WINDOW"],
     # The sixth and last: 0.0015 was a bare local inside
     # StructureEngine._detect_regime, not module-level, so it needed the same

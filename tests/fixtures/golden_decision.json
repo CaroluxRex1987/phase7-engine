@@ -66,7 +66,7 @@
   },
   "lineage": {
     "archive": {
-      "path": "logs/pinned/archive/testusdt_4h_c5bc551c6010fe82.json.gz",
+      "path": "logs/pinned/archive/testusdt_4h_0d55eb85c3955442.json.gz",
       "pruned_this_run": 0,
       "retention_days": 90
     },
@@ -144,12 +144,12 @@
       "side": "LONG",
       "volatility_state": "MEDIUM VOLATILITY"
     },
-    "run_hash": "c5bc551c6010fe82bd8bb049207d3ad48fe04a2ba39fcd7c4960e7f1c4797132"
+    "run_hash": "0d55eb85c3955442ffeb729a81e7a24d781f36a3e0a3cf8ec3aa273537460a8a"
   },
   "macro_bias": "BULLISH",
   "macro_note": "The higher timeframe agrees with this bias.",
   "provenance": {
-    "archive_path": "logs/pinned/archive/testusdt_4h_c5bc551c6010fe82.json.gz",
+    "archive_path": "logs/pinned/archive/testusdt_4h_0d55eb85c3955442.json.gz",
     "canonical_format": 1,
     "decision_candles": {
       "btc": {
@@ -196,7 +196,10 @@
     "last_candle": "2025-03-16 20:00:00",
     "module_constants": {
       "indicators.indicators": {
-        "SPIKE_RATIO": 10.0
+        "SPIKE_RATIO": 10.0,
+        "UNBACKED_LOOKBACK": 20,
+        "UNBACKED_RANGE_RATIO": 5.0,
+        "UNBACKED_VOLUME_RATIO": 2.0
       },
       "models.btc_context": {
         "CORRELATION_WINDOW": 30
@@ -232,7 +235,7 @@
     },
     "prior_state": {},
     "row_count": 450,
-    "run_hash": "c5bc551c6010fe82bd8bb049207d3ad48fe04a2ba39fcd7c4960e7f1c4797132",
+    "run_hash": "0d55eb85c3955442ffeb729a81e7a24d781f36a3e0a3cf8ec3aa273537460a8a",
     "source": "pinned"
   },
   "risk": {

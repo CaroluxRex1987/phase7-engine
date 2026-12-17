@@ -814,7 +814,12 @@ def test_on_the_engine_path_a_thin_candle_is_refused_as_a_thin_market():
     import shutil
 
     def thin(frame):
-        frame.loc[frame.index[-1], "quote_volume"] = 7431.0
+        # Entry 2, 17 December 2026: the volume follows the turnover, at the
+        # candle's close. Until then this set the turnover alone, and the
+        # average price it left was under the candle's low.
+        last = frame.index[-1]
+        frame.loc[last, "quote_volume"] = 7431.0
+        frame.loc[last, "volume"] = 7431.0 / frame.loc[last, "close"]
         return frame
 
     tmp = _pinned_copy(thin)

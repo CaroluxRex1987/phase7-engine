@@ -15,6 +15,22 @@ from core import config
 # threshold does and why 10x.
 SPIKE_RATIO = 10.0
 
+# ENTRY 2, 17 December 2026 (Viktor's ruling of that day; DECISIONS, "Ruling,
+# 17 December 2026 -- entry 2 ..."). What unbacked_candle below reads: a candle
+# whose true range is over UNBACKED_RANGE_RATIO times the median of the
+# UNBACKED_LOOKBACK candles before it, on a volume under UNBACKED_VOLUME_RATIO
+# times theirs, anywhere in the last UNBACKED_LOOKBACK candles.
+#
+# 5 and 2 are starting values, chosen on the same candles they were measured
+# on: of 9,683 real 4h candles (eleven pairs and BTC, July to December 2026),
+# 94 ranged over 5x and every one of them on at least 2.18x its usual volume.
+# The lookback is the volume-spike guard's 20 by value and not by name: entry
+# 16 asks whether that guard's window should be wider, and an answer to it
+# should not move this.
+UNBACKED_RANGE_RATIO = 5.0
+UNBACKED_VOLUME_RATIO = 2.0
+UNBACKED_LOOKBACK = 20
+
 
 class IndicatorFailure(NamedTuple):
     """
@@ -153,11 +169,13 @@ def clean_series(series: pd.Series, method: str = "forward_fill", fallback_value
     #     computes indicators once over its history would have leaked later
     #     bars into earlier decisions (Item 2).
     #
-    # Checking the CANDLES for bad data is a different question and is on
-    # the list for after the audit (docs/PHASE7_NEXT.md). Nothing in the test
-    # suite pinned the old behaviour: the rule needed more than 10 values, the
-    # longest series a test passed to this function directly had 10, and on
-    # the fixture frames the engine tests use it fired on no value at all.
+    # Checking the CANDLES for bad data is a different question. It was put
+    # on the list for after the audit and built on 17 December 2026, entry 2:
+    # data/validation.py's docstring names its three checks, of which
+    # unbacked_candle below is one. Nothing in the test suite pinned the old
+    # behaviour: the rule needed more than 10 values, the longest series a
+    # test passed to this function directly had 10, and on the fixture frames
+    # the engine tests use it fired on no value at all.
     # tests/test_no_outlier_replacement.py now pins its absence.
 
     # Apply cleaning method. SEQUENCE ITEM 15: `.bfill()` removed from the
@@ -248,6 +266,67 @@ def unusable_reason(series, name: str = "the series"):
                 f"candle); the rest of the series computed, so this is a gap "
                 f"at exactly the row the analysis is made on")
     return None
+
+
+def unbacked_candle(df):
+    """
+    The widest recent candle with no volume behind it, as an IndicatorFailure,
+    or None.
+
+    ENTRY 2, 17 December 2026, ruled by Viktor: the third of its three checks
+    and the only one that is a judgement (data/validation.py's docstring names
+    all three). A price the exchange really printed, far from where the market
+    was, makes a possible candle that agrees with its own turnover and with
+    its neighbours. What it does not have is volume: a real move of that size
+    trades. So the size is not what is asked about -- on size alone this
+    refused 424 of 3,860 replayed runs, all on real moves -- but size without
+    volume.
+
+    The candle is used as it is, as the isolated volume spike is; the run is
+    degraded, so no trade is authorised on it. It stays degraded while the
+    candle is among the last UNBACKED_LOOKBACK, because ATR carries it for
+    that long: what such a print does is widen the stop, and the targets with
+    it, on every run after it.
+
+    For the candles the decision is made on, so engine_core calls it on the
+    asset's own 4h frame alone. Two of 1,531 real daily candles would meet it
+    and the daily frame decides by its close and EMA_50; BTC is reference.
+
+    A candle with fewer than UNBACKED_LOOKBACK candles before it is not judged,
+    nor is one after a stretch whose median range or volume is zero: there is
+    no usual to compare it with.
+    """
+    previous_close = df["close"].shift(1)
+    true_range = pd.concat([df["high"] - df["low"],
+                            (df["high"] - previous_close).abs(),
+                            (df["low"] - previous_close).abs()],
+                           axis=1).max(axis=1)
+    usual_range = true_range.shift(1).rolling(UNBACKED_LOOKBACK).median()
+    usual_volume = df["volume"].shift(1).rolling(UNBACKED_LOOKBACK).median()
+    unbacked = ((true_range > UNBACKED_RANGE_RATIO * usual_range)
+                & (df["volume"] < UNBACKED_VOLUME_RATIO * usual_volume)
+                & (usual_range > 0))
+
+    recent = unbacked.iloc[-UNBACKED_LOOKBACK:]
+    if not recent.any():
+        return None
+
+    times_range = (true_range / usual_range).iloc[-UNBACKED_LOOKBACK:][recent]
+    when = times_range.idxmax()
+    times_volume = df.loc[when, "volume"] / usual_volume.loc[when]
+    others = int(recent.sum()) - 1
+    more = f" ({others} more like it)" if others else ""
+    return IndicatorFailure(
+        indicator="candle",
+        reason=(f"the candle of {when}, in the last {UNBACKED_LOOKBACK}, "
+                f"ranges {times_range.loc[when]:.1f}x the median of the "
+                f"{UNBACKED_LOOKBACK} before it on {times_volume:.2f}x their "
+                f"median volume{more}"),
+        consequence=("a price with no volume behind it is used as-is in ATR, "
+                     "which sets the stop, the targets and entry quality's "
+                     "distances, and in ADX -- not fabricated away -- but "
+                     "this run is degraded, so no trade is authorised on it"),
+    )
 
 
 def add_technical_indicators(df: pd.DataFrame, inplace: bool = False):

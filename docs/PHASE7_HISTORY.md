@@ -229088,3 +229088,214 @@ Lines 7719–7730 of the version at `deddb2e`:
   byte an autocrlf checkout of `96d9abe`. GitHub's tip read as `96d9abe` at 23:18:18 on
   16 December with no credentials.
 ~~~~~
+
+## 17 December 2026 — the lines the rewrite of PHASE7_NEXT.md removed from its version at `5459a91`
+
+*Moved here on 17 December 2026 by the commit that lands entry 2, candles read for bad
+data, the commit after `5459a91`, under "Ruling, 4 November 2026 — HISTORY keeps what
+each rewrite of PHASE7_NEXT.md removes, not the whole file" (DECISIONS). Below the rule,
+each block is a run of lines of the file as it stood at `5459a91` that the rewrite
+deleted or replaced, word for word, labelled with its line numbers in that version.
+"This commit", "this session" and "the commit that writes this line" in them name
+`5459a91` and its session, which opened at 23:56 on 16 December. The whole version:
+`git show 5459a91:docs/PHASE7_NEXT.md`. Checked by
+`python docs/build/check_history_move.py`.*
+
+---
+
+Lines 3–41 of the version at `5459a91`:
+
+~~~~~
+*17 December 2026, in the session that opened at 23:56 on 16 December. Written by the
+commit that follows `deddb2e`: it lands wave 3, the renames, by Viktor's ruling of 00:18
+on 17 December, by agreeing to Claude's suggestion — `REGIME_DEAD_BAND`,
+`price_rsi_disagreement`, `disagreement_direction` and `VOLUME_SPIKE_WINDOW`, for
+`REGIME_HYSTERESIS_THRESHOLD`, `momentum_divergence`, `divergence_direction` and
+`VWMA_LENGTH` (DECISIONS, "Ruling, 17 December 2026 — wave 3 …"). Names only: no value,
+score, gate or action moves. Both golden snapshots move seven lines each, the renamed
+keys, `run_hash` and the archive paths. It moves `code_hash`, `b224923f…` to
+`a8297ba6…` under Python 3.12.3 in the Linux sandbox, so the scheduled task's count
+starts again from zero; no scheduled run had recorded `b224923f…` when it was ruled.
+Eight new tests, so 1095, 907 / 184 and 1026 / 0 / 0 with 31 not run. The live run
+before the commit is read in this commit's message, not here: this file is in the patch,
+delivered before the run. **Waves 2 and 3 are closed with it:** entry 41 was found gone
+with the redesign's stage 5 and entry 7 with its stage 2; entries 15, 19 and 30, in wave
+4, were found gone too, and are marked ("Found after 22 September"). Chosen at the
+session's opening by the patch-delivery skill's section 10, as `deddb2e`'s head block
+named it: no commit owed, nothing due by its date. The redesign is built and merged (THE
+REDESIGN'S BUILD, below): `master` runs it and BLESSUSDT is the default pair.
+`deddb2e`'s landing was checked by the session that delivered it and holds (his message
+of 23:56 on 16 December); this session read off his disk `master` and `origin/master` at
+`deddb2e`, their reflogs ending in the commit at 23:50:16 and the push at 23:50:31 on 16
+December, and no delivery file in the root, and read GitHub's tip as `deddb2e` at
+00:27:50 on 17 December with no credentials. `origin/redesign` is still on GitHub:
+deleting it is his call. The Engineering Notes are current through Entry #324,
+`7a4007d`, and six commits behind: `2fed6cd`, `4160d27`, `b4c5bce`, `96d9abe`, `deddb2e`
+and the commit that writes this line. The patch-delivery skill this session loaded is
+current with DECISIONS at `dbc239d`; none of the rulings filed since, by `2fed6cd`,
+`b4c5bce`, `96d9abe`, `deddb2e` and this commit, changes a procedure in it, so no update
+is proposed, and the next session's check of DECISIONS shows those five entries. **The
+backup:** the copies at `4160d27` hold every live record through the scheduled run of
+18:05 on 11 December, and the BLESSUSDT log has been ahead of its copy since 20:31:47
+that day, so a push after 20:31:47 on 18 December stops for the backup first. The lines
+this commit removed from the version at `deddb2e` are in HISTORY, which points to that
+whole version in git. **Next: chosen at the next session's opening by the patch-delivery
+skill's section 10;** by Claude's reading of it, wave 4 comes next, the trading rules,
+every one of them Viktor's to rule: entry 2 first, candles not checked for bad data, the
+one of them that is a data check; then 3, 4, 6, 9, 16, 17 and 25, of which 3 and 9 are
+measured before they are ruled (not read further by this session; Claude's reading, his
+to correct). Viktor's open calls are in Open items.
+~~~~~
+
+Line 210 of the version at `5459a91`:
+
+~~~~~
+  touches Item 3, so it is entry 67 on the list, fixed after the audit with entry 61,
+~~~~~
+
+Line 3761 of the version at `5459a91`:
+
+~~~~~
+  the list for after the audit. **Its code landed at `57f0521`.**
+~~~~~
+
+Lines 3766–3768 of the version at `5459a91`:
+
+~~~~~
+  wave 3, four names saying what the engine measures, Viktor's ruling of 00:18 on 17
+  December, and `deddb2e`'s landing recorded, which moves `code_hash`. Before it:
+  `deddb2e` (Viktor's ruling of 23:16 on 16 December filed, the stop staying as it is,
+~~~~~
+
+Lines 4284–4285 of the version at `5459a91`:
+
+~~~~~
+  holding (Viktor's message of 23:56 on 16 December), and by this session at about 00:27
+  on 17 December. That reflog
+~~~~~
+
+Lines 4293–4295 of the version at `5459a91`:
+
+~~~~~
+  the session of 22:18 on 16 December so at `96d9abe`, named by `deddb2e`, and the
+  session of 23:16 on 16 December so at `deddb2e`, named by the commit that writes this
+  line.
+~~~~~
+
+Lines 4603–4606 of the version at `5459a91`:
+
+~~~~~
+- **Before this commit**, the thirty-five files its patch modifies were staged off
+  Viktor's disk, from `E:\phase7_engine`, at about 00:27 on 17 December, and matched an
+  autocrlf checkout of `deddb2e` byte for byte, before the patch was generated; it adds
+  one, `tests/test_names_say_what_they_measure.py`. (This bullet named `dbc239d`'s twenty-one files at `7a4007d`, which did not
+~~~~~
+
+Lines 4613–4614 of the version at `5459a91`:
+
+~~~~~
+- **code_hash:** **`a8297ba690591a1650388fb774889b5cece12b7e7644fdf6af8350616116ad8f`
+  from the commit that writes this line, wave 3, computed under Python 3.12.3 in the
+~~~~~
+
+Lines 4619–4623 of the version at `5459a91`:
+
+~~~~~
+  and no other of the 34, on `deddb2e`'s tree and on the applied tree. Its delivery's
+  `code_hash` step prints it under 3.12.10 on his machine before the commit, and the live
+  run before the commit records it; that run is read in this commit's message. It starts
+  a new version for the scheduled task, whose count starts from zero (the rulings of
+  17 October and 11 November). Before it
+~~~~~
+
+Line 4821 of the version at `5459a91`:
+
+~~~~~
+- **Golden snapshot:** **both moved by the commit that writes this line, wave 3**, seven
+~~~~~
+
+Lines 5008–5009 of the version at `5459a91`:
+
+~~~~~
+- **Test suite** — **1095 passed / 0 failed, no warnings line** with `pandas_ta`;
+  **907 passed / 184 skipped** without it; `run_tests.py` **1026 passed / 0 failed /
+~~~~~
+
+Line 5019 of the version at `5459a91`:
+
+~~~~~
+  **The commit that writes this line, wave 3, adds
+~~~~~
+
+Line 5668 of the version at `5459a91`:
+
+~~~~~
+- **Engineering Notes:** through Entry #324 (v1.46), which covers `7a4007d`; **six
+~~~~~
+
+Lines 5670–5671 of the version at `5459a91`:
+
+~~~~~
+  own as `7a78db5` did, `b4c5bce`, `96d9abe`, `deddb2e` and the commit that writes this
+  line.** v1.46 is `65c3626`, which as
+~~~~~
+
+Lines 5805–5808 of the version at `5459a91`:
+
+~~~~~
+  Viktor before his commit, and nothing else in it. **Its test counts are current (1095,
+  907 / 184 and 1026 passed, 0 failed, 0 errors), last changed by the commit that
+  writes this line, wave 3, which changes only the numbers, for its eight new tests, in
+  its Tests row and its paragraph "All tests currently pass"; before it by `96d9abe`, the
+~~~~~
+
+Line 6349 of the version at `5459a91`:
+
+~~~~~
+  the finding 7 ruling).
+~~~~~
+
+Line 7343 of the version at `5459a91`:
+
+~~~~~
+  through the macro block's indicator pass, and one patch settles both.
+~~~~~
+
+Line 7399 of the version at `5459a91`:
+
+~~~~~
+  its shape settled with that patch.
+~~~~~
+
+Lines 7812–7823 of the version at `5459a91`:
+
+~~~~~
+- **Done this session: wave 3 landed**, four names saying what the engine measures, by
+  Viktor's ruling of 00:18 on 17 December, by agreeing to Claude's suggestion ("Agree"),
+  filed by the commit that writes this line (DECISIONS, "Ruling, 17 December 2026 — wave
+  3 …"; "Found after 22 September", entries 18 and 32; THE REDESIGN'S BUILD, "Found by
+  stage 7, and not fixed"). Chosen at this session's opening by the skill's section 10.
+  It moves `code_hash`; its live run before the commit is read in the commit's message.
+  Found doing it, and fixed with it: the RSI failure's sentence, which still said
+  divergence. Closed as gone with the redesign: entries 7, 15, 19, 30 and 41. Found and
+  not fixed: entry 76.
+- **`deddb2e`'s landing:** checked by the session that delivered it, and holding
+  (Viktor's message of 23:56 on 16 December): committed at 23:50:16 and pushed at
+  23:50:31 on 16 December; its tree `e6ab690c…`, its `Verified-Tree:`; its message the
+~~~~~
+
+Lines 7825–7835 of the version at `5459a91`:
+
+~~~~~
+  the message; the index the tip's tree; `master` and `origin/master` at `deddb2e`; its
+  three files applied at 23:40:09, byte for byte the tip's; pytest's `nodeids` at
+  23:44:54, `lastfailed` `{}`; `.run_tests_cache\last_run.json` 1018 / 0 / 0 and 31 not
+  run, `filters` `[]`, at 23:49:37; `check_history_move` on the tip, 82 lines in 18 runs;
+  GitHub's tip read at 23:50:53 with no credentials; no delivery file in the root. Its
+  message has no `Claude-Session:` line, that session having been given no link. This
+  session read, off his disk: `master` and `origin/master` at `deddb2e` and the reflogs'
+  last lines; `last_run.json`, the same; no delivery file in the root; and, before the
+  patch was generated, the thirty-five files this commit's patch modifies, byte for byte
+  an autocrlf checkout of `deddb2e`. GitHub's tip read as `deddb2e` at 00:27:50 on
+  17 December with no credentials.
+~~~~~
