@@ -10755,6 +10755,103 @@ guard on the 4h candles stays.
 **Who does what.** Claude builds it next. Nothing of it is in the commit that files this
 entry.
 
+## Ruling, 17 December 2026 — POWERUSDT is the default pair, for BLESSUSDT; the forward measurement's ten pairs stay
+
+*New in this file on 17 December 2026. Viktor's own. At 21:05 on 17 December, in the
+session that opened at 19:00, he asked to change the pair he runs from BLESSUSDT to POWER
+when possible; he ruled it in his opening message of 21:18 to the next session, which
+files it in the commit after `f834c65`. It answers his open call on BLESSUSDT, recorded by `deddb2e` (PHASE7_NEXT.md,
+Open items): change the pair, or the rule that refuses it.*
+
+**What was ruled.**
+
+1. **POWERUSDT** (Power Protocol, MEXC spot) **is `config.SYMBOL`'s default**, in place of
+   BLESSUSDT, which was it from `e022337`, 22 November, and AEROUSDT before that.
+2. **The scheduled task's ten pairs stay as they are.** The task names them on the
+   command line, so the default does not reach it.
+3. **No rule changes.** The limits that refused BLESSUSDT refuse this pair too, for now.
+
+**What he knew when he ruled.** His run of POWERUSDT at 21:13:13, before the ruling: ATR
+20.7% of the price and the stop 40% away, NO-TRADE (RISK TOO HIGH). BLESSUSDT at 21:04:21:
+10.4% and 20%. Claude had told him that while POWER moves like this the panel will say
+NO-TRADE on every run, and that the ten pairs' ATRs lie between 1.8% and 2.6%.
+
+**Read since, in the Linux sandbox, from that run's archive** (449 closed 4h candles, 4
+October to 17 December, 436 of them with an ATR). Its ATR was at or under the 4% past
+which any pair is refused on 276 of the 436, and has been over it on every candle since
+the one of 08:00 UTC on 3 December. So this pair, unlike BLESSUSDT, whose smallest ATR in
+its 33 records to 16 December was 9.4%, has had long stretches the engine could have
+traded in. Whether it will again is not known. Its turnover was under the 10,000 USDT
+floor of gate 7 on 43 of the 449.
+
+**What it changes.** `core/config.py`'s value and a comment in `main.py`. `code_hash`
+moves with it. No golden snapshot does: since entry 42 a record and its `run_hash` name
+the run's own pair, and the pinned runs are TESTUSDT's. The panel's decimals follow the
+price already (`e022337`). A run of BLESSUSDT is still one argument away. The Portfolio
+Document's sentence on the default pair is out of date until its next revision. No
+procedure the patch-delivery skill describes changes.
+
+**What it weakens.** Nothing in force.
+
+**Who does what.** Claude builds and files it; Viktor runs the commands.
+
+## Ruling, 17 December 2026 — the panel and the chart show the current price
+
+*New in this file on 17 December 2026. Viktor's, by agreeing to Claude's suggestion, in
+his opening message of 21:18 on 17 December; filed and built by the commit after
+`f834c65`. The need was his: he asked that evening for the engine to show the current
+price, by which he means the price when `main.py` is run and not a closed candle's. The
+shape was Claude's suggestion, put to him at about 21:15.*
+
+**How it was made.** The engine decides on the last closed candle (finding 16, 26
+September), so the price it decides on can be four hours old. It did print the price of
+the moment, on a line named LIVE PRICE, second in the price block, in plain text under a
+decision close printed in orange. That he had to ask for it says the line did not do its
+work (Claude's reading). The chart did not have it at all: its candles end at the last
+closed one.
+
+**What was ruled.**
+
+1. **The line is named CURRENT PRICE**, comes first in the price block, above DECISION
+   CLOSE, and its price is highlighted.
+2. **The chart gets a labelled line at that price.**
+3. **It is information only.** No decision reads it, as point 2 of the ruling of 26
+   September on closed candles already says.
+
+**What the patch read into the rule — Claude's, Viktor's to reverse.**
+
+- *The number* is the one the panel printed until now and the record keeps as
+  `provenance.decision_candles.struct.live_price`: the close of the candle still forming
+  in MEXC's reply, which is the last price traded when the run fetched its 4h candles. A
+  run takes a few seconds and fetches them first, so the number is the one at its start;
+  it is not fetched again at the end.
+- *The highlight* is black on yellow, the price alone. Nothing else on the panel has a
+  coloured ground. The decision close keeps its orange. Where colour is not available the
+  line is plain text.
+- *The rest of the line* keeps its words: "information only, used by no decision", and
+  the distance from the decision close. Pinned data, and a reply with no forming candle,
+  still say why there is no price.
+- *On the chart* the line is solid cyan, where the stop and the targets are dashed. It is
+  named in the legend, and the price is written at its right end with the panel's
+  decimals. A run without a current price draws no line.
+- *The record's names stay.* `live_price` is not renamed: the line's label is for the
+  reader, and the record's `exit.current_price` is the decision close, the name it has had
+  since before finding 16. Two fields would otherwise have traded names.
+
+**What it changes.** The panel's line and the chart. `code_hash` moves with it
+(`core/panel_render.py`, `core/engine_core.py`, `utils/plotting.py`). Nothing in the
+record, `run_hash` or either golden snapshot moves. No value, gate or action moves: two
+runs that differ in this price alone give one decision
+(`tests/test_the_current_price_is_shown.py`). No procedure the patch-delivery skill
+describes changes.
+
+**What it weakens.** The price the eye goes to first is now one the engine does not use.
+The plan's entry, stop, targets and R:R are measured from DECISION CLOSE, the line below
+it, which says so. On a fast pair the two can be some percent apart; the line prints how
+far.
+
+**Who does what.** Claude builds and files it; Viktor runs the commands.
+
 ## Working practice
 
 - **Deliver as a `.patch`, never a zip.** `git apply --check <file>.patch` first, then

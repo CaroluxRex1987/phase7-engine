@@ -670,7 +670,8 @@ def test_the_panel_never_prints_a_non_finite_number():
 
     # ENTRY 36 of the list for after the audit, 20 October 2026. The golden
     # run is on pinned data, so its live price is null, and the sweep below
-    # sets float fields only: it never reached the LIVE PRICE line. With that
+    # sets float fields only: it never reached the live price's line (LIVE PRICE
+    # until 17 December 2026, CURRENT PRICE since). With that
     # line's finiteness check removed for a present value, this test stayed
     # green (found landing Part 4's three test shapes, 15 October). A finite
     # live price goes in before anything renders, so the precondition sees
@@ -704,10 +705,10 @@ def test_the_panel_never_prints_a_non_finite_number():
         "a stop and three targets, each with a price, so this test cannot see "
         "the lines Observation 5 was about. Lines found:\n" + "\n".join(plan)
     )
-    live = [line for line in as_stored.splitlines() if line.startswith("LIVE PRICE")]
+    live = [line for line in as_stored.splitlines() if line.startswith("CURRENT PRICE")]
     assert len(live) == 1 and "$" in live[0], (
         "the precondition failed: with a finite live price put in, the panel "
-        "does not print one LIVE PRICE line with a price, so the sweep cannot "
+        "does not print one CURRENT PRICE line with a price, so the sweep cannot "
         "reach it. Lines found:\n" + "\n".join(live)
     )
     assert not non_finite_word.search(as_stored), (

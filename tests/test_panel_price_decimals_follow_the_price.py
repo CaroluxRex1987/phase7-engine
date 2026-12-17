@@ -55,7 +55,7 @@ def test_a_bless_sized_panel_prints_every_price_in_five_decimals():
     panel = _panel(0.0138)
     expected = {
         "DECISION CLOSE": ["$0.01380"],
-        "LIVE PRICE": ["$0.01383"],
+        "CURRENT PRICE": ["$0.01383"],
         "STOP LOSS": ["$0.01325"],
         "TARGET 1": ["$0.01421"],
         "TARGET 2": ["$0.01463"],
@@ -72,7 +72,7 @@ def test_a_bless_sized_panel_prints_every_price_in_five_decimals():
 def test_a_price_of_ten_cents_or_more_prints_four_decimals_as_before():
     panel = _panel(0.8)
     for prefix, text in (("DECISION CLOSE", "$0.8000"), ("STOP LOSS", "$0.7680"),
-                         ("TARGET 1", "$0.8240"), ("LIVE PRICE", "$0.8016")):
+                         ("TARGET 1", "$0.8240"), ("CURRENT PRICE", "$0.8016")):
         line = _line(panel, prefix)
         assert text in line, (prefix, text, line)
     assert "$0.80000" not in panel

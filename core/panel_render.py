@@ -101,7 +101,7 @@ def _stress_text(value):
 
 # Safe colorama import with fallback
 try:
-    from colorama import init, Fore, Style
+    from colorama import init, Back, Fore, Style
     # Initialize colorama for Windows and cross-platform compatibility
     init(autoreset=True)
     COLORAMA_AVAILABLE = True
@@ -112,6 +112,7 @@ except ImportError:
     class DummyColor:
         def __getattr__(self, name):
             return ""
+    Back = DummyColor()
     Fore = DummyColor()
     Style = DummyColor()
 
@@ -510,6 +511,7 @@ def render_panel(decision):
             c_magenta = Fore.MAGENTA
             c_green = Fore.GREEN
             c_red = Fore.RED
+            c_current = f"{Back.YELLOW}{Fore.BLACK}"
             dim = Style.DIM
             reset = Style.RESET_ALL
         else:
@@ -519,6 +521,7 @@ def render_panel(decision):
             c_magenta = ""
             c_green = ""
             c_red = ""
+            c_current = ""
             dim = ""
             reset = ""
 
@@ -826,7 +829,7 @@ def render_panel(decision):
                 f"BTC Market Context (informational only): unavailable this run -- {asset} analysis above is unaffected.\n\n"
             )
 
-        # ROUND 6 F3 FOLLOW-UP: CURRENT PRICE, STOP LOSS and the three
+        # ROUND 6 F3 FOLLOW-UP: DECISION CLOSE, STOP LOSS and the three
         # TARGET lines (with their R:R ratios) now guard against the NaN
         # these fields can carry per the extraction above, printing "not
         # available" / "not computed" / "not located" instead of letting
@@ -837,11 +840,20 @@ def render_panel(decision):
         # FINDING 16, 26 September 2026. The engine decides on the latest
         # CLOSED candle, so the price the stop and targets are measured from
         # is that candle's close, and the line says so: it was labelled
-        # CURRENT PRICE, which it no longer is. The live price -- the close of
-        # the candle still forming, which the fetcher removed -- follows on a
+        # CURRENT PRICE until then, which it was not. The live price -- the
+        # close of the candle still forming, which the fetcher removed -- has a
         # line of its own, labelled as information only, with its distance
         # from the decision close (Viktor's ruling, point 2). Nothing that
         # decides reads it; it comes from provenance, not from the analysis.
+        #
+        # 17 DECEMBER 2026 (docs/PHASE7_DECISIONS.md, "Ruling, 17 December 2026
+        # -- the panel and the chart show the current price"). That line was
+        # LIVE PRICE and stood under DECISION CLOSE, its price in plain text
+        # beside the decision close's orange. It is CURRENT PRICE now, the
+        # first line of the price block, its price on a yellow ground: the
+        # price when this run fetched its candles. The record's field keeps
+        # its name, live_price; exit.current_price is the decision close, as
+        # it has been since finding 16.
         #
         # FINDING 4, 27 September 2026 (Viktor's ruling, option A): the
         # decision close IS the plan's entry -- stop, targets and all three
@@ -881,18 +893,19 @@ def render_panel(decision):
             else:
                 distance_text = "distance from the decision close not computed"
             live_price_line = (
-                f"LIVE PRICE    : ${live_price:.{price_dp}f} -- information only, used by "
+                f"CURRENT PRICE : {c_current}${live_price:.{price_dp}f}{reset}"
+                f" -- information only, used by "
                 f"no decision; {distance_text}\n"
             )
         elif struct_candle.get("basis") == "pinned":
-            live_price_line = "LIVE PRICE    : not available -- pinned data has no live candle\n"
+            live_price_line = "CURRENT PRICE : not available -- pinned data has no live candle\n"
         elif struct_candle.get("basis") == "live":
             live_price_line = (
-                "LIVE PRICE    : not available -- the exchange sent no forming "
+                "CURRENT PRICE : not available -- the exchange sent no forming "
                 "candle this run\n"
             )
         else:
-            live_price_line = "LIVE PRICE    : not available this run\n"
+            live_price_line = "CURRENT PRICE : not available this run\n"
 
         stop_loss_line = (
             f"STOP LOSS     : {c_red}${stop_loss:.{price_dp}f}{reset}\n"
@@ -1038,8 +1051,8 @@ def render_panel(decision):
             # survives the Validation Notes section at the foot of the panel.
             f"MACRO NOTE : {macro_note}\n\n"
             f"{divider}"
-            f"{current_price_line}"
             f"{live_price_line}"
+            f"{current_price_line}"
             f"{_entry_zone_lines(entry, c_cyan, reset)}"
             # Stage 4, 15 November 2026: STATUS is the close's POSITION
             # against the EMA band -- INSIDE THE BAND, ABOVE THE BAND,

@@ -229299,3 +229299,213 @@ Lines 7825–7835 of the version at `5459a91`:
   an autocrlf checkout of `deddb2e`. GitHub's tip read as `deddb2e` at 00:27:50 on
   17 December with no credentials.
 ~~~~~
+
+## 17 December 2026 — the lines the rewrite of PHASE7_NEXT.md removed from its version at `f834c65`
+
+*Moved here on 17 December 2026 by the commit that makes POWERUSDT the default pair and
+shows the current price, the commit after `f834c65`, under "Ruling, 4 November 2026 —
+HISTORY keeps what each rewrite of PHASE7_NEXT.md removes, not the whole file"
+(DECISIONS). Below the rule, each block is a run of lines of the file as it stood at
+`f834c65` that the rewrite deleted or replaced, word for word, labelled with its line
+numbers in that version. "This commit", "this session" and "the commit that writes this
+line" in them name `f834c65` and its session, which opened at 19:00 on 17 December. The
+whole version: `git show f834c65:docs/PHASE7_NEXT.md`. Checked by
+`python docs/build/check_history_move.py`.*
+
+---
+
+Lines 3–39 of the version at `f834c65`:
+
+~~~~~
+*17 December 2026, in the session that opened at 19:00 that day. Written by the commit
+that follows `5459a91`: it lands entry 2, candles read for bad data, by Viktor's ruling
+of 19:57 that day, by agreeing to Claude's suggestion, course B (DECISIONS, "Ruling,
+17 December 2026 — entry 2 …"). Two exact checks refuse a series: each candle must open
+at the close before it, the forming one at the decision close, and turnover divided by
+volume must lie between the low and the high. A third degrades the run, so no trade: a 4h
+candle in the last twenty ranging over 5 times the usual on under 2 times the usual
+volume. Measured on his archived candles first: none of the three refuses a real candle,
+and the new version decides all 3,860 replayed runs as the old one did (Linux sandbox).
+It moves `code_hash`, `a8297ba6…` to `5d86c30b…` under Python 3.12.3, so the scheduled
+task's count starts again from zero, and `run_hash`; both golden snapshots move in
+`run_hash`, the archive paths and the three new numbers alone. Twenty-seven new tests, so
+1122, 921 / 197 and 1053 / 0 / 0 with 31 not run. The live run before the commit is read
+in this commit's message, not here: this file is in the patch, delivered before the run.
+**Filed with it, ruled in the same answer:** entries 61 and 67 are fixed right after
+entry 2 and not after the audit, entry 67 having refused a trade on 25 November
+(DECISIONS, "Ruling, 17 December 2026 — entries 61 and 67 …"). The redesign is built and
+merged (THE REDESIGN'S BUILD, below): `master` runs it and BLESSUSDT is the default pair.
+`5459a91`'s landing was checked by the session that delivered it and holds (his message
+of 19:00 on 17 December); this session read off his disk `master` and `origin/master` at
+`5459a91`, the reflog of `HEAD` ending in its commit, and no delivery file in the root,
+and read GitHub's tip as `5459a91` at 20:18:35 that day with no credentials.
+`origin/redesign` is still on GitHub: deleting it is his call. The Engineering Notes are
+current through Entry #324, `7a4007d`, and seven commits behind: `2fed6cd`, `4160d27`,
+`b4c5bce`, `96d9abe`, `deddb2e`, `5459a91` and the commit that writes this line. The
+patch-delivery skill this session loaded is current with DECISIONS at `dbc239d`; none of
+the rulings filed since, by `2fed6cd`, `b4c5bce`, `96d9abe`, `deddb2e`, `5459a91` and this
+commit, changes a procedure in it, so no update is proposed, and the next session's check
+of DECISIONS shows those seven entries. **The backup:** the copies at `4160d27` hold every
+live record through the scheduled run of 18:05 on 11 December, and the BLESSUSDT log has
+been ahead of its copy since 20:31:47 that day, so a push after 20:31:47 on 18 December
+stops for the backup first. The lines this commit removed from the version at `5459a91`
+are in HISTORY, which points to that whole version in git. **Next: entries 61 and 67, in
+one patch, ruled;** their shape is in the ruling's entry. After them wave 4 goes on, every
+one of it Viktor's to rule: 3, 4, 6, 9, 16, 17 and 25, of which 3 and 9 are measured
+before they are ruled (Claude's reading, his to correct). Viktor's open calls are in Open
+items.
+~~~~~
+
+Lines 3030–3031 of the version at `f834c65`:
+
+~~~~~
+  on under 2 times their median volume. 5 and 2 are starting values. **Its code is in the
+  commit that writes this line.**
+~~~~~
+
+Lines 3777–3778 of the version at `f834c65`:
+
+~~~~~
+  the list for after the audit (entry 2, ruled and built on 17 December, the first entry
+  of this section). **Its code landed at `57f0521`.**
+~~~~~
+
+Lines 3783–3785 of the version at `f834c65`:
+
+~~~~~
+  entry 2, candles read for bad data, Viktor's ruling of 19:57 on 17 December, his ruling
+  of the same minute on entries 61 and 67 filed, and `5459a91`'s landing recorded, which
+  moves `code_hash`. Before it: `5459a91` (wave 3, four names saying what the engine
+~~~~~
+
+Line 4306 of the version at `f834c65`:
+
+~~~~~
+  of 19:00 on 17 December). That reflog
+~~~~~
+
+Lines 4624–4627 of the version at `f834c65`:
+
+~~~~~
+- **Before this commit**, the seventeen files its patch modifies were staged off
+  Viktor's disk, from `E:\phase7_engine`, at about 20:19 on 17 December, and matched an
+  autocrlf checkout of `5459a91` byte for byte, before the patch was generated; it adds
+  one, `tests/test_wrong_candles_are_read_for.py`. (This bullet named `dbc239d`'s twenty-one files at `7a4007d`, which did not
+~~~~~
+
+Lines 4634–4635 of the version at `f834c65`:
+
+~~~~~
+- **code_hash:** **`5d86c30bf145c087bb3af9fef7a957538994d5eb47b1e3337c46dc92e638ccd6`
+  from the commit that writes this line, entry 2, computed under Python 3.12.3 in the
+~~~~~
+
+Lines 4639–4642 of the version at `f834c65`:
+
+~~~~~
+  applied tree. Its delivery's `code_hash` step prints it under 3.12.10 on his machine
+  before the commit, and the live run before the commit records it; that run is read in
+  this commit's message. It starts a new version for the scheduled task, whose count
+  starts from zero (the rulings of 17 October and 11 November); `a8297ba6…` has thirty
+~~~~~
+
+Line 4851 of the version at `f834c65`:
+
+~~~~~
+- **Golden snapshot:** **both moved by the commit that writes this line, entry 2**, by the
+~~~~~
+
+Lines 5043–5044 of the version at `f834c65`:
+
+~~~~~
+- **Test suite** — **1122 passed / 0 failed, no warnings line** with `pandas_ta`;
+  **921 passed / 197 skipped** without it; `run_tests.py` **1053 passed / 0 failed /
+~~~~~
+
+Line 5054 of the version at `f834c65`:
+
+~~~~~
+  **The commit that writes this line, entry 2, adds
+~~~~~
+
+Line 5717 of the version at `f834c65`:
+
+~~~~~
+- **Engineering Notes:** through Entry #324 (v1.46), which covers `7a4007d`; **seven
+~~~~~
+
+Lines 5719–5720 of the version at `f834c65`:
+
+~~~~~
+  own as `7a78db5` did, `b4c5bce`, `96d9abe`, `deddb2e`, `5459a91` and the commit that
+  writes this line.** v1.46 is `65c3626`, which as
+~~~~~
+
+Lines 5854–5856 of the version at `f834c65`:
+
+~~~~~
+  Viktor before his commit, and nothing else in it. **Its test counts are current (1122,
+  921 / 197 and 1053 passed, 0 failed, 0 errors), last changed by the commit that
+  writes this line, entry 2, which changes only the numbers, for its twenty-seven new
+~~~~~
+
+Line 7415 of the version at `f834c65`:
+
+~~~~~
+  `e022337`, which added `_price_decimals` above it (read at `5acbf80`).
+~~~~~
+
+Lines 7875–7886 of the version at `f834c65`:
+
+~~~~~
+- **Done this session: entry 2 built**, by Viktor's ruling of 19:57 on 17 December, by
+  agreeing to Claude's suggestion ("Alright lets go"), filed by the commit that writes
+  this line with his ruling of the same answer on entries 61 and 67 (DECISIONS, the two
+  entries of 17 December after wave 3's; "Found after 22 September", entries 2, 61 and
+  67). He named it at the session's opening. Measured on 62 of his archived runs and his
+  eleven logs, staged off his disk with read access alone, before the shape was put to
+  him. It moves `code_hash`; its live run before the commit is read in the commit's
+  message. The measuring scripts are not in the repository: what they found is in the
+  ruling's entry, and the candles are in his `logs\archive`.
+- **`5459a91`'s landing:** checked by the session that delivered it, and holding
+  (Viktor's message of 19:00 on 17 December): committed at 18:57:36 and pushed at
+  18:57:52 on 17 December; its tree `d3c6dac3…`, its `Verified-Tree:`; its message the
+~~~~~
+
+Lines 7888–7898 of the version at `f834c65`:
+
+~~~~~
+  the message; the index the tip's tree; `master` and `origin/master` at `5459a91`; its
+  thirty-six files applied at 00:37:47, byte for byte the tip's; pytest's `nodeids` at
+  00:42:13, with the eight new ids, `lastfailed` `{}`; `.run_tests_cache\last_run.json`
+  1026 / 0 / 0 and 31 not run, `filters` `[]`, at 00:46:13; `check_history_move` on the
+  tip, 85 lines in 23 runs; GitHub's tip read at 18:58:02 with no credentials; no delivery
+  file in the root. Its message has no `Claude-Session:` line, that session having been
+  given no link. This session read, off his disk: `master` and `origin/master` at
+  `5459a91`; `HEAD`'s reflog, ending in its commit; `last_run.json`, the same; no delivery
+  file in the root; and, before the patch was generated, the seventeen files this
+  commit's patch modifies, byte for byte an autocrlf checkout of `5459a91`. GitHub's tip
+  read as `5459a91` at 20:18:35 on 17 December with no credentials.
+~~~~~
+
+Lines 7908–7924 of the version at `f834c65`:
+
+~~~~~
+- **Viktor's call: BLESSUSDT, the default pair, is refused on every run — change the
+  pair, or the rule that refuses it.** Recorded on 16 December at his asking; not ruled.
+  All 33 of its records, from 22 November to 23:03 on 16 December, are EXTREME
+  VOLATILITY and NO-TRADE (RISK TOO HIGH). In the 30 since the merge the stop is 18% to
+  33% from the decision close. Its ATR was 9.4% of the price on 16 December, the lowest
+  of the 33, and any pair whose ATR is over 4% is refused, whatever its stop
+  (`calculate_dynamic_regime`, then `classify_risk_regime`). What bears on it, Claude's,
+  computed in the Linux sandbox from the records:
+  - *The rule.* Moving the 4% boundary alone would change none of the 33. The 8% stop
+    limit refuses them too: at the smallest factor, 0.85, the nearest stop would still
+    be 9.6% away. That limit is in his ruling of 28 September (point 2) and closed to
+    tuning (30 October, point 3). A change to either rule moves `code_hash`, and the
+    scheduled task's count starts again from zero.
+  - *The pair.* On the ten pairs the task runs, 54 of 460 records from the merge to
+    18:05 on 11 December were at extreme volatility: 15 of 46 on AEROUSDT, 6 on SUIUSDT,
+    5 on DOGEUSDT, 4 on each of the other seven. Another pair by command moves no
+    `code_hash`; another default does (`core/config.py`).
+~~~~~

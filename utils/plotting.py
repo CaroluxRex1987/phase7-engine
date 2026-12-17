@@ -5,10 +5,12 @@ import os
 import numpy as np
 
 from core import config
+from core.panel_render import _price_decimals
 
 logger = logging.getLogger(__name__)
 
-def plot_engine_chart(df, entry_data, risk_data, save_path="chart_output.png"):
+def plot_engine_chart(df, entry_data, risk_data, save_path="chart_output.png",
+                      live_price=None):
     """
     Modular Phase‑7 chart renderer with comprehensive error handling.
     Draws:
@@ -17,6 +19,8 @@ def plot_engine_chart(df, entry_data, risk_data, save_path="chart_output.png"):
         - Entry zone shading
         - ATR stop
         - Targets T1 / T2 / T3
+        - The current price, when the run has one (live_price): a solid line
+          named in the legend, the price itself at its right end
     
     Returns:
         str: Path to saved chart or None if failed
@@ -239,6 +243,29 @@ def plot_engine_chart(df, entry_data, risk_data, save_path="chart_output.png"):
 
     except Exception as e:
         logger.error(f"Failed to process risk levels: {e}")
+
+    # ============================================================
+    # CURRENT PRICE
+    # ============================================================
+    #
+    # 17 December 2026 (docs/PHASE7_DECISIONS.md, "Ruling, 17 December 2026 --
+    # the panel and the chart show the current price"). The candles drawn above
+    # end at the last CLOSED one (finding 16), so the chart showed no price
+    # newer than the last 4h close. live_price is the forming candle's close,
+    # the number the panel prints as CURRENT PRICE, with the same decimals. A
+    # run without one -- pinned data, or no forming candle sent -- draws no
+    # line and logs nothing: the panel's line says which of the two it was.
+    if live_price is not None and np.isfinite(live_price):
+        try:
+            ax.axhline(live_price, color="#22d3ee", linestyle="-", linewidth=1.4,
+                       label="Current price")
+            ax.annotate(
+                f"${live_price:.{_price_decimals(df['close'].iloc[-1])}f}",
+                xy=(1.0, live_price), xycoords=("axes fraction", "data"),
+                xytext=(5, 0), textcoords="offset points",
+                va="center", color="#22d3ee", fontweight="bold")
+        except Exception as e:
+            logger.warning(f"Failed to plot the current price: {e}")
 
     try:
         # ============================================================

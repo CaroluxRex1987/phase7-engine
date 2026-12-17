@@ -5,7 +5,9 @@ three TARGET lines in core/panel_render.py.
 RENAMED 26 September 2026 (finding 16): the CURRENT PRICE line is labelled
 DECISION CLOSE now, since the engine decides on the latest closed candle and
 the price it prints is that candle's close. The assertions below look for the
-new label; what they assert is unchanged.
+new label; what they assert is unchanged. Since 17 December 2026 a CURRENT PRICE
+line stands above it again: the live price, which is not what this file is about
+(tests/test_the_current_price_is_shown.py).
 
 THE FINDING
 

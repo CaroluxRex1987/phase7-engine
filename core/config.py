@@ -16,7 +16,9 @@ engine_version = "Phase‑7 Structural Quant Engine v1.0"
 # ============================================================
 
 # Default trading symbol and timeframe
-SYMBOL = "BLESSUSDT"         # Main trading pair (AEROUSDT until 22 November 2026)
+# Main trading pair: Viktor's ruling of 17 December 2026. BLESSUSDT from
+# 22 November 2026 until then, AEROUSDT before it.
+SYMBOL = "POWERUSDT"
 # 4h only (ruling of 20 October 2026, B5): core/engine_core.py's
 # DECISION_TIMEFRAME refuses any other, whatever is set here.
 TIMEFRAME = "4h"            # Execution candle interval

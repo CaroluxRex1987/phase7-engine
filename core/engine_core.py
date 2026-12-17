@@ -1583,6 +1583,10 @@ class Phase7Engine:
                     # wrong in every path this engine reported.
                     save_path=os.path.join(
                         config.CHART_DIR, f"chart_{symbol}_{timeframe}.png"),
+                    # 17 December 2026: the price the panel prints as CURRENT
+                    # PRICE, for the chart's line of that name. Read here and
+                    # in the record, and by nothing that decides.
+                    live_price=(decision_candles["struct"] or {}).get("live_price"),
                 )
 
             # ============================================================

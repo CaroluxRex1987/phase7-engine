@@ -294,7 +294,7 @@ def test_the_panel_shows_the_live_price_as_information_only():
     panel = _panel({"decision_candles": {"struct": {
         "open_time": "2026-09-26 12:00:00", "live_price": 0.84, "basis": "live"}}})
     decision = _line(panel, "DECISION CLOSE")
-    live = _line(panel, "LIVE PRICE")
+    live = _line(panel, "CURRENT PRICE")
     assert "$0.8000" in decision and "2026-09-26 12:00:00" in decision, decision
     assert "$0.8400" not in decision, "the live price leaked into the decision line"
     assert "$0.8400" in live and "information only" in live, live
@@ -304,11 +304,11 @@ def test_the_panel_shows_the_live_price_as_information_only():
 def test_the_panel_says_why_there_is_no_live_price():
     pinned = _line(_panel({"decision_candles": {"struct": {
         "open_time": "2025-03-16 20:00:00", "live_price": None, "basis": "pinned"}}}),
-        "LIVE PRICE")
+        "CURRENT PRICE")
     assert "pinned" in pinned and "$" not in pinned, pinned
     none_sent = _line(_panel({"decision_candles": {"struct": {
         "open_time": "2026-09-26 12:00:00", "live_price": None, "basis": "live"}}}),
-        "LIVE PRICE")
+        "CURRENT PRICE")
     assert "no forming candle" in none_sent and "$" not in none_sent, none_sent
-    absent = _line(_panel({}), "LIVE PRICE")
+    absent = _line(_panel({}), "CURRENT PRICE")
     assert "not available" in absent and "$" not in absent, absent
