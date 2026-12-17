@@ -44,6 +44,7 @@ sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 # ruling of 17 November), so "VWMA" anchors nothing; and VWMA_LENGTH is read
 # only as the volume-spike guard's window, which measures no VWMA, so a
 # function that read it would be anchored to a name, not to a calculation.
+# (VWMA_LENGTH is VOLUME_SPIKE_WINDOW since 17 December 2026.)
 # With no VWMA in the engine, no name may say vwma at all: the walk below
 # now finds an offender in any function that assigns one.
 # test_the_engine_has_no_vwma_left_to_anchor below holds the empty set.

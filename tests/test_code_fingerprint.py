@@ -356,24 +356,27 @@ def test_module_snapshot_reaches_the_correlation_window():
     assert snap[key] == btc_context.CORRELATION_WINDOW
 
 
-def test_module_snapshot_reaches_the_structure_hysteresis_threshold():
+def test_module_snapshot_reaches_the_structure_dead_band():
     """
     ROUND 6 (Meta Muse Spark 1.3), F1, 13 September 2026. The last of the
     six: 0.0015 was a bare local inside StructureEngine._detect_regime.
     Promoted to a class attribute -- the same shape
     DEGRADED_CONFIDENCE_CEILING already has -- so module_snapshot() needs
     the same two-hop ClassName.ATTR resolution to reach it.
+
+    17 December 2026: the attribute is REGIME_DEAD_BAND, and this test was
+    test_module_snapshot_reaches_the_structure_hysteresis_threshold.
     """
     from core.decision_log import MISSING, module_snapshot
     from structure.structure import StructureEngine
 
     snap = module_snapshot().get("structure.structure", {})
-    key = "StructureEngine.REGIME_HYSTERESIS_THRESHOLD"
+    key = "StructureEngine.REGIME_DEAD_BAND"
 
     assert key in snap and snap[key] is not MISSING, (
-        "the structure regime hysteresis buffer is not in the record"
+        "the structure regime's dead band is not in the record"
     )
-    assert snap[key] == StructureEngine.REGIME_HYSTERESIS_THRESHOLD
+    assert snap[key] == StructureEngine.REGIME_DEAD_BAND
 
 
 def test_the_entry_scoring_constants_are_fingerprinted():
@@ -625,7 +628,8 @@ def test_a_bare_literal_moves_the_hash():
     the clearest case an enumeration could never have covered.
 
     ROUND 6 (Meta Muse Spark 1.3), F1, 13 September 2026: promoted to
-    StructureEngine.REGIME_HYSTERESIS_THRESHOLD, a class attribute, and now
+    StructureEngine.REGIME_HYSTERESIS_THRESHOLD, a class attribute
+    (REGIME_DEAD_BAND since 17 December 2026), and now
     ALSO nameable in FINGERPRINTED_MODULES via module_snapshot()'s two-hop
     resolution -- the same shape DEGRADED_CONFIDENCE_CEILING already has. It
     stays here, retargeted at the new construct, for the same reason that
@@ -633,8 +637,8 @@ def test_a_bare_literal_moves_the_hash():
     whether a dict also names it.
     """
     _assert_moves(
-        MUTABLE[0], "REGIME_HYSTERESIS_THRESHOLD = 0.0015",
-        "REGIME_HYSTERESIS_THRESHOLD = 0.0016",
+        MUTABLE[0], "REGIME_DEAD_BAND = 0.0015",
+        "REGIME_DEAD_BAND = 0.0016",
         "changing the 0.15% structure buffer left the code hash identical",
     )
 

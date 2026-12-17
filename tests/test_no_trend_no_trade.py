@@ -80,8 +80,8 @@ def _blockers(side, structure, adx):
 
 def _signals(adx, structure="BULLISH TREND"):
     return generate_entry_signals(structure_regime=structure,
-                                  momentum_divergence=False,
-                                  divergence_direction="NONE", adx=adx,
+                                  price_rsi_disagreement=False,
+                                  disagreement_direction="NONE", adx=adx,
                                   **PASSES)
 
 
@@ -192,16 +192,16 @@ def test_a_call_in_the_shape_before_fix_2_is_refused():
     with pytest.raises(TypeError):
         generate_entry_signals(structure_regime="BULLISH TREND",
                                trend_exhaustion=False,
-                               momentum_divergence=False,
-                               divergence_direction="NONE", **PASSES)
+                               price_rsi_disagreement=False,
+                               disagreement_direction="NONE", **PASSES)
     # And adx has no default: forgetting it is an error, not a reading.
     # (Gates 6 and 7's inputs are given, so each TypeError here is ADX's.)
     with pytest.raises(TypeError):
         signal_blockers("LONG", "BULLISH TREND", False, "NONE", **PASSES)
     with pytest.raises(TypeError):
         generate_entry_signals(structure_regime="BULLISH TREND",
-                               momentum_divergence=False,
-                               divergence_direction="NONE", **PASSES)
+                               price_rsi_disagreement=False,
+                               disagreement_direction="NONE", **PASSES)
     # The control: with adx given too, the same calls are accepted.
     signal_blockers("LONG", "BULLISH TREND", False, "NONE", adx=30.0, **PASSES)
 

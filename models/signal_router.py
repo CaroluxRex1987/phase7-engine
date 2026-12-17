@@ -376,7 +376,8 @@ class SignalRouter:
             # the decision model and goes with confidence and EV, so
             # evaluate() returns the action and the explanation and nothing
             # else. The trend block still feeds this function's own "trend"
-            # section below, which keeps the two divergence readings.
+            # section below, which keeps the price/RSI disagreement and its
+            # direction.
             dm_result = self.decision_model.evaluate(
                 bias, entry, risk,
                 degradation=degradation,
@@ -432,18 +433,20 @@ class SignalRouter:
                     #     "trend_direction"  a second direction, from the
                     #                        slope's sign
                     #
-                    # The block keeps the two divergence readings, which the
-                    # confirmation gate and the exit watch both read.
+                    # The block keeps the price/RSI disagreement and its
+                    # direction, which the confirmation gate and the exit
+                    # watch both read. They were momentum_divergence and
+                    # divergence_direction until 17 December 2026.
                     #
-                    # 13 OCTOBER 2026, the fallback sweep: momentum_divergence
-                    # defaulted to False -- no divergence -- when absent. A
+                    # 13 OCTOBER 2026, the fallback sweep: the first of them
+                    # defaulted to False -- no disagreement -- when absent. A
                     # bool has no UNKNOWN, and compute_trend_readings writes it
                     # on every one of its returns, so it is read directly: a
                     # missing one is a defect, and the handler at the end of
                     # this function records it as one, with provenance and
                     # lineage.
-                    "momentum_divergence": bool(trend["momentum_divergence"]),
-                    "divergence_direction": str(trend.get("divergence_direction", "UNKNOWN")),
+                    "price_rsi_disagreement": bool(trend["price_rsi_disagreement"]),
+                    "disagreement_direction": str(trend.get("disagreement_direction", "UNKNOWN")),
                 },
 
                 "structure": {

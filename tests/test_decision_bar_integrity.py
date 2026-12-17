@@ -840,7 +840,7 @@ def test_a_zero_volume_decision_window_leaves_no_vwma_and_no_vwma_failure():
         "open": close, "high": close + 0.5, "low": close - 0.5, "close": close,
         "volume": rng.uniform(1000, 2000, n),
     })
-    df.loc[df.index[-config.VWMA_LENGTH:], "volume"] = 0.0
+    df.loc[df.index[-config.VOLUME_SPIKE_WINDOW:], "volume"] = 0.0
 
     out, failures = add_technical_indicators(df, inplace=False)
 
@@ -893,7 +893,7 @@ def test_a_zero_volume_decision_window_no_longer_degrades_the_routed_run():
     try:
         data_fetcher.base_url = UNREACHABLE
         DataFetcher.set_pinned_source(PINNED_DIR)
-        data_fetcher.get_tf = _zeroed_trailing_volume(real_get_tf, config.VWMA_LENGTH)
+        data_fetcher.get_tf = _zeroed_trailing_volume(real_get_tf, config.VOLUME_SPIKE_WINDOW)
         decision = SignalRouter().route(symbol="AEROUSDT", timeframe="4h")
     finally:
         data_fetcher.get_tf = real_get_tf

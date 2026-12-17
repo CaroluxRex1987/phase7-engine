@@ -34,15 +34,15 @@ class StructureEngine:
     # module_snapshot()'s two-hop ClassName.ATTR resolution), value unchanged,
     # and registered in core/decision_log.py's FINGERPRINTED_MODULES.
     #
-    # ROUND 8, F9(1), 12 October 2026: despite its name this is a DEAD BAND,
-    # not hysteresis. A gap inside +/-0.15% reads NEUTRAL STRUCTURE; outside
-    # it, the side the gap points to. Hysteresis would need the previous
-    # run's answer, and the engine has never had it -- see _detect_regime.
-    # The name is kept on purpose: renaming it would move run_hash and the
-    # golden snapshot for a word, and the rename goes on the list for after
-    # the audit (Viktor's ruling, 12 October 2026, by agreeing to Claude's
-    # suggestion).
-    REGIME_HYSTERESIS_THRESHOLD = 0.0015
+    # ROUND 8, F9(1), 12 October 2026: this is a DEAD BAND, not hysteresis.
+    # A gap inside +/-0.15% reads NEUTRAL STRUCTURE; outside it, the side the
+    # gap points to. Hysteresis would need the previous run's answer, and the
+    # engine has never had it -- see _detect_regime. It was named
+    # REGIME_HYSTERESIS_THRESHOLD until 17 December 2026: the ruling of
+    # 12 October kept the name, since a rename moves run_hash and the golden
+    # snapshots, and put it on the list, and Viktor ruled this name at 00:18
+    # on 17 December (DECISIONS, "Ruling, 17 December 2026 -- wave 3 ...").
+    REGIME_DEAD_BAND = 0.0015
 
     def __init__(self, volume_profile_bins: int = 50) -> None:
         # ROUND 8, F9(1), 12 October 2026: `self._last_regime`, commented
@@ -155,7 +155,7 @@ class StructureEngine:
         """
         The structure regime, from closes alone: the gap between the mean of
         the last 5 closes and the mean of the last 15, with a dead band of
-        REGIME_HYSTERESIS_THRESHOLD either side of zero.
+        REGIME_DEAD_BAND either side of zero.
 
         ROUND 8, F9(1), 12 October 2026: this was documented as "a state
         machine for market regimes with hysteresis" that "prevents whipsaws
@@ -181,8 +181,8 @@ class StructureEngine:
 
         gap_pct = (ma_short - ma_long) / ma_long
         # 0.15% dead band either side of zero. Named at class scope --
-        # see REGIME_HYSTERESIS_THRESHOLD above (round 6, F1).
-        threshold = self.REGIME_HYSTERESIS_THRESHOLD
+        # see REGIME_DEAD_BAND above (round 6, F1).
+        threshold = self.REGIME_DEAD_BAND
 
         if gap_pct > threshold:
             return "BULLISH TREND"

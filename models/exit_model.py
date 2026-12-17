@@ -118,7 +118,7 @@ def build_exit_watch(
         # 2026 -- the redesign's exit watch drops its exhaustion and reversal
         # flags"), with NOTHING replacing them, and their inputs leave
         # indicators/trend_health.py in this stage. Every other flag stays:
-        # the divergence below, the CHOCH against the side, the HVN and LVN
+        # the disagreement below, the CHOCH against the side, the HVN and LVN
         # proximity, the SuperTrend flip, the bias flip and the Target 1
         # note. Neither flag is in the golden exit_watch, which holds only
         # the Target 1 note, so no golden leaf moves by their removal.
@@ -129,8 +129,8 @@ def build_exit_watch(
         # with the close and RSI four candles back, so the flag says that,
         # and which way. A direction outside the two it can record is named
         # as not recorded rather than guessed.
-        if bool(trend.get("momentum_divergence", False)):
-            direction = trend.get("divergence_direction")
+        if bool(trend.get("price_rsi_disagreement", False)):
+            direction = trend.get("disagreement_direction")
             if direction == "BEARISH":
                 comparison = (
                     " (bearish): the close is above the close four candles "
@@ -151,7 +151,7 @@ def build_exit_watch(
             )
 
         # --- Reversal signal opposing the current bias (B1) -- REMOVED at
-        # the redesign's stage 5; see the record above the divergence flag.
+        # the redesign's stage 5; see the record above the disagreement flag.
 
         # --- CHOCH opposing the current bias (B2) ---
         choch_opposes = (

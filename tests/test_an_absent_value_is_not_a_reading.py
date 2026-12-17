@@ -202,8 +202,8 @@ ALLOWED = {
         ("SignalRouter._build_decision_object", "bias", "'volatility'", "'UNKNOWN'"): (1, UNKNOWN_LABEL),
         # Stage 5, 15 November 2026: momentum_mode and trend_direction stood
         # beside this one and left the trend block with the readings behind
-        # them; divergence_direction is the block's one remaining default.
-        ("SignalRouter._build_decision_object", "trend", "'divergence_direction'", "'UNKNOWN'"): (1, UNKNOWN_LABEL),
+        # them; disagreement_direction is the block's one remaining default.
+        ("SignalRouter._build_decision_object", "trend", "'disagreement_direction'", "'UNKNOWN'"): (1, UNKNOWN_LABEL),
         ("SignalRouter._build_decision_object", "structure", "'regime'", "'UNKNOWN STRUCTURE'"): (1, UNKNOWN_LABEL),
         ("SignalRouter._build_decision_object", "structure", "'sequence'", "'UNKNOWN'"): (1, UNKNOWN_LABEL),
         ("SignalRouter._build_decision_object", "structure", "'volume_sentiment'", "'UNKNOWN VOLUME'"): (1, UNKNOWN_LABEL),
@@ -372,8 +372,8 @@ def test_a_measured_stress_flag_still_prints_yes():
 # 3. The router
 # ======================================================================
 
-TREND = {"trend_health": 60.0, "trend_exhaustion": False, "momentum_divergence": False,
-         "momentum_mode": "STEADY", "divergence_direction": "NONE",
+TREND = {"trend_health": 60.0, "trend_exhaustion": False, "price_rsi_disagreement": False,
+         "momentum_mode": "STEADY", "disagreement_direction": "NONE",
          "trend_direction": "BULLISH", "trend_direction_sign": 1}
 ENTRY = {"long_signal": False, "short_signal": False, "score_clipped": False,
          "long_signal_blockers": ["structure does not agree"],
@@ -405,8 +405,8 @@ def test_negative_control_a_complete_input_builds_a_decision():
     assert "error" not in out, out.get("error")
     assert out["entry"]["long_signal"] is False
     # Stage 5, 15 November 2026: trend.exhaustion was asserted here and left
-    # the block with the flag; momentum_divergence is the bool that remains.
-    assert out["trend"]["momentum_divergence"] is False
+    # the block with the flag; price_rsi_disagreement is the bool that remains.
+    assert out["trend"]["price_rsi_disagreement"] is False
 
 
 def test_an_absent_signal_is_refused_not_recorded_as_false():
@@ -425,13 +425,13 @@ def test_an_absent_divergence_flag_is_refused_not_recorded_as_false():
     no UNKNOWN and compute_trend_health wrote it on every return -- so a
     missing one is a defect and must fail here rather than be recorded as
     "not exhausted". The flag is gone (Viktor's ruling of 9 November, the
-    exit watch's two flags), and momentum_divergence is the trend block's
+    exit watch's two flags), and price_rsi_disagreement is the trend block's
     one remaining bool, read the same way for the same reason.
     """
     trend = dict(TREND)
-    del trend["momentum_divergence"]
+    del trend["price_rsi_disagreement"]
     out = _build(trend=trend)
-    assert "error" in out and "momentum_divergence" in out["error"], out
+    assert "error" in out and "price_rsi_disagreement" in out["error"], out
     assert out["lineage"] == LINEAGE
 
 

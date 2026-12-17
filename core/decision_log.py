@@ -141,7 +141,8 @@ PINNED_DIRNAME = "pinned"
 # SEQUENCE ITEM 14 owns a correction to this list, and it is the sharpest
 # finding of that item. When this file was written at item 12, SEVEN of the
 # names below — VOLUME_PROFILE_BINS, EMA_FAST, EMA_SLOW, RSI_LENGTH,
-# ADX_LENGTH, ATR_LENGTH, VWMA_LENGTH — were read by nothing. The indicators
+# ADX_LENGTH, ATR_LENGTH, VWMA_LENGTH (VOLUME_SPIKE_WINDOW since 17 December
+# 2026) — were read by nothing. The indicators
 # hardcoded their own lengths and config's copies sat unused, so the log
 # recorded seven settings as "the knobs that change the numbers" when changing
 # any of them changed nothing.
@@ -165,7 +166,9 @@ FINGERPRINTED_CONFIG = [
     "STRUCT_LOOKBACK", "VOLUME_PROFILE_BINS",
     "EMA_FAST", "EMA_SLOW",
     "RSI_LENGTH", "ADX_LENGTH", "ATR_LENGTH",
-    "VWMA_LENGTH", "SUPERTREND_LENGTH", "SUPERTREND_MULT",
+    # A record written before 17 December 2026 names this one VWMA_LENGTH.
+    "VOLUME_SPIKE_WINDOW",
+    "SUPERTREND_LENGTH", "SUPERTREND_MULT",
     # DEFAULT_ACCOUNT_BALANCE and DEFAULT_RISK_PERCENT were fingerprinted here
     # until sequence item 13 removed position sizing and, with it, both
     # constants. Nothing in a decision depends on an account balance now, so
@@ -407,8 +410,9 @@ FINGERPRINTED_MODULES = {
     # The sixth and last: 0.0015 was a bare local inside
     # StructureEngine._detect_regime, not module-level, so it needed the same
     # two-hop ClassName.ATTR resolution _resolve() already does for
-    # DecisionModel's two class-attribute constants above.
-    "structure.structure": ["StructureEngine.REGIME_HYSTERESIS_THRESHOLD"],
+    # DecisionModel's two class-attribute constants above. A record written
+    # before 17 December 2026 names it REGIME_HYSTERESIS_THRESHOLD.
+    "structure.structure": ["StructureEngine.REGIME_DEAD_BAND"],
 }
 
 

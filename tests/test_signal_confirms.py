@@ -54,12 +54,12 @@ TRIGGERED = {"trigger": True, "trigger_volume": 2.0, "trigger_volume_median": 1.
 
 
 def _signals(structure="BULLISH TREND", adx=30.0,
-             divergence=False, divergence_direction="NONE",
+             disagreement=False, disagreement_direction="NONE",
              macro="NEUTRAL", quote_volume=50_000.0):
     return generate_entry_signals(
         structure_regime=structure,
-        momentum_divergence=divergence,
-        divergence_direction=divergence_direction,
+        price_rsi_disagreement=disagreement,
+        disagreement_direction=disagreement_direction,
         adx=adx,
         macro_bias=macro,
         quote_volume=quote_volume,
@@ -71,9 +71,10 @@ def _evaluate(raw="BULLISH", score=78.0, health=90.0, entry_score=80.0,
               signals=None, degradation=None, trend_divergence=False):
     """
     A full DecisionModel.evaluate() -- the ladder AND the gates after it.
-    `trend_divergence` sets the trend block's own momentum_divergence flag,
-    so a divergence test shows the same fact to the ladder and to the gate,
-    as the engine does.
+    `trend_divergence` set the trend block's own flag, so that a divergence
+    test showed the same fact to the ladder and to the gate, as the engine
+    did. Since the redesign's stage 5 evaluate() takes no trend block, and
+    nothing here reads it.
 
     Stage 4, 15 November 2026: the `status` parameter was the STATUS word,
     "ACTIVE ENTRY ZONE", which is how the AGGRESSIVE tier used to be
@@ -149,8 +150,8 @@ def test_each_side_signal_is_exactly_an_empty_blocker_list():
     for kwargs in ({}, {"structure": "BEARISH TREND"},
                    {"structure": "NEUTRAL STRUCTURE"}, {"adx": 15.0},
                    {"adx": None},
-                   {"divergence": True, "divergence_direction": "BEARISH"},
-                   {"divergence": True, "divergence_direction": "BULLISH"}):
+                   {"disagreement": True, "disagreement_direction": "BEARISH"},
+                   {"disagreement": True, "disagreement_direction": "BULLISH"}):
         out = _signals(**kwargs)
         for side in ("long", "short"):
             assert out[f"{side}_signal"] == (out[f"{side}_signal_blockers"] == []), kwargs
@@ -238,7 +239,7 @@ def test_a_counter_divergence_now_blocks_a_conservative_trade():
     clean = _evaluate(entry_score=60.0, signals=_signals())
     assert clean["final_action"] == "CONSERVATIVE LONG", clean["explanation"]
     diverged = _evaluate(entry_score=60.0, trend_divergence=True,
-                         signals=_signals(divergence=True, divergence_direction="BEARISH"))
+                         signals=_signals(disagreement=True, disagreement_direction="BEARISH"))
     assert diverged["final_action"] == UNCONFIRMED
 
 
@@ -249,14 +250,14 @@ def test_a_counter_divergence_refuses_an_upper_tier_trade_instead_of_demoting_it
     one divergence rule now, and it refuses.
     """
     out = _evaluate(trend_divergence=True,
-                    signals=_signals(divergence=True, divergence_direction="BEARISH"))
+                    signals=_signals(disagreement=True, disagreement_direction="BEARISH"))
     assert out["final_action"] == UNCONFIRMED
 
 
 def test_a_divergence_pointing_with_the_trade_no_longer_demotes_it():
     """The other half of the same consequence."""
     out = _evaluate(trend_divergence=True,
-                    signals=_signals(divergence=True, divergence_direction="BULLISH"))
+                    signals=_signals(disagreement=True, disagreement_direction="BULLISH"))
     assert out["final_action"] == "AGGRESSIVE LONG", out["explanation"]
 
 
@@ -314,7 +315,7 @@ def test_an_opposing_macro_blocks_a_long_and_not_a_short():
             symbol="TESTUSDT", timeframe="4h",
             bias={"raw": raw, "score": 78.0 * sign},
             trend={"trend_health": 90.0, "trend_direction_sign": sign,
-                   "trend_exhaustion": False, "momentum_divergence": False},
+                   "trend_exhaustion": False, "price_rsi_disagreement": False},
             structure={}, entry=entry,
             risk={"risk_valid": True, "risk_reason": "OK",
                   "risk_regime": "NORMAL RISK", "validation_state": "NEUTRAL",

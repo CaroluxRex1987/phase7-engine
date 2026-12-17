@@ -489,8 +489,8 @@ def exact_text(value: float) -> str:
 def _signal_refusals(
     direction: str,
     structure_regime: str,
-    momentum_divergence: bool,
-    divergence_direction: str,
+    price_rsi_disagreement: bool,
+    disagreement_direction: str,
     *,
     adx: Any,
     macro_bias: Any,
@@ -505,8 +505,8 @@ def _signal_refusals(
         raise ValueError(f"direction must be LONG or SHORT, got {direction!r}")
 
     refusals = [(SIGNAL_UNCONFIRMED, reason) for reason in _confirmation_blockers(
-        direction, structure_regime, momentum_divergence, divergence_direction,
-        adx=adx)]
+        direction, structure_regime, price_rsi_disagreement,
+        disagreement_direction, adx=adx)]
 
     # Gate 6.
     if direction == "LONG":
@@ -543,8 +543,8 @@ def _signal_refusals(
 def signal_blockers(
     direction: str,
     structure_regime: str,
-    momentum_divergence: bool,
-    divergence_direction: str,
+    price_rsi_disagreement: bool,
+    disagreement_direction: str,
     *,
     adx: Any,
     macro_bias: Any,
@@ -562,15 +562,16 @@ def signal_blockers(
     not give them is refused, not read as a market that passed both.
     """
     return [reason for _, reason in _signal_refusals(
-        direction, structure_regime, momentum_divergence, divergence_direction,
-        adx=adx, macro_bias=macro_bias, quote_volume=quote_volume)]
+        direction, structure_regime, price_rsi_disagreement,
+        disagreement_direction, adx=adx, macro_bias=macro_bias,
+        quote_volume=quote_volume)]
 
 
 def _confirmation_blockers(
     direction: str,
     structure_regime: str,
-    momentum_divergence: bool,
-    divergence_direction: str,
+    price_rsi_disagreement: bool,
+    disagreement_direction: str,
     *,
     adx: Any,
 ) -> List[str]:
@@ -597,17 +598,17 @@ def _confirmation_blockers(
     # indicators/trend_readings.py compares is this candle's close and RSI
     # with the close and RSI four candles back, so that is what they say.
     # The rule is unchanged (whether it should veto is Viktor's, not ruled).
-    if momentum_divergence:
-        if divergence_direction == opposing:
+    if price_rsi_disagreement:
+        if disagreement_direction == opposing:
             blockers.append(
                 f"a {opposing.lower()} price/RSI disagreement over four "
                 f"candles points against the trade")
-        elif divergence_direction not in ("BULLISH", "BEARISH"):
-            # A divergence whose direction was not recorded cannot be shown
+        elif disagreement_direction not in ("BULLISH", "BEARISH"):
+            # A disagreement whose direction was not recorded cannot be shown
             # NOT to point against the trade, so it is not a confirmation.
             blockers.append(
                 "price and RSI disagree over four candles, but the direction "
-                f"was recorded as {divergence_direction!r}, so it cannot be "
+                f"was recorded as {disagreement_direction!r}, so it cannot be "
                 "shown not to point against the trade")
 
     return blockers
@@ -615,8 +616,8 @@ def _confirmation_blockers(
 
 def generate_entry_signals(
     structure_regime: str,
-    momentum_divergence: bool,
-    divergence_direction: str,
+    price_rsi_disagreement: bool,
+    disagreement_direction: str,
     *,
     adx: Any,
     macro_bias: Any,
@@ -635,8 +636,8 @@ def generate_entry_signals(
     out: Dict[str, Any] = {}
     for key, direction in (("long", "LONG"), ("short", "SHORT")):
         refusals = _signal_refusals(
-            direction, structure_regime, momentum_divergence,
-            divergence_direction, adx=adx, macro_bias=macro_bias,
+            direction, structure_regime, price_rsi_disagreement,
+            disagreement_direction, adx=adx, macro_bias=macro_bias,
             quote_volume=quote_volume)
         out[f"{key}_signal"] = not refusals
         out[f"{key}_signal_blockers"] = [reason for _, reason in refusals]

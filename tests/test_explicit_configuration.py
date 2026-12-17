@@ -15,7 +15,8 @@ Sixteen of the twenty-eight constants in config.py were read by nothing.
     EMA_FAST, EMA_SLOW           indicators.py hardcoded 20 and 50
     RSI_LENGTH, ADX_LENGTH,      hardcoded 14, on both the primary and
     ATR_LENGTH                   the fallback path
-    VWMA_LENGTH                  hardcoded 20
+    VWMA_LENGTH                  hardcoded 20 (VOLUME_SPIKE_WINDOW since
+                                 17 December 2026)
     VOLUME_PROFILE_BINS          StructureEngine() took its own default of 50
     CHART_WIDTH, CHART_HEIGHT,   plotting.py hardcoded (14, 8), 200 and
     CHART_DPI, CHART_STYLE       "dark_background"

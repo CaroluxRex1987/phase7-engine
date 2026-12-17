@@ -3,7 +3,7 @@ import numpy as np
 from typing import Dict, Any, Optional
 
 # ============================================================
-# TREND READINGS -- ADX AND THE MOMENTUM DIVERGENCE
+# TREND READINGS -- ADX AND THE PRICE/RSI DISAGREEMENT
 #
 # This module was indicators/trend_health.py, and its function
 # compute_trend_health, until the redesign's stage 7, 21 November 2026. The
@@ -65,8 +65,10 @@ from typing import Dict, Any, Optional
 #
 #   adx                   models/entry_model.py's confirmation gate, against
 #                         MIN_TREND_ADX (gate 3; fix 2, 5-6 October 2026).
-#   momentum_divergence   the same gate (gate 5, a divergence that points
-#   divergence_direction  against the trade) and the exit watch's flag.
+#   price_rsi_disagreement  the same gate (gate 5, a disagreement that
+#   disagreement_direction  points against the trade) and the exit watch's
+#                         flag. Named momentum_divergence and
+#                         divergence_direction until 17 December 2026.
 #   degraded_inputs       the run's degradation list (core/engine_core.py).
 #
 # THE INPUTS THIS MODULE NOW READS ARE ADX AND RSI, AND ONLY THOSE. It read
@@ -91,8 +93,8 @@ from typing import Dict, Any, Optional
 
 def compute_trend_readings(df: Optional[pd.DataFrame]) -> Dict[str, Any]:
     """
-    Read the ADX the confirmation gate compares, and the momentum
-    divergence it and the exit watch read, naming any input that was
+    Read the ADX the confirmation gate compares, and the price/RSI
+    disagreement it and the exit watch read, naming any input that was
     missing.
 
     See the record above for the score, the exhaustion flag, the
@@ -103,8 +105,8 @@ def compute_trend_readings(df: Optional[pd.DataFrame]) -> Dict[str, Any]:
     # could not run, not a reading. ADX is None rather than a number --
     # models/entry_model.py's gate refuses both sides on None (fix 3,
     # 6 October 2026), so an unmeasured ADX infers nothing and takes no
-    # trade. The divergence is False with its direction NONE, which is the
-    # same pair a successful read gives when it finds no divergence; what
+    # trade. The disagreement is False with its direction NONE, which is the
+    # same pair a successful read gives when it finds no disagreement; what
     # distinguishes the two is degraded_inputs, which is why that list is
     # the one field this branch fills with a reason.
     default_response = {
@@ -113,14 +115,14 @@ def compute_trend_readings(df: Optional[pd.DataFrame]) -> Dict[str, Any]:
         # because models/entry_model.py's confirmation gate compares it.
         "adx": None,
         "degraded_inputs": ["the trend readings could not be computed at all"],
-        "momentum_divergence": False,
-        # WORK ORDER F, 21 September 2026: which way a divergence points.
-        # entry_model's gate blocks only a divergence that points against
+        "price_rsi_disagreement": False,
+        # WORK ORDER F, 21 September 2026: which way a disagreement points.
+        # entry_model's gate blocks only a disagreement that points against
         # the trade, so the direction has to leave this module.
-        "divergence_direction": "NONE",
+        "disagreement_direction": "NONE",
     }
 
-    # Unchanged from before stage 5: twenty candles. The divergence itself
+    # Unchanged from before stage 5: twenty candles. The disagreement itself
     # needs ten (below); the guard is left where it was rather than lowered
     # with the score that set it, because lowering it would admit frames
     # this module has always refused and that is a behaviour change, not a
@@ -153,10 +155,10 @@ def compute_trend_readings(df: Optional[pd.DataFrame]) -> Dict[str, Any]:
         _read("RSI", "RSI")
 
         # ============================================================
-        # MOMENTUM DIVERGENCE DETECTION
+        # PRICE/RSI DISAGREEMENT
         # ============================================================
-        momentum_divergence = False
-        divergence_direction = "NONE"
+        price_rsi_disagreement = False
+        disagreement_direction = "NONE"
         #
         # B4's LABELS, 14 October 2026 (the 5 October self-review, B4; point
         # 8 of round 8's triage). What this measures: this candle's close and
@@ -166,16 +168,16 @@ def compute_trend_readings(df: Optional[pd.DataFrame]) -> Dict[str, Any]:
         # rsi_higher_low, and the comments said "price making new highs" and
         # "new lows"; a close above the close four candles back can sit far
         # below the highs in between. Renamed; every value is the same. The
-        # keys momentum_divergence and divergence_direction keep their names
-        # (a rename would change the decision contract and the golden
-        # snapshot for a word -- the same call as F9's
-        # REGIME_HYSTERESIS_THRESHOLD), and the sentences that print them
-        # say what is compared. Whether this should veto a side is a trading
+        # two keys kept their names that day, momentum_divergence and
+        # divergence_direction, and the sentences that print them say what is
+        # compared. The keys took the sentences' word on 17 December 2026
+        # (DECISIONS, "Ruling, 17 December 2026 -- wave 3 ..."); every value
+        # is the same again. Whether this should veto a side is a trading
         # rule, Viktor's, not ruled; nothing here changes it.
         #
         # The condition reads the COLUMN, not the value _read returned: an
         # RSI present but not finite at the last bar leaves both comparisons
-        # False and so no divergence, which is what it did before stage 5.
+        # False and so no disagreement, which is what it did before stage 5.
         # Left exactly as it was.
         if len(df) >= 10 and "RSI" in df.columns:
             close_above_4_back = bool(df["close"].iat[-1] > df["close"].iat[-5])
@@ -186,12 +188,12 @@ def compute_trend_readings(df: Optional[pd.DataFrame]) -> Dict[str, Any]:
 
             if close_above_4_back and rsi_below_4_back:
                 # Close up on four candles back, RSI down -> recorded BEARISH
-                momentum_divergence = True
-                divergence_direction = "BEARISH"
+                price_rsi_disagreement = True
+                disagreement_direction = "BEARISH"
             elif close_below_4_back and rsi_above_4_back:
                 # Close down on four candles back, RSI up -> recorded BULLISH
-                momentum_divergence = True
-                divergence_direction = "BULLISH"
+                price_rsi_disagreement = True
+                disagreement_direction = "BULLISH"
 
         return {
             # ITEM 14, 11 September 2026. The raw ADX, exposed rather than
@@ -202,8 +204,8 @@ def compute_trend_readings(df: Optional[pd.DataFrame]) -> Dict[str, Any]:
             # SEQUENCE ITEM 9a: names every input the readings above were
             # taken WITHOUT. Empty means they used everything they claim to.
             "degraded_inputs": list(degraded_inputs),
-            "momentum_divergence": bool(momentum_divergence),
-            "divergence_direction": str(divergence_direction),
+            "price_rsi_disagreement": bool(price_rsi_disagreement),
+            "disagreement_direction": str(disagreement_direction),
         }
 
     except Exception as e:

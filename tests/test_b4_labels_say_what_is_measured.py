@@ -27,9 +27,11 @@ THE RULING
 Viktor's, 14 October 2026, by agreeing to Claude's suggestion (option B of
 three, and the WEAK clean-up): the printed sentences say what is compared;
 the volume label is renamed FADING VOLUME; the decision keys
-momentum_divergence and divergence_direction keep their names. Whether the
-divergence should veto a side is a trading rule, Viktor's, not ruled -- these
-tests check words and leave every score and action as it was.
+momentum_divergence and divergence_direction keep their names (until 17
+December 2026, when they took the sentences' word: price_rsi_disagreement and
+disagreement_direction). Whether the divergence should veto a side is a
+trading rule, Viktor's, not ruled -- these tests check words and leave every
+score and action as it was.
 
 WHY THE VOCABULARY TEST, AND WHAT IS LEFT OF IT
 
@@ -97,22 +99,22 @@ def test_the_divergence_compares_four_candles_back_not_highs():
     rsis = [50.0] * 25 + [60.0, 70.0, 75.0, 65.0, 55.0]
     out = compute_trend_readings(_trend_frame(closes, rsis))
     assert max(closes[-4:-1]) > closes[-1], "the fixture must not make a new high"
-    assert out["momentum_divergence"] is True, out
-    assert out["divergence_direction"] == "BEARISH", out
+    assert out["price_rsi_disagreement"] is True, out
+    assert out["disagreement_direction"] == "BEARISH", out
 
     # And the mirror: no new low, recorded BULLISH.
     closes = [2.0] * 25 + [2.0, 1.5, 1.0, 1.5, 1.9]
     rsis = [50.0] * 25 + [40.0, 30.0, 25.0, 35.0, 45.0]
     out = compute_trend_readings(_trend_frame(closes, rsis))
     assert min(closes[-4:-1]) < closes[-1]
-    assert out["momentum_divergence"] is True, out
-    assert out["divergence_direction"] == "BULLISH", out
+    assert out["price_rsi_disagreement"] is True, out
+    assert out["disagreement_direction"] == "BULLISH", out
 
 
 def _flag(direction, present=True):
-    trend = {"momentum_divergence": True}
+    trend = {"price_rsi_disagreement": True}
     if present:
-        trend["divergence_direction"] = direction
+        trend["disagreement_direction"] = direction
     flags = build_exit_watch(trend, {}, {"raw": "BULLISH"}, 1.0, 1.0, 1.1)
     hits = [f for f in flags if f.startswith("Price and RSI disagree")]
     assert len(hits) == 1, flags
@@ -143,8 +145,8 @@ def test_an_unrecorded_direction_is_named_not_guessed():
 
 def test_no_divergence_no_flag():
     """The control: a flag that always printed would pass the tests above."""
-    flags = build_exit_watch({"momentum_divergence": False,
-                              "divergence_direction": "BEARISH"},
+    flags = build_exit_watch({"price_rsi_disagreement": False,
+                              "disagreement_direction": "BEARISH"},
                              {}, {"raw": "BULLISH"}, 1.0, 1.0, 1.1)
     assert not any(f.startswith("Price and RSI disagree") for f in flags), flags
 

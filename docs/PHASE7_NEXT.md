@@ -1,36 +1,44 @@
 # Next step — read this first
 
-*16 December 2026, in the session that opened at 23:16 on 16 December. Written by the
-commit that follows `96d9abe`: it files Viktor's ruling of 23:16 that day, by agreeing
-to Claude's suggestion, that the stop stays as it is, ATR(14) × 1.2 × the volatility
-factor, its 1.2 judged after the paper-trading year (DECISIONS, "Ruling, 16 December
-2026 — the stop stays as it is …"), records as his open call that BLESSUSDT, the
-default pair, has been refused on every run (Open items), and records `96d9abe`'s
-landing. Documentation only: no count moves, and neither `code_hash` (`b224923f…`) nor
-either golden snapshot. It came first as a commit owed, a ruling of his to file (the
-patch-delivery skill's section 10). The redesign is built and merged (THE REDESIGN'S
-BUILD, below): `master` runs it. `96d9abe`'s landing was checked by the session that
-delivered it and holds (his message of 23:16 on 16 December); this session read off his
-disk `master` and `origin/master` at `96d9abe`, their reflogs ending in the commit at
-23:08:25 and the push at 23:08:40 on 16 December, and no delivery file in the root, and
-read GitHub's tip as `96d9abe` at 23:18:18 that day with no credentials.
-`origin/redesign` is still on GitHub: deleting it is his call. The Engineering Notes are
-current through Entry #324, `7a4007d`, and five commits behind: `2fed6cd`, `4160d27`,
-`b4c5bce`, `96d9abe` and the commit that writes this line. The patch-delivery skill this
-session loaded is current with DECISIONS at `dbc239d`; none of the rulings filed since,
-by `2fed6cd`, `b4c5bce`, `96d9abe` and this commit, changes a procedure in it, so no
-update is proposed, and the next session's check of DECISIONS shows those four entries.
-**The backup:** the copies at `4160d27` hold every live record through the scheduled run
-of 18:05 on 11 December, and the BLESSUSDT log has been ahead of its copy since 20:31:47
+*17 December 2026, in the session that opened at 23:56 on 16 December. Written by the
+commit that follows `deddb2e`: it lands wave 3, the renames, by Viktor's ruling of 00:18
+on 17 December, by agreeing to Claude's suggestion — `REGIME_DEAD_BAND`,
+`price_rsi_disagreement`, `disagreement_direction` and `VOLUME_SPIKE_WINDOW`, for
+`REGIME_HYSTERESIS_THRESHOLD`, `momentum_divergence`, `divergence_direction` and
+`VWMA_LENGTH` (DECISIONS, "Ruling, 17 December 2026 — wave 3 …"). Names only: no value,
+score, gate or action moves. Both golden snapshots move seven lines each, the renamed
+keys, `run_hash` and the archive paths. It moves `code_hash`, `b224923f…` to
+`a8297ba6…` under Python 3.12.3 in the Linux sandbox, so the scheduled task's count
+starts again from zero; no scheduled run had recorded `b224923f…` when it was ruled.
+Eight new tests, so 1095, 907 / 184 and 1026 / 0 / 0 with 31 not run. The live run
+before the commit is read in this commit's message, not here: this file is in the patch,
+delivered before the run. **Waves 2 and 3 are closed with it:** entry 41 was found gone
+with the redesign's stage 5 and entry 7 with its stage 2; entries 15, 19 and 30, in wave
+4, were found gone too, and are marked ("Found after 22 September"). Chosen at the
+session's opening by the patch-delivery skill's section 10, as `deddb2e`'s head block
+named it: no commit owed, nothing due by its date. The redesign is built and merged (THE
+REDESIGN'S BUILD, below): `master` runs it and BLESSUSDT is the default pair.
+`deddb2e`'s landing was checked by the session that delivered it and holds (his message
+of 23:56 on 16 December); this session read off his disk `master` and `origin/master` at
+`deddb2e`, their reflogs ending in the commit at 23:50:16 and the push at 23:50:31 on 16
+December, and no delivery file in the root, and read GitHub's tip as `deddb2e` at
+00:27:50 on 17 December with no credentials. `origin/redesign` is still on GitHub:
+deleting it is his call. The Engineering Notes are current through Entry #324,
+`7a4007d`, and six commits behind: `2fed6cd`, `4160d27`, `b4c5bce`, `96d9abe`, `deddb2e`
+and the commit that writes this line. The patch-delivery skill this session loaded is
+current with DECISIONS at `dbc239d`; none of the rulings filed since, by `2fed6cd`,
+`b4c5bce`, `96d9abe`, `deddb2e` and this commit, changes a procedure in it, so no update
+is proposed, and the next session's check of DECISIONS shows those five entries. **The
+backup:** the copies at `4160d27` hold every live record through the scheduled run of
+18:05 on 11 December, and the BLESSUSDT log has been ahead of its copy since 20:31:47
 that day, so a push after 20:31:47 on 18 December stops for the backup first. The lines
-this commit removed from the version at `96d9abe` are in HISTORY, which points to that
+this commit removed from the version at `deddb2e` are in HISTORY, which points to that
 whole version in git. **Next: chosen at the next session's opening by the patch-delivery
-skill's section 10;** by Claude's reading of it, entry 41 comes first, the last of wave
-2's entries not marked closed: the quantity it names, TRADE QUALITY's Proposed Entry,
-went with the redesign's stage 5, so whether anything is left of it is what that session
-reads (a text search of `core/` and `models/` by the session of 22:18 found the name
-only in comments; Claude's reading, his to correct); then wave 3, the renames. Viktor's
-open calls are in Open items.
+skill's section 10;** by Claude's reading of it, wave 4 comes next, the trading rules,
+every one of them Viktor's to rule: entry 2 first, candles not checked for bad data, the
+one of them that is a data check; then 3, 4, 6, 9, 16, 17 and 25, of which 3 and 9 are
+measured before they are ruled (not read further by this session; Claude's reading, his
+to correct). Viktor's open calls are in Open items.
 This file is the project's current-state entry point: it states only what is true right
 now and what to do next, and is rewritten each session, not appended to. Standing
 rules, ratified specifications and rulings in force live in docs/PHASE7_DECISIONS.md.
@@ -263,7 +271,8 @@ is clean and a WAIT at gate 8 after it. The stage's entry has the scope as measu
   volume-spike guard's window now. Renaming it moves `run_hash` and the record's config
   block, it being in `FINGERPRINTED_CONFIG`, which the ruling of 17 November did not
   give stage 7; recorded in `indicators/indicators.py` beside the guard. Can move no
-  number.
+  number. **17 December: renamed `VOLUME_SPIKE_WINDOW`** by the commit after `deddb2e`
+  (DECISIONS, "Ruling, 17 December 2026 — wave 3 …").
 - **README's test counts were stage 4's** (1061, 873 / 177, 992): stages 2 to 4 brought
   them current and stage 5 did not, and stage 6's handover check, which found the four
   passages, did not name them. Brought current by stage 7 — a fifth passage, Claude's
@@ -651,7 +660,7 @@ shape was ruled** (DECISIONS, "Ruling, 14 October 2026 — B4's labels: their sh
 the sentences that print the momentum divergence say what is compared — this candle's
 close and RSI against the close and RSI four candles back — and the volume label
 VOLUME DIVERGENCE is FADING VOLUME, matched whole; every score is unchanged, and the
-keys keep their names. **On 15 October B7's shape was ruled** (DECISIONS, "Ruling,
+keys kept their names until 17 December. **On 15 October B7's shape was ruled** (DECISIONS, "Ruling,
 15 October 2026 — B7: the distance limits record the regime"): the risk regime is
 classified before the 15% limit and the 0.2% floor, and both record it where they
 recorded UNKNOWN; every verdict and reason is unchanged, and the 15% limit stays.
@@ -3012,6 +3021,14 @@ only: no engine code, no test, no tooling; it moves no `code_hash`.
 
 ## Ruled — in force
 
+- **New, 17 December, 00:18 — Viktor's, by agreeing to Claude's suggestion: wave 3, four
+  names say what the engine measures**
+  (DECISIONS, "Ruling, 17 December 2026 — wave 3: four names say what the engine measures").
+  `REGIME_DEAD_BAND`, `price_rsi_disagreement`, `disagreement_direction` and
+  `VOLUME_SPIKE_WINDOW`, for `REGIME_HYSTERESIS_THRESHOLD`, `momentum_divergence`,
+  `divergence_direction` and `VWMA_LENGTH`. Names only. Records made before the commit
+  that files it keep the old names and are not edited.
+
 - **New, 16 December, 23:16 — Viktor's, by agreeing to Claude's suggestion: the stop
   stays as it is, ATR(14) × 1.2 × the volatility factor**
   (DECISIONS, "Ruling, 16 December 2026 — the stop stays as it is, ATR(14) × 1.2 × the volatility factor; the 1.2 is judged after the paper-trading year").
@@ -3475,7 +3492,8 @@ only: no engine code, no test, no tooling; it moves no `code_hash`.
   VOLUME; `core/engine_core.py` matches FADING VOLUME and VOLUME EXHAUSTION whole, each
   with a note of its own, where it matched part of a word (and a WEAK no label
   contains). Every score unchanged. The keys `momentum_divergence` and
-  `divergence_direction` keep their names; the rename is on the list for after the
+  `divergence_direction` keep their names (until 17 December, the entry at the top of
+  this section); the rename is on the list for after the
   audit. Whether the divergence should veto is still Viktor's, not ruled. The wording
   is Claude's, Viktor's to reverse. **Landed at `22a9a35`.**
 - **13 October — Viktor's, by agreeing to Claude's suggestions: the fallback
@@ -3502,7 +3520,8 @@ only: no engine code, no test, no tooling; it moves no `code_hash`.
   scope** (DECISIONS, "Ruling, 12 October 2026 — F9's shape and scope"). F9(1) is
   option C, as for finding 18: the structure regime is a plain function of the frame,
   with the same output on the engine's path; `REGIME_HYSTERESIS_THRESHOLD` keeps its
-  name and its comment says it is a dead band — the rename waits for after the audit.
+  name and its comment says it is a dead band — the rename waits for after the audit
+  (`REGIME_DEAD_BAND` since 17 December, the entry at the top of this section).
   In scope with F9's four: `trend_direction`'s failure label, and `_detect_regime`'s
   answer to a frame too short to read (UNKNOWN STRUCTURE). The panel's TREND-line
   fallbacks were in scope if they could not fire; they cannot (Work order, item 4,
@@ -3744,8 +3763,10 @@ only: no engine code, no test, no tooling; it moves no `code_hash`.
 ## Where things stand, right now
 
 - **Tip:** the commit that writes this line (a commit cannot name its own hash) —
-  Viktor's ruling of 23:16 on 16 December filed, the stop staying as it is, his open
-  call on BLESSUSDT and `96d9abe`'s landing recorded: docs only. Before it: `96d9abe`
+  wave 3, four names saying what the engine measures, Viktor's ruling of 00:18 on 17
+  December, and `deddb2e`'s landing recorded, which moves `code_hash`. Before it:
+  `deddb2e` (Viktor's ruling of 23:16 on 16 December filed, the stop staying as it is,
+  his open call on BLESSUSDT and `96d9abe`'s landing recorded: docs only); before that, `96d9abe`
   (entry 47, BTC's section naming the readings its own lines went without, its shape
   Viktor's ruling of 22:30 on 16 December, and `b4c5bce`'s landing recorded, which moved
   `code_hash`); before that, `b4c5bce` (entry 42, a record naming the pair its run was for,
@@ -4258,7 +4279,10 @@ only: no engine code, no test, no tooling; it moves no `code_hash`.
   16 December), and by the session of 22:18 at about 22:19 on 16 December; and
   `96d9abe`'s at 23:08:40 on 16 December, read by the session that delivered it, which
   checked `96d9abe`'s landing, holding (Viktor's message of 23:16 on 16 December), and
-  by this session at about 23:18 on 16 December. That reflog
+  by the session of 23:16 at about 23:18 on 16 December; and `deddb2e`'s at 23:50:31 on
+  16 December, read by the session that delivered it, which checked `deddb2e`'s landing,
+  holding (Viktor's message of 23:56 on 16 December), and by this session at about 00:27
+  on 17 December. That reflog
   now starts on 29 October (Open items, the reflog
   find); every push this bullet names is after that. This bullet stopped at `e022337`'s push from `a2fd788` to
   `fef9b4a`, which did not bring it current; corrected by `49ca50c`. It stopped at
@@ -4266,8 +4290,9 @@ only: no engine code, no test, no tooling; it moves no `code_hash`.
   `e0d1870`'s at `7a4007d`, which did not bring it current; corrected by `65c3626`.
   It called the session of 16:27 on 9 December "this session" at `2fed6cd`, named by
   `b4c5bce`, the session of 18:54 on 11 December so at `b4c5bce`, named by `96d9abe`,
-  and the session of 22:18 on 16 December so at `96d9abe`, named by the commit that
-  writes this line.
+  the session of 22:18 on 16 December so at `96d9abe`, named by `deddb2e`, and the
+  session of 23:16 on 16 December so at `deddb2e`, named by the commit that writes this
+  line.
   **The pushes of the redesign's build**: the branch's last, `4eb71aa`'s, by 11:17:05 on
   22 November (Resolved this session, in HISTORY's entry for this commit); before it
   `4200f3b`'s, by 23:45:12 on
@@ -4575,26 +4600,38 @@ only: no engine code, no test, no tooling; it moves no `code_hash`.
   The same holds for the push of the
   commit that writes this line unless it deviates. Earlier pushes and deviations are
   recorded in this file's previous versions, in HISTORY.
-- **Before this commit**, the three files its patch modifies were staged off Viktor's
-  disk, from `E:\phase7_engine`, at about 23:20 on 16 December, and matched an
-  autocrlf checkout of `96d9abe` byte for byte, before the patch was generated; it adds
-  none. (This bullet named `dbc239d`'s twenty-one files at `7a4007d`, which did not
+- **Before this commit**, the thirty-five files its patch modifies were staged off
+  Viktor's disk, from `E:\phase7_engine`, at about 00:27 on 17 December, and matched an
+  autocrlf checkout of `deddb2e` byte for byte, before the patch was generated; it adds
+  one, `tests/test_names_say_what_they_measure.py`. (This bullet named `dbc239d`'s twenty-one files at `7a4007d`, which did not
   bring it current; corrected by `65c3626`. It
   named `1d57c00` at `008f27b`, which did not bring it current; corrected
   by `c89fdf3`. It named `e022337` from
   `a2fd788` to `fef9b4a`, which did not bring it current; corrected by `49ca50c`. It
   named `9cc48d7` from `a9b83a9` to stage 7; corrected by the
   branch's last commit.)
-- **code_hash:** **`b224923f9b8311623725b450df96465af0e10310834c29b7fbc46b2377fd60ce`
+- **code_hash:** **`a8297ba690591a1650388fb774889b5cece12b7e7644fdf6af8350616116ad8f`
+  from the commit that writes this line, wave 3, computed under Python 3.12.3 in the
+  Linux sandbox**: the file fingerprints of `core/config.py`,
+  `core/decision_contract.py`, `core/decision_log.py`, `core/engine_core.py`,
+  `indicators/indicators.py`, `indicators/trend_readings.py`, `models/entry_model.py`,
+  `models/exit_model.py`, `models/signal_router.py` and `structure/structure.py` move,
+  and no other of the 34, on `deddb2e`'s tree and on the applied tree. Its delivery's
+  `code_hash` step prints it under 3.12.10 on his machine before the commit, and the live
+  run before the commit records it; that run is read in this commit's message. It starts
+  a new version for the scheduled task, whose count starts from zero (the rulings of
+  17 October and 11 November). Before it
+  **`b224923f9b8311623725b450df96465af0e10310834c29b7fbc46b2377fd60ce`
   from `96d9abe`, entry 47, computed under Python 3.12.3 in the Linux
   sandbox**: the file fingerprints of `core/decision_contract.py`,
   `core/engine_core.py`, `models/btc_context.py` and `models/signal_router.py` move, and
   no other of the 34, on `b4c5bce`'s tree and on the applied tree. His live run of
-  23:03:40 on 16 December, before the commit, records it (read off his disk by this
-  session), under 3.12.10 (his message of 23:16 that day). It starts a new version for
-  the scheduled task, whose count starts from zero (the rulings of 17 October and
-  11 November). The commit that writes this line, docs only, does not move it: computed
-  under 3.12.3 on `96d9abe`'s tree and on the applied tree, not assumed. Before it
+  23:03:40 on 16 December, before the commit, records it (read off his disk by the
+  session that opened at 23:16 that day), under 3.12.10 (his message of 23:16). It
+  started a new version for the scheduled task, whose count started from zero; no
+  scheduled run had recorded it at 00:15 on 17 December, the task's last on his disk
+  being 14:05 on 16 December. `deddb2e`, docs only, did not move it: computed
+  under 3.12.3 on `96d9abe`'s tree and on its applied tree. Before it
   **`692c1f7ecb45a8d8b1ecbe4c536dde4d7492b33b53527f692af185b50ae8fb8b`
   from `b4c5bce`, entry 42, computed under Python 3.12.3 in the Linux sandbox**: the file
   fingerprints of `core/decision_log.py` and `core/engine_core.py` move, and no other of
@@ -4781,8 +4818,14 @@ only: no engine code, no test, no tooling; it moves no `code_hash`.
   `tests/test_no_format_spec_ends_in_a_field.py`. Another would show as a recorded
   `code_hash` that is not the predicted one, and the per-file digests in that run's
   archive (`meta.code.files`) against the sandbox's name the file.
-- **Golden snapshot:** **unchanged by the commit that writes this line**, docs only,
-  and by `96d9abe`, entry 47, both of them, on each applied tree (Linux sandbox, Python
+- **Golden snapshot:** **both moved by the commit that writes this line, wave 3**, seven
+  lines each and nothing else, re-baselined with `PHASE7_UPDATE_SNAPSHOT=1` and CRLF
+  restored by hand: `trend`'s two keys and `provenance.module_constants`' key for the
+  dead band, each with the value it had, `run_hash` twice and the archive path named
+  after it twice. `51564bab…` becomes `c5bc551c…` and `a4828d0a…` becomes `488cdd23…`:
+  the names of the settings `run_hash` is computed from changed, and no setting's value
+  (Linux sandbox, Python 3.12.3). Neither moved by `deddb2e`, docs only,
+  nor by `96d9abe`, entry 47, on each applied tree (Linux sandbox, Python
   3.12.3): at `96d9abe` their BTC sections have every reading, so the list is empty and
   the stress a boolean, as before. **`run_hash`
   moved in both by `b4c5bce`,
@@ -4962,8 +5005,8 @@ only: no engine code, no test, no tooling; it moves no `code_hash`.
   `22a9a35`, 4 leaves (the confirmation reason, `volume_sentiment` twice and
   `validation_note`'s volume half: VOLUME DIVERGENCE → FADING VOLUME); before that at
   `6469a67`, 8 leaves.
-- **Test suite** — **1087 passed / 0 failed, no warnings line** with `pandas_ta`;
-  **900 passed / 183 skipped** without it; `run_tests.py` **1018 passed / 0 failed /
+- **Test suite** — **1095 passed / 0 failed, no warnings line** with `pandas_ta`;
+  **907 passed / 184 skipped** without it; `run_tests.py` **1026 passed / 0 failed /
   0 errors, 31 not run**: the 31 tests that take arguments, a fixture or a parametrize
   mark's values, which it does not call since `dbc239d` (entry 35) and pytest
   runs. Until then they were its 31 errors, all
@@ -4973,8 +5016,23 @@ only: no engine code, no test, no tooling; it moves no `code_hash`.
   15 October 2026 — Part 4's three test shapes", point 5, and "Ruling, 9 December
   2026 — entry 35 …", point 2); `README.md` wrote the error count too until `713e084`
   (entry 50).
-  **The commit that writes this line changes no test and moves no count** (docs only;
-  the three counted in the Linux sandbox under Python 3.12.3 on the applied tree).
+  **The commit that writes this line, wave 3, adds
+  `tests/test_names_say_what_they_measure.py`, eight tests** with no fixtures, one of
+  them needing `pandas_ta` (the volume-spike guard), so eight more with it, seven more
+  passed and one more skipped without it, and eight more passed in `run_tests.py`, the
+  not-run count unmoved; **and changes eighteen test files**, none added to or taken
+  from: the new names where they used the old, dated notes where they tell what was, and
+  one test renamed with its subject,
+  `test_module_snapshot_reaches_the_structure_dead_band`
+  (`tests/test_code_fingerprint.py`). From 1087 / 0, 900 / 183 and 1018 / 0 / 0 with 31
+  not run at `deddb2e`, counted in the Linux sandbox under Python 3.12.3;
+  `README.md`'s Tests row and its paragraph "All tests currently pass" brought to the
+  new counts in the same commit. Against `deddb2e`'s code seven of the eight fail: two
+  on the parse tree (the old names in use, and a sentence that still said divergence),
+  four because a new name is not there (two `KeyError`s on the trend readings' keys, one
+  on the config snapshot's, one `AttributeError` on the window), and one on behaviour
+  (the regime not reading the dead band it is given); the eighth is the control on the
+  search. `deddb2e` changed no test and moved no count (docs only).
   **`96d9abe`, entry 47, adds
   `tests/test_btc_section_names_what_it_lacked.py`, ten tests** with no fixtures, five
   of them needing `pandas_ta` (pinned engine runs), so ten more with it, five more
@@ -5607,9 +5665,10 @@ only: no engine code, no test, no tooling; it moves no `code_hash`.
   then run on Windows at 09:06 on 12 October: both matched (792; 721 / 0 / 32). One test,
   `test_the_commit_messages_up_to_the_tag_are_round_7s_to_the_byte`, runs `git log` up
   to the tag `round7-sent-2026-09-30`: it needs the tag, which a full clone has.
-- **Engineering Notes:** through Entry #324 (v1.46), which covers `7a4007d`; **five
+- **Engineering Notes:** through Entry #324 (v1.46), which covers `7a4007d`; **six
   commits are behind: `2fed6cd`, `4160d27`, a backup commit, which gets an entry of its
-  own as `7a78db5` did, `b4c5bce`, `96d9abe` and the commit that writes this line.** v1.46 is `65c3626`, which as
+  own as `7a78db5` did, `b4c5bce`, `96d9abe`, `deddb2e` and the commit that writes this
+  line.** v1.46 is `65c3626`, which as
   the regeneration has no entry (a commit that regenerates the Notes cannot cover itself, Entry #144); every
   later commit adds one until the next regeneration. It covers the ten commits from
   `cfa7b88` to `7a4007d`, one entry each: `cfa7b88`, entry 20, `1e8810a`, entry 24,
@@ -5743,10 +5802,11 @@ only: no engine code, no test, no tooling; it moves no `code_hash`.
   was rendered and looked at.
 - **README.md:** **`706e858` changed its "Independent audit" and "Engine code"
   rows**, for the ruling of 7 November on F2, in wording Claude wrote and put to
-  Viktor before his commit, and nothing else in it. **Its test counts are current (1087,
-  900 / 183 and 1018 passed, 0 failed, 0 errors), last changed by `96d9abe`,
-  entry 47, which changed only the numbers, for its ten new tests, in
-  its Tests row and its paragraph "All tests currently pass"; before it by `b4c5bce`, the
+  Viktor before his commit, and nothing else in it. **Its test counts are current (1095,
+  907 / 184 and 1026 passed, 0 failed, 0 errors), last changed by the commit that
+  writes this line, wave 3, which changes only the numbers, for its eight new tests, in
+  its Tests row and its paragraph "All tests currently pass"; before it by `96d9abe`, the
+  same, for its ten; before it by `b4c5bce`, the
   same, for its five; before it by
   `dbc239d` (this
   bullet said "the commit that writes this line" of it at `7a4007d`, which did not
@@ -6324,6 +6384,12 @@ the work before the audit, entry 1 apart.
   ruling). Recorded with it, not ruled: at exactly 30.0 the ladder can take a side
   (`MIN_ACTION_BIAS`, ≥ 30) while the label reads BULLISH or BEARISH (> 30 needed) —
   noted beside `MIN_ACTION_BIAS` in `models/decision_model.py`.
+  **17 December: closed by the redesign**, read from the code at `deddb2e` (Linux
+  sandbox, found choosing wave 3; this file had not said so): stage 2 made the direction
+  a label and not a score, so `bias.detailed` is BULLISH, BEARISH or NEUTRAL, no engine
+  file writes CONFIRMED of a direction (the word is left in comments and in NO-TRADE
+  (SIGNAL UNCONFIRMED), which is the gate's), and `MIN_ACTION_BIAS` is gone with its
+  30.0 boundary.
 - **The weak-validation WAIT decides nothing.** The ladder returns WAIT when validation
   is WEAK and trend health is under 40 (`models/decision_model.py:656–660` at
   `7d0024e`), but trend health under 40 already fails both the
@@ -6439,7 +6505,9 @@ the work before the audit, entry 1 apart.
   one matched. All ten pairs were falling with Bitcoin that day: one market state, not
   21 samples. **25 October:** trend health is removed, and its tiers with it (DECISIONS,
   "Ruling, 25 October 2026 — the engine's indicators …", ruling 4), in the redesign,
-  entry 53; its scale is no longer the question.
+  entry 53; its scale is no longer the question. **17 December: closed by the
+  redesign**, read from the code at `deddb2e` (this file had not said so): stage 4 took
+  the tiers from it and stage 5 removed the score; `tanh` is left in a comment.
 - **Spike detection watches 20 bars while the volume profile reads 450 (round 8's F7).**
   `indicators/indicators.py:767–771`. Widening the window degrades more runs, so it
   changes trades. Viktor's, not ruled (the triage of 5 October).
@@ -6457,11 +6525,21 @@ the work before the audit, entry 1 apart.
   does (DECISIONS, "Ruling, 14 October 2026 — B4's labels: their shape", point 3).
   **19 October:** at `d2dddf7` the two keys are named in thirteen test files and the
   golden fixture (a text search), not in more than 15.
+  **17 December: renamed**, by the commit after `deddb2e`, to names Viktor ruled at
+  00:18 that day by agreeing to Claude's suggestion (DECISIONS, "Ruling, 17 December
+  2026 — wave 3 …"): `price_rsi_disagreement` and `disagreement_direction`, the words of
+  the sentences that print them. With them the one sentence B4 had missed, the RSI
+  failure's, which said "the momentum divergence cannot be read". Guarded, with entry
+  32's and the window's, by `tests/test_names_say_what_they_measure.py`, which reads
+  from the parse tree that no file `code_hash` reads uses an old name.
 - **`models/bias_engine.py` scores a volume label it does not know as neutral** (found
   filing B4's labels, 14 October). `_VOLUME_SENTIMENT_SCORES.get(…, 0.0)`: UNKNOWN
   VOLUME is not one of its keys, so a failed volume read counts towards the bias exactly
   as NEUTRAL VOLUME does. Whether a failed read should count is a weighting question —
   Viktor's. On this list by the 22 September ruling, not separately ruled.
+  **17 December: closed by the redesign**, read from the code at `deddb2e` (this file
+  had not said so): stage 5 removed the weighted sum and `_VOLUME_SENTIMENT_SCORES` with
+  it, and no gate reads the volume label.
 - **Two words for a regime that was not read** (found filing B7, 15 October).
   `validate_risk_parameters` returns "UNKNOWN" where no regime can be computed (a price
   or stop that is not finite or not positive, and its except branch);
@@ -6620,6 +6698,10 @@ the work before the audit, entry 1 apart.
   of 5 October, in F5's row ("Also not in round 8"); not ruled in the triage, which
   made F5 a label fix. Seen again building F5 on 10 October. On this list by the
   22 September ruling, not separately ruled.
+  **17 December: closed by the redesign**, read from the code at `deddb2e` (this file
+  had not said so): since stage 4 STATUS says whether the close is inside, above or
+  below the band, and AGGRESSIVE reads that, by his ruling of 7 November; the words
+  ACTIVE ENTRY ZONE are left in comments.
 - **Whether a gap at the decision bar is refused depends on whether a later bar
   exists** (`clean_series`'s forward-fill branch, read at `9d00d99`; seen building F6,
   11 October). An indicator with no value at the last row stays NaN and the run is
@@ -6643,6 +6725,9 @@ the work before the audit, entry 1 apart.
   structure.py`; F9, 12 October). Renaming it moves `run_hash` and the golden snapshot,
   so the name was kept and its comment corrected; the rename waits for after the audit,
   with CONFIRMED's (DECISIONS, "Ruling, 12 October 2026 — F9's shape and scope").
+  **17 December: renamed `REGIME_DEAD_BAND`**, by the commit after `deddb2e`, with entry
+  18's keys and `VWMA_LENGTH`, by the same ruling (DECISIONS, "Ruling, 17 December 2026
+  — wave 3 …"). Its value, 0.0015, does not move.
 - **Found by the fallback sweep, not changed by it** (13 October; line numbers at
   `ef65f46`; DECISIONS, "Ruling, 13 October 2026 — the fallback sweep …", last
   section). `_build_decision_object`'s own parameter coercions: `degradation`,
@@ -6808,6 +6893,12 @@ the work before the audit, entry 1 apart.
   printed ENTRY QUALITY 89.17/100 and, under TRADE QUALITY, Proposed Entry 50.00/100, with
   nothing to say why the two differ. Panel and reasoning only; a degraded run authorizes
   no trade. On this list by the 22 September ruling.
+  **17 December: closed by the redesign**, read from the code at `deddb2e` and run in the
+  Linux sandbox (this file had not said so): stage 5 (`f6fff24a`) removed Proposed Entry
+  from the record and the panel, and the cap with it. With SuperTrend made to fail on the
+  pinned trade series, the panel printed ENTRY QUALITY 79.83, the record's own score,
+  uncapped, and the reasoning said that the run is degraded and that LONG became NO-TRADE
+  because of it. Nothing is left to word.
 - **A run on another pair that does not go through `main.py` records `config.SYMBOL` as
   AEROUSDT** (found writing the ruling of 17 October): `decision_log.config_snapshot`
   records `config.SYMBOL`, which only `main.py` sets to the run's pair, since
@@ -7415,6 +7506,20 @@ the work before the audit, entry 1 apart.
   December. A fix moves `code_hash`. Entry 75; not in the sort. Claude's suggestion, his
   to change: label, Claude, S, with the next change of `core/engine_core.py`'s BTC block
   made for another reason.
+- **`bias.detailed` is `bias.raw` under a second name, and BTC's likewise** (found
+  17 December, reading wave 3's names at `deddb2e`). Until the redesign's stage 2 the
+  detailed label added CONFIRMED past a score of 30; since it, `core/engine_core.py` sets
+  `detailed_bias = raw_bias` and `btc_detailed_bias = btc_raw_bias`, as the design he
+  approved on 12 November has it, so the record and the contract hold one word under two
+  names, the shape stage 5 removed `risk.trade_quality_proposed` for. The panel's BIAS
+  and BTC BIAS lines read `detailed`, which is why stage 2 kept it. The two agree in all
+  501 records since the merge in the backup copies at `4160d27`, the asset's and BTC's
+  (read in the Linux sandbox). Changes nothing the engine decides or prints; a fix
+  removes two fields from the record and moves `code_hash` and both golden snapshots.
+  Entry 76; not in the sort. Claude's suggestion, his to change: record, Viktor (shape),
+  S, fixed after the audit with H7 and entry 69, since both lines are in `render_panel`,
+  H7's function, and a change there before the audit would name it in the list of changes
+  the auditor is given.
 
 ## Work order — Claude's, under Viktor's delegation
 
@@ -7595,7 +7700,7 @@ Each code commit is its own commit and updates this file for its own landing.
      frame — option C, as for finding 18 — and returns what the engine's path got
      before: 20,436 frames, old against new, no difference.
      `REGIME_HYSTERESIS_THRESHOLD` keeps its name, and its comment says it is a dead
-     band. A frame under 15 rows reads UNKNOWN STRUCTURE, where it read the stored
+     band (`REGIME_DEAD_BAND` since 17 December). A frame under 15 rows reads UNKNOWN STRUCTURE, where it read the stored
      NEUTRAL STRUCTURE; still an ordinary return, not a degradation. (2)
      `compute_trend_health`'s failure labels `momentum_mode`, `trend_regime` and
      `trend_direction` were NEUTRAL; they are UNAVAILABLE. Reachable when both EMA slope
@@ -7704,30 +7809,30 @@ Each code commit is its own commit and updates this file for its own landing.
 
 ## Resolved this session
 
-- **Done this session: the stop's ruling filed**, Viktor's, of 23:16 on 16 December, by
-  agreeing to Claude's suggestion ("i agree"): the stop stays as it is (DECISIONS,
-  "Ruling, 16 December 2026 — the stop stays as it is …"; Ruled — in force). Owed from
-  the session of 22:18, so it came first by the skill's section 10. Its figures were
-  computed again from the 460 records, and the BLESSUSDT figures from the live log's 33
-  records as staged off his disk at about 23:17 on 16 December; all are as his message
-  gave them. Found doing it, and stated with his open call: the 8% stop limit refuses
-  BLESSUSDT too, so the 4% boundary is not the only rule in its way (Open items).
-- **`96d9abe`'s landing:** checked by the session that delivered it, and holding
-  (Viktor's message of 23:16 on 16 December): committed at 23:08:25 and pushed at
-  23:08:40 on 16 December; its tree `955f22ea…`, its `Verified-Tree:`; its message the
+- **Done this session: wave 3 landed**, four names saying what the engine measures, by
+  Viktor's ruling of 00:18 on 17 December, by agreeing to Claude's suggestion ("Agree"),
+  filed by the commit that writes this line (DECISIONS, "Ruling, 17 December 2026 — wave
+  3 …"; "Found after 22 September", entries 18 and 32; THE REDESIGN'S BUILD, "Found by
+  stage 7, and not fixed"). Chosen at this session's opening by the skill's section 10.
+  It moves `code_hash`; its live run before the commit is read in the commit's message.
+  Found doing it, and fixed with it: the RSI failure's sentence, which still said
+  divergence. Closed as gone with the redesign: entries 7, 15, 19, 30 and 41. Found and
+  not fixed: entry 76.
+- **`deddb2e`'s landing:** checked by the session that delivered it, and holding
+  (Viktor's message of 23:56 on 16 December): committed at 23:50:16 and pushed at
+  23:50:31 on 16 December; its tree `e6ab690c…`, its `Verified-Tree:`; its message the
   delivered one less CRs; its loose commit object GitHub's, with no CR; `COMMIT_EDITMSG`
-  the message; the index the tip's tree; `master` and `origin/master` at `96d9abe`; its
-  thirteen files applied at 22:46:47, byte for byte the tip's; pytest's `nodeids` at
-  22:51:41 with the ten new ids, `lastfailed` `{}`; `.run_tests_cache\last_run.json`
-  1018 / 0 / 0 and 31 not run, `filters` `[]`, at 23:01:06; `check_history_move` on the
-  tip, 102 lines in 16 runs; GitHub's tip read at 23:09:16 with no credentials; no
-  delivery file in the root; `code_hash` `b224923f…` under 3.12.10 in the live run of
-  23:03:40. Its message has no `Claude-Session:` line, that session having been given no
-  link. This session read, off his disk: `master` and `origin/master` at `96d9abe` and
-  the reflogs' last lines; `last_run.json`, the same; no delivery file in the root; and,
-  before the patch was generated, the three files this commit's patch modifies, byte for
-  byte an autocrlf checkout of `96d9abe`. GitHub's tip read as `96d9abe` at 23:18:18 on
-  16 December with no credentials.
+  the message; the index the tip's tree; `master` and `origin/master` at `deddb2e`; its
+  three files applied at 23:40:09, byte for byte the tip's; pytest's `nodeids` at
+  23:44:54, `lastfailed` `{}`; `.run_tests_cache\last_run.json` 1018 / 0 / 0 and 31 not
+  run, `filters` `[]`, at 23:49:37; `check_history_move` on the tip, 82 lines in 18 runs;
+  GitHub's tip read at 23:50:53 with no credentials; no delivery file in the root. Its
+  message has no `Claude-Session:` line, that session having been given no link. This
+  session read, off his disk: `master` and `origin/master` at `deddb2e` and the reflogs'
+  last lines; `last_run.json`, the same; no delivery file in the root; and, before the
+  patch was generated, the thirty-five files this commit's patch modifies, byte for byte
+  an autocrlf checkout of `deddb2e`. GitHub's tip read as `deddb2e` at 00:27:50 on
+  17 December with no credentials.
 - **By which model:** this session's work and its commit were Claude Opus 5.5's.
 
 ## Open items

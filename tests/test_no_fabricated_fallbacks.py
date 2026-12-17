@@ -154,7 +154,7 @@ def test_compute_trend_readings_is_total_which_is_why_the_handler_could_go():
     # what the keys are for: engine_core reads them by subscript, so a return
     # that omits one turns a degraded run into a KeyError one stage later.
     # These four are every key the module now returns.
-    required = ("adx", "momentum_divergence", "divergence_direction",
+    required = ("adx", "price_rsi_disagreement", "disagreement_direction",
                 "degraded_inputs")
 
     for label, value in cases.items():

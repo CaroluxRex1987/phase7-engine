@@ -305,7 +305,7 @@ def test_an_engine_output_whose_risk_block_has_no_verdict_is_rejected(risk):
 # exactly those values, so the record these tests read is the one they read
 # before. False beside an absent blocker list is still "not computed" to the
 # decision model's signal gate, as an absent signal was.
-ROUTER_READS_TREND = {"trend_exhaustion": False, "momentum_divergence": False}
+ROUTER_READS_TREND = {"trend_exhaustion": False, "price_rsi_disagreement": False}
 ROUTER_READS_ENTRY = {"long_signal": False, "short_signal": False,
                       "score_clipped": False}
 

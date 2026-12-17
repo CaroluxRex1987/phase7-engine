@@ -87,7 +87,7 @@ SHORT_CONFIRMED = {"long_signal": False, "short_signal": True,
 # The live run, as close to the panel as the inputs allow.
 BEARISH_BIAS = {"raw": "BEARISH", "detailed": "BEARISH CONFIRMED", "score": -61.72}
 BEARISH_TREND = {"trend_health": 69.14, "trend_exhaustion": False,
-                 "momentum_divergence": False, "trend_direction": "BEARISH"}
+                 "price_rsi_disagreement": False, "trend_direction": "BEARISH"}
 APPROACHING_ENTRY = {"score": 59.21, "entry_status": "APPROACHING ZONE",
                      **LONG_CONFIRMED}
 SHORT_PLAN = {"atr_stop": 0.4889, "targets": (0.4561, 0.4397, 0.4233),
@@ -104,7 +104,7 @@ LONG_PLAN = {"atr_stop": 0.45, "targets": (0.49, 0.51, 0.53),
 # exactly those values, so the record these tests read is the one they read
 # before. False beside an absent blocker list is still "not computed" to the
 # decision model's signal gate, as an absent signal was.
-ROUTER_READS_TREND = {"trend_exhaustion": False, "momentum_divergence": False}
+ROUTER_READS_TREND = {"trend_exhaustion": False, "price_rsi_disagreement": False}
 ROUTER_READS_ENTRY = {"long_signal": False, "short_signal": False,
                       "score_clipped": False}
 
@@ -166,7 +166,7 @@ def test_a_bearish_macro_cannot_open_a_direction_against_a_bullish_bias():
     """The mirror. A defect fixed in one direction only is half fixed."""
     out = _evaluate({"raw": "BULLISH", "detailed": "BULLISH CONFIRMED", "score": 61.0},
                     {"trend_health": 69.0, "trend_exhaustion": False,
-                     "momentum_divergence": False, "trend_direction": "BULLISH"},
+                     "price_rsi_disagreement": False, "trend_direction": "BULLISH"},
                     {"score": 59.0, "entry_status": "APPROACHING ZONE",
                      **SHORT_CONFIRMED},
                     LONG_PLAN, macro_bias="BEARISH")
@@ -182,7 +182,7 @@ def test_an_entry_zone_signal_cannot_open_a_direction_on_its_own():
     """
     out = _evaluate({"raw": "NEUTRAL", "detailed": "NEUTRAL", "score": 5.0},
                     {"trend_health": 80.0, "trend_exhaustion": False,
-                     "momentum_divergence": False, "trend_direction": "NEUTRAL"},
+                     "price_rsi_disagreement": False, "trend_direction": "NEUTRAL"},
                     {"score": 85.0, "entry_status": "ACTIVE ZONE",
                      **LONG_CONFIRMED},
                     LONG_PLAN, macro_bias="NEUTRAL")
@@ -295,7 +295,7 @@ def test_a_genuine_bullish_run_still_reaches_a_long():
     """
     out = _evaluate({"raw": "BULLISH", "detailed": "BULLISH CONFIRMED", "score": 78.0},
                     {"trend_health": 80.0, "trend_exhaustion": False,
-                     "momentum_divergence": False, "trend_direction": "BULLISH"},
+                     "price_rsi_disagreement": False, "trend_direction": "BULLISH"},
                     {"score": 75.0, "entry_status": "ACTIVE ZONE",
                      **LONG_CONFIRMED},
                     LONG_PLAN, macro_bias="BULLISH")
@@ -309,7 +309,7 @@ def test_a_genuine_bullish_run_still_reaches_a_long():
 def test_a_genuine_bearish_run_still_reaches_a_short():
     out = _evaluate({"raw": "BEARISH", "detailed": "BEARISH CONFIRMED", "score": -78.0},
                     {"trend_health": 80.0, "trend_exhaustion": False,
-                     "momentum_divergence": False, "trend_direction": "BEARISH"},
+                     "price_rsi_disagreement": False, "trend_direction": "BEARISH"},
                     {"score": 75.0, "entry_status": "ACTIVE ZONE",
                      **SHORT_CONFIRMED},
                     SHORT_PLAN, macro_bias="BEARISH")

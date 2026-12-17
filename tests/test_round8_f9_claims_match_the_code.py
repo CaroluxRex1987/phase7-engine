@@ -129,7 +129,7 @@ def test_a_reused_engine_answers_as_a_fresh_one_does():
 def test_the_regime_reads_the_side_the_gap_points_to_outside_the_band():
     from structure.structure import StructureEngine
 
-    t = StructureEngine.REGIME_HYSTERESIS_THRESHOLD
+    t = StructureEngine.REGIME_DEAD_BAND
     assert StructureEngine()._detect_regime(_gap_frame(2 * t)) == "BULLISH TREND"
     assert StructureEngine()._detect_regime(_gap_frame(-2 * t)) == "BEARISH TREND"
     assert StructureEngine()._detect_regime(_gap_frame(t / 2)) == "NEUTRAL STRUCTURE"
@@ -164,10 +164,10 @@ def _assert_nothing_claimed(out, how):
     assert out["adx"] is None, (
         f"{how}: adx is {out['adx']!r}; a run that measured nothing must not "
         f"report a number the confirmation gate would compare")
-    assert out["momentum_divergence"] is False, (
-        f"{how}: a divergence nobody measured was recorded as present")
-    assert out["divergence_direction"] == "NONE", (
-        f"{how}: divergence_direction is {out['divergence_direction']!r}")
+    assert out["price_rsi_disagreement"] is False, (
+        f"{how}: a disagreement nobody measured was recorded as present")
+    assert out["disagreement_direction"] == "NONE", (
+        f"{how}: disagreement_direction is {out['disagreement_direction']!r}")
     assert out["degraded_inputs"], f"{how}: the failure was not recorded"
 
 

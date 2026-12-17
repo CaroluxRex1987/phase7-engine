@@ -75,8 +75,8 @@ def _blockers(direction, structure, macro="NEUTRAL", quote_volume=50_000.0, adx=
 def _signals(structure="BULLISH TREND", macro="NEUTRAL", quote_volume=50_000.0,
              adx=30.0):
     return generate_entry_signals(
-        structure_regime=structure, momentum_divergence=False,
-        divergence_direction="NONE", adx=adx, macro_bias=macro,
+        structure_regime=structure, price_rsi_disagreement=False,
+        disagreement_direction="NONE", adx=adx, macro_bias=macro,
         quote_volume=quote_volume)
 
 
@@ -231,8 +231,8 @@ def test_a_call_without_gate_6_or_gate_7_s_input_is_refused():
                         macro_bias="NEUTRAL")
     with pytest.raises(TypeError):
         generate_entry_signals(structure_regime="BULLISH TREND",
-                               momentum_divergence=False,
-                               divergence_direction="NONE", adx=30.0)
+                               price_rsi_disagreement=False,
+                               disagreement_direction="NONE", adx=30.0)
     # The control: with both, the call is accepted.
     assert _blockers("LONG", "BULLISH TREND") == []
 

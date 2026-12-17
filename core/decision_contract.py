@@ -111,14 +111,19 @@ class TrendBlock(TypedDict):
     # Stage 5 of the redesign, 15 November 2026: four more left this block
     # with the readings that produced them (indicators/trend_health.py) --
     # trend_health (float), exhaustion (bool), momentum_mode (str) and
-    # trend_direction (str). The two divergence fields are what remains, and
+    # trend_direction (str). The two fields below are what remains, and
     # the block is kept rather than folded away because they are a trend
     # reading and the confirmation gate reads them.
-    momentum_divergence: bool
-    # Work order F, 21 September 2026: which way a divergence points --
+    #
+    # 17 December 2026: they were momentum_divergence and
+    # divergence_direction, and a record written before that day carries
+    # those names for the same two values. Renamed for what is compared: this
+    # candle's close and RSI against the close and RSI four candles back.
+    price_rsi_disagreement: bool
+    # Work order F, 21 September 2026: which way a disagreement points --
     # "BULLISH", "BEARISH" or "NONE". The confirmation gate reads it; the
     # record carries it so a blocked trade can be checked against it.
-    divergence_direction: str
+    disagreement_direction: str
 
 
 class StructureBlock(TypedDict):

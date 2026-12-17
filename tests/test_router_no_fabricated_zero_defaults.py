@@ -65,7 +65,7 @@ def _bias():
 
 def _trend():
     return {"trend_health": 50.0, "trend_exhaustion": False,
-            "momentum_mode": "NEUTRAL", "momentum_divergence": False,
+            "momentum_mode": "NEUTRAL", "price_rsi_disagreement": False,
             "trend_direction": "NEUTRAL"}
 
 
@@ -80,7 +80,7 @@ def _structure():
 # exactly those values, so the record these tests read is the one they read
 # before. False beside an absent blocker list is still "not computed" to the
 # decision model's signal gate, as an absent signal was.
-ROUTER_READS_TREND = {"trend_exhaustion": False, "momentum_divergence": False}
+ROUTER_READS_TREND = {"trend_exhaustion": False, "price_rsi_disagreement": False}
 ROUTER_READS_ENTRY = {"long_signal": False, "short_signal": False,
                       "score_clipped": False}
 

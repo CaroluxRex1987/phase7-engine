@@ -532,13 +532,15 @@ def add_technical_indicators(df: pd.DataFrame, inplace: bool = False):
             # removes, not by a failing test.
             #
             # What RSI decides now: nothing scores it, and its one remaining
-            # reader is the momentum divergence (indicators/trend_readings.py),
-            # which the confirmation gate consults as gate 5 and the exit
-            # watch prints as a flag.
+            # reader is the price/RSI disagreement
+            # (indicators/trend_readings.py), which the confirmation gate
+            # consults as gate 5 and the exit watch prints as a flag. The
+            # sentence called it the momentum divergence until 17 December
+            # 2026, when the record's key was renamed.
             failed("RSI", fallback,
-                   "the momentum divergence cannot be read, so the "
-                   "confirmation gate's divergence check does not run and the "
-                   "exit watch raises no divergence flag (primary: "
+                   "the price/RSI disagreement cannot be read, so the "
+                   "confirmation gate's check for one does not run and the "
+                   "exit watch raises no flag for one (primary: "
                    f"{primary})")
 
     # SEQUENCE ITEM 5a: Bollinger Bands removed. BB_lower, BB_middle and
@@ -762,8 +764,8 @@ def add_technical_indicators(df: pd.DataFrame, inplace: bool = False):
     # -- item 3's re-audit, sequence items 9a and 15, and round 5's F3, each a
     # fabrication or a trailing-edge fill removed from it in turn -- is in the
     # dated record and in git at the commit before this one. The volume-spike
-    # guard below still uses config.VWMA_LENGTH as its window, and so does
-    # nothing else.
+    # guard below kept config.VWMA_LENGTH as its window, and nothing else read
+    # it; the constant is VOLUME_SPIKE_WINDOW since 17 December 2026.
 
     # ============================================================
     # ITEM 3 RE-AUDIT (Finding 1): ISOLATED VOLUME SPIKE, DEGRADED NOT REJECTED
@@ -784,16 +786,14 @@ def add_technical_indicators(df: pd.DataFrame, inplace: bool = False):
     # DecisionModel caps confidence rather than letting a single extreme bar
     # buy full conviction.
     #
-    # Checked against a rolling median of the same window structure.py and
-    # this function's own VWMA already use (config.VWMA_LENGTH, 20 candles),
-    # because a threshold measured against a window nobody else reads would be
-    # answering a different question than the one those calculations ask.
-    # THE REDESIGN'S STAGE 7, 21 November 2026: this function computes no VWMA
-    # now, so this guard is config.VWMA_LENGTH's only reader, and the name
-    # says VWMA for a window that measures none. Not renamed here: the name is
-    # in core/decision_log.py's FINGERPRINTED_CONFIG, so renaming it moves
-    # run_hash and the record's config block, which Viktor's ruling of
-    # 17 November did not give this stage. Recorded in PHASE7_NEXT.md. The
+    # Checked against a rolling median of config.VOLUME_SPIKE_WINDOW candles,
+    # 20. When the guard was written that was the window structure.py and this
+    # function's own VWMA used, chosen because a threshold measured against a
+    # window nobody else reads would be answering a different question than
+    # the one those calculations ask. The VWMA went at the redesign's stage 7,
+    # 21 November 2026, which left this guard the only reader of a constant
+    # still named VWMA_LENGTH; Viktor ruled the rename at 00:18 on 17 December
+    # 2026 (DECISIONS, "Ruling, 17 December 2026 -- wave 3 ..."). The
     # median rather than the mean, because one extreme value cannot drag its
     # own baseline away from itself the way a mean would. 10x is deliberately
     # loose — a busy market can easily run 2-3x an ordinary bar; the audit's
@@ -801,7 +801,7 @@ def add_technical_indicators(df: pd.DataFrame, inplace: bool = False):
     # session, and this is sized to catch that, not to flag Tuesday.
     if "volume" in df.columns:
         vol = pd.to_numeric(df["volume"], errors="coerce")
-        window = min(config.VWMA_LENGTH, len(vol))
+        window = min(config.VOLUME_SPIKE_WINDOW, len(vol))
         # SPIKE_RATIO is now module-level -- see top of file (round 6, F1).
         if window >= 5:
             recent = vol.iloc[-window:]

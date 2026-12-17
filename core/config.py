@@ -121,8 +121,10 @@ ATR_LENGTH = 14
 # belongs. A length for an indicator the engine does not compute is a setting
 # that cannot be set.
 
-# Volume-weighted moving average
-VWMA_LENGTH = 20
+# The volume-spike guard's window, in candles (indicators/indicators.py).
+# This was VWMA_LENGTH until 17 December 2026, the length of a volume-weighted
+# moving average the engine has not computed since the redesign's stage 7.
+VOLUME_SPIKE_WINDOW = 20
 
 # Supertrend
 SUPERTREND_LENGTH = 10

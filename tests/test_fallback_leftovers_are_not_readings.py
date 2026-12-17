@@ -278,7 +278,7 @@ def test_exit_watch_compares_no_supertrend_that_was_not_measured():
 
     def flags(current, prior):
         return [f for f in build_exit_watch(
-            {"momentum_divergence": False}, {}, {"raw": "BULLISH"}, 1.0,
+            {"price_rsi_disagreement": False}, {}, {"raw": "BULLISH"}, 1.0,
             current, 1.1, prior_state={"supertrend_direction": prior})
             if "SuperTrend flipped" in f]
 

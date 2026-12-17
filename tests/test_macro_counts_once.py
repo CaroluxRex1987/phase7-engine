@@ -90,8 +90,8 @@ def _confirmed(side, macro="NEUTRAL"):
     """
     structure = "BULLISH TREND" if side == "long" else "BEARISH TREND"
     record = generate_entry_signals(
-        structure_regime=structure, momentum_divergence=False,
-        divergence_direction="NONE", adx=30.0,
+        structure_regime=structure, price_rsi_disagreement=False,
+        disagreement_direction="NONE", adx=30.0,
         macro_bias=macro, quote_volume=50_000.0)
     record.update(trigger=True, trigger_volume=2.0, trigger_volume_median=1.0)
     return record
@@ -104,7 +104,7 @@ def _confirmed(side, macro="NEUTRAL"):
 # before. False beside an absent blocker list is still "not computed" to the
 # decision model's signal gate, as an absent signal was. score_clipped left
 # the list with the redesign's stage 4.
-ROUTER_READS_TREND = {"trend_exhaustion": False, "momentum_divergence": False}
+ROUTER_READS_TREND = {"trend_exhaustion": False, "price_rsi_disagreement": False}
 ROUTER_READS_ENTRY = {"long_signal": False, "short_signal": False}
 
 
@@ -122,9 +122,9 @@ def _route(side, macro, health=60.0, entry_score=60.0, score=60.0,
         symbol="TESTUSDT", timeframe="4h",
         bias={"raw": "BULLISH" if long_side else "BEARISH"},
         # The redesign's stage 5, 15 November 2026: the trend block carries
-        # the two divergence readings and nothing else, and bias.score and
+        # the disagreement, its direction and nothing else, and bias.score and
         # risk.validation_state are not fields the engine writes.
-        trend={**ROUTER_READS_TREND, "momentum_divergence": False},
+        trend={**ROUTER_READS_TREND, "price_rsi_disagreement": False},
         structure={},
         entry={**ROUTER_READS_ENTRY, "score": entry_score,
                "close_inside_band": inside,

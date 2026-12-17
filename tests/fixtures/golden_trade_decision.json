@@ -67,7 +67,7 @@
   },
   "lineage": {
     "archive": {
-      "path": "logs/pinned/archive/testusdt_4h_a4828d0ae96e01f4.json.gz",
+      "path": "logs/pinned/archive/testusdt_4h_488cdd23e5b3dce9.json.gz",
       "pruned_this_run": 0,
       "retention_days": 90
     },
@@ -145,12 +145,12 @@
       "side": "LONG",
       "volatility_state": "MEDIUM VOLATILITY"
     },
-    "run_hash": "a4828d0ae96e01f494d192be301db5dc307714be9186b0fa959ab5cec11fc35b"
+    "run_hash": "488cdd23e5b3dce98013a01daf8f16a22967b882ec704a892861fd840bb8251f"
   },
   "macro_bias": "BULLISH",
   "macro_note": "The higher timeframe agrees with this bias.",
   "provenance": {
-    "archive_path": "logs/pinned/archive/testusdt_4h_a4828d0ae96e01f4.json.gz",
+    "archive_path": "logs/pinned/archive/testusdt_4h_488cdd23e5b3dce9.json.gz",
     "canonical_format": 1,
     "decision_candles": {
       "btc": {
@@ -228,12 +228,12 @@
         "VOL_MULT_LOW": 0.85
       },
       "structure.structure": {
-        "StructureEngine.REGIME_HYSTERESIS_THRESHOLD": 0.0015
+        "StructureEngine.REGIME_DEAD_BAND": 0.0015
       }
     },
     "prior_state": {},
     "row_count": 450,
-    "run_hash": "a4828d0ae96e01f494d192be301db5dc307714be9186b0fa959ab5cec11fc35b",
+    "run_hash": "488cdd23e5b3dce98013a01daf8f16a22967b882ec704a892861fd840bb8251f",
     "source": "pinned"
   },
   "risk": {
@@ -258,7 +258,7 @@
   "symbol": "TESTUSDT",
   "timeframe": "4h",
   "trend": {
-    "divergence_direction": "NONE",
-    "momentum_divergence": false
+    "disagreement_direction": "NONE",
+    "price_rsi_disagreement": false
   }
 }

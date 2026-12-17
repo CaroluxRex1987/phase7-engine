@@ -1179,8 +1179,8 @@ class Phase7Engine:
                     "read")
             signals = generate_entry_signals(
                 structure_regime=structure_regime,
-                momentum_divergence=trend["momentum_divergence"],
-                divergence_direction=trend["divergence_direction"],
+                price_rsi_disagreement=trend["price_rsi_disagreement"],
+                disagreement_direction=trend["disagreement_direction"],
                 adx=trend["adx"],
                 macro_bias=macro_bias,
                 quote_volume=decision_quote_volume,

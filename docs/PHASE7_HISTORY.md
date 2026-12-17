@@ -228874,3 +228874,217 @@ Lines 7703–7715 of the version at `96d9abe`:
   checkout of `b4c5bce`. GitHub's tip read as `b4c5bce` at 22:19:49 on 16 December with
   no credentials.
 ~~~~~
+
+## 17 December 2026 — the lines the rewrite of PHASE7_NEXT.md removed from its version at `deddb2e`
+
+*Moved here on 17 December 2026 by the commit that lands wave 3, the renames, the commit
+after `deddb2e`, under "Ruling, 4 November 2026 — HISTORY keeps what each rewrite of
+PHASE7_NEXT.md removes, not the whole file" (DECISIONS). Below the rule, each block is a
+run of lines of the file as it stood at `deddb2e` that the rewrite deleted or replaced,
+word for word, labelled with its line numbers in that version. "This commit", "this
+session" and "the commit that writes this line" in them name `deddb2e` and its session,
+which opened at 23:16 on 16 December. The whole version:
+`git show deddb2e:docs/PHASE7_NEXT.md`. Checked by
+`python docs/build/check_history_move.py`.*
+
+---
+
+Lines 3–24 of the version at `deddb2e`:
+
+~~~~~
+*16 December 2026, in the session that opened at 23:16 on 16 December. Written by the
+commit that follows `96d9abe`: it files Viktor's ruling of 23:16 that day, by agreeing
+to Claude's suggestion, that the stop stays as it is, ATR(14) × 1.2 × the volatility
+factor, its 1.2 judged after the paper-trading year (DECISIONS, "Ruling, 16 December
+2026 — the stop stays as it is …"), records as his open call that BLESSUSDT, the
+default pair, has been refused on every run (Open items), and records `96d9abe`'s
+landing. Documentation only: no count moves, and neither `code_hash` (`b224923f…`) nor
+either golden snapshot. It came first as a commit owed, a ruling of his to file (the
+patch-delivery skill's section 10). The redesign is built and merged (THE REDESIGN'S
+BUILD, below): `master` runs it. `96d9abe`'s landing was checked by the session that
+delivered it and holds (his message of 23:16 on 16 December); this session read off his
+disk `master` and `origin/master` at `96d9abe`, their reflogs ending in the commit at
+23:08:25 and the push at 23:08:40 on 16 December, and no delivery file in the root, and
+read GitHub's tip as `96d9abe` at 23:18:18 that day with no credentials.
+`origin/redesign` is still on GitHub: deleting it is his call. The Engineering Notes are
+current through Entry #324, `7a4007d`, and five commits behind: `2fed6cd`, `4160d27`,
+`b4c5bce`, `96d9abe` and the commit that writes this line. The patch-delivery skill this
+session loaded is current with DECISIONS at `dbc239d`; none of the rulings filed since,
+by `2fed6cd`, `b4c5bce`, `96d9abe` and this commit, changes a procedure in it, so no
+update is proposed, and the next session's check of DECISIONS shows those four entries.
+**The backup:** the copies at `4160d27` hold every live record through the scheduled run
+of 18:05 on 11 December, and the BLESSUSDT log has been ahead of its copy since 20:31:47
+~~~~~
+
+Line 26 of the version at `deddb2e`:
+
+~~~~~
+this commit removed from the version at `96d9abe` are in HISTORY, which points to that
+~~~~~
+
+Lines 28–33 of the version at `deddb2e`:
+
+~~~~~
+skill's section 10;** by Claude's reading of it, entry 41 comes first, the last of wave
+2's entries not marked closed: the quantity it names, TRADE QUALITY's Proposed Entry,
+went with the redesign's stage 5, so whether anything is left of it is what that session
+reads (a text search of `core/` and `models/` by the session of 22:18 found the name
+only in comments; Claude's reading, his to correct); then wave 3, the renames. Viktor's
+open calls are in Open items.
+~~~~~
+
+Line 266 of the version at `deddb2e`:
+
+~~~~~
+  number.
+~~~~~
+
+Line 654 of the version at `deddb2e`:
+
+~~~~~
+keys keep their names. **On 15 October B7's shape was ruled** (DECISIONS, "Ruling,
+~~~~~
+
+Line 3478 of the version at `deddb2e`:
+
+~~~~~
+  `divergence_direction` keep their names; the rename is on the list for after the
+~~~~~
+
+Line 3505 of the version at `deddb2e`:
+
+~~~~~
+  name and its comment says it is a dead band — the rename waits for after the audit.
+~~~~~
+
+Lines 3747–3748 of the version at `deddb2e`:
+
+~~~~~
+  Viktor's ruling of 23:16 on 16 December filed, the stop staying as it is, his open
+  call on BLESSUSDT and `96d9abe`'s landing recorded: docs only. Before it: `96d9abe`
+~~~~~
+
+Line 4261 of the version at `deddb2e`:
+
+~~~~~
+  by this session at about 23:18 on 16 December. That reflog
+~~~~~
+
+Lines 4269–4270 of the version at `deddb2e`:
+
+~~~~~
+  and the session of 22:18 on 16 December so at `96d9abe`, named by the commit that
+  writes this line.
+~~~~~
+
+Lines 4578–4581 of the version at `deddb2e`:
+
+~~~~~
+- **Before this commit**, the three files its patch modifies were staged off Viktor's
+  disk, from `E:\phase7_engine`, at about 23:20 on 16 December, and matched an
+  autocrlf checkout of `96d9abe` byte for byte, before the patch was generated; it adds
+  none. (This bullet named `dbc239d`'s twenty-one files at `7a4007d`, which did not
+~~~~~
+
+Line 4588 of the version at `deddb2e`:
+
+~~~~~
+- **code_hash:** **`b224923f9b8311623725b450df96465af0e10310834c29b7fbc46b2377fd60ce`
+~~~~~
+
+Lines 4593–4597 of the version at `deddb2e`:
+
+~~~~~
+  23:03:40 on 16 December, before the commit, records it (read off his disk by this
+  session), under 3.12.10 (his message of 23:16 that day). It starts a new version for
+  the scheduled task, whose count starts from zero (the rulings of 17 October and
+  11 November). The commit that writes this line, docs only, does not move it: computed
+  under 3.12.3 on `96d9abe`'s tree and on the applied tree, not assumed. Before it
+~~~~~
+
+Lines 4784–4785 of the version at `deddb2e`:
+
+~~~~~
+- **Golden snapshot:** **unchanged by the commit that writes this line**, docs only,
+  and by `96d9abe`, entry 47, both of them, on each applied tree (Linux sandbox, Python
+~~~~~
+
+Lines 4965–4966 of the version at `deddb2e`:
+
+~~~~~
+- **Test suite** — **1087 passed / 0 failed, no warnings line** with `pandas_ta`;
+  **900 passed / 183 skipped** without it; `run_tests.py` **1018 passed / 0 failed /
+~~~~~
+
+Lines 4976–4977 of the version at `deddb2e`:
+
+~~~~~
+  **The commit that writes this line changes no test and moves no count** (docs only;
+  the three counted in the Linux sandbox under Python 3.12.3 on the applied tree).
+~~~~~
+
+Line 5610 of the version at `deddb2e`:
+
+~~~~~
+- **Engineering Notes:** through Entry #324 (v1.46), which covers `7a4007d`; **five
+~~~~~
+
+Line 5612 of the version at `deddb2e`:
+
+~~~~~
+  own as `7a78db5` did, `b4c5bce`, `96d9abe` and the commit that writes this line.** v1.46 is `65c3626`, which as
+~~~~~
+
+Lines 5746–5749 of the version at `deddb2e`:
+
+~~~~~
+  Viktor before his commit, and nothing else in it. **Its test counts are current (1087,
+  900 / 183 and 1018 passed, 0 failed, 0 errors), last changed by `96d9abe`,
+  entry 47, which changed only the numbers, for its ten new tests, in
+  its Tests row and its paragraph "All tests currently pass"; before it by `b4c5bce`, the
+~~~~~
+
+Line 6442 of the version at `deddb2e`:
+
+~~~~~
+  entry 53; its scale is no longer the question.
+~~~~~
+
+Line 7598 of the version at `deddb2e`:
+
+~~~~~
+     band. A frame under 15 rows reads UNKNOWN STRUCTURE, where it read the stored
+~~~~~
+
+Lines 7707–7717 of the version at `deddb2e`:
+
+~~~~~
+- **Done this session: the stop's ruling filed**, Viktor's, of 23:16 on 16 December, by
+  agreeing to Claude's suggestion ("i agree"): the stop stays as it is (DECISIONS,
+  "Ruling, 16 December 2026 — the stop stays as it is …"; Ruled — in force). Owed from
+  the session of 22:18, so it came first by the skill's section 10. Its figures were
+  computed again from the 460 records, and the BLESSUSDT figures from the live log's 33
+  records as staged off his disk at about 23:17 on 16 December; all are as his message
+  gave them. Found doing it, and stated with his open call: the 8% stop limit refuses
+  BLESSUSDT too, so the 4% boundary is not the only rule in its way (Open items).
+- **`96d9abe`'s landing:** checked by the session that delivered it, and holding
+  (Viktor's message of 23:16 on 16 December): committed at 23:08:25 and pushed at
+  23:08:40 on 16 December; its tree `955f22ea…`, its `Verified-Tree:`; its message the
+~~~~~
+
+Lines 7719–7730 of the version at `deddb2e`:
+
+~~~~~
+  the message; the index the tip's tree; `master` and `origin/master` at `96d9abe`; its
+  thirteen files applied at 22:46:47, byte for byte the tip's; pytest's `nodeids` at
+  22:51:41 with the ten new ids, `lastfailed` `{}`; `.run_tests_cache\last_run.json`
+  1018 / 0 / 0 and 31 not run, `filters` `[]`, at 23:01:06; `check_history_move` on the
+  tip, 102 lines in 16 runs; GitHub's tip read at 23:09:16 with no credentials; no
+  delivery file in the root; `code_hash` `b224923f…` under 3.12.10 in the live run of
+  23:03:40. Its message has no `Claude-Session:` line, that session having been given no
+  link. This session read, off his disk: `master` and `origin/master` at `96d9abe` and
+  the reflogs' last lines; `last_run.json`, the same; no delivery file in the root; and,
+  before the patch was generated, the three files this commit's patch modifies, byte for
+  byte an autocrlf checkout of `96d9abe`. GitHub's tip read as `96d9abe` at 23:18:18 on
+  16 December with no credentials.
+~~~~~

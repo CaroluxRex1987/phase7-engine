@@ -67,7 +67,7 @@ def _signals(side="long"):
     from models.entry_model import generate_entry_signals
     return generate_entry_signals(
         structure_regime="BULLISH TREND" if side == "long" else "BEARISH TREND",
-        momentum_divergence=False, divergence_direction="NONE", adx=30.0,
+        price_rsi_disagreement=False, disagreement_direction="NONE", adx=30.0,
         macro_bias="NEUTRAL", quote_volume=50_000.0)
 
 
@@ -273,8 +273,8 @@ def test_an_earlier_gate_keeps_the_label_when_the_quality_would_also_fail():
                                     THIN_MARKET, generate_entry_signals)
 
     def signals(**kw):
-        base = dict(structure_regime="BULLISH TREND", momentum_divergence=False,
-                    divergence_direction="NONE", adx=30.0,
+        base = dict(structure_regime="BULLISH TREND", price_rsi_disagreement=False,
+                    disagreement_direction="NONE", adx=30.0,
                     macro_bias="NEUTRAL", quote_volume=50_000.0)
         base.update(kw)
         return generate_entry_signals(**base)
@@ -316,12 +316,12 @@ def test_no_sentence_before_gate_9_names_a_tier():
 
     refused = (
         _evaluate(80.0, inside=True, signals=generate_entry_signals(
-            structure_regime="BULLISH TREND", momentum_divergence=False,
-            divergence_direction="NONE", adx=30.0, macro_bias="BEARISH",
+            structure_regime="BULLISH TREND", price_rsi_disagreement=False,
+            disagreement_direction="NONE", adx=30.0, macro_bias="BEARISH",
             quote_volume=50_000.0)),
         _evaluate(80.0, inside=True, signals=generate_entry_signals(
-            structure_regime="BULLISH TREND", momentum_divergence=False,
-            divergence_direction="NONE", adx=15.0, macro_bias="NEUTRAL",
+            structure_regime="BULLISH TREND", price_rsi_disagreement=False,
+            disagreement_direction="NONE", adx=15.0, macro_bias="NEUTRAL",
             quote_volume=50_000.0)),
         _evaluate(80.0, inside=True,
                   trigger={"trigger": False, "trigger_volume": 1.0,

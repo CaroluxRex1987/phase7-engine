@@ -10530,6 +10530,85 @@ items).
 
 **Who does what.** Claude files it: this entry and PHASE7_NEXT.md.
 
+## Ruling, 17 December 2026 — wave 3: four names say what the engine measures
+
+*New in this file on 17 December 2026. Viktor's, at 00:18 on 17 December, by agreeing to
+Claude's suggestion ("Agree"), not by writing his position first; filed by the commit
+after `deddb2e`, made in the session that opened at 23:56 on 16 December. It rules
+entries 18 and 32 in "Ruling, 19 October 2026 — the list for after the audit, sorted …",
+which marks them rename, Viktor (names) and Viktor (name), wave 3, and with them
+`config.VWMA_LENGTH`, found by the redesign's stage 7 and on no numbered list
+(PHASE7_NEXT.md, "Found by stage 7, and not fixed").*
+
+**How it was made.** Chosen at the session's opening by the patch-delivery skill's
+section 10: no commit owed; nothing due by its date; entry 41 the last of wave 2's
+entries, then wave 3, as `deddb2e`'s head block read it. Entry 41 was found closed by
+the redesign's stage 5, and entry 7, the third of wave 3's, by its stage 2
+(PHASE7_NEXT.md's list says how each was read). Claude read the code at `deddb2e`:
+
+- *`StructureEngine.REGIME_HYSTERESIS_THRESHOLD`* is a dead band of 0.15% either side of
+  zero. The regime has no memory of the run before, so there is nothing for hysteresis
+  to hold. The ruling of 12 October on F9 kept the name and put the rename on the list.
+- *`trend.momentum_divergence` and `trend.divergence_direction`* compare this candle's
+  close and RSI with the close and RSI four candles back. The ruling of 14 October on
+  B4's labels had the sentences say so and kept the keys.
+- *`config.VWMA_LENGTH`* is the window of the volume-spike guard and of nothing else. The
+  engine has computed no VWMA since stage 7.
+
+Claude tried the four renames in a scratch copy first (Linux sandbox): 1085 of the 1087
+tests passed, and the two that failed were the golden snapshots, in the renamed keys,
+`run_hash` and the archive paths alone. Two courses were put to him: the four in one
+patch now, before the paper-trading year fixes the record's vocabulary; or 18 and 32
+closed with nothing changed. Claude suggested the first. The cost was stated with it:
+`code_hash` moves, so the scheduled task's count starts again from zero. No scheduled
+run had recorded `b224923f…` by then, the task's last on his disk being 14:05 on
+16 December.
+
+**What was ruled.** The four names:
+
+| Until this commit | From this commit |
+|---|---|
+| `REGIME_HYSTERESIS_THRESHOLD` | `REGIME_DEAD_BAND` |
+| `momentum_divergence` | `price_rsi_disagreement` |
+| `divergence_direction` | `disagreement_direction` |
+| `VWMA_LENGTH` | `VOLUME_SPIKE_WINDOW` |
+
+**What the patch read into the rule — Claude's, Viktor's to reverse.**
+
+- One sentence the engine prints changes with the keys. When RSI fails, the degradation
+  said "the momentum divergence cannot be read, so the confirmation gate's divergence
+  check does not run and the exit watch raises no divergence flag"; it says the same of
+  the price/RSI disagreement. B4's ruling had corrected the other three sentences and
+  this one had been missed. It was not put to him with the names: Claude had said that
+  no printed line changes in either snapshot, which holds, since neither has a failed
+  RSI.
+- Dated comments keep the old names where they tell what was. Present-tense ones, and
+  those that gave the reason for not renaming, say the new name and the date.
+
+**What it changes.** Names only. With the four renamed in the old parse tree, nine of the
+ten engine files that change are identical to the new ones and the tenth differs in the
+sentence above (compared in the Linux sandbox, docstrings aside). In a record: the two
+keys of the `trend` block, `provenance.module_constants`' key for the dead band and the
+config block's key for the window. Both golden snapshots move seven lines each: those
+three names that a snapshot carries, `run_hash` twice and the archive path twice.
+`code_hash` moves (`core/config.py`, `core/decision_contract.py`,
+`core/decision_log.py`, `core/engine_core.py`, `indicators/indicators.py`,
+`indicators/trend_readings.py`, `models/entry_model.py`, `models/exit_model.py`,
+`models/signal_router.py`, `structure/structure.py`), a new version for the scheduled
+task. No value, score, gate or action moves. No procedure the patch-delivery skill
+describes changes.
+
+**What it weakens.** A record made before this commit keeps the old names and is not
+edited, so whoever reads the log across it has to know both; `code_hash` tells the two
+apart, and the contract's comments name the old keys. No tool in the repository reads
+any of the four from a record (a text search at `deddb2e`).
+
+**Not ruled here.** Whether the disagreement should veto a side (entry 17) and whether
+the spike guard's window should be wider (entry 16) are trading rules, his, in wave 4.
+
+**Who does what.** Claude builds it and files it: this entry, the code, its tests and the
+entries' paragraphs. Viktor runs the commands.
+
 ## Working practice
 
 - **Deliver as a `.patch`, never a zip.** `git apply --check <file>.patch` first, then
