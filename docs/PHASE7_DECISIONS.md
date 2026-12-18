@@ -11071,6 +11071,77 @@ one. What it accepts: until wave 4 the engine can issue a trade whose T1 nets un
 Viktor's to give; the patch is Claude's to build once he has, scoped with him; he runs
 the commands.
 
+## Ruling, 18 December 2026 — entry 72: an unmeasured direction keeps the last measured bias as the prior; fixed in the patch of entries 9 and 71
+
+*New in this file on 18 December 2026. Viktor's ruling of 21:47, in the session that
+opened at 20:52 that day; the reasoning under it is Claude's, and he adopted it. Filed by
+the commit after `b8641d5`. It answers what point 6 of "Ruling, 5 December 2026 — entry
+33 …" left open: entry 72's shape, and when it lands, decided once it has been run. That
+ruling and the rulings on entries 9 and 71 of the same day are not edited (the ruling of
+20 September).*
+
+**How it was made.** At the session's opening Viktor named entry 72's shape and timing as
+his. Claude ran it and put three shapes and three timings to him, with no view yet; he
+wrote "suggestion", Claude suggested the shape and timing below, and at 21:47 he answered
+"i agree". So the position he writes first on a decision that is his was not written here:
+the ruling is his, the reasoning under it is Claude's. The run, the suggestion and the
+ruling's reading up to 21:46 were made by Sonnet 5.5; Viktor switched the session to
+Opus 5.5 at 21:46, which re-read the suggestion before he ruled, and this entry is Opus's.
+
+**What was run, and where.** Linux sandbox, Python 3.12.3, at `b8641d5`.
+`models/exit_model.py`'s `build_exit_watch`, called with a bias of NEUTRAL and a prior
+state of `{"raw_bias": "BULLISH"}`, returns "Bias state changed from BULLISH to NEUTRAL
+since the last run."; with a prior of NEUTRAL it returns no such flag. That
+`core/engine_core.py` sets `raw_bias` to NEUTRAL when `direction_from_emas` reads no side,
+and saves it as the next run's prior, is read from the code, not run: the sandbox cannot
+reach MEXC. In the 693 records of the redesign's form in the committed copies at
+`fc2d4d1` (to 18:58:23 UTC on 18 December), no run had its direction unmeasured, and no
+degradation names the direction; their 97 bias-change flags, 91 of them to or from
+NEUTRAL, are between measured states, NEUTRAL there being EMA50's slope and the EMAs' order
+disagreeing. So the defect has never fired.
+
+**What was ruled.**
+
+1. When no direction could be read, the engine keeps the last measured bias as the next
+   run's prior and prints no bias change for that run. The run after it compares its
+   measured bias with the last measured one, not with a NEUTRAL nobody measured.
+2. Where a change is reported after one or more unmeasured runs, its wording says "since
+   the last measured run", not "since the last run".
+3. It is fixed in the patch that carries entries 9 and 71, in wave 4, after the audit.
+
+**Why this shape, as Claude put it.** Printing "direction not measured" in place of the
+change fixes the run that fails and leaves the next run reporting "from NEUTRAL to …",
+the second half of the defect; keeping the last measured bias fixes both. Leaving it was
+open, as it has never fired; it was not chosen because the record would then say a change
+happened that nobody measured, the shape entries 33 and 47 removed elsewhere. **Why this
+timing:** that patch moves `code_hash` for entry 9 anyway, each move restarts the
+scheduled task's count, and the fix changes only what Exit Watch prints, on a failure that
+has not occurred, so waiting costs nothing.
+
+**What Claude read into the ruling — Claude's, Viktor's to reverse.**
+
+- *The golden snapshot*: `tests/test_golden_path.py` holds `exit_watch` in the snapshot
+  and deletes the state file before every run, so with no prior there is no flip flag, and
+  the pinned set's direction is measured; so the fix is not expected to move the snapshot.
+  Read, not run; the patch's scope checks it. The same file's two tests that seed a prior
+  (`raw_bias`, and the old `detailed_bias`) are in that scope.
+- *"The last measured bias"* is the one the state file already holds when the run cannot
+  read a side: the run leaves `raw_bias` in the state as it found it, and saves its
+  SuperTrend direction as before. How the wording knows that unmeasured runs came between
+  is the patch's to propose.
+
+**What it changes.** Nothing in the engine: no code, no test, no count, no snapshot.
+`code_hash` does not move: `core/code_fingerprint.py` excludes `docs/` by directory. The
+files are this entry, PHASE7_NEXT.md and PHASE7_HISTORY.md.
+
+**What it weakens.** Nothing in force. What it accepts: until wave 4 a run whose
+direction cannot be read would print a change to NEUTRAL and the next a change from it;
+none has, in 693 records.
+
+**Who does what.** Claude files it: this entry, PHASE7_NEXT.md and HISTORY. The patch is
+Claude's to build, scoped with Viktor with entries 9 and 71, once he has given entry 9's
+fee; he runs the commands.
+
 ## Working practice
 
 - **Deliver as a `.patch`, never a zip.** `git apply --check <file>.patch` first, then

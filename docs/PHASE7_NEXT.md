@@ -1,50 +1,61 @@
 # Next step — read this first
 
 *18 December 2026, in the session that opened at 20:52 that day. Written by the commit
-that follows `03ec41a`: it files Viktor's ruling of 20:58 on entry 9 (DECISIONS,
-"Ruling, 18 December 2026 — entry 9 …") and changes no code. **Entry 9, a floor on T1 of
-at least 3% after fees, is ruled: it applies to both sides, its fee is the one on his MEXC
-account (not yet given), and it is built in wave 4, after the audit, in the patch that
-also carries entry 71** (Claude's reading of his "i agree", his to reverse). Entry 3 is
-held until it is measured whether a limit order at the band would have filled; entry 72 is
-run before he rules on its shape and timing. The entry records two errors of Claude's in
-this session's measurement report, found before filing: it said the ruling of
-28 September names LONG, which was this file's paraphrase, not the ruling's text, and one
-sentence of the report on which records were LONG was garbled. `03ec41a`'s landing was
-checked against his disk and GitHub at about 20:53 (Linux sandbox, comparing the bytes
-staged off his disk): its tree `411830fc…` is its `Verified-Tree:` line; the three docs
-are byte for byte an autocrlf checkout of the tip, written 20:32:54, the apply;
-`.git/index`, the loose commit object, `COMMIT_EDITMSG` and both refs agree with the tip;
-pytest's `nodeids` (20:37:32) and `run_tests.py`'s record (20:42:21: 1073 / 0 / 0, 31 not
-run, `filters` `[]`) are after the apply. `code_hash` does not move, `218b97a0…` under
-Python 3.12.3 on both trees, and the counts are those of `66d0a2c`: 1142 tests, 930 / 208
-and 1073 / 0 / 0 with 31 not run (Linux sandbox, Python 3.12.3, an autocrlf checkout of
-`03ec41a` with this commit's three files applied). The previous commits' account stands:
-**the daily frame refuses a trade only for what it is read for**, its last close and
-`EMA_50`, and a frame shorter than an average's length has no such average (`66d0a2c`,
-entries 61 and 67). POWERUSDT is refused while it moves as it does: its ATR was 20.7% of
-its price at 21:13:13 on 17 December, against the 4% past which any pair is refused, and
-had been over it since 3 December (DECISIONS, the pair's entry). The redesign is built and
+that follows `b8641d5`: it files Viktor's ruling of 21:47 on entry 72 (DECISIONS,
+"Ruling, 18 December 2026 — entry 72 …") and changes no code. **Entry 72 is ruled: when
+no direction could be read, the engine keeps the last measured bias as the next run's
+prior and prints no change, and a change reported after unmeasured runs says "since the
+last measured run"; it is fixed in the patch that carries entries 9 and 71, in wave 4,
+after the audit** (Claude's suggestion, his "i agree"; Claude's reading, his to reverse).
+Run for it in the Linux sandbox, Python 3.12.3: `build_exit_watch` with a NEUTRAL bias and
+a prior of BULLISH prints "Bias state changed from BULLISH to NEUTRAL since the last run";
+with a prior of NEUTRAL it prints none. That `core/engine_core.py` saves NEUTRAL as the
+prior when no side was read is read from the code, not run (the sandbox cannot reach
+MEXC). It never fired in the 693 records of the redesign's form in the committed copies at
+`fc2d4d1`: none had its direction unmeasured; their 97 bias-change flags are between
+measured states. **The session ran on Sonnet 5.5 until 21:46 and on Opus 5.5 after**: the
+two commits before this one (`03ec41a`, `b8641d5`) and the measurements of entries 3, 9 and
+72 are Sonnet's, and their attribution lines say so; this commit is Opus's. In chat at about
+21:40 Claude called the 8% in the 3–8% stop band "the ceiling in the ruling of
+28 September"; it is the code constant `REGIME_EXTREME_STOP_PCT = 8.0`
+(`models/risk_model.py`), which that ruling quotes and does not rule, corrected in chat at
+21:46 and recorded here. Viktor asked at 21:44 to leave the stop loss for now; nothing on it
+is ruled. `b8641d5`'s landing was checked against his disk and GitHub at about 21:45 (Linux
+sandbox, comparing bytes staged off his disk): its tree `edf28586…` is its
+`Verified-Tree:` line; the three docs are byte for byte an autocrlf checkout of the tip,
+written 21:19:08, the apply; `.git/index`, the loose commit object, `COMMIT_EDITMSG` (the
+delivered message less CRs) and both refs agree with the tip; pytest's `nodeids`
+(21:24:22) and `run_tests.py`'s record (21:31:35: 1073 / 0 / 0, 31 not run, `filters`
+`[]`) are after the apply; no run since the commit, so no `code_hash` read off his machine.
+`code_hash` does not move, `218b97a0…` under Python 3.12.3 on both trees, and the counts
+are those of `66d0a2c`: 1142 tests, 930 / 208 and 1073 / 0 / 0 with 31 not run (Linux
+sandbox, Python 3.12.3, an autocrlf checkout of `b8641d5` with this commit's three files
+applied). **Entry 9**, ruled at 20:58: the floor of 3% net on T1 applies to both sides,
+its fee is the one on his MEXC account (not yet given), built in wave 4 (DECISIONS,
+"Ruling, 18 December 2026 — entry 9 …"). Entry 3 is held until it is measured whether a
+limit order at the band would have filled. The previous commits' account stands: **the
+daily frame refuses a trade only for what it is read for**, its last close and `EMA_50`
+(`66d0a2c`, entries 61 and 67). POWERUSDT is refused while it moves as it does: its ATR
+was 20.7% of its price at 21:13:13 on 17 December, against the 4% past which any pair is
+refused (DECISIONS, the pair's entry); in the copies at `fc2d4d1` its 7 records and
+BLESSUSDT's 36 are all refused, their median stops 39.7% and 24.4%, where the ten other
+pairs' medians lie between 2.2% and 5.0% (fields, not re-run). The redesign is built and
 merged (THE REDESIGN'S BUILD, below), and `master` runs it. `origin/redesign` is still on
 GitHub: deleting it is his call. The Engineering Notes are current through Entry #324,
-`7a4007d`, and twelve commits behind: `2fed6cd`, `4160d27`, `b4c5bce`, `96d9abe`,
-`deddb2e`, `5459a91`, `f834c65`, `85e7fe3`, `66d0a2c`, `fc2d4d1`, `03ec41a` and the commit
-that writes this line. The patch-delivery skill this session loaded is current with
-DECISIONS at `dbc239d`; none of the eleven entries filed since changes a procedure in it
-(the session that opened at 20:06 read ten at `fc2d4d1`, nine stating that no procedure
-changes and the tenth, "Ruling, 17 December 2026 — entries 61 and 67 are fixed right after
-entry 2 …", read and changing none; this session read the eleventh, the ruling on entry 71,
-in full, and searched the added lines for "skill" and "procedure"),
-nor this commit's own, changes a procedure in it, so no update is proposed, and the next
-session's check of DECISIONS shows those twelve entries. **The backup:** `fc2d4d1`'s copies
-hold every live record through 18:58:23 UTC on 18 December, 1,672 records in twelve logs,
-POWERUSDT's among them. The rule stops a push only when a live log has held records its
-copy lacks for more than seven days, so a push before about 25 December is not stopped for
-the backup (read from the rule, not run). The lines this commit removed from the version at
-`03ec41a` are in HISTORY, which points to that whole version in git. **Next: wave 4's
-rest, every one of it Viktor's to rule: 3, 4, 6, 16, 17 and 25 (entry 3 after its
-measurement), then entry 72 once it has been run; entry 9 is ruled and waits for wave 4,
-with entry 71 in its patch.** Viktor's open calls are in Open items.
+`7a4007d`, and thirteen commits behind: `2fed6cd`, `4160d27`, `b4c5bce`, `96d9abe`,
+`deddb2e`, `5459a91`, `f834c65`, `85e7fe3`, `66d0a2c`, `fc2d4d1`, `03ec41a`, `b8641d5` and
+the commit that writes this line. The patch-delivery skill this session loaded is current
+with DECISIONS at `dbc239d`; none of the twelve entries filed since changes a procedure in
+it (eleven read as `b8641d5`'s head block says; the twelfth, entry 9's, written by this
+session), nor this commit's own, so no update is proposed, and the next session's check of
+DECISIONS shows those thirteen entries. **The backup:** `fc2d4d1`'s copies hold every live
+record through 18:58:23 UTC on 18 December, 1,672 records in twelve logs; a push before
+about 25 December is not stopped for the backup (read from the rule, not run). The lines
+this commit removed from the version at `b8641d5` are in HISTORY, which points to that
+whole version in git. **Next: wave 4's rest, every one of it Viktor's to rule: 4, 6, 16,
+17 and 25, none read yet in this session; entry 3 after its measurement. Entries 9, 71 and
+72 wait for one patch in wave 4, once he has given entry 9's fee.** Viktor's open calls
+are in Open items.
 This file is the project's current-state entry point: it states only what is true right
 now and what to do next, and is rewritten each session, not appended to. Standing
 rules, ratified specifications and rulings in force live in docs/PHASE7_DECISIONS.md.
@@ -6560,7 +6571,8 @@ the work before the audit, entry 1 apart.
   the floor applies to both sides (the ruling of 28 September names no side; this
   paragraph's "no LONG" was the paraphrase, corrected here); its fee is the one on his
   MEXC account, which he has not given; it is built in wave 4, after the audit, with
-  entry 71 in the same patch (Claude's reading, his to reverse). Still open: the fee.
+  entry 71 in the same patch (Claude's reading, his to reverse), and entry 72 with
+  them (ruled 21:47). Still open: the fee.
 - **A range-trading mode.** Buying at support and selling at resistance, on levels,
   with stops at the levels — Viktor's own style, and a second strategy with its own log
   and its own verdict (point 9 of the same ruling, which describes its first test case,
@@ -7637,7 +7649,7 @@ the work before the audit, entry 1 apart.
   (DECISIONS, "Ruling, 18 December 2026 — entry 71 …"): no patch of its own; it is fixed in
   the next patch that moves `code_hash` for its own reason. **18 December, later:** that
   patch is the one that carries entry 9 (Claude's reading of his "i agree" to Claude's
-  suggestion, his to reverse). Still open.
+  suggestion, his to reverse), and entry 72 too (ruled 21:47). Still open.
 - **Exit Watch reports a bias change into and out of a direction that was not
   measured** (found 5 December, reading entry 33 against the code at `eb0819a`; read,
   not run). When the direction cannot be read, `core/engine_core.py` sets `raw_bias` to
@@ -7647,8 +7659,13 @@ the work before the audit, entry 1 apart.
   change to and from a state nobody measured. Entry 33's SuperTrend 0.0, on the bias.
   Changes nothing the engine decides; a fix changes what Exit Watch prints on such runs
   and moves `code_hash`. Entry 72; not in the sort; on its own, its shape and when it
-  lands decided once it has been run (the same ruling, point 6). **18 December:** to be
-  run before he rules; not run yet.
+  lands decided once it has been run (the same ruling, point 6). **18 December: run
+  and ruled** (DECISIONS, "Ruling, 18 December 2026 — entry 72 …"): `build_exit_watch`
+  prints the false change when called with a NEUTRAL bias and a BULLISH prior (Linux
+  sandbox, Python 3.12.3); it never fired in the 693 records of the redesign's form at
+  `fc2d4d1`. Ruled: an unmeasured direction keeps the last measured bias as the next
+  run's prior and prints no change, and a later change says "since the last measured
+  run"; fixed in the patch that carries entries 9 and 71, in wave 4. Still open.
 - **`DecisionModel.evaluate` reads a missing `degradation` as `[]`** (found 5 December,
   landing entry 33; `models/decision_model.py`, the parameter's default of `None` and
   `list(degradation) if degradation else []`, read at `eb0819a`). The router passes the

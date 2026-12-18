@@ -229768,3 +229768,88 @@ Line 7628 of the version at `03ec41a`:
 ~~~~~
   lands decided once it has been run (the same ruling, point 6).
 ~~~~~
+
+## 18 December 2026 — the lines the rewrite of PHASE7_NEXT.md removed from its version at `b8641d5`
+
+*Moved here on 18 December 2026 by the commit that files Viktor's ruling on entry 72, the
+commit after `b8641d5`, under "Ruling, 4 November 2026 — HISTORY keeps what each rewrite of
+PHASE7_NEXT.md removes, not the whole file" (DECISIONS). Below the rule, each block is a
+run of lines of the file as it stood at `b8641d5` that the rewrite deleted or replaced,
+word for word, labelled with its line numbers in that version. "This commit", "this
+session" and "the commit that writes this line" in them name `b8641d5`, the commit that
+wrote that version, and its session, which opened at 20:52 on 18 December. The whole
+version: `git show b8641d5:docs/PHASE7_NEXT.md`. Checked by
+`python docs/build/check_history_move.py`.*
+
+---
+
+Lines 4–27 of the version at `b8641d5`:
+
+~~~~~
+that follows `03ec41a`: it files Viktor's ruling of 20:58 on entry 9 (DECISIONS,
+"Ruling, 18 December 2026 — entry 9 …") and changes no code. **Entry 9, a floor on T1 of
+at least 3% after fees, is ruled: it applies to both sides, its fee is the one on his MEXC
+account (not yet given), and it is built in wave 4, after the audit, in the patch that
+also carries entry 71** (Claude's reading of his "i agree", his to reverse). Entry 3 is
+held until it is measured whether a limit order at the band would have filled; entry 72 is
+run before he rules on its shape and timing. The entry records two errors of Claude's in
+this session's measurement report, found before filing: it said the ruling of
+28 September names LONG, which was this file's paraphrase, not the ruling's text, and one
+sentence of the report on which records were LONG was garbled. `03ec41a`'s landing was
+checked against his disk and GitHub at about 20:53 (Linux sandbox, comparing the bytes
+staged off his disk): its tree `411830fc…` is its `Verified-Tree:` line; the three docs
+are byte for byte an autocrlf checkout of the tip, written 20:32:54, the apply;
+`.git/index`, the loose commit object, `COMMIT_EDITMSG` and both refs agree with the tip;
+pytest's `nodeids` (20:37:32) and `run_tests.py`'s record (20:42:21: 1073 / 0 / 0, 31 not
+run, `filters` `[]`) are after the apply. `code_hash` does not move, `218b97a0…` under
+Python 3.12.3 on both trees, and the counts are those of `66d0a2c`: 1142 tests, 930 / 208
+and 1073 / 0 / 0 with 31 not run (Linux sandbox, Python 3.12.3, an autocrlf checkout of
+`03ec41a` with this commit's three files applied). The previous commits' account stands:
+**the daily frame refuses a trade only for what it is read for**, its last close and
+`EMA_50`, and a frame shorter than an average's length has no such average (`66d0a2c`,
+entries 61 and 67). POWERUSDT is refused while it moves as it does: its ATR was 20.7% of
+its price at 21:13:13 on 17 December, against the 4% past which any pair is refused, and
+had been over it since 3 December (DECISIONS, the pair's entry). The redesign is built and
+~~~~~
+
+Lines 30–47 of the version at `b8641d5`:
+
+~~~~~
+`7a4007d`, and twelve commits behind: `2fed6cd`, `4160d27`, `b4c5bce`, `96d9abe`,
+`deddb2e`, `5459a91`, `f834c65`, `85e7fe3`, `66d0a2c`, `fc2d4d1`, `03ec41a` and the commit
+that writes this line. The patch-delivery skill this session loaded is current with
+DECISIONS at `dbc239d`; none of the eleven entries filed since changes a procedure in it
+(the session that opened at 20:06 read ten at `fc2d4d1`, nine stating that no procedure
+changes and the tenth, "Ruling, 17 December 2026 — entries 61 and 67 are fixed right after
+entry 2 …", read and changing none; this session read the eleventh, the ruling on entry 71,
+in full, and searched the added lines for "skill" and "procedure"),
+nor this commit's own, changes a procedure in it, so no update is proposed, and the next
+session's check of DECISIONS shows those twelve entries. **The backup:** `fc2d4d1`'s copies
+hold every live record through 18:58:23 UTC on 18 December, 1,672 records in twelve logs,
+POWERUSDT's among them. The rule stops a push only when a live log has held records its
+copy lacks for more than seven days, so a push before about 25 December is not stopped for
+the backup (read from the rule, not run). The lines this commit removed from the version at
+`03ec41a` are in HISTORY, which points to that whole version in git. **Next: wave 4's
+rest, every one of it Viktor's to rule: 3, 4, 6, 16, 17 and 25 (entry 3 after its
+measurement), then entry 72 once it has been run; entry 9 is ruled and waits for wave 4,
+with entry 71 in its patch.** Viktor's open calls are in Open items.
+~~~~~
+
+Line 6563 of the version at `b8641d5`:
+
+~~~~~
+  entry 71 in the same patch (Claude's reading, his to reverse). Still open: the fee.
+~~~~~
+
+Line 7640 of the version at `b8641d5`:
+
+~~~~~
+  suggestion, his to reverse). Still open.
+~~~~~
+
+Lines 7650–7651 of the version at `b8641d5`:
+
+~~~~~
+  lands decided once it has been run (the same ruling, point 6). **18 December:** to be
+  run before he rules; not run yet.
+~~~~~
