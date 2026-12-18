@@ -10923,6 +10923,63 @@ guard on the 4h candles stays, and the daily problem is in the record.
 
 **Who does what.** Claude builds and files it; Viktor runs the commands.
 
+## Ruling, 18 December 2026 — entry 71: the 4h SuperTrend's refusal is fixed in the next patch that moves `code_hash`, not in a patch of its own
+
+*New in this file on 18 December 2026. Viktor's ruling of 20:11, in the session that
+opened at 20:06 that day; the reasoning under it is Claude's, and he adopted it. Filed by
+the commit after `fc2d4d1`. It answers the question that "Decision, 18 December 2026 —
+entries 61 and 67: what the patch read into the ruling of 17 December" left open, in the
+second point under what the patch read into the ruling; that entry is not edited (the
+ruling of 20 September).*
+
+**How it was made.** At the session's opening Viktor asked for the DECISIONS diff from
+`dbc239d`, and then for his position to be asked first on whichever of entry 71 and wave 4
+he named. He named neither, and wrote "suggestion?". Claude suggested taking 71 first, and
+not as a patch of its own: folded into the next patch that moves `code_hash` for its own
+reason, with entry 72 as a natural partner. At 20:11 he answered "alright, fold it in". So
+the position he writes first on a decision that is his was not written here: the ruling
+is his, and the reasoning under it is Claude's.
+
+**What Claude got wrong on the way.** The suggestion said the fix "only ever moves a run
+toward refusal". Claude took that from one sentence of entry 71's paragraph in
+PHASE7_NEXT.md ("always toward refusal") without checking it against the defect, which is
+itself a refusal. Read afterwards in `models/decision_model.py`, `_apply_degradation`,
+point 3: any action naming a side becomes NO-TRADE on any degradation. So removing the
+SuperTrend failure from the degradation list can only remove a refusal. In entry 67's
+shape, a run that would trade with the 4h SuperTrend failing alone moves toward trading:
+the same weakening as entries 61 and 67, not a safe direction. Read, not run. Claude told
+Viktor in the same session, before this entry was written; the ruling is filed as he gave
+it, and he can reverse it. The sentence in PHASE7_NEXT.md is corrected by this commit.
+
+**What was ruled.** Entry 71 gets no patch of its own. It is fixed in the next patch that
+moves `code_hash` for its own reason, in that patch's commit.
+
+**What Claude read into the rule — Claude's, Viktor's to reverse.**
+
+- *"The next patch"* is the next code patch of any entry that moves `code_hash`, not only
+  one of wave 4's. No date is set. If no such patch comes, entry 71 stays open, as it is
+  in Open items.
+- *Entry 72 is not paired with it.* The ruling names no partner. Entry 72's shape and when
+  it lands stay as the ruling of 5 December (point 6) left them.
+- *The shape is entry 67's, as built at `66d0a2c`*: the 4h frame's SuperTrend is read for
+  by Exit Watch only, so its failure would be recorded and refuse nothing. That shape is
+  not ruled again here. The patch that carries entry 71 is scoped with Viktor like any
+  other, and names entry 71 in its message and in PHASE7_NEXT.md.
+
+**What it changes.** Nothing in the engine: no code, no test, no count, no snapshot.
+`code_hash` does not move: `core/code_fingerprint.py` excludes `docs/` by directory. The
+files are this entry, PHASE7_NEXT.md and PHASE7_HISTORY.md.
+
+**What it weakens.** Nothing in force. What it accepts: entry 71 stays open, so a run
+whose 4h SuperTrend fails alone is still refused. How often that has happened, counted in
+the Linux sandbox from the twelve committed copies in `decision_log_backups/` at
+`fc2d4d1` (newest record 18:58:23 UTC on 18 December): none of 1,672 records. 85 of them
+are degraded, and none by a SuperTrend on either frame; the count staged on 5 December was
+0 of 1,327 with the same 85 degraded, and Claude did not compare the records one by one.
+
+**Who does what.** Claude files it: this entry, PHASE7_NEXT.md and HISTORY. The patch that
+carries entry 71 is Claude's to build once Viktor has scoped it; Viktor runs the commands.
+
 ## Working practice
 
 - **Deliver as a `.patch`, never a zip.** `git apply --check <file>.patch` first, then

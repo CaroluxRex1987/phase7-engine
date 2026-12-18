@@ -1,49 +1,45 @@
 # Next step — read this first
 
-*18 December 2026, in the session that opened at 18:31 that day. Written by the commit
-that follows `85e7fe3`: it lands entries 61 and 67 in one patch, in the shape Viktor ruled
-on 17 December (DECISIONS, "Ruling, 17 December 2026 — entries 61 and 67 …"), filed with
-what the patch read into it ("Decision, 18 December 2026 — entries 61 and 67: what the
-patch read into the ruling of 17 December"). **The daily frame refuses a trade only for
-what it is read for**, its last close and `EMA_50`: a failure of anything else in it, a
-volume spike or an RSI, ADX, SuperTrend or ATR that cannot be read, is recorded in
-`lineage.macro_unread` and refuses nothing. **A frame shorter than an average's length has
-no such average**: `add_technical_indicators` leaves the column out and names the failure,
-for every frame it sees. On the daily frame that is a missing input, so no trade; a 4h
-frame under 50 candles degrades the run, and a BTC frame makes BTC's section unavailable
-and nothing else (run in the Linux sandbox, held by tests). It moves `code_hash`,
-`b81ed179…` to `218b97a0…` under Python 3.12.3, in `core/decision_contract.py`,
-`core/engine_core.py` and `indicators/indicators.py`, so the scheduled task's count starts
-again from zero. Both golden snapshots gain one leaf, `lineage.macro_unread: []`, and
-nothing else in them moves, `run_hash` included. Nine new tests, so 1142, 930 / 208 and
-1073 / 0 / 0 with 31 not run. The pinned daily frame has 75 candles, so the second point
-does not touch the golden run. The live run before the commit is read in this commit's
-message, not here: this file is in the patch, delivered before the run. **Entry 71, the
-same shape on the 4h frame's SuperTrend, is not in this patch**: the ruling of
-17 December names 61 and 67, and Claude read Viktor's agreement to leave it out as a
-ruling (his to reverse; it would move `code_hash` a second time). `85e7fe3` was reported
-landed and checked by his message of 18:31 on 18 December; this session did not read his
-disk for its landing, and found the base files of this patch byte for byte what an autocrlf
-checkout of `85e7fe3` holds (nine files, compared on 18 December). POWERUSDT is refused
-while it moves as it does: its ATR was 20.7% of its price at 21:13:13 on 17 December,
-against the 4% past which any pair is refused, and had been over it since 3 December
-(DECISIONS, the pair's entry). The redesign is built and merged (THE REDESIGN'S BUILD,
-below), and `master` runs it. `origin/redesign` is still on GitHub: deleting it is his
-call. The Engineering Notes are current through Entry #324, `7a4007d`, and nine commits
-behind: `2fed6cd`, `4160d27`, `b4c5bce`, `96d9abe`, `deddb2e`, `5459a91`, `f834c65`,
-`85e7fe3` and the commit that writes this line. The patch-delivery skill this session
-loaded is current with DECISIONS at `dbc239d`; none of the rulings filed since, by
-`2fed6cd`, `b4c5bce`, `96d9abe`, `deddb2e`, `5459a91`, `f834c65`, `85e7fe3` and this
-commit, changes a procedure in it, so no update is proposed, and the next session's check
-of DECISIONS shows those ten entries. **The backup:** the copies at `4160d27` hold every
-live record through the scheduled run of 18:05 on 11 December, and the BLESSUSDT log has
-been ahead of its copy since 20:31:47 that day, so a push after 20:31:47 on 18 December
-stops for the backup first; POWERUSDT's log, its first record of 21:13:13 on 17 December,
-has no copy yet. The lines this commit removed from the version at `85e7fe3` are in
-HISTORY, which points to that whole version in git. **Next: wave 4, every one of it
-Viktor's to rule: 3, 4, 6, 9, 16, 17 and 25, of which 3 and 9 are measured before they are
-ruled (Claude's reading, his to correct), and entry 71, whether it goes into a patch of
-its own.** Viktor's open calls are in Open items.
+*18 December 2026, in the session that opened at 20:06 that day. Written by the commit
+that follows `fc2d4d1`: it files Viktor's ruling of 20:11 on entry 71 (DECISIONS,
+"Ruling, 18 December 2026 — entry 71 …") and changes no code. **Entry 71, a failed 4h
+SuperTrend refusing a trade though only Exit Watch reads it, gets no patch of its own: it
+is fixed in the next patch that moves `code_hash` for its own reason.** Entry 72 is not
+paired with it. The entry also records a mistake of Claude's in the suggestion the ruling
+followed: it said the fix moves a run only toward refusal, from one sentence of this file
+read without checking it against the defect. Read in `models/decision_model.py`
+(`_apply_degradation`, not run), the fix in entry 67's shape moves a run that would trade
+toward trading, the same weakening as 61 and 67; the sentence in entry 71's paragraph
+below is corrected. `code_hash` does not move, `218b97a0…` under Python 3.12.3 on both
+trees, and the counts are those of `66d0a2c`: 1142 tests, 930 / 208 and 1073 / 0 / 0 with
+31 not run (Linux sandbox, Python 3.12.3, an autocrlf checkout of `fc2d4d1`).
+`66d0a2c` and `fc2d4d1` were reported landed and checked by his message of 20:06 on
+18 December; this session did not read his disk for their landing, and found the three
+files of this patch byte for byte what an autocrlf checkout of `fc2d4d1` holds (compared
+on 18 December), and read GitHub's tip as `fc2d4d1` at about 20:15 that day. The previous
+commit's account stands: **the daily frame refuses a trade only for what it is read for**,
+its last close and `EMA_50`, and a frame shorter than an average's length has no such
+average (`66d0a2c`, entries 61 and 67). POWERUSDT is refused while it moves as it does: its
+ATR was 20.7% of its price at 21:13:13 on 17 December, against the 4% past which any pair
+is refused, and had been over it since 3 December (DECISIONS, the pair's entry). The
+redesign is built and merged (THE REDESIGN'S BUILD, below), and `master` runs it.
+`origin/redesign` is still on GitHub: deleting it is his call. The Engineering Notes are
+current through Entry #324, `7a4007d`, and eleven commits behind: `2fed6cd`, `4160d27`,
+`b4c5bce`, `96d9abe`, `deddb2e`, `5459a91`, `f834c65`, `85e7fe3`, `66d0a2c`, `fc2d4d1` and
+the commit that writes this line. The patch-delivery skill this session loaded is current
+with DECISIONS at `dbc239d`; none of the ten entries filed since, which this session read
+at `fc2d4d1` (nine state that no procedure changes, and the tenth, "Ruling, 17 December
+2026 — entries 61 and 67 are fixed right after entry 2 …", was read and changes none), nor
+this commit's own, changes a procedure in it, so no update is proposed, and the next
+session's check of DECISIONS shows those eleven entries. **The backup:** `fc2d4d1`'s copies
+hold every live record through 18:58:23 UTC on 18 December, 1,672 records in twelve logs,
+POWERUSDT's among them. The rule stops a push only when a live log has held records its
+copy lacks for more than seven days, so a push before about 25 December is not stopped for
+the backup (read from the rule, not run). The lines this commit removed from the version at
+`fc2d4d1` are in HISTORY, which points to that whole version in git. **Next: wave 4, every
+one of it Viktor's to rule: 3, 4, 6, 9, 16, 17 and 25, of which 3 and 9 are measured before
+they are ruled (Claude's reading, his to correct).** Entry 71 is ruled and waits for the
+next patch that moves `code_hash`. Viktor's open calls are in Open items.
 This file is the project's current-state entry point: it states only what is true right
 now and what to do next, and is rewritten each session, not appended to. Standing
 rules, ratified specifications and rulings in force live in docs/PHASE7_DECISIONS.md.
@@ -5789,10 +5785,10 @@ only: no engine code, no test, no tooling; it moves no `code_hash`.
   then run on Windows at 09:06 on 12 October: both matched (792; 721 / 0 / 32). One test,
   `test_the_commit_messages_up_to_the_tag_are_round_7s_to_the_byte`, runs `git log` up
   to the tag `round7-sent-2026-09-30`: it needs the tag, which a full clone has.
-- **Engineering Notes:** through Entry #324 (v1.46), which covers `7a4007d`; **eight
-  commits are behind: `2fed6cd`, `4160d27`, a backup commit, which gets an entry of its
-  own as `7a78db5` did, `b4c5bce`, `96d9abe`, `deddb2e`, `5459a91`, `f834c65` and the
-  commit that writes this line.** v1.46 is `65c3626`, which as
+- **Engineering Notes:** through Entry #324 (v1.46), which covers `7a4007d`; **eleven
+  commits are behind: `2fed6cd`, `4160d27`, `b4c5bce`, `96d9abe`, `deddb2e`, `5459a91`,
+  `f834c65`, `85e7fe3`, `66d0a2c`, `fc2d4d1` and the commit that writes this line;** the
+  two backup commits, `4160d27` and `fc2d4d1`, get an entry of their own as `7a78db5` did. v1.46 is `65c3626`, which as
   the regeneration has no entry (a commit that regenerates the Notes cannot cover itself, Entry #144); every
   later commit adds one until the next regeneration. It covers the ten commits from
   `cfa7b88` to `7a4007d`, one entry each: `cfa7b88`, entry 20, `1e8810a`, entry 24,
@@ -7605,15 +7601,21 @@ the work before the audit, entry 1 apart.
   naming a side into NO-TRADE on any degradation. Run in the Linux sandbox on the
   pinned set with the 4h frame's SuperTrend failing alone: degraded, trading not
   authorized. Entry 67's shape on the 4h frame. It moves `degradation.degraded`,
-  `degradation.missing_inputs` and `degradation.trading_authorized`, and on a run that
-  would trade the action, always toward refusal; never fired in the 1,327 records of
-  the eleven live logs staged on 5 December (to 18:05:36 on 4 December; 85 degraded,
-  none by a SuperTrend on either frame). A code fix, so it moves `code_hash`. Entry 71;
+  `degradation.missing_inputs` and `degradation.trading_authorized`, and, on a run that
+  would trade but for this failure, toward trading, never toward refusal (this file said
+  "always toward refusal" until 18 December, an error found by reading `_apply_degradation`,
+  which turns any action naming a side into NO-TRADE on a degradation; read, not run);
+  never fired in the 1,327 records of the eleven live logs staged on 5 December (to
+  18:05:36 on 4 December; 85 degraded, none by a SuperTrend on either frame), nor in the
+  1,672 of the twelve committed backup copies at `fc2d4d1` (to 18:58:23 UTC on
+  18 December; 85 degraded, none by one). A code fix, so it moves `code_hash`. Entry 71;
   not in the sort. **Not held back, and fixed after the audit with entries 67 and 61,
   in one patch** (DECISIONS, "Ruling, 5 December 2026 — entry 33 …", point 5).
   **18 December: not in the patch of 61 and 67**, whose ruling of 17 December names those
   two (DECISIONS, "Decision, 18 December 2026 — entries 61 and 67 …"); Claude read
-  Viktor's agreement to leave it out as a ruling, his to reverse. Still open.
+  Viktor's agreement to leave it out as a ruling, his to reverse. **Ruled 18 December**
+  (DECISIONS, "Ruling, 18 December 2026 — entry 71 …"): no patch of its own; it is fixed in
+  the next patch that moves `code_hash` for its own reason. Still open.
 - **Exit Watch reports a bias change into and out of a direction that was not
   measured** (found 5 December, reading entry 33 against the code at `eb0819a`; read,
   not run). When the direction cannot be read, `core/engine_core.py` sets `raw_bias` to
