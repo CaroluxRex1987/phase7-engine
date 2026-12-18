@@ -1,45 +1,50 @@
 # Next step — read this first
 
-*18 December 2026, in the session that opened at 20:06 that day. Written by the commit
-that follows `fc2d4d1`: it files Viktor's ruling of 20:11 on entry 71 (DECISIONS,
-"Ruling, 18 December 2026 — entry 71 …") and changes no code. **Entry 71, a failed 4h
-SuperTrend refusing a trade though only Exit Watch reads it, gets no patch of its own: it
-is fixed in the next patch that moves `code_hash` for its own reason.** Entry 72 is not
-paired with it. The entry also records a mistake of Claude's in the suggestion the ruling
-followed: it said the fix moves a run only toward refusal, from one sentence of this file
-read without checking it against the defect. Read in `models/decision_model.py`
-(`_apply_degradation`, not run), the fix in entry 67's shape moves a run that would trade
-toward trading, the same weakening as 61 and 67; the sentence in entry 71's paragraph
-below is corrected. `code_hash` does not move, `218b97a0…` under Python 3.12.3 on both
-trees, and the counts are those of `66d0a2c`: 1142 tests, 930 / 208 and 1073 / 0 / 0 with
-31 not run (Linux sandbox, Python 3.12.3, an autocrlf checkout of `fc2d4d1`).
-`66d0a2c` and `fc2d4d1` were reported landed and checked by his message of 20:06 on
-18 December; this session did not read his disk for their landing, and found the three
-files of this patch byte for byte what an autocrlf checkout of `fc2d4d1` holds (compared
-on 18 December), and read GitHub's tip as `fc2d4d1` at about 20:15 that day. The previous
-commit's account stands: **the daily frame refuses a trade only for what it is read for**,
-its last close and `EMA_50`, and a frame shorter than an average's length has no such
-average (`66d0a2c`, entries 61 and 67). POWERUSDT is refused while it moves as it does: its
-ATR was 20.7% of its price at 21:13:13 on 17 December, against the 4% past which any pair
-is refused, and had been over it since 3 December (DECISIONS, the pair's entry). The
-redesign is built and merged (THE REDESIGN'S BUILD, below), and `master` runs it.
-`origin/redesign` is still on GitHub: deleting it is his call. The Engineering Notes are
-current through Entry #324, `7a4007d`, and eleven commits behind: `2fed6cd`, `4160d27`,
-`b4c5bce`, `96d9abe`, `deddb2e`, `5459a91`, `f834c65`, `85e7fe3`, `66d0a2c`, `fc2d4d1` and
-the commit that writes this line. The patch-delivery skill this session loaded is current
-with DECISIONS at `dbc239d`; none of the ten entries filed since, which this session read
-at `fc2d4d1` (nine state that no procedure changes, and the tenth, "Ruling, 17 December
-2026 — entries 61 and 67 are fixed right after entry 2 …", was read and changes none), nor
-this commit's own, changes a procedure in it, so no update is proposed, and the next
-session's check of DECISIONS shows those eleven entries. **The backup:** `fc2d4d1`'s copies
+*18 December 2026, in the session that opened at 20:52 that day. Written by the commit
+that follows `03ec41a`: it files Viktor's ruling of 20:58 on entry 9 (DECISIONS,
+"Ruling, 18 December 2026 — entry 9 …") and changes no code. **Entry 9, a floor on T1 of
+at least 3% after fees, is ruled: it applies to both sides, its fee is the one on his MEXC
+account (not yet given), and it is built in wave 4, after the audit, in the patch that
+also carries entry 71** (Claude's reading of his "i agree", his to reverse). Entry 3 is
+held until it is measured whether a limit order at the band would have filled; entry 72 is
+run before he rules on its shape and timing. The entry records two errors of Claude's in
+this session's measurement report, found before filing: it said the ruling of
+28 September names LONG, which was this file's paraphrase, not the ruling's text, and one
+sentence of the report on which records were LONG was garbled. `03ec41a`'s landing was
+checked against his disk and GitHub at about 20:53 (Linux sandbox, comparing the bytes
+staged off his disk): its tree `411830fc…` is its `Verified-Tree:` line; the three docs
+are byte for byte an autocrlf checkout of the tip, written 20:32:54, the apply;
+`.git/index`, the loose commit object, `COMMIT_EDITMSG` and both refs agree with the tip;
+pytest's `nodeids` (20:37:32) and `run_tests.py`'s record (20:42:21: 1073 / 0 / 0, 31 not
+run, `filters` `[]`) are after the apply. `code_hash` does not move, `218b97a0…` under
+Python 3.12.3 on both trees, and the counts are those of `66d0a2c`: 1142 tests, 930 / 208
+and 1073 / 0 / 0 with 31 not run (Linux sandbox, Python 3.12.3, an autocrlf checkout of
+`03ec41a` with this commit's three files applied). The previous commits' account stands:
+**the daily frame refuses a trade only for what it is read for**, its last close and
+`EMA_50`, and a frame shorter than an average's length has no such average (`66d0a2c`,
+entries 61 and 67). POWERUSDT is refused while it moves as it does: its ATR was 20.7% of
+its price at 21:13:13 on 17 December, against the 4% past which any pair is refused, and
+had been over it since 3 December (DECISIONS, the pair's entry). The redesign is built and
+merged (THE REDESIGN'S BUILD, below), and `master` runs it. `origin/redesign` is still on
+GitHub: deleting it is his call. The Engineering Notes are current through Entry #324,
+`7a4007d`, and twelve commits behind: `2fed6cd`, `4160d27`, `b4c5bce`, `96d9abe`,
+`deddb2e`, `5459a91`, `f834c65`, `85e7fe3`, `66d0a2c`, `fc2d4d1`, `03ec41a` and the commit
+that writes this line. The patch-delivery skill this session loaded is current with
+DECISIONS at `dbc239d`; none of the eleven entries filed since changes a procedure in it
+(the session that opened at 20:06 read ten at `fc2d4d1`, nine stating that no procedure
+changes and the tenth, "Ruling, 17 December 2026 — entries 61 and 67 are fixed right after
+entry 2 …", read and changing none; this session read the eleventh, the ruling on entry 71,
+in full, and searched the added lines for "skill" and "procedure"),
+nor this commit's own, changes a procedure in it, so no update is proposed, and the next
+session's check of DECISIONS shows those twelve entries. **The backup:** `fc2d4d1`'s copies
 hold every live record through 18:58:23 UTC on 18 December, 1,672 records in twelve logs,
 POWERUSDT's among them. The rule stops a push only when a live log has held records its
 copy lacks for more than seven days, so a push before about 25 December is not stopped for
 the backup (read from the rule, not run). The lines this commit removed from the version at
-`fc2d4d1` are in HISTORY, which points to that whole version in git. **Next: wave 4, every
-one of it Viktor's to rule: 3, 4, 6, 9, 16, 17 and 25, of which 3 and 9 are measured before
-they are ruled (Claude's reading, his to correct).** Entry 71 is ruled and waits for the
-next patch that moves `code_hash`. Viktor's open calls are in Open items.
+`03ec41a` are in HISTORY, which points to that whole version in git. **Next: wave 4's
+rest, every one of it Viktor's to rule: 3, 4, 6, 16, 17 and 25 (entry 3 after its
+measurement), then entry 72 once it has been run; entry 9 is ruled and waits for wave 4,
+with entry 71 in its patch.** Viktor's open calls are in Open items.
 This file is the project's current-state entry point: it states only what is true right
 now and what to do next, and is rewritten each session, not appended to. Standing
 rules, ratified specifications and rulings in force live in docs/PHASE7_DECISIONS.md.
@@ -6483,6 +6488,13 @@ the work before the audit, entry 1 apart.
   that an entry at the band on a pullback sits nearer the stop and might meet fewer
   distance refusals — the gate behind most NO-TRADEs; the decision log can measure it.
   **Ruled for after the audit** (Viktor, 27 September, point 4 of the finding 4 ruling).
+  **18 December, measured in part, not ruled:** since the redesign the engine already waits
+  for the band. Of the 164 WAIT records that have a direction among the 693 since 22
+  November, 101 had no resumption candle yet and 63 had an entry quality under the 50 a
+  trade needs. Not measured: how many of
+  those a limit order at the band would have filled, and at what R:R; the backups hold no
+  candles after a record, and whether `logs/archive/*.json.gz` do has not been checked.
+  Held until that is measured.
 - **Nothing gates on HVN proximity.** Work order F removed HVN proximity from the
   confirmation gate because the HVN stop acted on that area; finding 6 removed the HVN
   stop. The HVN still weighs — the entry score's structure points and trend_health's
@@ -6541,6 +6553,14 @@ the work before the audit, entry 1 apart.
   measured; only records since `76c8cde` carry ATR-only stops. **Ruled for after the
   audit** (Viktor, 28 September). **5 October:** point 1 of the triage, landed at
   `c2b07fb`, narrows T1 with the stop — on the live runs the median from 6.65% to 5.25%.
+  **Measured and ruled 18 December** (DECISIONS, "Ruling, 18 December 2026 — entry 9 …"):
+  of the 596 risk-valid records among the 693 since the redesign (the twelve committed
+  copies at `fc2d4d1`, to 18:58:23 UTC), 162 have a T1 under 3% before any fee; of the
+  engine's 8 trading actions in them, all SHORT and none LONG, 2 are under 3%. **Ruled:**
+  the floor applies to both sides (the ruling of 28 September names no side; this
+  paragraph's "no LONG" was the paraphrase, corrected here); its fee is the one on his
+  MEXC account, which he has not given; it is built in wave 4, after the audit, with
+  entry 71 in the same patch (Claude's reading, his to reverse). Still open: the fee.
 - **A range-trading mode.** Buying at support and selling at resistance, on levels,
   with stops at the levels — Viktor's own style, and a second strategy with its own log
   and its own verdict (point 9 of the same ruling, which describes its first test case,
@@ -7615,7 +7635,9 @@ the work before the audit, entry 1 apart.
   two (DECISIONS, "Decision, 18 December 2026 — entries 61 and 67 …"); Claude read
   Viktor's agreement to leave it out as a ruling, his to reverse. **Ruled 18 December**
   (DECISIONS, "Ruling, 18 December 2026 — entry 71 …"): no patch of its own; it is fixed in
-  the next patch that moves `code_hash` for its own reason. Still open.
+  the next patch that moves `code_hash` for its own reason. **18 December, later:** that
+  patch is the one that carries entry 9 (Claude's reading of his "i agree" to Claude's
+  suggestion, his to reverse). Still open.
 - **Exit Watch reports a bias change into and out of a direction that was not
   measured** (found 5 December, reading entry 33 against the code at `eb0819a`; read,
   not run). When the direction cannot be read, `core/engine_core.py` sets `raw_bias` to
@@ -7625,7 +7647,8 @@ the work before the audit, entry 1 apart.
   change to and from a state nobody measured. Entry 33's SuperTrend 0.0, on the bias.
   Changes nothing the engine decides; a fix changes what Exit Watch prints on such runs
   and moves `code_hash`. Entry 72; not in the sort; on its own, its shape and when it
-  lands decided once it has been run (the same ruling, point 6).
+  lands decided once it has been run (the same ruling, point 6). **18 December:** to be
+  run before he rules; not run yet.
 - **`DecisionModel.evaluate` reads a missing `degradation` as `[]`** (found 5 December,
   landing entry 33; `models/decision_model.py`, the parameter's default of `None` and
   `list(degradation) if degradation else []`, read at `eb0819a`). The router passes the
@@ -8011,6 +8034,8 @@ Claude critiques it.
 
 - **Owed to the next commit:** nothing, unless this commit's push deviates from its
   prediction (ruling on proposal (b), 27 September).
+- **Viktor's, entry 9's fee:** the round-trip fee on his MEXC account, which the floor
+  of 3% net on T1 is counted from. Ruled 18 December without a figure.
 - **Viktor's call: whether to delete `origin/redesign`** on GitHub. The local branch
   and the worktree are gone (Resolved this session); nothing reads the remote branch.
 - **Viktor's, when he reads it: stage 2's three readings, stage 3's four, stage

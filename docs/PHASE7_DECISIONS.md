@@ -10980,6 +10980,97 @@ are degraded, and none by a SuperTrend on either frame; the count staged on 5 De
 **Who does what.** Claude files it: this entry, PHASE7_NEXT.md and HISTORY. The patch that
 carries entry 71 is Claude's to build once Viktor has scoped it; Viktor runs the commands.
 
+## Ruling, 18 December 2026 — entry 9: T1 nets at least 3% after fees, on both sides; it is built in wave 4, with entry 71 in its patch
+
+*New in this file on 18 December 2026. Viktor's ruling of 20:58, in the session that
+opened at 20:52 that day; the reasoning under it is Claude's, and he adopted it. Filed by
+the commit after `03ec41a`. Entry 71's ruling of 20:11 ("Ruling, 18 December 2026 — entry
+71 …") is not edited (the ruling of 20 September); the sentence that puts entry 71 in this
+patch is Claude's reading, below.*
+
+**How it was made.** Viktor asked at the opening for `03ec41a`'s landing to be checked and
+for his position to be asked first on whichever of wave 4's entries (3, 4, 6, 9, 16, 17
+and 25) he named, entry 72's shape and timing being his too. He named none, and wrote
+"suggestion?". Claude suggested measuring 3 and 9 (the sort of 19 October marks both
+"measure first") and running 72, and he answered "go". Claude measured the two and sent
+the numbers; Viktor asked "suggestion" again, Claude suggested ruling entry 9 first and
+for both sides, and at 20:58 he answered "i agree". So the position he writes first on a
+decision that is his was not written here: the ruling is his, the reasoning under it is
+Claude's. At 21:02 he said "start", which started this filing.
+
+**What Claude measured, and where.** Linux sandbox, Python 3.13.18 for the counting
+script, over the committed copies in `decision_log_backups/` at `03ec41a`: 1,661 of their
+1,672 records, the dated AEROUSDT copy of 6 September left out, from twelve logs, to
+18:58:23 UTC on 18 December. Computed from the record's fields, not by re-running the engine:
+T1's distance is `|decision.risk.targets[0] − current price| ÷ price`, the price being
+`decision.exit.current_price`. Only the records in the redesign's form count: 693 from
+10:27:29 UTC on 22 November, with `decision.entry.distance_atr` and a risk block.
+
+- 596 of the 693 have a valid risk block. Their T1 distance: minimum 1.66%, 10th
+  percentile 2.13%, 25th 2.35%, median 3.81%, 75th 4.47%, 90th 5.04%, maximum 6.47%.
+  162 are under 3% before any fee; 205 are under 3% net of a 0.4% round trip (the repo
+  defines no fee rate, so 0.2% and 0.4% are Claude's assumptions, and 0.2% gave 162).
+- The engine's trading actions in the 693: 8, all SHORT (7 CONSERVATIVE SHORT, 1 SHORT),
+  none LONG. Their T1 distances: 2.32%, 2.21%, 4.90%, 4.71%, 4.76%, 5.87%, 4.67%, 3.42%.
+  Two are under 3% (both on 30 November). At 0.4% the same two, as 3.42% less 0.4% is
+  still over 3%.
+- The 8 fall in three windows (30 November, 4 December, 11 to 12 December); three of them
+  are one 4h candle's runs, 09:05 on 4 December. The pairs move together, so 8 trades are fewer
+  independent samples than 8. The count shows the floor would bite sometimes, and nothing
+  about whether the trades it removes would have lost.
+
+**What Claude got wrong on the way.** Two things, both in the report that preceded this
+ruling, both found before filing.
+
+- Claude wrote that the ruling of 28 September says "no LONG" and nothing about SHORT. It
+  took that from this file's paraphrase (PHASE7_NEXT.md's entry: "the engine should issue
+  no LONG whose T1 nets under 3% after fees"), not from the ruling. Read afterwards in
+  this file, "Ruling, 28 September 2026 — what "finished" means …", point 2 reads "T1 must
+  net at least 3% after fees", names no side, and ends "Every loss is then also at least
+  3% plus costs". So applying the floor to SHORT is not an extension of that ruling; the
+  paraphrase in NEXT is corrected by this commit. The suggestion that Viktor agreed to
+  still holds, because it rested on the 8 trades being all SHORT, which was measured.
+- One sentence of the report said the rows "with a LONG score" were the 596 risk-valid
+  records. It was garbled and is withdrawn: the 596 were not split by side. What the data showed is that none of the 8
+  trading actions is a LONG.
+
+**What was ruled.**
+
+1. Entry 9's floor — an engine that issues no trade whose T1 nets under 3% after fees —
+   applies to both sides, LONG and SHORT.
+2. Its fee is the one on Viktor's own MEXC account. He has not given it; this entry does
+   not set a number, and the floor is not built until he does.
+3. It is built in wave 4, after the audit, as a decision-path patch (size M of the
+   sort): a full scope, the live run before the commit, `code_hash`, `run_hash` and the
+   golden snapshot moving.
+4. Entry 3 waits until it is measured whether a limit order at the band would have filled,
+   and at what R:R; entry 72 is run before Viktor rules on its shape and timing.
+
+**What Claude read into the ruling — Claude's, Viktor's to reverse.**
+
+- *Entry 71 is fixed in the patch that carries entry 9*, because entry 9's patch moves
+  `code_hash` for its own reason, which is what the ruling of 20:11 on entry 71 waits
+  for. Claude suggested it and Viktor's "i agree" is read to cover it. The ruling of
+  20:11 is unchanged: no patch of 71's own.
+- *"Both sides" means the floor counts the distance T1 would have for the side the run
+  takes*, SHORT being a sale to USDT on spot (the ruling of 28 September, point 3). How a
+  SHORT's T1 reads on spot, and whether a run that sells to USDT needs a floor at all, is
+  not ruled here; the patch's scope names it.
+- *"Net of fees"* is the T1 distance less a round-trip fee, not less two separate fees
+  with a spread.
+
+**What it changes.** Nothing in the engine: no code, no test, no count, no snapshot.
+`code_hash` does not move: `core/code_fingerprint.py` excludes `docs/` by directory. The
+files are this entry, PHASE7_NEXT.md and PHASE7_HISTORY.md.
+
+**What it weakens.** Nothing in force; once built it removes trades and does not add
+one. What it accepts: until wave 4 the engine can issue a trade whose T1 nets under 3%
+(2 of the 8 since the redesign, before any fee), against the ruling of 28 September.
+
+**Who does what.** Claude files it: this entry, PHASE7_NEXT.md and HISTORY. The fee is
+Viktor's to give; the patch is Claude's to build once he has, scoped with him; he runs
+the commands.
+
 ## Working practice
 
 - **Deliver as a `.patch`, never a zip.** `git apply --check <file>.patch` first, then

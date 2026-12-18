@@ -229696,3 +229696,75 @@ Line 7616 of the version at `fc2d4d1`:
 ~~~~~
   Viktor's agreement to leave it out as a ruling, his to reverse. Still open.
 ~~~~~
+
+## 18 December 2026 — the lines the rewrite of PHASE7_NEXT.md removed from its version at `03ec41a`
+
+*Moved here on 18 December 2026 by the commit that files Viktor's ruling on entry 9, the
+commit after `03ec41a`, under "Ruling, 4 November 2026 — HISTORY keeps what each rewrite of
+PHASE7_NEXT.md removes, not the whole file" (DECISIONS). Below the rule, each block is a
+run of lines of the file as it stood at `03ec41a` that the rewrite deleted or replaced,
+word for word, labelled with its line numbers in that version. "This commit", "this
+session" and "the commit that writes this line" in them name `03ec41a`, the commit that
+wrote that version, and its session, which opened at 20:06 on 18 December. The whole
+version: `git show 03ec41a:docs/PHASE7_NEXT.md`. Checked by
+`python docs/build/check_history_move.py`.*
+
+---
+
+Lines 3–34 of the version at `03ec41a`:
+
+~~~~~
+*18 December 2026, in the session that opened at 20:06 that day. Written by the commit
+that follows `fc2d4d1`: it files Viktor's ruling of 20:11 on entry 71 (DECISIONS,
+"Ruling, 18 December 2026 — entry 71 …") and changes no code. **Entry 71, a failed 4h
+SuperTrend refusing a trade though only Exit Watch reads it, gets no patch of its own: it
+is fixed in the next patch that moves `code_hash` for its own reason.** Entry 72 is not
+paired with it. The entry also records a mistake of Claude's in the suggestion the ruling
+followed: it said the fix moves a run only toward refusal, from one sentence of this file
+read without checking it against the defect. Read in `models/decision_model.py`
+(`_apply_degradation`, not run), the fix in entry 67's shape moves a run that would trade
+toward trading, the same weakening as 61 and 67; the sentence in entry 71's paragraph
+below is corrected. `code_hash` does not move, `218b97a0…` under Python 3.12.3 on both
+trees, and the counts are those of `66d0a2c`: 1142 tests, 930 / 208 and 1073 / 0 / 0 with
+31 not run (Linux sandbox, Python 3.12.3, an autocrlf checkout of `fc2d4d1`).
+`66d0a2c` and `fc2d4d1` were reported landed and checked by his message of 20:06 on
+18 December; this session did not read his disk for their landing, and found the three
+files of this patch byte for byte what an autocrlf checkout of `fc2d4d1` holds (compared
+on 18 December), and read GitHub's tip as `fc2d4d1` at about 20:15 that day. The previous
+commit's account stands: **the daily frame refuses a trade only for what it is read for**,
+its last close and `EMA_50`, and a frame shorter than an average's length has no such
+average (`66d0a2c`, entries 61 and 67). POWERUSDT is refused while it moves as it does: its
+ATR was 20.7% of its price at 21:13:13 on 17 December, against the 4% past which any pair
+is refused, and had been over it since 3 December (DECISIONS, the pair's entry). The
+redesign is built and merged (THE REDESIGN'S BUILD, below), and `master` runs it.
+`origin/redesign` is still on GitHub: deleting it is his call. The Engineering Notes are
+current through Entry #324, `7a4007d`, and eleven commits behind: `2fed6cd`, `4160d27`,
+`b4c5bce`, `96d9abe`, `deddb2e`, `5459a91`, `f834c65`, `85e7fe3`, `66d0a2c`, `fc2d4d1` and
+the commit that writes this line. The patch-delivery skill this session loaded is current
+with DECISIONS at `dbc239d`; none of the ten entries filed since, which this session read
+at `fc2d4d1` (nine state that no procedure changes, and the tenth, "Ruling, 17 December
+2026 — entries 61 and 67 are fixed right after entry 2 …", was read and changes none), nor
+this commit's own, changes a procedure in it, so no update is proposed, and the next
+session's check of DECISIONS shows those eleven entries. **The backup:** `fc2d4d1`'s copies
+~~~~~
+
+Lines 39–42 of the version at `03ec41a`:
+
+~~~~~
+`fc2d4d1` are in HISTORY, which points to that whole version in git. **Next: wave 4, every
+one of it Viktor's to rule: 3, 4, 6, 9, 16, 17 and 25, of which 3 and 9 are measured before
+they are ruled (Claude's reading, his to correct).** Entry 71 is ruled and waits for the
+next patch that moves `code_hash`. Viktor's open calls are in Open items.
+~~~~~
+
+Line 7618 of the version at `03ec41a`:
+
+~~~~~
+  the next patch that moves `code_hash` for its own reason. Still open.
+~~~~~
+
+Line 7628 of the version at `03ec41a`:
+
+~~~~~
+  lands decided once it has been run (the same ruling, point 6).
+~~~~~
