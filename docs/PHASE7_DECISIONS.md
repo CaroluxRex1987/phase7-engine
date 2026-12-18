@@ -11142,6 +11142,111 @@ none has, in 693 records.
 Claude's to build, scoped with Viktor with entries 9 and 71, once he has given entry 9's
 fee; he runs the commands.
 
+## Ruling, 18 December 2026 — entry 17: the price/RSI disagreement vetoes a side as built, on both sides; it is revisited after the paper-trading year
+
+*New in this file on 18 December 2026. Viktor handed entry 17 to Claude at 22:31 that day
+("i dont have a position, do what is best for the project"); Claude's reading, put to him
+in the message that gave the next session its task, is the ruling below, and it is his to
+reverse. Filed by the commit after `cb4d099`, in the session that opened at 22:50. It
+answers what "Ruling, 17 December 2026 — wave 3: four names say what the engine measures"
+left open under "Not ruled here": whether the disagreement should veto a side. That entry
+and the rulings of 18 December are not edited (the ruling of 20 September).*
+
+**How it was made.** Not by his position first: he had none, and said so. Claude measured
+the gate in the committed copies, read the gate's code, and chose the reading below. At
+23:01 he added "Stop asking me for my position and simply do what is best for the
+project" (see the last section).
+
+**What the gate is.** Gate 5 of the confirmation gates, `_confirmation_blockers` in
+`models/entry_model.py` at `cb4d099`. When price and RSI disagree over four candles and the
+disagreement points against a side, that side's signal is blocked ("a bullish price/RSI
+disagreement over four candles points against the trade", for a SHORT); a disagreement
+whose direction was not recorded blocks both sides. The refusal it gives is "NO-TRADE
+(SIGNAL UNCONFIRMED)". It treats LONG and SHORT alike.
+
+**What was read, and where.** Linux sandbox, Python 3.13.18 for the counting script, over
+the committed copies in `decision_log_backups/` at `fc2d4d1` (newest record 18:58:23 UTC on
+18 December). Only the 693 records of the redesign's form count (those whose entry block
+carries `long_signal_refusal`; the same 693 as entry 9's count by another selector).
+
+*Reproduced by this session, from the records' fields:*
+
+- Gate 5's text is among a side's blockers 27 times for SHORT and 8 times for LONG.
+- It is the **only** blocker of a side 24 times, all of them SHORT; for LONG, never.
+- The 24 fall in 12 candles, and 8 of them are on one (01:05 UTC on 6 December: eight
+  pairs). The pairs move together, so 24 is fewer independent samples than 24.
+
+*Not reproduced, taken from the measurement file `entry17_gate5_measurement_v1.md` as the
+session's task message gave its figures; **the file itself did not reach this session and
+was not read**:*
+
+- 15 of the 24 are removed by the veto alone (read here as: would have passed every gate
+  after it; the message does not define it). That needs a replay through the later gates,
+  which this session did not run.
+- T1 was reached before the stop in 3 of 14 of those shorts, against 60 of 119 for shorts
+  that were confirmed. That needs the forward candles in the archives on his disk, which
+  this session did not read. The message gives 15 removed and 14 scored; why the two
+  differ is not in the message.
+
+*Computed by this session from those two counts:* 21.4% against 50.4%. Fisher's exact test,
+treating the 14 as independent, gives p = 0.049 two-sided and 0.036 one-sided. They are not
+independent (the 24 sit in 12 candles), so the p-value overstates what the counts show.
+"T1 before the stop" is a hit rate, not an expectancy: the figures say nothing of the size
+of the losses or of fees.
+
+**What was ruled.**
+
+1. Gate 5 stays as built: the disagreement vetoes the side it points against, and a
+   disagreement with no recorded direction vetoes both.
+2. On both sides. No rule is made for one side only: its reason (a disagreement that
+   points against the trade) is the same for both, and the evidence for treating them
+   differently does not exist, as the veto has never been the only blocker of a LONG.
+3. It is revisited after the paper-trading year, with that year's records, inside what
+   "Decision, 30 October 2026 — what may be tuned after the paper-trading year: at most
+   three thresholds, named at the redesign, judged on fresh trades" allows. Whether gate 5
+   is one of its three thresholds is not decided here.
+4. No patch. `code_hash` does not move.
+
+**Why this reading, as Claude put it.** The one measurement points the way the gate
+points: the shorts it removed alone reached T1 before the stop less often than confirmed
+shorts did, so nothing here argues for removing it. Equally, it does not prove the gate
+adds value: 14 scored shorts, clustered, a hit rate and not an expectancy, and no LONG
+tested. The choice is between keeping a gate with a weak signal in its favour and
+changing code, which moves `code_hash` and restarts the scheduled task's count, for a
+change nothing supports. So it stays, and the year's records, which will hold more than
+24 sides, are what judge it.
+
+**What Claude read into the ruling — Claude's, Viktor's to reverse.**
+
+- *"Both sides"* means the gate stays symmetric as built, not that it was shown to work on
+  LONG: it was not. That is the first thing the year's records can answer.
+- *The measurement file's 15 and 3 of 14* are carried as given, unverified by this
+  session, and are to be re-read from the file when it is on his disk before anyone cites
+  them as measured.
+
+**What it changes.** Nothing in the engine: no code, no test, no count, no snapshot.
+`code_hash` does not move: `core/code_fingerprint.py` excludes `docs/` by directory.
+`218b97a0…` under Python 3.12.3 on this session's tree, and read off his machine: the
+archive of the 22:05:06 ETHUSDT run (`logs/archive/ethusdt_4h_9d3210c45a7036ea.json.gz`)
+holds `code_hash` `218b97a0…` and `python` `3.12.10`. The files are this entry,
+PHASE7_NEXT.md and PHASE7_HISTORY.md.
+
+**What it weakens.** Nothing in force. What it accepts: until the year's end, a SHORT
+whose only blocker is the disagreement stays refused (24 of 693 sides so far, and 15 of
+those, if the file's figure holds, would otherwise have passed every later gate), and the
+veto on LONG stays untested.
+
+**The delegation of 23:01.** At 23:01 Viktor wrote: "Stop asking me for my position and
+simply do what is best for the project." Claude's reading, his to reverse: for the
+entries of wave 4 that are his to rule (4, 6, 16 and 25, and entry 3 once measured), Claude
+rules and says so, naming each ruling Claude's reading, his to reverse; his position is no
+longer asked for first, which is what Open items said of "Viktor's call" items. What is a
+fact about his account (entry 9's fee) is not a decision and stays his to give. The
+rulings that follow cite this paragraph.
+
+**Who does what.** Claude files it: this entry, PHASE7_NEXT.md and HISTORY. Viktor runs
+the commands.
+
 ## Working practice
 
 - **Deliver as a `.patch`, never a zip.** `git apply --check <file>.patch` first, then

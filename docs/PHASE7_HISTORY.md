@@ -229853,3 +229853,90 @@ Lines 7650–7651 of the version at `b8641d5`:
   lands decided once it has been run (the same ruling, point 6). **18 December:** to be
   run before he rules; not run yet.
 ~~~~~
+
+## 18 December 2026 — the lines the rewrite of PHASE7_NEXT.md removed from its version at `cb4d099`
+
+*Moved here on 18 December 2026 by the commit that files Claude's reading of entry 17, the
+commit after `cb4d099`, under "Ruling, 4 November 2026 — HISTORY keeps what each rewrite of
+PHASE7_NEXT.md removes, not the whole file" (DECISIONS). Below the rule, each block is a
+run of lines of the file as it stood at `cb4d099` that the rewrite deleted or replaced,
+word for word, labelled with its line numbers in that version. "This commit", "this
+session" and "the commit that writes this line" in them name `cb4d099`, the commit that
+wrote that version, and its session, which opened at 20:52 on 18 December. The whole
+version: `git show cb4d099:docs/PHASE7_NEXT.md`. Checked by
+`python docs/build/check_history_move.py`.*
+
+---
+
+
+Lines 3–33 of the version at `cb4d099`:
+
+~~~~~
+*18 December 2026, in the session that opened at 20:52 that day. Written by the commit
+that follows `b8641d5`: it files Viktor's ruling of 21:47 on entry 72 (DECISIONS,
+"Ruling, 18 December 2026 — entry 72 …") and changes no code. **Entry 72 is ruled: when
+no direction could be read, the engine keeps the last measured bias as the next run's
+prior and prints no change, and a change reported after unmeasured runs says "since the
+last measured run"; it is fixed in the patch that carries entries 9 and 71, in wave 4,
+after the audit** (Claude's suggestion, his "i agree"; Claude's reading, his to reverse).
+Run for it in the Linux sandbox, Python 3.12.3: `build_exit_watch` with a NEUTRAL bias and
+a prior of BULLISH prints "Bias state changed from BULLISH to NEUTRAL since the last run";
+with a prior of NEUTRAL it prints none. That `core/engine_core.py` saves NEUTRAL as the
+prior when no side was read is read from the code, not run (the sandbox cannot reach
+MEXC). It never fired in the 693 records of the redesign's form in the committed copies at
+`fc2d4d1`: none had its direction unmeasured; their 97 bias-change flags are between
+measured states. **The session ran on Sonnet 5.5 until 21:46 and on Opus 5.5 after**: the
+two commits before this one (`03ec41a`, `b8641d5`) and the measurements of entries 3, 9 and
+72 are Sonnet's, and their attribution lines say so; this commit is Opus's. In chat at about
+21:40 Claude called the 8% in the 3–8% stop band "the ceiling in the ruling of
+28 September"; it is the code constant `REGIME_EXTREME_STOP_PCT = 8.0`
+(`models/risk_model.py`), which that ruling quotes and does not rule, corrected in chat at
+21:46 and recorded here. Viktor asked at 21:44 to leave the stop loss for now; nothing on it
+is ruled. `b8641d5`'s landing was checked against his disk and GitHub at about 21:45 (Linux
+sandbox, comparing bytes staged off his disk): its tree `edf28586…` is its
+`Verified-Tree:` line; the three docs are byte for byte an autocrlf checkout of the tip,
+written 21:19:08, the apply; `.git/index`, the loose commit object, `COMMIT_EDITMSG` (the
+delivered message less CRs) and both refs agree with the tip; pytest's `nodeids`
+(21:24:22) and `run_tests.py`'s record (21:31:35: 1073 / 0 / 0, 31 not run, `filters`
+`[]`) are after the apply; no run since the commit, so no `code_hash` read off his machine.
+`code_hash` does not move, `218b97a0…` under Python 3.12.3 on both trees, and the counts
+are those of `66d0a2c`: 1142 tests, 930 / 208 and 1073 / 0 / 0 with 31 not run (Linux
+sandbox, Python 3.12.3, an autocrlf checkout of `b8641d5` with this commit's three files
+applied). **Entry 9**, ruled at 20:58: the floor of 3% net on T1 applies to both sides,
+~~~~~
+
+Lines 35–58 of the version at `cb4d099`:
+
+~~~~~
+"Ruling, 18 December 2026 — entry 9 …"). Entry 3 is held until it is measured whether a
+limit order at the band would have filled. The previous commits' account stands: **the
+daily frame refuses a trade only for what it is read for**, its last close and `EMA_50`
+(`66d0a2c`, entries 61 and 67). POWERUSDT is refused while it moves as it does: its ATR
+was 20.7% of its price at 21:13:13 on 17 December, against the 4% past which any pair is
+refused (DECISIONS, the pair's entry); in the copies at `fc2d4d1` its 7 records and
+BLESSUSDT's 36 are all refused, their median stops 39.7% and 24.4%, where the ten other
+pairs' medians lie between 2.2% and 5.0% (fields, not re-run). The redesign is built and
+merged (THE REDESIGN'S BUILD, below), and `master` runs it. `origin/redesign` is still on
+GitHub: deleting it is his call. The Engineering Notes are current through Entry #324,
+`7a4007d`, and thirteen commits behind: `2fed6cd`, `4160d27`, `b4c5bce`, `96d9abe`,
+`deddb2e`, `5459a91`, `f834c65`, `85e7fe3`, `66d0a2c`, `fc2d4d1`, `03ec41a`, `b8641d5` and
+the commit that writes this line. The patch-delivery skill this session loaded is current
+with DECISIONS at `dbc239d`; none of the twelve entries filed since changes a procedure in
+it (eleven read as `b8641d5`'s head block says; the twelfth, entry 9's, written by this
+session), nor this commit's own, so no update is proposed, and the next session's check of
+DECISIONS shows those thirteen entries. **The backup:** `fc2d4d1`'s copies hold every live
+record through 18:58:23 UTC on 18 December, 1,672 records in twelve logs; a push before
+about 25 December is not stopped for the backup (read from the rule, not run). The lines
+this commit removed from the version at `b8641d5` are in HISTORY, which points to that
+whole version in git. **Next: wave 4's rest, every one of it Viktor's to rule: 4, 6, 16,
+17 and 25, none read yet in this session; entry 3 after its measurement. Entries 9, 71 and
+72 wait for one patch in wave 4, once he has given entry 9's fee.** Viktor's open calls
+are in Open items.
+~~~~~
+
+Lines 8049–8050 of the version at `cb4d099`:
+
+~~~~~
+Items marked **Viktor's call** are his to decide; he writes his position first and
+Claude critiques it.
+~~~~~
