@@ -229509,3 +229509,102 @@ Lines 7908–7924 of the version at `f834c65`:
     5 on DOGEUSDT, 4 on each of the other seven. Another pair by command moves no
     `code_hash`; another default does (`core/config.py`).
 ~~~~~
+
+## 18 December 2026 — the lines the rewrite of PHASE7_NEXT.md removed from its version at `85e7fe3`
+
+*Moved here on 18 December 2026 by the commit that lands entries 61 and 67, the commit
+after `85e7fe3`, under "Ruling, 4 November 2026 — HISTORY keeps what each rewrite of
+PHASE7_NEXT.md removes, not the whole file" (DECISIONS). Below the rule, each block is a
+run of lines of the file as it stood at `85e7fe3` that the rewrite deleted or replaced,
+word for word, labelled with its line numbers in that version. "This commit", "this
+session" and "the commit that writes this line" in them name `85e7fe3` and its session,
+which opened at 21:18 on 17 December. The whole version:
+`git show 85e7fe3:docs/PHASE7_NEXT.md`. Checked by
+`python docs/build/check_history_move.py`.*
+
+---
+
+
+Lines 3–26 of the version at `85e7fe3`:
+
+~~~~~
+*17 December 2026, in the session that opened at 21:18 that day. Written by the commit
+that follows `f834c65`: it lands two of Viktor's rulings of that evening, each in an
+entry of DECISIONS. **POWERUSDT is the default pair**, for BLESSUSDT ("Ruling,
+17 December 2026 — POWERUSDT is the default pair …"), which closes his open call on
+BLESSUSDT; the scheduled task's ten pairs stay. **The panel and the chart show the
+current price** ("Ruling, 17 December 2026 — the panel and the chart show the current
+price"), by agreeing to Claude's suggestion: the LIVE PRICE line is CURRENT PRICE, first
+in the price block and highlighted, and the chart draws a labelled line at it. It is
+information only, and no decision reads it. It moves `code_hash`, `5d86c30b…` to
+`b81ed179…` under Python 3.12.3, so the scheduled task's count starts again from zero;
+no golden snapshot and no `run_hash` moves. Eleven new tests, so 1133, 930 / 199 and
+1064 / 0 / 0 with 31 not run. The live run before the commit is read in this commit's
+message, not here: this file is in the patch, delivered before the run. POWERUSDT is
+refused too while it moves as it does now: its ATR was 20.7% of its price at 21:13:13 on
+17 December, against the 4% past which any pair is refused, and has been over the 4%
+since 3 December (DECISIONS, the pair's entry). The redesign is built and merged (THE
+REDESIGN'S BUILD, below), and `master` runs it. `f834c65`'s landing was checked by the
+session that delivered it and holds (his message of 21:18 on 17 December); this session
+read off his disk `master` and `origin/master` at `f834c65`, the reflog of `HEAD` ending
+in its commit, and no delivery file in the root, and read GitHub's tip as `f834c65` at
+21:24:24 that day with no credentials. `origin/redesign` is still on GitHub: deleting it
+is his call. The Engineering Notes are current through Entry #324, `7a4007d`, and eight
+commits behind: `2fed6cd`, `4160d27`, `b4c5bce`, `96d9abe`, `deddb2e`, `5459a91`,
+`f834c65` and the commit that writes this line. The patch-delivery skill this session
+~~~~~
+
+Lines 28–38 of the version at `85e7fe3`:
+
+~~~~~
+`2fed6cd`, `b4c5bce`, `96d9abe`, `deddb2e`, `5459a91`, `f834c65` and this commit, changes
+a procedure in it, so no update is proposed, and the next session's check of DECISIONS
+shows those nine entries. **The backup:** the copies at `4160d27` hold every live record
+through the scheduled run of 18:05 on 11 December, and the BLESSUSDT log has been ahead of
+its copy since 20:31:47 that day, so a push after 20:31:47 on 18 December stops for the
+backup first; POWERUSDT's log, its first record of 21:13:13 on 17 December, has no copy
+yet. The lines this commit removed from the version at `f834c65` are in HISTORY, which
+points to that whole version in git. **Next: entries 61 and 67, in one patch, ruled;**
+their shape is in the ruling's entry. After them wave 4 goes on, every one of it Viktor's
+to rule: 3, 4, 6, 9, 16, 17 and 25, of which 3 and 9 are measured before they are ruled
+(Claude's reading, his to correct). Viktor's open calls are in Open items.
+~~~~~
+
+Line 3050 of the version at `85e7fe3`:
+
+~~~~~
+  ruling of 25 November. **Not built yet.**
+~~~~~
+
+Line 4649 of the version at `85e7fe3`:
+
+~~~~~
+- **code_hash:** **`b81ed179823b05d570a66207f92e0ac31a7e08e8207037e5552c8540f261335e`
+~~~~~
+
+Lines 5071–5072 of the version at `85e7fe3`:
+
+~~~~~
+- **Test suite** — **1133 passed / 0 failed, no warnings line** with `pandas_ta`;
+  **930 passed / 199 skipped** without it; `run_tests.py` **1064 passed / 0 failed /
+~~~~~
+
+Lines 5897–5899 of the version at `85e7fe3`:
+
+~~~~~
+  Viktor before his commit, and nothing else in it. **Its test counts are current (1133,
+  930 / 199 and 1064 passed, 0 failed, 0 errors), last changed by the commit that
+  writes this line, which changes only the numbers, for its eleven new
+~~~~~
+
+Line 7444 of the version at `85e7fe3`:
+
+~~~~~
+  50 candles, and the run takes no trade.
+~~~~~
+
+Line 7507 of the version at `85e7fe3`:
+
+~~~~~
+  is in the last close or `EMA_50`.
+~~~~~

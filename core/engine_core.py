@@ -637,6 +637,11 @@ class Phase7Engine:
             macro_limit = 100
             df_macro = data_fetcher.get_tf(symbol, macro_tf, limit=macro_limit)
             macro_bias = "NEUTRAL"
+            # ENTRIES 61 AND 67, 18 December 2026 (DECISIONS, "Ruling,
+            # 17 December 2026 -- entries 61 and 67 ..."): what the daily
+            # frame could not be read for, and nothing reads. Recorded in the
+            # lineage, never in `degradation`, as BTC's `degraded_inputs` are.
+            macro_unread = []
 
             if self._validate_dataframe(df_macro, required_base_cols, "macro timeframe data"):
                 raw_macro = df_macro.copy()  # AUDIT FINDING 6 -- see raw_struct above
@@ -646,7 +651,23 @@ class Phase7Engine:
                     # other. A macro read computed without ADX is still a macro
                     # read the operator should know about.
                     df_macro, macro_failures = add_technical_indicators(df_macro)
-                    degradation.extend(f"macro {f}" for f in map(str, macro_failures))
+                    # ENTRIES 61 AND 67, 18 December 2026: the daily frame is
+                    # read for its last close and its EMA_50, and gate 6
+                    # compares them; nothing else in it reaches a decision
+                    # (the processed frame is read at the two lines below and
+                    # nowhere else; every later use reads raw_macro). So a
+                    # failure of EMA_50 refuses the trade, as every missing
+                    # input does, and a failure of anything else is recorded
+                    # for the reader and refuses nothing. It is recorded as
+                    # the indicator and the reason: the failure's own
+                    # consequence says "no trade is authorised", which is no
+                    # longer true of it.
+                    for failure in macro_failures:
+                        if failure.indicator == "EMA_50":
+                            degradation.append(f"macro {failure}")
+                        else:
+                            macro_unread.append(
+                                f"macro {failure.indicator}: {failure.reason}")
                     if "EMA_50" in df_macro.columns:
                         macro_close = float(df_macro["close"].iloc[-1])
                         macro_ema50 = float(df_macro["EMA_50"].iloc[-1])
@@ -1738,6 +1759,9 @@ class Phase7Engine:
                     "btc": self._frame_summary(raw_btc, input_hashes["btc"]),
                 },
                 "indicators_at_decision_bar": self._decision_bar_row(df_struct),
+                # ENTRIES 61 AND 67, 18 December 2026: what the daily frame
+                # went without that nothing reads. Empty on a clean run.
+                "macro_unread": list(macro_unread),
                 # THE REDESIGN'S STAGE 2, 14 November 2026: what the
                 # direction compared, filled by direction_from_emas as it ran.
                 # STAGE 5, 15 November 2026: "bias_components" stood beside

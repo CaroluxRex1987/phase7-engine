@@ -10852,6 +10852,77 @@ far.
 
 **Who does what.** Claude builds and files it; Viktor runs the commands.
 
+## Decision, 18 December 2026 — entries 61 and 67: what the patch read into the ruling of 17 December
+
+*New in this file on 18 December 2026. Claude's, with one choice Viktor made in this
+session, which opened at 18:31: where the record of what the daily frame went without
+is kept. Filed and built by the commit after `85e7fe3`. It adds to "Ruling, 17 December
+2026 — entries 61 and 67 are fixed right after entry 2, not after the audit", whose
+two points it builds as ruled; that entry is not edited (the ruling of 20 September).*
+
+**How it was made.** Before any code, Claude read where the daily frame goes after the
+indicator pass. The processed frame is read at two places, its last close and its
+`EMA_50` (`core/engine_core.py`, the macro block); every later use of the daily frame,
+the hashes, the archive, the frame's summary and its row count, reads `raw_macro`, the
+copy taken before the indicators. Searched by `df_macro` and `raw_macro` across the
+repository outside `tests/`. So the ruling's first point cannot turn a refusal into a
+silent bad read: nothing else reads a daily RSI, ADX, SuperTrend, ATR or volume.
+Claude also measured the pinned series, which the second point could have moved: the
+golden test builds its daily frame from the 450 4h candles, six to a day, so 75
+candles, and the committed `AEROUSDT_1d.csv` has 120. The 39 candles of entry 61 came
+from a cut of 234. `ta.ema` on 39 candles returns None, and on 50 candles has one
+value, at the last (run in the Linux sandbox, pandas_ta 0.4.71b0, Python 3.12.3).
+
+**What was built.**
+
+1. **A frame shorter than an average's length has no such average**, in
+   `add_technical_indicators`, so for every frame it sees. The column is left out and the
+   failure names the candle count. The `ewm` fallback stays for a calculation that fails
+   on a frame long enough for it; it is the same quantity by another route only there.
+2. **The daily frame's failures are split by what the frame is read for.** A failure of
+   `EMA_50` is a missing input, as every other is, and the run takes no trade. A failure
+   of anything else is recorded as `"macro <indicator>: <reason>"` in
+   `lineage.macro_unread`, a list empty on a clean run, and is not in `degradation`. It
+   is recorded as the indicator and the reason and not as the failure's own sentence,
+   because that sentence says no trade is authorised, which is no longer true of it.
+
+**The slot was Viktor's choice.** No non-blocking place existed for it: BTC's
+`degraded_inputs` is the only precedent and the daily frame has no block of its own.
+Claude offered three: a list in the lineage (chosen), a warning in the console log only,
+as BTC's failures are, and a key on `lineage.inputs.macro`. The second needs no schema
+change and leaves the record silent about it, which is the shape this project has fixed
+before; the third is the same change beside the frame it describes.
+
+**What the patch read into the ruling — Claude's, Viktor's to reverse.**
+
+- *How the 4h and BTC frames answer a short frame* is the function's answer, so the
+  three frames cannot disagree. A 4h frame under 50 candles degrades the run, naming
+  `EMA_50`, as any 4h indicator failure does; on the trade set it ended in WAIT (read,
+  not traced to the gate). A BTC frame under 50 candles makes BTC's section unavailable and touches
+  nothing else, through the handler that already reports BTC unavailable (its message,
+  `'EMA50_Slope'`, is the handler's and is not improved here). Both run in the Linux
+  sandbox, and held by tests.
+- *Entry 71*, the same shape on the 4h frame's SuperTrend, is not in this patch. The ruling
+  of 5 December put it in one patch with 61 and 67; the ruling of 17 December names 61 and
+  67 and says "of their own". Claude read Viktor's agreement in this session to leave it
+  out as a ruling that it stays out; he can rule it into a patch of its own, which moves
+  `code_hash` a second time and restarts the scheduled task's count a second time.
+- *A problem in the daily last close* needs no code. A frame that is not valid is
+  refused whole upstream (`_validate_dataframe`, the fetch), and that already degrades
+  the run; the close is not an indicator and has no failure of its own to route.
+
+**What it changes.** `code_hash` moves, in `core/decision_contract.py`,
+`core/engine_core.py` and `indicators/indicators.py`. Both golden snapshots gain one
+leaf, `lineage.macro_unread`, `[]`, and nothing else moves in them, `run_hash` included.
+On a run whose daily frame has a failure other than `EMA_50`, `degradation.*` and the
+action move toward trading, never toward refusal; on a daily frame under 50 candles, toward
+refusal. No procedure the patch-delivery skill describes changes.
+
+**What it weakens.** A strange daily volume no longer stops a trade by itself. The same
+guard on the 4h candles stays, and the daily problem is in the record.
+
+**Who does what.** Claude builds and files it; Viktor runs the commands.
+
 ## Working practice
 
 - **Deliver as a `.patch`, never a zip.** `git apply --check <file>.patch` first, then

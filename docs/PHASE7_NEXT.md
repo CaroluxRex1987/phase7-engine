@@ -1,41 +1,49 @@
 # Next step — read this first
 
-*17 December 2026, in the session that opened at 21:18 that day. Written by the commit
-that follows `f834c65`: it lands two of Viktor's rulings of that evening, each in an
-entry of DECISIONS. **POWERUSDT is the default pair**, for BLESSUSDT ("Ruling,
-17 December 2026 — POWERUSDT is the default pair …"), which closes his open call on
-BLESSUSDT; the scheduled task's ten pairs stay. **The panel and the chart show the
-current price** ("Ruling, 17 December 2026 — the panel and the chart show the current
-price"), by agreeing to Claude's suggestion: the LIVE PRICE line is CURRENT PRICE, first
-in the price block and highlighted, and the chart draws a labelled line at it. It is
-information only, and no decision reads it. It moves `code_hash`, `5d86c30b…` to
-`b81ed179…` under Python 3.12.3, so the scheduled task's count starts again from zero;
-no golden snapshot and no `run_hash` moves. Eleven new tests, so 1133, 930 / 199 and
-1064 / 0 / 0 with 31 not run. The live run before the commit is read in this commit's
-message, not here: this file is in the patch, delivered before the run. POWERUSDT is
-refused too while it moves as it does now: its ATR was 20.7% of its price at 21:13:13 on
-17 December, against the 4% past which any pair is refused, and has been over the 4%
-since 3 December (DECISIONS, the pair's entry). The redesign is built and merged (THE
-REDESIGN'S BUILD, below), and `master` runs it. `f834c65`'s landing was checked by the
-session that delivered it and holds (his message of 21:18 on 17 December); this session
-read off his disk `master` and `origin/master` at `f834c65`, the reflog of `HEAD` ending
-in its commit, and no delivery file in the root, and read GitHub's tip as `f834c65` at
-21:24:24 that day with no credentials. `origin/redesign` is still on GitHub: deleting it
-is his call. The Engineering Notes are current through Entry #324, `7a4007d`, and eight
-commits behind: `2fed6cd`, `4160d27`, `b4c5bce`, `96d9abe`, `deddb2e`, `5459a91`,
-`f834c65` and the commit that writes this line. The patch-delivery skill this session
+*18 December 2026, in the session that opened at 18:31 that day. Written by the commit
+that follows `85e7fe3`: it lands entries 61 and 67 in one patch, in the shape Viktor ruled
+on 17 December (DECISIONS, "Ruling, 17 December 2026 — entries 61 and 67 …"), filed with
+what the patch read into it ("Decision, 18 December 2026 — entries 61 and 67: what the
+patch read into the ruling of 17 December"). **The daily frame refuses a trade only for
+what it is read for**, its last close and `EMA_50`: a failure of anything else in it, a
+volume spike or an RSI, ADX, SuperTrend or ATR that cannot be read, is recorded in
+`lineage.macro_unread` and refuses nothing. **A frame shorter than an average's length has
+no such average**: `add_technical_indicators` leaves the column out and names the failure,
+for every frame it sees. On the daily frame that is a missing input, so no trade; a 4h
+frame under 50 candles degrades the run, and a BTC frame makes BTC's section unavailable
+and nothing else (run in the Linux sandbox, held by tests). It moves `code_hash`,
+`b81ed179…` to `218b97a0…` under Python 3.12.3, in `core/decision_contract.py`,
+`core/engine_core.py` and `indicators/indicators.py`, so the scheduled task's count starts
+again from zero. Both golden snapshots gain one leaf, `lineage.macro_unread: []`, and
+nothing else in them moves, `run_hash` included. Nine new tests, so 1142, 930 / 208 and
+1073 / 0 / 0 with 31 not run. The pinned daily frame has 75 candles, so the second point
+does not touch the golden run. The live run before the commit is read in this commit's
+message, not here: this file is in the patch, delivered before the run. **Entry 71, the
+same shape on the 4h frame's SuperTrend, is not in this patch**: the ruling of
+17 December names 61 and 67, and Claude read Viktor's agreement to leave it out as a
+ruling (his to reverse; it would move `code_hash` a second time). `85e7fe3` was reported
+landed and checked by his message of 18:31 on 18 December; this session did not read his
+disk for its landing, and found the base files of this patch byte for byte what an autocrlf
+checkout of `85e7fe3` holds (nine files, compared on 18 December). POWERUSDT is refused
+while it moves as it does: its ATR was 20.7% of its price at 21:13:13 on 17 December,
+against the 4% past which any pair is refused, and had been over it since 3 December
+(DECISIONS, the pair's entry). The redesign is built and merged (THE REDESIGN'S BUILD,
+below), and `master` runs it. `origin/redesign` is still on GitHub: deleting it is his
+call. The Engineering Notes are current through Entry #324, `7a4007d`, and nine commits
+behind: `2fed6cd`, `4160d27`, `b4c5bce`, `96d9abe`, `deddb2e`, `5459a91`, `f834c65`,
+`85e7fe3` and the commit that writes this line. The patch-delivery skill this session
 loaded is current with DECISIONS at `dbc239d`; none of the rulings filed since, by
-`2fed6cd`, `b4c5bce`, `96d9abe`, `deddb2e`, `5459a91`, `f834c65` and this commit, changes
-a procedure in it, so no update is proposed, and the next session's check of DECISIONS
-shows those nine entries. **The backup:** the copies at `4160d27` hold every live record
-through the scheduled run of 18:05 on 11 December, and the BLESSUSDT log has been ahead of
-its copy since 20:31:47 that day, so a push after 20:31:47 on 18 December stops for the
-backup first; POWERUSDT's log, its first record of 21:13:13 on 17 December, has no copy
-yet. The lines this commit removed from the version at `f834c65` are in HISTORY, which
-points to that whole version in git. **Next: entries 61 and 67, in one patch, ruled;**
-their shape is in the ruling's entry. After them wave 4 goes on, every one of it Viktor's
-to rule: 3, 4, 6, 9, 16, 17 and 25, of which 3 and 9 are measured before they are ruled
-(Claude's reading, his to correct). Viktor's open calls are in Open items.
+`2fed6cd`, `b4c5bce`, `96d9abe`, `deddb2e`, `5459a91`, `f834c65`, `85e7fe3` and this
+commit, changes a procedure in it, so no update is proposed, and the next session's check
+of DECISIONS shows those ten entries. **The backup:** the copies at `4160d27` hold every
+live record through the scheduled run of 18:05 on 11 December, and the BLESSUSDT log has
+been ahead of its copy since 20:31:47 that day, so a push after 20:31:47 on 18 December
+stops for the backup first; POWERUSDT's log, its first record of 21:13:13 on 17 December,
+has no copy yet. The lines this commit removed from the version at `85e7fe3` are in
+HISTORY, which points to that whole version in git. **Next: wave 4, every one of it
+Viktor's to rule: 3, 4, 6, 9, 16, 17 and 25, of which 3 and 9 are measured before they are
+ruled (Claude's reading, his to correct), and entry 71, whether it goes into a patch of
+its own.** Viktor's open calls are in Open items.
 This file is the project's current-state entry point: it states only what is true right
 now and what to do next, and is rewritten each session, not appended to. Standing
 rules, ratified specifications and rulings in force live in docs/PHASE7_DECISIONS.md.
@@ -3047,7 +3055,9 @@ only: no engine code, no test, no tooling; it moves no `code_hash`.
   (DECISIONS, "Ruling, 17 December 2026 — entries 61 and 67 are fixed right after entry 2, not after the audit").
   In one patch: a daily problem refuses a trade only when it is in the last close or
   `EMA_50`, and a daily frame under 50 candles has no `EMA_50`. Amends point 2 of the
-  ruling of 25 November. **Not built yet.**
+  ruling of 25 November. **Built by the commit that follows `85e7fe3`** (the head of this
+  file; DECISIONS, "Decision, 18 December 2026 — entries 61 and 67: what the patch read
+  into the ruling of 17 December").
 
 - **New, 17 December, 00:18 — Viktor's, by agreeing to Claude's suggestion: wave 3, four
   names say what the engine measures**
@@ -4646,8 +4656,16 @@ only: no engine code, no test, no tooling; it moves no `code_hash`.
   `a2fd788` to `fef9b4a`, which did not bring it current; corrected by `49ca50c`. It
   named `9cc48d7` from `a9b83a9` to stage 7; corrected by the
   branch's last commit.)
-- **code_hash:** **`b81ed179823b05d570a66207f92e0ac31a7e08e8207037e5552c8540f261335e`
+- **code_hash:** **`218b97a05fa75fa90c85171b41ff7d60134822c946d582b3333a0917d99ca4c7`
   from the commit that writes this line, computed under Python 3.12.3 in the Linux
+  sandbox**: the file fingerprints of `core/decision_contract.py`, `core/engine_core.py`
+  and `indicators/indicators.py` move, and no other of the 34, on `85e7fe3`'s tree and on
+  the applied tree. Its delivery's `code_hash` step prints it under 3.12.10 on his
+  machine before the commit, and the live run before the commit records it; that run is
+  read in this commit's message. It starts a new version for the scheduled task, whose
+  count starts from zero (the rulings of 17 October and 11 November). Before it
+  **`b81ed179823b05d570a66207f92e0ac31a7e08e8207037e5552c8540f261335e`
+  from `85e7fe3`, the current price, computed under Python 3.12.3 in the Linux
   sandbox**: the file fingerprints of `core/config.py`, `core/engine_core.py`,
   `core/panel_render.py` and `utils/plotting.py` move, and no other of the 34, on
   `f834c65`'s tree and on the applied tree; `main.py`'s change is a comment, which the
@@ -5068,8 +5086,8 @@ only: no engine code, no test, no tooling; it moves no `code_hash`.
   `22a9a35`, 4 leaves (the confirmation reason, `volume_sentiment` twice and
   `validation_note`'s volume half: VOLUME DIVERGENCE → FADING VOLUME); before that at
   `6469a67`, 8 leaves.
-- **Test suite** — **1133 passed / 0 failed, no warnings line** with `pandas_ta`;
-  **930 passed / 199 skipped** without it; `run_tests.py` **1064 passed / 0 failed /
+- **Test suite** — **1142 passed / 0 failed, no warnings line** with `pandas_ta`;
+  **930 passed / 208 skipped** without it; `run_tests.py` **1073 passed / 0 failed /
   0 errors, 31 not run**: the 31 tests that take arguments, a fixture or a parametrize
   mark's values, which it does not call since `dbc239d` (entry 35) and pytest
   runs. Until then they were its 31 errors, all
@@ -5080,6 +5098,23 @@ only: no engine code, no test, no tooling; it moves no `code_hash`.
   2026 — entry 35 …", point 2); `README.md` wrote the error count too until `713e084`
   (entry 50).
   **The commit that writes this line adds
+  `tests/test_the_daily_frame_is_read_for_its_close_and_ema50.py`, nine tests** with no
+  fixtures, all nine needing `pandas_ta` (the function's two and the engine path's seven),
+  so nine more with it, nine more skipped without it, and nine more passed in
+  `run_tests.py`, the not-run count unmoved; **and re-baselines the two golden
+  snapshots**, one leaf each. From 1133 / 0, 930 / 199 and 1064 / 0 / 0 with 31 not run at
+  `85e7fe3` (the first read in the Linux sandbox on 18 December, the other two from this
+  file; 930 passed and 1064 passed were not re-run before the change, and held after it),
+  counted in the Linux sandbox under Python 3.12.3. Against `85e7fe3`'s code eight of the
+  nine fail: six on behaviour (an EMA_50 on 49 candles, the failure unnamed, a daily spike
+  that degrades the run, a 49-candle daily, 4h and BTC frame that do not degrade or cost
+  what they now do) and two only because `lineage.macro_unread` is not there; the ninth,
+  that the same spike in the 4h frame still refuses, is the control and passes. Three
+  negative controls: the guard reverted fails five (the two function tests and the three
+  short-frame tests), the split reverted fails the spike test, and the list left
+  unfilled fails the spike test. `README.md`'s Tests row and its paragraph "All tests
+  currently pass" brought to the new counts in the same commit.
+  **`85e7fe3` added
   `tests/test_the_current_price_is_shown.py`, eleven tests** with no fixtures, two of them
   needing `pandas_ta` (the engine path), so eleven more with it, nine more passed and two
   more skipped without it, and eleven more passed in `run_tests.py`, the not-run count
@@ -5894,10 +5929,11 @@ only: no engine code, no test, no tooling; it moves no `code_hash`.
   was rendered and looked at.
 - **README.md:** **`706e858` changed its "Independent audit" and "Engine code"
   rows**, for the ruling of 7 November on F2, in wording Claude wrote and put to
-  Viktor before his commit, and nothing else in it. **Its test counts are current (1133,
-  930 / 199 and 1064 passed, 0 failed, 0 errors), last changed by the commit that
-  writes this line, which changes only the numbers, for its eleven new
+  Viktor before his commit, and nothing else in it. **Its test counts are current (1142,
+  930 / 208 and 1073 passed, 0 failed, 0 errors), last changed by the commit that
+  writes this line, which changes only the numbers, for its nine new
   tests, in its Tests row and its paragraph "All tests currently pass"; before it by
+  `85e7fe3`, the same, for its eleven; before it by
   `f834c65`, the same, for its twenty-seven; before it by
   `5459a91`, the same, for its eight; before it by `96d9abe`, the
   same, for its ten; before it by `b4c5bce`, the
@@ -7441,7 +7477,11 @@ the work before the audit, entry 1 apart.
   through the macro block's indicator pass, and one patch settles both. **17 December:
   brought forward**, to right after entry 2 (DECISIONS, "Ruling, 17 December 2026 —
   entries 61 and 67 …"): `EMA_50` is recorded as missing on a daily frame of fewer than
-  50 candles, and the run takes no trade.
+  50 candles, and the run takes no trade. **18 December: landed**, by the commit that
+  follows `85e7fe3`, in `add_technical_indicators` and so for every frame: a frame
+  shorter than an average's length has no such column and the failure names the candle
+  count; the 4h frame degrades, BTC's section is unavailable, the daily frame takes no
+  trade (`tests/test_the_daily_frame_is_read_for_its_close_and_ema50.py`).
 - **`_safe_float` is defined and nothing calls it** (found 16 November by a search of
   the engine's parse tree at `f6fff24a`, made for the held-back defects' replacements).
   `models/decision_model.py`, line 20: six call sites at `e69d5bb`, the last of them
@@ -7504,7 +7544,9 @@ the work before the audit, entry 1 apart.
   made a CONSERVATIVE SHORT a NO-TRADE (DEGRADED INPUT) (read from the logs staged off
   Viktor's disk). **Brought forward**, to right after entry 2 (DECISIONS, "Ruling,
   17 December 2026 — entries 61 and 67 …"): a daily problem refuses a trade only when it
-  is in the last close or `EMA_50`.
+  is in the last close or `EMA_50`. **18 December: landed**, by the commit that follows
+  `85e7fe3`: a daily failure of anything but `EMA_50` is recorded in `lineage.macro_unread`
+  and refuses nothing; the same spike in the 4h frame still refuses.
 - **A test leaves logging switched off for every test after it** (found 26 November,
   landing entry 40: its log-line test passed alone and failed in the full suite, in
   pytest and in `run_tests.py`). `docs/build/measure_draft_gaps.py`'s `main()` calls
@@ -7569,6 +7611,9 @@ the work before the audit, entry 1 apart.
   none by a SuperTrend on either frame). A code fix, so it moves `code_hash`. Entry 71;
   not in the sort. **Not held back, and fixed after the audit with entries 67 and 61,
   in one patch** (DECISIONS, "Ruling, 5 December 2026 — entry 33 …", point 5).
+  **18 December: not in the patch of 61 and 67**, whose ruling of 17 December names those
+  two (DECISIONS, "Decision, 18 December 2026 — entries 61 and 67 …"); Claude read
+  Viktor's agreement to leave it out as a ruling, his to reverse. Still open.
 - **Exit Watch reports a bias change into and out of a direction that was not
   measured** (found 5 December, reading entry 33 against the code at `eb0819a`; read,
   not run). When the direction cannot be read, `core/engine_core.py` sets `raw_bias` to

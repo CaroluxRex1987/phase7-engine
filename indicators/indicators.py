@@ -472,6 +472,25 @@ def add_technical_indicators(df: pd.DataFrame, inplace: bool = False):
     # column named from a config value cannot be looked up by anything that
     # does not also read that value.
     for length, name in ((config.EMA_FAST, "EMA_20"), (config.EMA_SLOW, "EMA_50")):
+        # ENTRIES 61 AND 67, 18 December 2026: a frame shorter than the
+        # average's length has no such average. ta.ema returns None on one
+        # (run on 39 candles, pandas_ta 0.4.71b0), and the ewm fallback below
+        # used to compute an average over the candles there were and store it
+        # under this name -- a 39-day average called EMA_50, with nothing
+        # recorded. It is the same quantity by another route only when the
+        # frame is long enough for the first route, so the fallback is for a
+        # failed calculation and not for a short frame. The column is absent
+        # and the failure named; engine_core decides what that means for the
+        # frame it came from.
+        if len(close_prices) < length:
+            failed(name, ValueError(
+                       f"the frame has {len(close_prices)} candles and an "
+                       f"average of length {length} needs {length}"),
+                   f"there is no {name} on this frame, so nothing is "
+                   f"computed from it: the direction cannot be read from "
+                   f"it, and entry quality cannot score the close's "
+                   f"distance from the band's midpoint")
+            continue
         try:
             ema = ta.ema(close_prices, length=length)
             # SEQUENCE ITEM 15: was ema.ffill().bfill(). An EMA's leading

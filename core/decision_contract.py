@@ -440,6 +440,11 @@ class LineageBlock(TypedDict):
     run_hash: str
     inputs: Dict[str, Any]
     indicators_at_decision_bar: Dict[str, Any]
+    # Entries 61 and 67, 18 December 2026: what the daily frame went without
+    # that nothing reads, as `"macro <indicator>: <reason>"`; empty on a clean
+    # run. Never in `degradation`: the daily frame is read for its last close
+    # and its EMA_50, and only a failure of those refuses a trade.
+    macro_unread: List[str]
     direction: Dict[str, Any]
     risk_inputs: Dict[str, Any]
     archive: Dict[str, Any]

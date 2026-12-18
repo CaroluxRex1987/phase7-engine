@@ -138,6 +138,7 @@
         "sha256": "669e4514e1bdd8a4bf7a8c253ceed1e511af0e9a533cd2996b30a89caa401f2b"
       }
     },
+    "macro_unread": [],
     "risk_inputs": {
       "atr": 0.01347181,
       "current_price": 0.67958339,
