@@ -597,7 +597,7 @@ def _confirmation_blockers(
     # divergence", which reads as highs against highs. What
     # indicators/trend_readings.py compares is this candle's close and RSI
     # with the close and RSI four candles back, so that is what they say.
-    # The rule is unchanged (whether it should veto is Viktor's, not ruled).
+    # The rule is unchanged; the veto stays as built (entry 17, 18 Dec 2026).
     if price_rsi_disagreement:
         if disagreement_direction == opposing:
             blockers.append(

@@ -172,8 +172,8 @@ def compute_trend_readings(df: Optional[pd.DataFrame]) -> Dict[str, Any]:
         # divergence_direction, and the sentences that print them say what is
         # compared. The keys took the sentences' word on 17 December 2026
         # (DECISIONS, "Ruling, 17 December 2026 -- wave 3 ..."); every value
-        # is the same again. Whether this should veto a side is a trading
-        # rule, Viktor's, not ruled; nothing here changes it.
+        # is the same again. Whether this should veto a side was ruled on
+        # 18 December 2026 (DECISIONS, entry 17): it does, as built.
         #
         # The condition reads the COLUMN, not the value _read returned: an
         # RSI present but not finite at the last bar leaves both comparisons

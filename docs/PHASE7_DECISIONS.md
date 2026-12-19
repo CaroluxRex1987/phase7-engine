@@ -11247,6 +11247,114 @@ rulings that follow cite this paragraph.
 **Who does what.** Claude files it: this entry, PHASE7_NEXT.md and HISTORY. Viktor runs
 the commands.
 
+## Ruling, 19 December 2026 — the tester gets a version on 10 January 2027, labelled not yet re-audited; the range-trading mode moves after Amazon's audit, the Constitution's hostile read stays before it
+
+*New in this file on 19 December 2026. Viktor's, at 00:36, by agreeing to Claude's
+suggestion; filed by the commit after `9cb82f4`. It answers the question he raised at
+23:51 on 18 December, a point at which to give a third-party professional access to the
+project, and his own proposal of 23:53, to hand it over on 10 January 2027.*
+
+**How it was made, and by which model.** The session of 18 December that opened at
+22:50 and filed entry 17 (`9cb82f4`) ran on Sonnet 5.5: its commit names Claude
+Sonnet 5.5 in its `Co-Authored-By` line. Viktor then switched to Opus 5.5. The message
+that opened this session says that on Opus `9cb82f4`'s landing was checked and holds,
+and that entry 17 was re-read and holds; this session did not repeat either, and read
+only that GitHub's tip and `master` on his disk are `9cb82f4` and that the seven files
+this commit changes on his disk are byte for byte an autocrlf checkout of it. Which
+model made the suggestion he agreed to at 00:36 the message does not say. This entry
+and its commit are Opus 5.5's. An earlier switch, at 21:46 on 18 December, is in
+"Ruling, 18 December 2026 — entry 72 …", "How it was made".
+
+**What was ruled.**
+
+1. **The tester gets a version on 10 January 2027, labelled not yet re-audited.** Not
+   the version Amazon will have audited: that audit cannot have happened by then (the
+   correction below). The label is what tells the tester so.
+2. **The range-trading mode, entry 10 of the list, moves after Amazon's audit.** The
+   sort of 19 October put it last, in wave 5, of the work before the audit
+   ("Ruling, 19 October 2026 — the list for after the audit, sorted …"); it is the
+   largest new piece of the list, a second strategy with its own log and verdict.
+3. **Entry 23, the Constitution read with hostile intent (C1–C7), stays before
+   Amazon's audit**, on its own track, as the sort has it. An amendment to Tier 1 or
+   Tier 2 still needs a reviewer who is not Claude.
+
+**What it changes.** No code. The order of work: entry 10 leaves the work before the
+audit, so wave 5 has nothing in it before the audit. A consequence of point 2 that is
+mechanical: the question whether Fable 5.1 builds, which "Ruling, 20 October 2026 —
+Claude builds the list for after the audit; Fable 5.1 waits until after the audit" asks
+again at entry 10, is now asked after Amazon's audit as well. That entry is not edited
+(the ruling of 20 September).
+
+**Not ruled here.** What the tester will test — the code, the trading logic or the
+outputs — is Viktor's and not yet said. How the version is handed over (a tag, a
+commit, a package) and what the label says in words are not ruled.
+
+**What it weakens.** The tester reads a version that no auditor whose ratings count has
+rated, with two Criticals whose fixes have landed and not been re-audited (the release
+gate, below). Amazon's audit reads an engine without the range-trading mode, so that
+mode, when it is built, gets an audit of its own or waits for the next one.
+
+**Who does what.** Claude files it: this entry, PHASE7_NEXT.md and HISTORY. Viktor runs
+the commands and says what the tester will test.
+
+## Correction, 19 December 2026 — the 10 January plan: the release gate stays closed on 10 January, and Amazon's audit is late January at the earliest
+
+*New in this file on 19 December 2026. Claude's, filed by the commit after `9cb82f4`
+with the ruling above. It corrects the plan for 10 January as it stood in chat on
+18 December, where it did not follow the rulings below; that plan was never filed, and
+its wording is not quoted here because this session did not read it.*
+
+**What the rulings say.** Under the plan of 6 October as changed on 17 October, the
+list comes before Amazon's audit ("Ruling, 17 October 2026 — Amazon's audit …"); the
+sort of 19 October places every open entry of it in that work, entry 1 and the four
+held-back defects apart ("Ruling, 19 October 2026 — the list for after the audit,
+sorted …"); and Claude builds it ("Ruling, 20 October 2026 — Claude builds the list
+…"). The release gate has been closed since 20 October and reopens only once the fixes
+of the two Criticals, F4's third path and the trend multiplier, have landed and been
+re-audited, which Amazon does within its audit ("Ruling, 20 October 2026 — F4's third
+path is Critical …"; "Decision, 25 October 2026 — the trend multiplier is Critical
+…").
+
+**So.** On 10 January 2027 the release gate stays closed: the rest of the list is still
+before the audit — among it wave 4 (entries 3, 4, 6, 9, 16 and 25, with entries 71 and
+72 in entry 9's patch) and entry 23 — and Amazon's audit after it. **Amazon's audit is
+late January 2027 at the earliest, more likely February.** That is Claude's estimate,
+not measured: it counts wave 4's pieces done one at a time, entry 9's waiting on a fee
+Viktor has not given, entry 3's on a measurement not made, and entry 23 needing a
+reviewer who is not Claude. Which other entries of the list are still open was not
+re-counted by this session.
+
+**What it changes.** Nothing ruled; the ruling above was made knowing it. No code.
+
+## Decision, 19 December 2026 — wave 4 comes before Amazon's audit; entry 9's "after the audit" is a slip
+
+*New in this file on 19 December 2026. Claude's reading, under Viktor's delegation of
+23:01 on 18 December ("Ruling, 18 December 2026 — entry 17 …", its last section), his
+to reverse; filed by the commit after `9cb82f4`. "Ruling, 18 December 2026 — entry 9
+…" is not edited (the ruling of 20 September).*
+
+**The slip.** Point 3 of the ruling on entry 9 says it "is built in wave 4, after the
+audit", and PHASE7_NEXT.md's entry repeated it. The words come from "Ruling,
+28 September 2026 — what "finished" means …", point 2, which put the 3% floor "on the
+list for after the audit by the 22 September ruling" — written when the list did come
+after the audit. The plan of 6 October as changed on 17 October put the list before
+Amazon's audit, and the sort of 19 October put entry 9 in order 4, before it. Nothing
+since has moved wave 4.
+
+**Claude's reading.** Wave 4 — entries 3, 4, 6, 9, 16 and 25, and entries 71 and 72 in
+entry 9's patch — comes before Amazon's audit. The ruling on entry 9 is read as wave 4
+and the sort's place, and "after the audit" as carried from 28 September's wording, not
+as a decision to move it. Entry 17, the other entry of wave 4, is ruled with no patch
+("Ruling, 18 December 2026 — entry 17 …").
+
+**What it changes.** No code. PHASE7_NEXT.md's entry 9 says "before Amazon's audit",
+with this entry cited. Nothing else in force: the order was already this under the
+rulings above.
+
+**What it weakens.** Nothing in force. It accepts that wave 4's decision-path patches,
+each moving `code_hash` and restarting the forward measurement's count, are made before
+the audit, as ruled on 19 October.
+
 ## Working practice
 
 - **Deliver as a `.patch`, never a zip.** `git apply --check <file>.patch` first, then

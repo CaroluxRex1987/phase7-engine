@@ -29,8 +29,8 @@ three, and the WEAK clean-up): the printed sentences say what is compared;
 the volume label is renamed FADING VOLUME; the decision keys
 momentum_divergence and divergence_direction keep their names (until 17
 December 2026, when they took the sentences' word: price_rsi_disagreement and
-disagreement_direction). Whether the divergence should veto a side is a
-trading rule, Viktor's, not ruled -- these tests check words and leave every
+disagreement_direction). Whether the divergence should veto a side was ruled
+on 18 December 2026: it does, as built -- these tests check words and leave every
 score and action as it was.
 
 WHY THE VOCABULARY TEST, AND WHAT IS LEFT OF IT
