@@ -11427,6 +11427,96 @@ record's provenance, are read at the build, not assumed.
 PHASE7_NEXT.md and HISTORY, and builds entry 25 in wave 4's patch once Viktor has given
 entry 9's fee. Viktor runs the commands, and may reverse either decision.
 
+## Decision, 19 December 2026 — entries 4 and 6: a side is refused when the HVN lies between the close and T1, built in wave 4's patch; no side must hold for N candles, revisited after the paper-trading year
+
+*New in this file on 19 December 2026. Claude's, under Viktor's delegation of 23:01 on
+18 December ("Ruling, 18 December 2026 — entry 17 …", "The delegation of 23:01"), his to
+reverse; filed by the commit after `d428b6f`. Both entries are in PHASE7_NEXT.md's list
+for after the audit, wave 4, trading rules ("Ruling, 19 October 2026 — the list for after
+the audit, sorted …", rows 4 and 6), and both were written before the redesign, which
+this entry reads them against. Claude gave both decisions to Viktor in chat in the
+session that opened at 13:02 on 19 December; at 22:22 he said "go" to filing them.*
+
+**How they were measured.** `docs/build/measure_entries_4_6.py`, filed with this entry.
+Entry 4 from the decision records: the repository's `decision_log_backups` at
+`d428b6f`'s tree, every record carrying the redesign's fields whose decision candle is no
+later than 12:00 UTC on 18 December, one per pair and candle — 674 records of twelve
+pairs, candles from 22 November to 18 December. Entry 6 from the candles: the newest
+archive of each of the scheduled task's ten pairs, staged off Viktor's disk on
+19 December and named in the script, with the direction of every candle from the 200th
+of each frame read by the engine's own functions — 2,490 candles, 7 November to
+18 December. That direction agrees with all 650 records whose candle is in the window.
+Linux sandbox, Python 3.12.3, pandas_ta 0.4.71b0. **Two figures Claude gave in chat
+were wrong:** ADAUSDT's entry quality without the HVN points was given as 60.1, from two
+rounded figures; the script's is 60.0. And the records were said to cover about 43% of
+the candles since the merge; for the ten scheduled pairs they hold 650 of 1,580, 41%,
+the PC being off for the rest.
+
+**1. Entry 4 — a side is refused when the HVN lies between the close and T1 on its
+side: above the close and at or below T1 for a LONG, below the close and at or above T1
+for a SHORT. Built in the patch that carries entries 9, 71, 72 and 25.** Entry 4 was
+written when nothing refused a trade for the HVN, after work order F and finding 6. The
+redesign made it more than an absence: entry quality's H gives up to 20 points for an
+HVN within two ATRs of the close on either side (`models/entry_model.py`, read at
+`d428b6f`), so a node in the trade's way raises the score as if it were support behind
+it. Measured: of 578 records with a side, the HVN lay between the close and T1 in 31;
+all 31 got HVN points (4.8 to 19.6, median 16.4), and in 12 those points alone lifted
+the score over 50 or 70. Of the 8 trades in the records it was so in one, the only one
+in the upper tier: ADAUSDT SHORT on the candle of 20:00 UTC on 29 November, the HVN
+0.22 ATR below the close, entry quality 77.9, and 60.0 without the HVN points. The gate
+would have refused it. The success line ruled on 28 September is T1 reached before the
+stop, and the HVN is the price traded most over the frame's 75 days, the level a move is
+most likely to stall at; so a trade whose path to T1 crosses it is refused, not marked
+down. The gate reads the close and the T1 the plan prints — after entry 9's floor, in
+the same patch — and adds no number. H stays as designed and entry quality keeps no
+side: with the gate, an HVN between the close and T1 cannot reach a trade, whatever H
+gives it. An HVN past T1 and within two ATRs still scores — T1 lay 1.20 to 1.92 ATR from
+the close in the 578 records, median 1.62, so at most 8 points and under 4 at the
+median — left, as the target comes before it.
+
+**2. Entry 6 — no side must hold for N candles before a trade. Revisited after the
+paper-trading year.** Entry 6 was ruled for after the audit on 27 September, when the
+direction came from a weighted score. Since the redesign's stage 2 it is EMA50's slope
+and the order of EMA_20 and EMA_50 (ruled 7 November), both slow, and a trade further
+needs ADX of 20, the structure regime on its side, the trigger and its volume, and entry
+quality (`models/entry_model.py`, read at `d428b6f`). Measured: sides do flicker — of the 75 runs of one side whose first and last
+candles are both in the window, 15 lasted one candle and 24 three or fewer — but none of
+the 8 trades came on a young side. The youngest side was 4 candles old (DOGEUSDT, the
+candle of 04:00 UTC on 4 December). A rule needing 2, 3 or 4 candles would have refused
+none of the eight; one needing 5 or 6 would have refused that one, and 264 or 316 of the
+2,267 candles with a side. With nothing measured that the rule would have changed, it is
+not built, and no N is added. What the measurement cannot show: the records hold 41% of
+the candles since the merge, and 208 of the 2,267 candles with a side, 9.2%, are a
+side's first three, so chance alone would put fewer than one of eight trades among them
+(Claude's arithmetic on the counts above, not a test). Eight trades, all SHORT, cannot
+show that the rule would never matter. The paper-trading year answers it directly: each
+trade's archive gives its side's age, so whether trades on a young side do worse is read
+from that year's records, LONG included. If it is then built, it reads the side from the
+closed candles in the run's own input, as point 3 of the ruling on finding 18 put it.
+
+**What it changes.** Now: the script, its tests (five, no fixtures, none needing
+pandas_ta) and a paragraph in `docs/build/README.md`. `code_hash` does not move. In
+wave 4's patch: the gate; the comment in `models/entry_model.py` that still says the HVN
+weighs through "the entry score's structure points and trend_health's reversal reading",
+both removed by the redesign; and what the build predicts for the golden snapshots,
+which this entry does not.
+
+**What it weakens.** Entry 4: the HVN is a bin's midpoint, and a bin is 0.42 to 0.80 ATR
+wide on the ten pairs (the redesign's draft, §16.2, a document read), so near the close
+or T1 the gate's edge is known only to half a bin. Where H moved a score by points, the
+gate refuses outright, so one bin's shift there can turn a trade into none. Trades that H
+places in the upper tier today are among those refused. Entry 6: a trade can be issued on
+a side's first candle, including a side that lasts only that candle; accepted until the
+paper-trading year's records say otherwise.
+
+**Not decided here.** Where the gate sits in the code and how the panel words it, read
+at the build; whether an HVN past T1 should cost points, not measured.
+
+**Who does what.** Claude files it: this entry, the script and its tests,
+PHASE7_NEXT.md and HISTORY; builds entry 4 in wave 4's patch once Viktor has given
+entry 9's fee; and reads entry 6 again on the paper-trading year's records. Viktor runs
+the commands, and may reverse either decision.
+
 ## Working practice
 
 - **Deliver as a `.patch`, never a zip.** `git apply --check <file>.patch` first, then

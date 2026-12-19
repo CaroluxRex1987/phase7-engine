@@ -195,6 +195,27 @@ python docs/build/measure_entries_16_25.py logs\archive
 `tests/test_measure_entries_16_25.py` checks it on synthetic series only and never reads
 the archives.
 
+## Entries 4 and 6: the HVN in a trade's way, and how long a side has held
+
+`measure_entries_4_6.py` builds no document either. Added on 19 December 2026 for
+PHASE7_DECISIONS.md's "Decision, 19 December 2026 — entries 4 and 6 …", it reads the
+decision records in the folder given first, one per pair and candle up to 12:00 UTC on
+18 December, and prints how often the HVN lay between the close and T1 on the record's
+side, how often entry quality's HVN points alone lifted the score over a tier line, and
+both for every trade. From the ten archived runs it names, in the folder given second, it
+reads the direction of every candle with the engine's own functions, checks it against
+the records, and prints how long each side lasted, how many candles a rule that a side
+must hold for N candles would refuse, and each trade's side's age. Where it and the entry
+differ, the entry holds; the choices it had to make are listed in its docstring. It needs
+pandas_ta.
+
+```
+python docs/build/measure_entries_4_6.py decision_log_backups logs\archive
+```
+
+`tests/test_measure_entries_4_6.py` checks its counting on made-up values only and never
+reads the logs or the archives.
+
 ## HISTORY's entry for each rewrite of PHASE7_NEXT.md
 
 `check_history_move.py` builds no document either. Added on 4 November 2026 with
