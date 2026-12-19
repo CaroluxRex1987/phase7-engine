@@ -230039,3 +230039,105 @@ Line 8062 of the version at `9cb82f4`:
 ~~~~~
   tested: 0 of 8 LONG sides had the disagreement as their only blocker).
 ~~~~~
+
+## 19 December 2026 — the lines the rewrite of PHASE7_NEXT.md removed from its version at `52db05e`
+
+*Moved here on 19 December 2026 by the commit that files Claude's decision on entries 16
+and 25, the commit after `52db05e`, under "Ruling, 4 November 2026 — HISTORY keeps what
+each rewrite of PHASE7_NEXT.md removes, not the whole file" (DECISIONS). Below the rule,
+each block is a run of lines of the file as it stood at `52db05e` that the rewrite
+deleted or replaced, word for word, labelled with its line numbers in that version.
+"This commit", "this session" and "the commit that writes this line" in them name
+`52db05e`, the commit that wrote that version, and its session, which opened at 00:36 on
+19 December. The whole version: `git show 52db05e:docs/PHASE7_NEXT.md`. Checked by
+`python docs/build/check_history_move.py`.*
+
+---
+
+Lines 3–12 of the version at `52db05e`:
+
+~~~~~
+*19 December 2026, in the session that opened at 00:36 that day, on Opus 5.5. Written by
+the commit that follows `9cb82f4`: it files Viktor's rulings of 00:36 (DECISIONS, "Ruling,
+19 December 2026 — the tester gets a version on 10 January 2027 …"), with a correction
+and a decision of Claude's, and fixes three stale comments; `code_hash` does not move.
+**The tester gets a version on 10 January 2027, labelled not yet re-audited; the
+range-trading mode (entry 10) moves after Amazon's audit; entry 23, the Constitution read
+with hostile intent, stays before it** (by agreeing to Claude's suggestion). What the
+tester will test is his, not yet said. **The 10 January plan, corrected** (DECISIONS,
+"Correction, 19 December 2026 — the 10 January plan …"): under the rulings of 17, 19 and
+20 October the rest of the list comes before Amazon's audit, so on 10 January the
+~~~~~
+
+Lines 14–49 of the version at `52db05e`:
+
+~~~~~
+February (Claude's estimate, not measured). **Wave 4 comes before the audit** (DECISIONS,
+"Decision, 19 December 2026 — wave 4 comes before Amazon's audit …", Claude's reading
+under the delegation of 23:01, his to reverse): entry 9's "after the audit" is a slip
+carried from the wording of 28 September, corrected in its entry below. **The model:**
+`9cb82f4` is Sonnet 5.5's (its commit's `Co-Authored-By` line); Viktor switched to
+Opus 5.5 after it. The message that opened this session says `9cb82f4`'s landing was
+checked and entry 17 re-read on Opus, both holding; this session did not repeat either,
+and read only that GitHub's tip and `master` on his disk are `9cb82f4` (23:49:38) and
+that the seven files this commit changes are, on his disk, byte for byte an autocrlf
+checkout of it. **The comments:** `models/entry_model.py:600`,
+`indicators/trend_readings.py:175–176` and the module docstring of
+`tests/test_b4_labels_say_what_is_measured.py` said whether the disagreement should veto
+was "Viktor's, not ruled"; entry 17 ruled it on 18 December. The task named the first;
+the other two were found by searching the code for the same words. Each is changed in
+place, so no line moves. `code_hash` is `218b97a0…` under Python 3.12.3 on both trees,
+the value read off his machine for `9cb82f4`'s tree. Counts, unchanged:
+1142 tests; without `pandas_ta` 930 passed and 208 skipped, with it 1142 passed, and
+`run_tests.py` 1073 / 0 / 0 with 31 not run (Linux sandbox, Python 3.12.3, an autocrlf
+checkout of `9cb82f4` with this commit's seven files applied). **Entry 9**, ruled
+at 20:58 on 18 December: the floor of 3% net on T1 applies to both sides, its fee is the
+one on his MEXC account (not yet given), built in wave 4 with entries 71 and 72 in the
+same patch. Entry 3 is held until it is measured whether a limit order at the band would
+have filled. Viktor asked at 21:44 on 18 December to leave the stop loss for now; nothing on it is
+ruled. **The daily
+frame refuses a trade only for what it is read for**, its last close and `EMA_50`
+(`66d0a2c`). POWERUSDT is refused while it moves as it does: its ATR was 20.7% of its
+price at 21:13:13 on 17 December, against the 4% past which any pair is refused. The
+redesign is built and merged (THE REDESIGN'S BUILD, below), and `master` runs it.
+`origin/redesign` is still on GitHub: deleting it is his call. The Engineering Notes are
+current through Entry #324, `7a4007d`, and fifteen commits behind: `2fed6cd`, `4160d27`,
+`b4c5bce`, `96d9abe`, `deddb2e`, `5459a91`, `f834c65`, `85e7fe3`, `66d0a2c`, `fc2d4d1`,
+`03ec41a`, `b8641d5`, `cb4d099`, `9cb82f4` and the commit that writes this line. **The
+patch-delivery skill** is current with DECISIONS at `dbc239d`; its update is owed (the
+last step of its section 10, from entry 17's entry: his position is no longer asked for
+first on wave 4's entries), with its marker at the commit that writes this line once it
+has landed. This commit's three entries change no procedure in it. **The backup:**
+~~~~~
+
+Lines 51–56 of the version at `52db05e`:
+
+~~~~~
+before about 25 December is not stopped for the backup (read from the rule, not run).
+The lines this commit removed from the version at `9cb82f4` are in HISTORY, which points
+to that whole version in git. **Next: wave 4's rest, which Claude rules, one piece at a
+time: 16 and 25 (the window sizes, measured first), 4 and 6 (read first), then entry 3
+after its measurement. Entries 9, 71 and 72 wait for one patch, once he has given entry
+9's fee.** Viktor's open calls are in Open items.
+~~~~~
+
+Line 6679 of the version at `52db05e`:
+
+~~~~~
+  changes trades. Viktor's, not ruled (the triage of 5 October).
+~~~~~
+
+Line 6800 of the version at `52db05e`:
+
+~~~~~
+  changes macro readings, so it is Viktor's.
+~~~~~
+
+Lines 8075–8078 of the version at `52db05e`:
+
+~~~~~
+- **Claude's: the patch-delivery skill's update.** The last step of its section 10 no
+  longer asks his position first on wave 4's entries (entry 17's entry, its last
+  section). Proposed once the commit that writes this line has landed, with the marker
+  moved to it.
+~~~~~

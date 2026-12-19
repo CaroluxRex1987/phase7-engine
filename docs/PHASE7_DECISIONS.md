@@ -11355,6 +11355,78 @@ rulings above.
 each moving `code_hash` and restarting the forward measurement's count, are made before
 the audit, as ruled on 19 October.
 
+## Decision, 19 December 2026 — entries 16 and 25: the volume-spike guard keeps its twenty candles; macro reads 200 closed daily candles, built in wave 4's patch
+
+*New in this file on 19 December 2026. Claude's, under Viktor's delegation of 23:01 on
+18 December ("Ruling, 18 December 2026 — entry 17 …", "The delegation of 23:01"), his to
+reverse; filed by the commit after `52db05e`. Both entries are in PHASE7_NEXT.md's list
+for after the audit, wave 4, and both were to be measured before they were ruled.*
+
+**How they were measured.** `docs/build/measure_entries_16_25.py`, filed with this
+entry, on 44 of the 1,622 archives on Viktor's disk at 11:13 on 19 December, chosen by
+the rule in its docstring and named in it: each pair's 4h frames and daily frames
+stitched into one series, with no gap. Where two archives hold the same candle, every
+price and the volume agree but for one 4h and one daily candle of AEROUSDT's oldest
+archive, which predates finding 16 and held them still forming; `quote_volume` is not
+compared, as archives before 14 November lack it. Linux sandbox, Python 3.12.3, the
+engine's own `rebuild_frame`, `SPIKE_RATIO`, `VOLUME_SPIKE_WINDOW` and pandas_ta
+0.4.71b0. **A wrong turn:** Claude's message to Viktor at about 11:13 gave 3,853 runs,
+58.1% and 46.0%, from a draft that took the frame as 450 candles; the frame is 449 (450
+fetched, the one forming dropped), and the figures below are the script's.
+
+**1. Entry 16 — the guard keeps `VOLUME_SPIKE_WINDOW`, 20 candles. No code change.**
+Round 8's F7 asked why the spike guard watches 20 candles while the volume profile reads
+the whole frame. On 3,864 4h runs of eleven pairs, the share the guard would degrade:
+1.7% as built; 58.1% with the frame's window and median, 449 candles; 45.9% with every
+candle of the 449 held to the median of the 20 ending at it. A degraded run authorises no
+trade, so either wider window keeps the engine from trading about half the time, and
+what it flags is trading the exchange recorded: the largest candle against its own
+twenty is 7.4 to 188 times on the eleven pairs. The case F7's reading guards against, a
+volume that is not the exchange's record in an older candle, is refused across the whole
+frame since entry 2 by `validate_ohlcv`'s turnover check (`data/validation.py`, read on
+19 December), which needs `quote_volume`, carried by every live frame since the
+redesign's stage 1. And 20 is the window of what the guard protects: gate 8 holds the
+trigger's volume to the median of the twenty candles before it
+(`models/entry_model.py`, `TRIGGER_VOLUME_LOOKBACK`). The guard's comment explained the
+20 by the VWMA, removed on 21 November; it now says this, in place, with no line moved.
+
+**2. Entry 25 — macro reads 200 closed daily candles: `macro_limit` 201 in
+`core/engine_core.py`, built in the patch that carries entries 9, 71 and 72.** pandas_ta
+starts EMA_50 from the mean of the first 50 closes. On the 99 the engine reads, that
+mean still makes up (49/51)^49, about 14%, of the average's last value; on 200,
+(49/51)^150, about 0.25% (arithmetic, held by
+`tests/test_measure_entries_16_25.py`). Measured: on 157 candles of ten pairs with at
+least 149 stitched daily candles behind them, the engine's EMA_50 lies a median 0.30% to
+0.90% from one over every stitched candle, and no side macro reads changed. That sample
+is thin — 13 candles a pair and 40 for AEROUSDT, as the archives reach back only to
+13 June for AEROUSDT and 10 July for the rest — and October's comparison, with 4h
+candles standing in, found 5 of 294 and 7 of 294 windows changing side. So it moves few
+trades; it is decided because the EMA_50 that gate 6 reads and the panel prints should be
+the average its name says, not one leaning on closes two and three months old. In the
+patch with 9, 71 and 72 so that `code_hash` moves, and the forward measurement's count
+restarts, once.
+
+**What it changes.** Now: a comment in `indicators/indicators.py`, the script, its
+tests (five, no fixtures, two needing pandas_ta) and a paragraph in
+`docs/build/README.md`. `code_hash` does not move. In wave 4's patch: `macro_limit`, the
+daily frame and its archive about twice as long, and what the build predicts for the
+golden snapshots and the pinned daily fixture, which this entry does not.
+
+**What it weakens.** A real volume spike older than twenty candles reaches the volume
+profile, and through the HVN entry quality's H, with nothing recorded; by the ruling of
+31 August real data reaches every calculation unaltered, so this is accepted, not
+missed. A frame without `quote_volume` is not turnover-checked; none reaches a live run.
+Entry 25 rests on arithmetic and a measurement that saw no side change; a pair with
+fewer than 200 daily candles gets the ones there are, as today with fewer than 99, and
+EMA_50 still needs 50 (entries 61 and 67).
+
+**Not decided here.** MEXC's largest daily fetch, and what a short history does to the
+record's provenance, are read at the build, not assumed.
+
+**Who does what.** Claude files it: this entry, the script and its tests,
+PHASE7_NEXT.md and HISTORY, and builds entry 25 in wave 4's patch once Viktor has given
+entry 9's fee. Viktor runs the commands, and may reverse either decision.
+
 ## Working practice
 
 - **Deliver as a `.patch`, never a zip.** `git apply --check <file>.patch` first, then

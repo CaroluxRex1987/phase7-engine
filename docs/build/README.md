@@ -177,6 +177,24 @@ python docs/build/count_forward_measurement.py logs --last-open "2026-11-14 04:0
 `tests/test_count_forward_measurement.py` checks it on synthetic records and process logs
 only, built in a temporary folder, and never reads the live logs.
 
+## Entries 16 and 25: the spike guard's window and macro's
+
+`measure_entries_16_25.py` builds no document either. Added on 19 December 2026 for
+PHASE7_DECISIONS.md's "Decision, 19 December 2026 — entries 16 and 25 …", it stitches the
+4h and daily candles of the 44 archived runs it names into one series per pair, and
+prints how many runs the volume-spike guard would degrade with its window of 20, with the
+frame's 449, and with each candle held to its own twenty; and how far macro's EMA_50 on
+the 99 closed daily candles the engine reads lies from one over every stitched candle,
+and how often the side it reads differs. Where it and the entry differ, the entry holds;
+the choices it had to make are listed in its docstring. It needs pandas_ta.
+
+```
+python docs/build/measure_entries_16_25.py logs\archive
+```
+
+`tests/test_measure_entries_16_25.py` checks it on synthetic series only and never reads
+the archives.
+
 ## HISTORY's entry for each rewrite of PHASE7_NEXT.md
 
 `check_history_move.py` builds no document either. Added on 4 November 2026 with

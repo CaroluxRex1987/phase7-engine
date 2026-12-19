@@ -1,59 +1,52 @@
 # Next step — read this first
 
-*19 December 2026, in the session that opened at 00:36 that day, on Opus 5.5. Written by
-the commit that follows `9cb82f4`: it files Viktor's rulings of 00:36 (DECISIONS, "Ruling,
-19 December 2026 — the tester gets a version on 10 January 2027 …"), with a correction
-and a decision of Claude's, and fixes three stale comments; `code_hash` does not move.
-**The tester gets a version on 10 January 2027, labelled not yet re-audited; the
-range-trading mode (entry 10) moves after Amazon's audit; entry 23, the Constitution read
-with hostile intent, stays before it** (by agreeing to Claude's suggestion). What the
-tester will test is his, not yet said. **The 10 January plan, corrected** (DECISIONS,
-"Correction, 19 December 2026 — the 10 January plan …"): under the rulings of 17, 19 and
-20 October the rest of the list comes before Amazon's audit, so on 10 January the
+*19 December 2026, in the session that opened at 11:09 that day, on Opus 5.5. Written by
+the commit that follows `52db05e`: it files Claude's decision on entries 16 and 25
+(DECISIONS, "Decision, 19 December 2026 — entries 16 and 25 …"), made under Viktor's
+delegation of 23:01 on 18 December and his to reverse, with the script that measured
+them, its tests, and the spike guard's comment; `code_hash` does not move. **Entry 16:
+the volume-spike guard keeps its 20 candles**, gate 8's window. The frame's 449 would
+degrade 58.1% of 3,864 runs against 1.7% today, and a volume the exchange did not record
+is refused anywhere in the frame by entry 2's turnover check. Closed. **Entry 25: macro
+reads 200 closed daily candles**, built in the patch that carries entries 9, 71 and 72,
+so that `code_hash` moves once. On 99 candles about 14% of pandas_ta's EMA_50 is still
+its starting mean, on 200 about 0.25%; measured, 0.30% to 0.90% apart and no side
+changed in 157 comparisons, a thin sample. **`52db05e`'s landing** was checked by the
+message that opened this session and holds. Its `code_hash` on his machine is not read:
+no run has happened since its apply at 10:48 (the newest record is of 00:38:30), so the
+next session reads it from the first record after that; `52db05e` changed comments only
+and `218b97a0…` is predicted. **The patch-delivery skill** is current with DECISIONS at
+`52db05e`: its update was saved, and this commit's entry changes no procedure in it.
+Counts: 1147 tests; without `pandas_ta` 933 passed and 210 skipped, with it 1147 passed,
+and `run_tests.py` 1078 / 0 / 0 with 31 not run (Linux sandbox, Python 3.12.3, an
+autocrlf checkout of `52db05e` with this commit's patch applied). **The tester gets a
+version on 10 January 2027, labelled not yet re-audited; the range-trading mode (entry
+10) moves after Amazon's audit; entry 23, the Constitution read with hostile intent,
+stays before it** (DECISIONS, "Ruling, 19 December 2026 — the tester gets a version on
+10 January 2027 …"). What the tester will test is his, not yet said. On 10 January the
 release gate stays closed, and the audit is late January at the earliest, more likely
-February (Claude's estimate, not measured). **Wave 4 comes before the audit** (DECISIONS,
-"Decision, 19 December 2026 — wave 4 comes before Amazon's audit …", Claude's reading
-under the delegation of 23:01, his to reverse): entry 9's "after the audit" is a slip
-carried from the wording of 28 September, corrected in its entry below. **The model:**
-`9cb82f4` is Sonnet 5.5's (its commit's `Co-Authored-By` line); Viktor switched to
-Opus 5.5 after it. The message that opened this session says `9cb82f4`'s landing was
-checked and entry 17 re-read on Opus, both holding; this session did not repeat either,
-and read only that GitHub's tip and `master` on his disk are `9cb82f4` (23:49:38) and
-that the seven files this commit changes are, on his disk, byte for byte an autocrlf
-checkout of it. **The comments:** `models/entry_model.py:600`,
-`indicators/trend_readings.py:175–176` and the module docstring of
-`tests/test_b4_labels_say_what_is_measured.py` said whether the disagreement should veto
-was "Viktor's, not ruled"; entry 17 ruled it on 18 December. The task named the first;
-the other two were found by searching the code for the same words. Each is changed in
-place, so no line moves. `code_hash` is `218b97a0…` under Python 3.12.3 on both trees,
-the value read off his machine for `9cb82f4`'s tree. Counts, unchanged:
-1142 tests; without `pandas_ta` 930 passed and 208 skipped, with it 1142 passed, and
-`run_tests.py` 1073 / 0 / 0 with 31 not run (Linux sandbox, Python 3.12.3, an autocrlf
-checkout of `9cb82f4` with this commit's seven files applied). **Entry 9**, ruled
-at 20:58 on 18 December: the floor of 3% net on T1 applies to both sides, its fee is the
-one on his MEXC account (not yet given), built in wave 4 with entries 71 and 72 in the
-same patch. Entry 3 is held until it is measured whether a limit order at the band would
-have filled. Viktor asked at 21:44 on 18 December to leave the stop loss for now; nothing on it is
-ruled. **The daily
-frame refuses a trade only for what it is read for**, its last close and `EMA_50`
-(`66d0a2c`). POWERUSDT is refused while it moves as it does: its ATR was 20.7% of its
-price at 21:13:13 on 17 December, against the 4% past which any pair is refused. The
-redesign is built and merged (THE REDESIGN'S BUILD, below), and `master` runs it.
-`origin/redesign` is still on GitHub: deleting it is his call. The Engineering Notes are
-current through Entry #324, `7a4007d`, and fifteen commits behind: `2fed6cd`, `4160d27`,
-`b4c5bce`, `96d9abe`, `deddb2e`, `5459a91`, `f834c65`, `85e7fe3`, `66d0a2c`, `fc2d4d1`,
-`03ec41a`, `b8641d5`, `cb4d099`, `9cb82f4` and the commit that writes this line. **The
-patch-delivery skill** is current with DECISIONS at `dbc239d`; its update is owed (the
-last step of its section 10, from entry 17's entry: his position is no longer asked for
-first on wave 4's entries), with its marker at the commit that writes this line once it
-has landed. This commit's three entries change no procedure in it. **The backup:**
+February (DECISIONS, "Correction, 19 December 2026 — the 10 January plan …", Claude's
+estimate, not measured). **Wave 4 comes before the audit** (DECISIONS, "Decision,
+19 December 2026 — wave 4 comes before Amazon's audit …"). **Entry 9**, ruled at 20:58
+on 18 December: the floor of 3% net on T1 applies to both sides, its fee is the one on
+his MEXC account (not yet given). Entry 3 is held until it is measured whether a limit
+order at the band would have filled. Viktor asked at 21:44 on 18 December to leave the
+stop loss for now; nothing on it is ruled. **The daily frame refuses a trade only for
+what it is read for**, its last close and `EMA_50` (`66d0a2c`). POWERUSDT is refused
+while it moves as it does: its ATR was 20.7% of its price at 21:13:13 on 17 December,
+against the 4% past which any pair is refused. The redesign is built and merged (THE
+REDESIGN'S BUILD, below), and `master` runs it. `origin/redesign` is still on GitHub:
+deleting it is his call. The Engineering Notes are current through Entry #324,
+`7a4007d`, and sixteen commits behind: `2fed6cd`, `4160d27`, `b4c5bce`, `96d9abe`,
+`deddb2e`, `5459a91`, `f834c65`, `85e7fe3`, `66d0a2c`, `fc2d4d1`, `03ec41a`, `b8641d5`,
+`cb4d099`, `9cb82f4`, `52db05e` and the commit that writes this line. **The backup:**
 `fc2d4d1`'s copies hold every live record through 18:58:23 UTC on 18 December; a push
-before about 25 December is not stopped for the backup (read from the rule, not run).
-The lines this commit removed from the version at `9cb82f4` are in HISTORY, which points
-to that whole version in git. **Next: wave 4's rest, which Claude rules, one piece at a
-time: 16 and 25 (the window sizes, measured first), 4 and 6 (read first), then entry 3
-after its measurement. Entries 9, 71 and 72 wait for one patch, once he has given entry
-9's fee.** Viktor's open calls are in Open items.
+before about 25 December is not stopped for the backup (read from the rule, not run;
+the pre-push check of `52db05e`'s push at about 11:02 came back clean). The lines this
+commit removed from the version at `52db05e` are in HISTORY, which points to that whole
+version in git. **Next: wave 4's rest, which Claude rules, one piece at a time: 4 and 6
+(read first), then entry 3 after its measurement. Entries 9, 71, 72 and 25 wait for one
+patch, once he has given entry 9's fee.** Viktor's open calls are in Open items.
 This file is the project's current-state entry point: it states only what is true right
 now and what to do next, and is rewritten each session, not appended to. Standing
 rules, ratified specifications and rulings in force live in docs/PHASE7_DECISIONS.md.
@@ -6676,7 +6669,12 @@ the work before the audit, entry 1 apart.
   the tiers from it and stage 5 removed the score; `tanh` is left in a comment.
 - **Spike detection watches 20 bars while the volume profile reads 450 (round 8's F7).**
   `indicators/indicators.py:767–771`. Widening the window degrades more runs, so it
-  changes trades. Viktor's, not ruled (the triage of 5 October).
+  changes trades. Viktor's, not ruled (the triage of 5 October). **19 December:
+  decided, no change** (DECISIONS, "Decision, 19 December 2026 — entries 16 and 25 …",
+  Claude's under the delegation of 23:01, his to reverse): the guard keeps its 20
+  candles, gate 8's window. The frame's 449 would degrade 58.1% of 3,864 runs against
+  1.7% today, and a volume the exchange did not record is refused anywhere in the frame
+  by entry 2's turnover check. Closed.
 - **The divergence veto (the review's B4).** Momentum divergence compares the close and
   RSI now with the same four bars earlier, not highs with highs
   (`indicators/trend_health.py`, section 5), and it vetoes the side it points against;
@@ -6797,7 +6795,12 @@ the work before the audit, entry 1 apart.
   EMA-50 off by a median of 0.2% against a long history, and the close-above-EMA-50 side —
   which is `macro_bias` — flipped on 5 of 294 AERO windows and 7 of 294 BTC windows, with
   4h candles standing in for daily ones. About 200 daily candles would settle it. It
-  changes macro readings, so it is Viktor's.
+  changes macro readings, so it is Viktor's. **19 December: decided** (DECISIONS,
+  "Decision, 19 December 2026 — entries 16 and 25 …", Claude's under the delegation of
+  23:01, his to reverse): 200 closed daily candles, `macro_limit` 201, built in the
+  patch that carries entries 9, 71 and 72. On 99 candles about 14% of EMA_50 is still
+  its starting mean, on 200 about 0.25%; measured on the archives, 0.30% to 0.90% apart,
+  and no side changed in 157 comparisons.
 - **Goal B's precondition 2 would let the day's candle leak in** — an observation on the
   ratified text, made on 5 October from two documents, not from code: nothing of the
   harness exists. The precondition truncates every series by candle open time strictly
@@ -8072,10 +8075,6 @@ reverse; a fact about his account (entry 9's fee) is his to give, not a decision
 - **Viktor's: what the tester will test** — the code, the trading logic or the outputs
   (DECISIONS, "Ruling, 19 December 2026 — the tester gets a version on 10 January 2027
   …", "Not ruled here"), and with it how the version of 10 January is handed over.
-- **Claude's: the patch-delivery skill's update.** The last step of its section 10 no
-  longer asks his position first on wave 4's entries (entry 17's entry, its last
-  section). Proposed once the commit that writes this line has landed, with the marker
-  moved to it.
 - **Viktor's call: whether to delete `origin/redesign`** on GitHub. The local branch
   and the worktree are gone (Resolved this session); nothing reads the remote branch.
 - **Viktor's, when he reads it: stage 2's three readings, stage 3's four, stage

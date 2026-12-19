@@ -885,13 +885,13 @@ def add_technical_indicators(df: pd.DataFrame, inplace: bool = False):
     # buy full conviction.
     #
     # Checked against a rolling median of config.VOLUME_SPIKE_WINDOW candles,
-    # 20. When the guard was written that was the window structure.py and this
-    # function's own VWMA used, chosen because a threshold measured against a
-    # window nobody else reads would be answering a different question than
-    # the one those calculations ask. The VWMA went at the redesign's stage 7,
-    # 21 November 2026, which left this guard the only reader of a constant
-    # still named VWMA_LENGTH; Viktor ruled the rename at 00:18 on 17 December
-    # 2026 (DECISIONS, "Ruling, 17 December 2026 -- wave 3 ..."). The
+    # 20, the window gate 8 reads: the trigger's volume against the median of
+    # the twenty candles before it (models/entry_model.py,
+    # TRIGGER_VOLUME_LOOKBACK). Not the volume profile's 449: measured over
+    # 3,864 runs, that window would degrade 58% of them on real trading, and a
+    # volume the exchange did not record is refused anywhere in the frame by
+    # validate_ohlcv's turnover check (DECISIONS, "Decision, 19 December 2026
+    # -- entries 16 and 25 ..."). The
     # median rather than the mean, because one extreme value cannot drag its
     # own baseline away from itself the way a mean would. 10x is deliberately
     # loose — a busy market can easily run 2-3x an ordinary bar; the audit's
