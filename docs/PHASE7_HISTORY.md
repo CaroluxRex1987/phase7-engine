@@ -230915,3 +230915,70 @@ Lines 8131–8137 of the version at `01501c4`:
   and v1.1 land before Amazon's audit, and the send waits for the review (DECISIONS,
   "Ruling, 20 December 2026 — entry 23, C1 …", "The review"; "… C5 …").
 ~~~~~
+
+## 21 December 2026 — the lines the rewrite of PHASE7_NEXT.md removed from its version at `0ea01e0`
+
+*Moved here on 21 December 2026 by the commit after `0ea01e0`, which adds the draft of
+v1.1's four repairs beside the Item 16 and Item 7 drafts
+(`docs/Phase7_Constitution_v1.1_draft.md`), under "Ruling, 4 November 2026 — HISTORY
+keeps what each rewrite of PHASE7_NEXT.md removes, not the whole file" (DECISIONS).
+Below the rule, each block is a run of lines of the file as it stood at `0ea01e0` that
+the rewrite deleted or replaced, word for word, labelled with its line numbers in that
+version. "This commit", "this session" and "the commit that writes this line" in them
+name `0ea01e0`, the commit that wrote that version, and its session, which opened at
+23:16 on 20 December. The whole version: `git show 0ea01e0:docs/PHASE7_NEXT.md`.
+Checked by `python docs/build/check_history_move.py`.*
+
+---
+
+Lines 3–42 of the version at `0ea01e0`:
+
+~~~~~
+*20 December 2026, in the session that opened at 23:16 that day, on Opus 5.5. Written by
+the commit that follows `01501c4`, docs only, filing **Viktor's ruling of 23:15, by
+agreeing to Claude's suggestion: entry 23's outside reviewer is GPT-6 Astra (OpenAI),
+pinned `openai/gpt-6-astra-20260903` on OpenRouter through the send script** (DECISIONS,
+"Ruling, 20 December 2026 — entry 23's outside reviewer is GPT-6 Astra …"). Two requests,
+each in a fresh conversation: the review (the Item 16 and Item 7 drafts, v1.1's four
+repairs, rev 10) right before Amazon's send, and the score check after Amazon's report.
+The model facts are of 12 September and are re-checked by the roster's section 7 at the
+send; if the checkpoint is no longer served, Claude brings it back to him. This closes
+Claude's Open item to propose the reviewer. No `code_hash`, `run_hash`, golden snapshot
+or test count moves. **`01501c4`'s landing** was checked on 20 December at 22:47 and
+holds (the message that opened this session). This session read off his disk the three
+files this commit's patch modifies, byte for byte an autocrlf checkout of `01501c4`.
+**The patch-delivery skill** is current with DECISIONS at `52db05e`: of the fourteen
+entries added since, nine say in their own text that they change no procedure in it and
+the other five are wave 4's decisions on the engine (compared by their headings and a
+search of their text for the skill and for procedure), and this commit's entry says so in
+its own. Counts, unchanged by this commit: 1195 tests; without `pandas_ta` 968 passed and
+223 skipped, with it 1195 passed, and `run_tests.py` 1126 / 0 / 0 with 31 not run (Linux
+sandbox, Python 3.12.3, an autocrlf checkout of `01501c4` with this commit's patch
+applied). **Found on 20 December at 01:07, by Viktor:**
+`entry17_gate5_measurement_v1.md` is in neither `E:\phase7_engine` nor
+`G:\Phase_7_Engine_Random_Files`; Open items. **The tester gets a version on 10 January
+2027, labelled not yet re-audited; the range-trading mode (entry 10) moves after Amazon's
+audit** (DECISIONS, "Ruling, 19 December 2026 — the tester gets a version on 10 January
+2027 …"). On 10 January the release gate stays closed, and the audit is late January at
+the earliest, more likely February (DECISIONS, "Correction, 19 December 2026 — the
+10 January plan …", Claude's estimate, not measured). The redesign is built and merged
+(THE REDESIGN'S BUILD, below), and `master` runs it. `origin/redesign` is still on
+GitHub: deleting it is his call. The Engineering Notes are current through Entry #324,
+`7a4007d`, and twenty-four commits behind: `2fed6cd`, `4160d27`, `b4c5bce`, `96d9abe`,
+`deddb2e`, `5459a91`, `f834c65`, `85e7fe3`, `66d0a2c`, `fc2d4d1`, `03ec41a`, `b8641d5`,
+`cb4d099`, `9cb82f4`, `52db05e`, `d428b6f`, `c432ea5`, `2824d5b`, `7c8c799`, `45c8257`,
+`d952d85`, `88877af`, `01501c4` and the commit that writes this line. **The backup:**
+`fc2d4d1`'s copies hold every live record through 18:58:23 UTC on 18 December; a push
+before about 25 December is not stopped for the backup (read from the rule, not run). The
+lines this commit removed from the version at `01501c4` are in HISTORY, which points to
+that whole version in git. Viktor's usage is tight this week (his word at 14:21 on
+20 December, and again at 19:50): nothing else large. **Next: this commit's landing
+check; then the next piece of work by section 10's order of the patch-delivery skill.**
+~~~~~
+
+Lines 8134–8135 of the version at `0ea01e0`:
+
+~~~~~
+  (C1, C2), v1.1's four repairs (C6), rev 10 of Amazon's instruction checked sentence by
+  sentence against the code (C3, C4, C5); then Viktor's approval of the drafts and v1.1,
+~~~~~
