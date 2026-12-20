@@ -11964,6 +11964,137 @@ describes changes.
 **Who does what.** Viktor ruled it; Claude drafted the sentence, files it, writes the
 panel's line and proposes the reviewer.
 
+## Ruling, 20 December 2026 — entry 23, C3 and C4: no amendment for either; Amazon's instruction, rev 10, counts a defect no rule covers as a finding when Part 6 names it with file and line, and has every Tier 1 finding say whether it can reach a live decision and by which path
+
+*New in this file on 20 December 2026. Viktor's, at 19:45, by agreeing to Claude's
+suggestion: he asked "Suggestion?" and answered "Agree". Made in the session of
+20 December that opened at 17:56; filed by the commit after `88877af`, in the session
+that opened at 19:50. No earlier entry is edited (the ruling of 20 September).*
+
+**C3**, from Claude's review of 5 October (`Phase7_Claude_Self_Review_2026-10-05.md`, in
+`G:\Phase_7_Engine_Random_Files\Docs\02_Reviews_and_Feedback`): three of the four test
+bugs broke no rule as written, so an auditor told to judge only the Constitution could
+not be scored on them. The review's four are no longer the held-back set; today's are
+H3, H6, H7 and H8 ("Ruling, 17 November 2026 — the held-back defects' replacements are
+H6, H7 and H8 …"). Claude's reading in the ruling's chat: none of the four clearly breaks
+a rule as written; under C1's draft of Item 16, H6 does and H7 arguably does; H3 and H8
+do not. A held-back defect counts as found if Parts 1 to 6 of the report name it, and
+Part 6 ("Observations outside the Constitution") is one of them, but rev 9 tells the
+auditor "Judge only what the Constitution says" and labels Part 6 as opinion (read in
+`docs/audit_package/item16_review_instruction_rev9.md`, its section 2's last paragraph
+and its section 8; its section 6 and the Part 7 document were not read).
+
+**C4**, from the same review: round 8 rated F2 and F4's path 3 Major though both reach
+live decisions. Both are already corrected: "Ruling, 20 October 2026 — F4's third path is
+Critical …", "Ruling, 7 November 2026 — round 8's F2 is Critical …" and "Decision,
+25 October 2026 — the trend multiplier is Critical, by F4's precedent".
+
+**What was ruled.**
+
+1. **C3: no amendment to the Constitution.** Rev 10, the instruction Amazon gets, says
+   that a defect no rule covers is reported in Part 6 with its file and line, and counts
+   as a finding, not an opinion. The line against grading the engine against a 45th rule
+   stays. Nothing in it hints at the held-back defects.
+2. **C4: no amendment; the severity rubric stays.** Rev 10 has each Tier 1 finding state
+   separately whether it can reach a live decision, yes or no, and by which path;
+   severity follows from the rubric, and triage checks it.
+3. **Both texts are written into rev 10 when Amazon's send is built**, and go to the
+   outside review with it ("Ruling, 20 December 2026 — entry 23, C5 …").
+
+**What it weakens.** Nothing in force: the Constitution and the rubric are unchanged. Rev
+10 asks the auditor for more, not less.
+
+**What it changes now.** Nothing in the engine: no code, no test, no count; `code_hash`,
+`run_hash` and the golden snapshots do not move. Rev 10 is not written by this entry. No
+procedure the patch-delivery skill describes changes.
+
+**Who does what.** Viktor ruled it; Claude writes the two texts into rev 10 when the send
+is built, and files this.
+
+## Ruling, 20 December 2026 — entry 23, C5: no amendment; the auditor's instruction is reviewed before every send by the outside reviewer of the drafts, cites rulings and code instead of paraphrasing them, and fixes what "found" means before the send
+
+*New in this file on 20 December 2026. Viktor's, at 19:46, by agreeing to Claude's
+suggestion: he answered "I agree". Made in the session of 20 December that opened at
+17:56; filed by the commit after `88877af`, in the session that opened at 19:50. A
+standing ruling, for this audit and every later one. No earlier entry is edited.*
+
+**C5**, from the same review: the builder writes the instruction the auditor checks
+against. Both wrong sentences in rev 9 were Claude's paraphrases (from the ruling's chat;
+not re-read in this session).
+
+**What was ruled.** No amendment to the Constitution. For this audit and every later one:
+
+- **(a) The auditor's instruction is reviewed before the send** by the same outside
+  reviewer as the Item 16 and Item 7 drafts (not Claude, not Amazon's model), one review
+  for all of it. The reviewer checks every sentence about what the engine does against
+  the code.
+- **(b) No paraphrased requirements.** Where the instruction says what the engine must
+  do, it cites Viktor's ruling by its DECISIONS title and the code by file and line.
+- **(c) The "Found means" sentences are fixed before the send.** After the audit the
+  reviewer scores the report against them as well as Claude, and any disagreement goes
+  to Viktor.
+
+**What it weakens.** Nothing in force.
+
+**What it costs.** The outside review grows, and Amazon's send waits for it.
+
+**What it changes now.** Nothing in the engine; no count, `code_hash`, `run_hash` or
+golden snapshot moves. No procedure the patch-delivery skill describes changes: the
+skill covers patches, not audit sends.
+
+**Who does what.** Viktor ruled it and settles any scoring disagreement; Claude proposes
+the reviewer (Open items), writes the instruction to (b) and fixes (c) before the send.
+
+## Ruling, 20 December 2026 — entry 23, C6 and C7: four stale passages of the Constitution are repaired in v1.1 with the Item 16 and Item 7 drafts; the failed-run point is closed by entry 24; C7 closes; entry 23 is fully ruled
+
+*New in this file on 20 December 2026. Viktor's, at 19:48, by agreeing to Claude's
+suggestion: he answered "Agree". Made in the session of 20 December that opened at
+17:56; filed by the commit after `88877af`, in the session that opened at 19:50. No
+earlier entry is edited.*
+
+**C6**, from the same review: stale or self-contradicting text. The four passages were
+checked by Claude in the ruling's session in
+`docs/Phase7_Engineering_Constitution_v1.0_RATIFIED.pdf` with `pdftotext`; this session
+found the same four by a text search of the same PDF, read in no more context than the
+lines found.
+
+**What was ruled.**
+
+1. **C6: four passages are repaired in the same revision as the Item 16 and Item 7
+   drafts, v1.1:**
+   - the starting audit check that lists Items 2, 3 and 6, where elsewhere the
+     Constitution lists 2, 3, 6 and 18: it gets 18;
+   - the passage saying the document is not ratified: reworded as history;
+   - Grok named as the intended auditor: the Constitution names no model, and points to
+     DECISIONS for who audits;
+   - Item 7's "why", naming the BTC-Adjusted AERO Prediction: removed, the feature having
+     gone on 9 October (comment N5 in `core/decision_contract.py`).
+
+   The version history is not edited. The wording goes to the same outside review as the
+   drafts ("Ruling, 20 December 2026 — entry 23, C5 …").
+2. **The review's fourth point under C6** (a failed run leaves no record) is closed by
+   entry 24 ("Ruling, 2 December 2026 — entry 24: a run that returns an error is recorded
+   in a failure log of its own …", landed at `1e8810a`): no text change.
+3. **C7 closes.** Its candidates are each answered: the Item 9 clause was dropped by C1;
+   Item 16 widened is C1's draft; a rule that a stated reason must be the deciding one is
+   not adopted (that defect is entry 1 of the list, fixed after the audit); the
+   instruction check became C5's ruling; the text repairs are C6.
+
+**Entry 23 is fully ruled**, C1 to C7. What remains is one Open item, Claude's: propose
+the reviewer, whose one review now covers the Item 16 and Item 7 drafts, v1.1's wording,
+rev 10, and the score check of C5 (c).
+
+**What it weakens.** Nothing in force: the repairs bring stale text in line with
+rulings already made. Naming no model weakens nothing; DECISIONS already decides who
+audits.
+
+**What it changes now.** Nothing in the engine; no count, `code_hash`, `run_hash` or
+golden snapshot moves. The PDF is not edited until the review and Viktor's approval. No
+procedure the patch-delivery skill describes changes.
+
+**Who does what.** Viktor ruled it and approves v1.1 after the review, or does not;
+Claude writes v1.1's repairs, proposes the reviewer and files this.
+
 ## Working practice
 
 - **Deliver as a `.patch`, never a zip.** `git apply --check <file>.patch` first, then
