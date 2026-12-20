@@ -642,8 +642,11 @@ def test_the_golden_decision_gives_the_drafts_own_numbers():
     assert r["archive problem"] is None
     # "today" is the action the record carries. Until the redesign's stage 3
     # (15 November 2026) that was the old ladder's CONSERVATIVE LONG; with
-    # gates 6 to 8 built it is the draft's own answer, below.
-    assert r["draft dir"] == "BULLISH" and r["today"] == "WAIT"
+    # gates 6 to 8 built it is the draft's own answer, below. Since
+    # 20 December 2026 it is the floor under Target 1's refusal (entry 9),
+    # which the draft did not have; the tool's own ladder, "draft" below,
+    # is the draft's and still answers WAIT at gate 8.
+    assert r["draft dir"] == "BULLISH" and r["today"] == "NO-TRADE (TARGET TOO CLOSE)"
     assert r["trig"] == (False, False)
     q, dd, h = r["q"]
     assert dd == pytest.approx(3.2070, abs=5e-5) and h == pytest.approx(15.1202, abs=5e-5) and q == 0.0

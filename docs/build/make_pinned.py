@@ -146,8 +146,9 @@ os.makedirs(OUT, exist_ok=True)
 
 # --- the second pinned decision: a base series that reaches a trade -------
 #
-# THE SEED IS 32, and it was searched for rather than chosen (the draft's
-# section 10.1, version 13). Method, stated before the search and run as
+# THE SEED IS 296 since 20 December 2026; it was 32 until then (below). It
+# was searched for rather than chosen (the draft's section 10.1, version 13,
+# for seed 32). Method, stated before the search and run as
 # stated: seeds from 1 upward, each series run through
 # tests/test_golden_path.py's own harness with its fixture swapped -- so the
 # macro and BTC series are _write_pinned_set's and the path is the
@@ -173,11 +174,33 @@ os.makedirs(OUT, exist_ok=True)
 # ADX is computed, or an ADX floor tuned above 21.59 (the tunable list,
 # ruled 12 November 2026), stops it being a trade.
 #
+# SEARCHED AGAIN, 20 December 2026, in the patch that carries entries 9, 71,
+# 72, 25 and 4. Entry 9's floor refuses seed 32: its Target 1 lies 2.38%
+# above the close, 2.28% after the 0.10% round trip fee, under the floor of
+# 3%. So the seed was searched again, as the paragraph above says, rather
+# than the snapshot re-baselined. Method, stated before the search and run
+# as stated: the one above, unchanged -- every parameter but the seed is the
+# one above, seeds from 1 upward, the first whose last candle passes every
+# gate, any tier counting -- with the two gates the patch adds after gate 7,
+# the floor under Target 1 and the HVN in the way. SEED 296 IS THE FIRST.
+# Seeds 1 to 295, by the first gate that stops each on the patch's ladder:
+# gates 3 to 5 in 135, the floor under Target 1 in 104, gate 2 in 43, gate 8
+# in 10, gate 9 in 2 and gate 6 in 1; none by the HVN gate first, and none
+# degraded. Linux sandbox, Python 3.12.3, through
+# tests/test_golden_path.py's own harness. Seed 296 is a CONSERVATIVE LONG.
+#
+# HOW THIN SEED 296 IS: Target 1 nets 3.15% after the fee, 0.15 over the
+# floor of 3%; its entry quality is 51.95, 1.95 over the line of 50, which
+# makes it CONSERVATIVE, not LONG; its ADX is 21.11, 1.11 over the floor of
+# 20. A floor or a fee raised by 0.15, an ADX floor tuned above 21.11, or a
+# change to how entry quality or ADX is computed stops it being a trade, and
+# the seed is then searched again.
+#
 # The committed file is the source of truth, not this block: random.gauss is
 # not promised to be stable across Python versions, and
 # tests/test_second_pinned_decision.py pins the file's content by hash. This
 # block is how it is reproduced, and the hash is how a drift is caught.
-write_csv(TRADE_4H, synth(seed=32, start_ms=1735689600000,
+write_csv(TRADE_4H, synth(seed=296, start_ms=1735689600000,
                           step_ms=FOUR_HOURS_MS, count=450,
                           start_price=0.5, drift=0.0011, vol=0.0105,
                           vol_base=145_000.0))

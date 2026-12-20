@@ -127,6 +127,10 @@ SNAPSHOT = os.path.join(os.path.dirname(os.path.abspath(__file__)),
 # second base series whose last candle passes every gate is pinned beside
 # it, with a snapshot of its own. The seed, the search and how thin the
 # trade is are recorded in docs/build/make_pinned.py, which writes the file.
+# 20 December 2026: the first fixture is refused one gate earlier now, by
+# entry 9's floor under Target 1 (its Target 1 nets 1.48% after the fee),
+# and the second series is seed 296's, searched again because the floor
+# refused seed 32's.
 BASE_4H = "ohlcv_clean_4h.csv"
 TRADE_4H = "ohlcv_trade_4h.csv"
 TRADE_SNAPSHOT = os.path.join(os.path.dirname(os.path.abspath(__file__)),
@@ -410,7 +414,8 @@ def test_the_trade_decision_matches_its_snapshot():
     the draft's section 10.1). The same baseline comparison as above, on the
     base series whose decision candle passes every gate -- so the golden
     snapshot still pins a trade's plan now that the first fixture is a WAIT
-    at gate 8.
+    at gate 8 (refused by entry 9's floor since 20 December 2026, one gate
+    earlier).
 
     Both are needed and neither replaces the other. The first pins what the
     engine does when the gates REFUSE: the labels, the sentences, the fields
@@ -477,6 +482,12 @@ def test_the_second_pinned_decision_actually_reaches_a_trade():
 
     Asserted: a side, every gate passed, a plan on the correct side of the
     close, and the tier the lines give.
+
+    20 DECEMBER 2026, the patch that carries entries 9, 71, 72, 25 and 4:
+    seed 32 was a LONG and entry 9's floor refuses it, so the seed was
+    searched again (docs/build/make_pinned.py). Seed 296 is a CONSERVATIVE
+    LONG: its entry quality is 51.95, between the lines of 50 and 70. The
+    two gates the patch adds are asserted passed with the others.
     """
     if not _engine_available():
         pytest.skip("pandas_ta not installed")
@@ -485,8 +496,8 @@ def test_the_second_pinned_decision_actually_reaches_a_trade():
     assert "error" not in raw, raw.get("error")
 
     entry, risk = raw["entry"], raw["risk"]
-    assert raw["exit"]["action"] == "LONG", (
-        f"the second pinned decision is no longer a LONG: "
+    assert raw["exit"]["action"] == "CONSERVATIVE LONG", (
+        f"the second pinned decision is no longer a CONSERVATIVE LONG: "
         f"{raw['exit']['action']}. The seed has to be searched again "
         f"(docs/build/make_pinned.py), not re-baselined."
     )
@@ -499,15 +510,20 @@ def test_the_second_pinned_decision_actually_reaches_a_trade():
     assert entry["trigger"] is True
     assert entry["trigger_volume"] > entry["trigger_volume_median"]
 
+    # Entries 9 and 4: the floor under Target 1 and the HVN in the way.
+    assert risk["t1_net_pct"] >= risk["t1_net_floor_pct"], risk["t1_net_pct"]
+    assert entry["hvn_before_t1"] is False
+
     from models.decision_model import DecisionModel
-    assert entry["score"] >= DecisionModel.UPPER_TIER_ENTRY_QUALITY_MIN, (
-        f"entry quality {entry['score']} is under the upper tiers' line; "
+    # CONSERVATIVE: at or over the line of 50 and under the line of 70.
+    # Seed 32's assertion here was the upper tier's line, with the band
+    # outside the close making it LONG and not AGGRESSIVE.
+    assert entry["score"] >= DecisionModel.CONSERVATIVE_ENTRY_QUALITY_MIN, (
+        f"entry quality {entry['score']} is under the CONSERVATIVE line; "
         f"the tier this fixture pins would change")
-    # LONG and not AGGRESSIVE because the close is outside the band, which
-    # is what section 10.1 recorded of this seed. Both halves are asserted:
-    # the regime does allow AGGRESSIVE, so the band is the only reason.
-    assert entry["close_inside_band"] is False
-    assert risk["risk_regime"] in ("NORMAL RISK", "LOW RISK")
+    assert entry["score"] < DecisionModel.UPPER_TIER_ENTRY_QUALITY_MIN, (
+        f"entry quality {entry['score']} is at or over the upper tiers' "
+        f"line; the tier this fixture pins would change")
 
     # The plan is a long's, measured from the decision close (finding 4).
     close = raw["exit"]["current_price"]

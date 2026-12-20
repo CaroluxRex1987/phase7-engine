@@ -100,7 +100,7 @@ def test_the_control_a_daily_frame_of_75_candles_trades_and_records_nothing_unre
     _skip_without_pandas_ta()
     decision = _decision(entry2._trade_set())
     assert decision["degradation"]["degraded"] is False, decision["degradation"]
-    assert decision["exit"]["action"] == "LONG"
+    assert decision["exit"]["action"] == "CONSERVATIVE LONG"
     assert decision["lineage"]["macro_unread"] == []
 
 
@@ -111,7 +111,7 @@ def test_a_daily_volume_spike_is_recorded_and_refuses_nothing():
     decision = _decision(frames)
     assert decision["degradation"]["degraded"] is False, decision["degradation"]
     assert decision["degradation"]["trading_authorized"] is True
-    assert decision["exit"]["action"] == "LONG", decision["exit"]["action"]
+    assert decision["exit"]["action"] == "CONSERVATIVE LONG", decision["exit"]["action"]
     unread = decision["lineage"]["macro_unread"]
     assert len(unread) == 1 and unread[0].startswith("macro volume: "), unread
     # the record names what was seen, not the refusal it used to cause
@@ -124,7 +124,15 @@ def test_the_same_spike_in_the_4h_frame_still_refuses():
     _spike(frames["TESTUSDT_4h"])
     decision = _decision(frames)
     assert decision["degradation"]["degraded"] is True, decision["degradation"]
-    assert decision["exit"]["action"] == "NO-TRADE (DEGRADED INPUT)"
+    assert decision["degradation"]["trading_authorized"] is False
+    # 20 December 2026: on seed 296's series (the trade fixture since entry
+    # 9's floor refused seed 32's) the spiked candle is one of the twenty
+    # gate 8's median is taken over, and lifts that median over the decision
+    # candle's volume, so gate 8 refuses with a WAIT before the degradation
+    # is applied; a WAIT names no side, so it stays the label. It was
+    # NO-TRADE (DEGRADED INPUT) on seed 32's. Either way no trade.
+    assert decision["exit"]["action"] == "WAIT", decision["exit"]["action"]
+    assert "no resumption candle yet" in decision["explanation"]["summary"]
     assert any(m.startswith("volume: ")
                for m in decision["degradation"]["missing_inputs"]), (
         decision["degradation"])
@@ -173,4 +181,4 @@ def test_a_btc_frame_of_49_candles_costs_btcs_section_and_nothing_else():
     decision = _decision(frames)
     assert decision["btc_context"]["available"] is False, decision["btc_context"]
     assert decision["degradation"]["degraded"] is False, decision["degradation"]
-    assert decision["exit"]["action"] == "LONG", decision["exit"]["action"]
+    assert decision["exit"]["action"] == "CONSERVATIVE LONG", decision["exit"]["action"]

@@ -230296,3 +230296,130 @@ Lines 8068–8069 of the version at `c432ea5`:
 18 December 2026 — entry 17 …", its last section). For wave 4's entries 4, 6, 16 and 25,
 all decided on 19 December, and entry 3 once measured, Claude rules and marks the
 ~~~~~
+
+## 20 December 2026 — the lines the rewrite of PHASE7_NEXT.md removed from its version at `2824d5b`
+
+*Moved here on 20 December 2026 by wave 4's code patch, the commit after `2824d5b`, which
+carries entries 9, 71, 72, 25 and 4, under "Ruling, 4 November 2026 — HISTORY keeps what
+each rewrite of PHASE7_NEXT.md removes, not the whole file" (DECISIONS). Below the rule,
+each block is a run of lines of the file as it stood at `2824d5b` that the rewrite deleted
+or replaced, word for word, labelled with its line numbers in that version. "This
+commit", "this session" and "the commit that writes this line" in them name `2824d5b`,
+the commit that wrote that version, and its session, which opened at 23:54 on
+19 December. The whole version: `git show 2824d5b:docs/PHASE7_NEXT.md`. Checked by
+`python docs/build/check_history_move.py`.*
+
+---
+
+Lines 3–17 of the version at `2824d5b`:
+
+~~~~~
+*20 December 2026, in the session that opened at 23:54 on 19 December, on Opus 5.5.
+Written by the commit that follows `c432ea5`: it files Claude's decision on entry 3
+(DECISIONS, "Decision, 20 December 2026 — entry 3 …"), made under Viktor's delegation of
+23:01 on 18 December and his to reverse, with the script that measured it and its tests;
+`code_hash` does not move. **Entry 3: not built — the plan stays measured from the
+decision close, and a limit order at the band is tested as a variant once Goal B's
+harness exists.** Of the 164 WAIT records with a side since the merge, 156 had the close
+away from the band on their side. A limit order at the band's near edge, held for six
+candles, filled 79 and missed 77, and 66 of the 77 reached T1 before the stop from the
+next candle's open. The 79 filled reached T1 first in 32 to 52 (41% to 66%; in 20 the 4h
+candles cannot tell which came first), against 94 of the 156 (60%) entered at the next
+open. **With it, every entry of wave 4 is ruled.** **`c432ea5`'s landing** was checked
+by the message that opened this session and holds: its tree `5319d013…`, its message the
+delivered one, both suites after the apply (pytest 1152 by his proceeding;
+`run_tests.py` 1083 / 0 / 0 with 31 not run, finished 23:01:44), pushed at 23:02:51;
+~~~~~
+
+Lines 19–37 of the version at `2824d5b`:
+
+~~~~~
+`52db05e`: none of `d428b6f`'s entry, `c432ea5`'s and this commit's changes a procedure
+in it. Counts: 1157 tests; without `pandas_ta` 943 passed and 210 skipped, with it 1157
+passed, and `run_tests.py` 1088 / 0 / 0 with 31 not run (Linux sandbox, Python 3.12.3,
+an autocrlf checkout of `c432ea5` with this commit's patch applied). **The tester gets a
+version on 10 January 2027, labelled not yet re-audited; the range-trading mode (entry
+10) moves after Amazon's audit; entry 23, the Constitution read with hostile intent,
+stays before it** (DECISIONS, "Ruling, 19 December 2026 — the tester gets a version on
+10 January 2027 …"). What the tester will test is his, not yet said. On 10 January the
+release gate stays closed, and the audit is late January at the earliest, more likely
+February (DECISIONS, "Correction, 19 December 2026 — the 10 January plan …", Claude's
+estimate, not measured). **Wave 4 comes before the audit** (DECISIONS, "Decision, 19
+December 2026 — wave 4 comes before Amazon's audit …"). **Entry 9**, ruled at 20:58 on
+18 December: the floor of 3% net on T1 applies to both sides, its fee is the one on his
+MEXC account (not yet given). Entry 16 is closed: the spike guard keeps its 20 candles;
+so is entry 3, not built. Viktor asked at 21:44 on 18 December to leave the stop loss
+for now; nothing on it is ruled. **The daily frame refuses a trade only for what it is
+read for**, its last close and `EMA_50` (`66d0a2c`). POWERUSDT is refused while it moves
+as it does: its ATR was 20.7% of its price at 21:13:13 on 17 December, against the 4%
+past which any pair is refused. The redesign is built and merged (THE REDESIGN'S BUILD,
+~~~~~
+
+Line 39 of the version at `2824d5b`:
+
+~~~~~
+call. The Engineering Notes are current through Entry #324, `7a4007d`, and eighteen
+~~~~~
+
+Lines 42–48 of the version at `2824d5b`:
+
+~~~~~
+`52db05e`, `d428b6f`, `c432ea5` and the commit that writes this line. **The backup:**
+`fc2d4d1`'s copies hold every live record through 18:58:23 UTC on 18 December; a push
+before about 25 December is not stopped for the backup (read from the rule, not run).
+The lines this commit removed from the version at `c432ea5` are in HISTORY, which points
+to that whole version in git. **Next: the patch that carries entries 9, 71, 72, 25 and
+4, which waits only for entry 9's fee, his to give; until he gives it, a session takes
+Claude's work by the order ruled on 19 October.** Viktor's open calls are in Open items.
+~~~~~
+
+Lines 5091–5093 of the version at `2824d5b`:
+
+~~~~~
+- **Test suite** — **1142 passed / 0 failed, no warnings line** with `pandas_ta`;
+  **930 passed / 208 skipped** without it; `run_tests.py` **1073 passed / 0 failed /
+  0 errors, 31 not run**: the 31 tests that take arguments, a fixture or a parametrize
+~~~~~
+
+Line 6517 of the version at `2824d5b`:
+
+~~~~~
+  above.
+~~~~~
+
+Line 6583 of the version at `2824d5b`:
+
+~~~~~
+  audit …"). Still open: the fee.
+~~~~~
+
+Line 6818 of the version at `2824d5b`:
+
+~~~~~
+  and no side changed in 157 comparisons.
+~~~~~
+
+Line 7675 of the version at `2824d5b`:
+
+~~~~~
+  suggestion, his to reverse), and entry 72 too (ruled 21:47). Still open.
+~~~~~
+
+Line 7691 of the version at `2824d5b`:
+
+~~~~~
+  run"; fixed in the patch that carries entries 9 and 71, in wave 4. Still open.
+~~~~~
+
+Lines 8082–8083 of the version at `2824d5b`:
+
+~~~~~
+- **Viktor's, entry 9's fee:** the round-trip fee on his MEXC account, which the floor
+  of 3% net on T1 is counted from. Ruled 18 December without a figure.
+~~~~~
+
+Line 8085 of the version at `2824d5b`:
+
+~~~~~
+  on his disk (it did not reach the session of 18 December that filed the ruling) and
+~~~~~

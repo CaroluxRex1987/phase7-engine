@@ -36,6 +36,13 @@ figure is in docs/PHASE7_NEXT.md, "Where things stand, right now", under
 the time, and the figure is no longer written here, so it cannot go stale.)
 """
 
+# Entries 9 and 4, 20 December 2026: every run the decision model reads now
+# carries Target 1's distance after fees (risk.t1_net_pct) and whether the
+# HVN lies in the way (entry.hvn_before_t1), and a reading that is absent
+# refuses the side. The inputs below give both, set to pass -- 4.0%, over
+# the floor of 3%, and a clear way -- so the gates these tests are about
+# are still the ones that decide.
+
 import os
 import sys
 
@@ -59,7 +66,7 @@ def _evaluate(risk_valid=True, degradation=None, targets=(1.1, 1.2, 1.3),
         # The redesign's stage 4, 15 November 2026: AGGRESSIVE reads
         # close_inside_band, not the STATUS word "ACTIVE ENTRY ZONE" this
         # record carried (Viktor's ruling of 7 November).
-        entry={"score": entry_score, "close_inside_band": True,
+        entry={"score": entry_score, "hvn_before_t1": False, "close_inside_band": True,
                "entry_status": "INSIDE THE BAND",
                "long_signal": True, "short_signal": False,
                "long_signal_blockers": [],
@@ -70,7 +77,7 @@ def _evaluate(risk_valid=True, degradation=None, targets=(1.1, 1.2, 1.3),
                "trigger_volume_median": 1.0},
         risk={"risk_valid": risk_valid,
               "risk_reason": "Stop distance exceeds maximum allowable threshold (15%).",
-              "risk_regime": "NORMAL RISK",
+              "t1_net_pct": 4.0, "risk_regime": "NORMAL RISK",
               "validation_state": "NEUTRAL",
               "targets": list(targets)},
         degradation=list(degradation) if degradation else None,

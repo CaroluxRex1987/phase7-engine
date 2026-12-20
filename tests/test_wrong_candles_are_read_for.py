@@ -348,7 +348,9 @@ def test_the_three_numbers_are_the_ones_the_code_reads_and_the_record_names():
 
 def _trade_set():
     """
-    The golden test's second pinned decision, a LONG, as three frames; BTC from
+    The golden test's second pinned decision as three frames -- a LONG until
+    20 December 2026, seed 296's CONSERVATIVE LONG since (entry 9's floor
+    refused seed 32; docs/build/make_pinned.py); BTC from
     the committed pinned set, whose candles open at the close before them.
     """
     import test_golden_path as golden
@@ -425,7 +427,7 @@ def test_on_the_engine_path_the_live_run_trades_when_nothing_is_wrong():
     decision = _route(_trade_set())
     assert not decision.get("error"), decision.get("error")
     assert decision["degradation"]["degraded"] is False, decision["degradation"]
-    assert decision["exit"]["action"] == "LONG"
+    assert decision["exit"]["action"] == "CONSERVATIVE LONG"
     assert decision["btc_context"]["available"] is True
 
 
@@ -438,7 +440,7 @@ def test_on_the_engine_path_an_unbacked_candle_stops_the_trade():
     assert decision["exit"]["action"] == "NO-TRADE (DEGRADED INPUT)"
     missing = decision["degradation"]["missing_inputs"]
     assert len(missing) == 1 and missing[0].startswith("candle: the candle of "), missing
-    assert any("The action would have been LONG" in r
+    assert any("The action would have been CONSERVATIVE LONG" in r
                for r in decision["explanation"]["reasons"])
 
 
@@ -452,7 +454,7 @@ def test_on_the_engine_path_the_same_print_in_the_daily_or_btc_frame_stops_nothi
         decision = _route(frames)
         assert decision["degradation"]["degraded"] is False, (
             name, decision["degradation"])
-        assert decision["exit"]["action"] == "LONG", name
+        assert decision["exit"]["action"] == "CONSERVATIVE LONG", name
 
 
 def test_on_the_engine_path_a_broken_chain_stops_the_run_on_the_assets_candles():
@@ -487,4 +489,4 @@ def test_on_the_engine_path_a_broken_btc_chain_costs_only_btcs_section():
     decision = _route(frames)
     assert decision["btc_context"]["available"] is False
     assert decision["degradation"]["degraded"] is False, decision["degradation"]
-    assert decision["exit"]["action"] == "LONG"
+    assert decision["exit"]["action"] == "CONSERVATIVE LONG"

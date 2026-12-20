@@ -19,12 +19,17 @@ from models.bias_engine import (
     plan_side,
 )
 from models.risk_model import RiskModel
+# Entry 9, 20 December 2026: the module, for the floor's two constants and
+# t1_net_percent -- read as attributes, so neither number is a second copy here.
+from models import risk_model as risk_model_module
 from models.entry_model import generate_entry_signals, calculate_entry_quality
 # Stage 3 of the redesign: the module, for its constants and read_trigger. A
 # fingerprinted constant imported by name would be a second, unlisted copy
 # (tests/test_fingerprint_names_every_constant.py).
 from models import entry_model
 from models.exit_model import build_exit_watch
+# Entry 72, 20 December 2026: the module, for the state key and its reader.
+from models import exit_model
 from core import lineage
 from core import decision_log
 from core import code_fingerprint
@@ -54,6 +59,12 @@ logger = logging.getLogger(__name__)
 # table is case-sensitive). The macro series' own timeframe
 # (config.MACRO_TIMEFRAME, "1d") is not what B5 is about and is not checked.
 DECISION_TIMEFRAME = "4h"
+
+# ENTRY 71, 20 December 2026: the names an IndicatorFailure carries for the 4h
+# SuperTrend -- "SuperTrend" when the calculation raised, and either name when
+# indicators/indicators.py's decision-bar sweep found a column unreadable.
+# What the 4h frame records for them, and why, is in section 2 of run().
+STRUCT_SUPERTREND_COLUMNS = ("SuperTrend", "ST_Direction")
 
 
 # ============================================================
@@ -634,7 +645,18 @@ class Phase7Engine:
             # recorded, so the call and the record cannot disagree -- a
             # literal here and a literal in the provenance block would be two
             # declarations of one number, which is how they drift.
-            macro_limit = 100
+            #
+            # ENTRY 25, 20 December 2026 (DECISIONS, "Decision, 19 December
+            # 2026 -- entries 16 and 25 ..."): 201, where it was 100. The
+            # forming candle is dropped, so the daily EMA_50 is computed over
+            # 200 closed candles, where it was 99: pandas_ta starts EMA_50
+            # from the mean of the first 50 closes, and over 99 that mean
+            # still made up about 14% of the average's last value; over 200,
+            # about 0.25%. A pair with fewer daily candles gets the ones
+            # there are, and EMA_50 still needs 50. The 4h frame asks for
+            # 450 candles on every live run, so 201 is within what MEXC
+            # serves one request.
+            macro_limit = 201
             df_macro = data_fetcher.get_tf(symbol, macro_tf, limit=macro_limit)
             macro_bias = "NEUTRAL"
             # ENTRIES 61 AND 67, 18 December 2026 (DECISIONS, "Ruling,
@@ -642,6 +664,9 @@ class Phase7Engine:
             # frame could not be read for, and nothing reads. Recorded in the
             # lineage, never in `degradation`, as BTC's `degraded_inputs` are.
             macro_unread = []
+            # ENTRY 71, 20 December 2026: the same for the 4h frame, filled in
+            # section 2 below -- its SuperTrend, which only Exit Watch reads.
+            struct_unread = []
 
             if self._validate_dataframe(df_macro, required_base_cols, "macro timeframe data"):
                 raw_macro = df_macro.copy()  # AUDIT FINDING 6 -- see raw_struct above
@@ -719,7 +744,23 @@ class Phase7Engine:
             # 2. INDICATORS
             try:
                 df, indicator_failures = add_technical_indicators(df)
-                degradation.extend(str(f) for f in indicator_failures)
+                # ENTRY 71, 20 December 2026 (DECISIONS, "Ruling, 18 December
+                # 2026 -- entry 71 ..."): the 4h SuperTrend is read by Exit
+                # Watch's flip check and the state the next run compares
+                # against, and by nothing that decides (section 5 below;
+                # models/exit_model.py). So its failure -- raised, or found
+                # unreadable at the decision bar under either of its two
+                # columns -- refuses nothing: it is recorded in the lineage,
+                # with its consequence, which is still true of it, and not in
+                # `degradation`. Entry 67's shape for the daily frame
+                # (`macro_unread`, the macro block above). Until this patch a
+                # run whose 4h SuperTrend failed alone was NO-TRADE (DEGRADED
+                # INPUT); none of 1,672 records had one when this was ruled.
+                for failure in indicator_failures:
+                    if failure.indicator in STRUCT_SUPERTREND_COLUMNS:
+                        struct_unread.append(str(failure))
+                    else:
+                        degradation.append(str(failure))
 
                 # ENTRY 2, 17 December 2026: on this frame alone, the candles
                 # the decision is made on. See unbacked_candle's docstring.
@@ -1499,12 +1540,30 @@ class Phase7Engine:
             # macro_bias, the reading it is about.
             macro_note = macro_agreement(macro_bias, raw_bias)
 
+            # ENTRIES 9 AND 4, 20 December 2026: the two readings the gates
+            # after gate 7 compare (models/decision_model.py), taken here
+            # because both need the plan's Target 1. Read for the side the
+            # direction gives, as gate 8's trigger is: under NEUTRAL there is
+            # no side, plan_side's stand-in is not used, and both are None,
+            # which the panel prints as not read. Under a side, None means
+            # not measured, and the gate refuses on it.
+            t1_net_pct = risk_model_module.t1_net_percent(trigger_side, current_price, t1)
+            hvn_in_the_way = entry_model.hvn_before_t1(trigger_side, current_price, t1, hvn)
+            entry["hvn_before_t1"] = hvn_in_the_way
+
             risk = {
                 "atr_stop": atr_stop,
                 "targets": (t1, t2, t3),
                 "risk_valid": risk_valid,
                 "risk_reason": risk_reason,
                 "risk_regime": risk_regime,
+                # ENTRY 9, 20 December 2026: Target 1's distance after the
+                # round trip fee, in percent, for the side the direction
+                # gives, and the floor and fee it is judged against -- carried
+                # in the record as gate 7's floor is in `entry`.
+                "t1_net_pct": t1_net_pct,
+                "t1_net_floor_pct": risk_model_module.T1_NET_FLOOR_PCT,
+                "round_trip_fee_pct": risk_model_module.ROUND_TRIP_FEE_PCT,
                 # SEQUENCE ITEM 13 — risk_score and signal_strength removed.
                 # Both were assigned bias_score verbatim, making three names for
                 # one number in a single object, and the third — bias.score — is
@@ -1566,6 +1625,7 @@ class Phase7Engine:
                 supertrend_direction=supertrend_direction,
                 target_t1=t1,
                 prior_state=prior_state,
+                direction_measured=measured_direction is not None,
             )
 
             # Persist this run's state so the NEXT run can detect a
@@ -1579,9 +1639,27 @@ class Phase7Engine:
             # BULLISH" on a pair whose direction did not change. Under a new
             # key an old file has nothing to compare, and the first run
             # reports no flip (models/exit_model.py reads the same key).
+            #
+            # ENTRY 72, 20 December 2026 (DECISIONS, "Ruling, 18 December
+            # 2026 -- entry 72 ..."): a run whose direction could not be read
+            # leaves "raw_bias" as it found it -- the last measured bias, or
+            # nothing when there was none -- and counts itself under
+            # exit_model.UNMEASURED_RUNS_KEY, so the next measured run
+            # compares with that bias and says "since the last measured run".
+            # Until this patch it saved the NEUTRAL that stands for "no side",
+            # and the next run reported a change from it. The SuperTrend's
+            # direction is saved as before.
+            if measured_direction is None:
+                saved_bias = prior_state.get("raw_bias") if isinstance(prior_state, dict) else None
+                unmeasured_runs = exit_model.unmeasured_runs_in(prior_state) + 1
+            else:
+                saved_bias = raw_bias
+                unmeasured_runs = 0
             self._save_state(
                 symbol, timeframe,
-                {"supertrend_direction": supertrend_direction, "raw_bias": raw_bias},
+                {"supertrend_direction": supertrend_direction,
+                 "raw_bias": saved_bias,
+                 exit_model.UNMEASURED_RUNS_KEY: unmeasured_runs},
                 records_dir,
             )
 
@@ -1762,6 +1840,10 @@ class Phase7Engine:
                 # ENTRIES 61 AND 67, 18 December 2026: what the daily frame
                 # went without that nothing reads. Empty on a clean run.
                 "macro_unread": list(macro_unread),
+                # ENTRY 71, 20 December 2026: what the 4h frame went without
+                # that nothing deciding reads -- its SuperTrend. Empty on a
+                # clean run.
+                "struct_unread": list(struct_unread),
                 # THE REDESIGN'S STAGE 2, 14 November 2026: what the
                 # direction compared, filled by direction_from_emas as it ran.
                 # STAGE 5, 15 November 2026: "bias_components" stood beside

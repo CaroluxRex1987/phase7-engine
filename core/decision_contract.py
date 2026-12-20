@@ -186,6 +186,10 @@ class EntryBlock(TypedDict):
     hvn_distance_atr: Any         # float, or None when not measured
     hvn_pts: Any                  # float 0-20, or None when not measured
     close_inside_band: Any        # bool, or None when the band is absent
+    # Entry 4, 20 December 2026: whether the HVN lies on the side's way from
+    # the close to Target 1 (models/entry_model.py, hvn_before_t1). True
+    # refuses the side. None under NEUTRAL, and when not measured.
+    hvn_before_t1: Any            # bool, or None
     # From the band's midpoint, as a percentage of the close (round 8, F5).
     # NaN, not None, when the band could not be located: the spelling this
     # field has had since round 6's F3, unchanged by this stage.
@@ -228,6 +232,13 @@ class RiskBlock(TypedDict):
     # and the panel print for an absent regime. A stop at or below zero under a
     # positive price records EXTREME RISK since the same entry.
     risk_regime: str
+    # Entry 9, 20 December 2026: Target 1's distance from the decision close
+    # on the side the direction gives, in percent, less the round trip fee
+    # (models/risk_model.py, t1_net_percent); under the floor the trade is
+    # refused. None under NEUTRAL and when not measured.
+    t1_net_pct: Any               # float, or None
+    t1_net_floor_pct: float
+    round_trip_fee_pct: float
     # `risk_score` and `signal_strength` both held bias_score and were removed
     # at sequence item 13.
     # The five position-sizing fields were declared here and removed at
@@ -445,6 +456,10 @@ class LineageBlock(TypedDict):
     # run. Never in `degradation`: the daily frame is read for its last close
     # and its EMA_50, and only a failure of those refuses a trade.
     macro_unread: List[str]
+    # Entry 71, 20 December 2026: the same for the 4h frame -- its SuperTrend,
+    # which Exit Watch alone reads, as the failure's own sentence; empty on a
+    # clean run. Never in `degradation`.
+    struct_unread: List[str]
     direction: Dict[str, Any]
     risk_inputs: Dict[str, Any]
     archive: Dict[str, Any]

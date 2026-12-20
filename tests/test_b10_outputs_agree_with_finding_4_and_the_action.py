@@ -198,6 +198,9 @@ def test_every_action_the_decision_model_writes_is_a_side_wait_or_a_no_trade():
         "NO-TRADE (SIGNAL UNCONFIRMED)",
         # The redesign's stage 3: gates 6 and 7.
         "NO-TRADE (MACRO AGAINST)", "NO-TRADE (THIN MARKET)",
+        # 20 December 2026: the two gates after gate 7, entry 9's floor
+        # under Target 1 and entry 4's HVN in the way.
+        "NO-TRADE (TARGET TOO CLOSE)", "NO-TRADE (HVN IN THE WAY)",
     }, sorted(actions)
 
 
@@ -209,7 +212,8 @@ def test_no_action_that_names_no_side_prints_the_target_1_note():
     no_side = sorted(a for a in _actions_decision_model_writes() if a not in SIDES)
     # Stage 5, 15 November 2026: nine until the bare "NO-TRADE" left this
     # scanner's reach -- see the test above for why it was never an action.
-    assert "WAIT" in no_side and len(no_side) == 8, no_side
+    # 20 December 2026: ten, with the floor's and the HVN gate's labels.
+    assert "WAIT" in no_side and len(no_side) == 10, no_side
 
     for raw in ("BULLISH", "BEARISH"):
         for action in no_side:
@@ -241,9 +245,14 @@ def test_on_the_golden_decision_the_note_prints_on_a_trade_and_not_on_its_wait()
     built, and printed once the same record names a side. The half that
     reads a real trade as the engine built it returns with the second
     pinned decision, in stage 4 (the draft's section 14).
+
+    20 December 2026: the golden decision is refused one gate earlier, by
+    entry 9's floor under Target 1, so the record as built carries NO-TRADE
+    (TARGET TOO CLOSE). It names no side either, and the note is withheld on
+    it as on a WAIT.
     """
     decision = _golden()
-    assert decision["exit"]["action"] == "WAIT", decision["exit"]
+    assert decision["exit"]["action"] == "NO-TRADE (TARGET TOO CLOSE)", decision["exit"]
     notes = [f for f in decision["exit_watch"] if f.startswith(TARGET1_NOTE_PREFIX)]
     assert len(notes) == 1, decision["exit_watch"]
 
@@ -327,9 +336,10 @@ def test_built_from_the_golden_decision_the_order_carries_its_band_and_close():
     assert order["ema_band"] == {"lower": decision["entry"]["zone_lower"],
                                  "upper": decision["entry"]["zone_upper"]}, order
     assert order["current_price"] == decision["exit"]["current_price"], order
-    # A WAIT since the redesign's stage 3 (gate 8); the band and the close
-    # this test is about are carried on any action.
-    assert order["decision"] == decision["exit"]["action"] == "WAIT", order
+    # A WAIT since the redesign's stage 3 (gate 8), and the floor's NO-TRADE
+    # since 20 December 2026 (entry 9); the band and the close this test is
+    # about are carried on any action.
+    assert order["decision"] == decision["exit"]["action"] == "NO-TRADE (TARGET TOO CLOSE)", order
     json.dumps(order)   # still writable as the file it is
 
 

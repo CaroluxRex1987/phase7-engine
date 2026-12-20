@@ -65,6 +65,13 @@ No fixtures and no pytest import: run_tests.py calls each test with no
 arguments.
 """
 
+# Entries 9 and 4, 20 December 2026: every run the decision model reads now
+# carries Target 1's distance after fees (risk.t1_net_pct) and whether the
+# HVN lies in the way (entry.hvn_before_t1), and a reading that is absent
+# refuses the side. The inputs below give both, set to pass -- 4.0%, over
+# the floor of 3%, and a clear way -- so the gates these tests are about
+# are still the ones that decide.
+
 import inspect
 import os
 import sys
@@ -127,11 +134,11 @@ def _route(side, macro, health=60.0, entry_score=60.0, score=60.0,
         trend={**ROUTER_READS_TREND, "price_rsi_disagreement": False},
         structure={},
         entry={**ROUTER_READS_ENTRY, "score": entry_score,
-               "close_inside_band": inside,
+               "hvn_before_t1": False, "close_inside_band": inside,
                "entry_status": "INSIDE THE BAND" if inside else "ABOVE THE BAND",
                **_confirmed(side, macro)},
         risk={"risk_valid": True, "risk_reason": "OK",
-              "risk_regime": "NORMAL RISK",
+              "t1_net_pct": 4.0, "risk_regime": "NORMAL RISK",
               "targets": [1.1, 1.2, 1.3] if long_side else [0.9, 0.8, 0.7]},
         exit_data={"current_price": 1.0},
         macro_bias=macro,
@@ -232,9 +239,9 @@ def test_a_fifth_positional_argument_is_refused():
         # and macro would be the FOURTH positional argument, not the fifth.
         DecisionModel().evaluate(
             {"raw": "BULLISH"},
-            {"score": 60.0, "close_inside_band": False,
+            {"score": 60.0, "hvn_before_t1": False, "close_inside_band": False,
              "entry_status": "ABOVE THE BAND", **_confirmed("long")},
-            {"risk_valid": True, "risk_regime": "NORMAL RISK",
+            {"risk_valid": True, "t1_net_pct": 4.0, "risk_regime": "NORMAL RISK",
              "targets": [1.1, 1.2, 1.3]},
             "BULLISH",
         )

@@ -27,6 +27,13 @@ Fixture-free, per run_tests.py. The engine-path tests skip without
 pandas_ta.
 """
 
+# Entries 9 and 4, 20 December 2026: every run the decision model reads now
+# carries Target 1's distance after fees (risk.t1_net_pct) and whether the
+# HVN lies in the way (entry.hvn_before_t1), and a reading that is absent
+# refuses the side. The inputs below give both, set to pass -- 4.0%, over
+# the floor of 3%, and a clear way -- so the gates these tests are about
+# are still the ones that decide.
+
 import io
 import contextlib
 import math
@@ -96,7 +103,7 @@ def _evaluate(raw="BULLISH", signals=None, trigger=TRIGGERED, risk_valid=True,
     # field prints as. entry_score of 80 is over the upper tiers' line of
     # 70, so every run below is an AGGRESSIVE trade unless a gate says
     # otherwise -- which is what this helper is for.
-    entry = {"score": entry_score, "close_inside_band": True,
+    entry = {"score": entry_score, "hvn_before_t1": False, "close_inside_band": True,
              "entry_status": "INSIDE THE BAND",
              **signals, **(trigger or {})}
     return DecisionModel().evaluate(
@@ -108,7 +115,7 @@ def _evaluate(raw="BULLISH", signals=None, trigger=TRIGGERED, risk_valid=True,
         bias={"raw": raw},
         entry=entry,
         risk={"risk_valid": risk_valid, "risk_reason": "the stop is too far",
-              "risk_regime": "NORMAL RISK",
+              "t1_net_pct": 4.0, "risk_regime": "NORMAL RISK",
               "targets": [1.1, 1.2, 1.3] if long_plan else [0.9, 0.8, 0.7]},
         degradation=degradation,
     )
@@ -748,7 +755,16 @@ def _pinned_copy(change):
     return tmp
 
 
-def test_on_the_engine_path_the_pinned_run_waits_at_gate_8():
+def test_on_the_engine_path_the_pinned_run_is_refused_by_the_floor_before_gate_8():
+    """
+    Until 20 December 2026 this was test_on_the_engine_path_the_pinned_run_
+    waits_at_gate_8, and the pinned run was a WAIT there. Entry 9's floor
+    under Target 1 comes after gate 7 and before gate 8, and the pinned
+    plan's Target 1 nets 1.48% after the 0.10% fee, so the run is refused by
+    the floor one gate earlier. Gate 8's readings are still taken and
+    recorded, and are asserted as before; that gate 8 refuses on them is held
+    by the tests above that call the decision model directly.
+    """
     pytest.importorskip("pandas_ta")
     decision = _route_pinned(PINNED_DIR)
     assert not decision.get("error"), decision.get("error")
@@ -764,12 +780,12 @@ def test_on_the_engine_path_the_pinned_run_waits_at_gate_8():
     assert entry["short_signal_refusal"] == UNCONFIRMED
     assert decision["macro_bias"] == "BULLISH"
 
-    assert decision["exit"]["action"] == "WAIT"
+    assert decision["exit"]["action"] == "NO-TRADE (TARGET TOO CLOSE)"
     assert decision["explanation"]["summary"] == (
-        "WAIT — No earlier gate refused the long, but there is no resumption "
-        "candle yet: the last closed candle did not close above both its open "
-        "and the previous candle's close, and its volume, 84694, is not above "
-        "the median of the 20 candles before it, 179247.8923 — WAIT.")
+        "NO-TRADE (TARGET TOO CLOSE) — No earlier gate refused the long, but "
+        "Target 1 nets 1% after the 0.1% round trip fee, under the floor of "
+        "3%, so no trade is taken.")
+    assert 1.4 < decision["risk"]["t1_net_pct"] < 1.5, decision["risk"]["t1_net_pct"]
 
 
 def test_on_the_engine_path_a_frame_without_quote_volume_degrades_the_run():

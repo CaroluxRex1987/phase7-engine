@@ -258,7 +258,7 @@ def test_on_the_engine_path_no_decision_reads_the_current_price():
     pytest.importorskip("pandas_ta")
     up, _ = _run(1.30)
     down, _ = _run(0.70)
-    assert up["exit"]["action"] == "LONG", up["exit"]
+    assert up["exit"]["action"] == "CONSERVATIVE LONG", up["exit"]
     prices = [d["provenance"]["decision_candles"]["struct"]["live_price"]
               for d in (up, down)]
     assert prices[0] > 1.8 * prices[1], prices

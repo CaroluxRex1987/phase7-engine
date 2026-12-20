@@ -54,6 +54,13 @@ in the ladder reads it now, and it stays in the grid until stage 5 removes
 the score.
 """
 
+# Entries 9 and 4, 20 December 2026: every run the decision model reads now
+# carries Target 1's distance after fees (risk.t1_net_pct) and whether the
+# HVN lies in the way (entry.hvn_before_t1), and a reading that is absent
+# refuses the side. The inputs below give both, set to pass -- 4.0%, over
+# the floor of 3%, and a clear way -- so the gates these tests are about
+# are still the ones that decide.
+
 import copy
 import itertools
 import math
@@ -195,8 +202,10 @@ def test_on_a_real_decision_object_the_real_target_1_note_is_withheld():
     # a WAIT at gate 8, on which the panel withholds the note (B10). The
     # control that the note prints at all is therefore made on the same
     # record naming the side its plan is for.
+    # 20 December 2026: refused one gate earlier, by entry 9's floor under
+    # Target 1; the note is withheld on that NO-TRADE as on the WAIT.
     trading = json.loads(json.dumps(decision))
-    assert trading["exit"]["action"] == "WAIT", trading["exit"]
+    assert trading["exit"]["action"] == "NO-TRADE (TARGET TOO CLOSE)", trading["exit"]
     trading["exit"]["action"] = "CONSERVATIVE LONG"
     as_built = render_panel(trading)
     assert "Target 1" in _exit_watch_section(as_built)
@@ -309,9 +318,9 @@ def _grid_actions(raw):
                    # The redesign's stage 3, 15 November 2026: a trigger that
                    # holds, so gate 8 is not what keeps a side out below.
                    "trigger": True, "trigger_volume": 2.0,
-                   "trigger_volume_median": 1.0},
+                   "trigger_volume_median": 1.0, "hvn_before_t1": False},
             risk={"risk_valid": risk_valid, "risk_reason": "test",
-                  "risk_regime": regime,
+                  "t1_net_pct": 4.0, "risk_regime": regime,
                   "atr_stop": stop, "targets": targets},
         )
         actions.add(result["final_action"])

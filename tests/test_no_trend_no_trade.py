@@ -42,6 +42,13 @@ WHAT THESE TESTS HOLD
 All fixture-free, so run_tests.py runs them too.
 """
 
+# Entries 9 and 4, 20 December 2026: every run the decision model reads now
+# carries Target 1's distance after fees (risk.t1_net_pct) and whether the
+# HVN lies in the way (entry.hvn_before_t1), and a reading that is absent
+# refuses the side. The inputs below give both, set to pass -- 4.0%, over
+# the floor of 3%, and a clear way -- so the gates these tests are about
+# are still the ones that decide.
+
 import ast
 import math
 import os
@@ -95,7 +102,7 @@ def _evaluate(signals, degradation=None):
     this record carried (Viktor's ruling of 7 November). The quality of 80
     is over the upper tiers' line of 70.
     """
-    entry = {"score": 80.0, "close_inside_band": True,
+    entry = {"score": 80.0, "hvn_before_t1": False, "close_inside_band": True,
              "entry_status": "INSIDE THE BAND", **TRIGGERED,
              **signals}
     return DecisionModel().evaluate(
@@ -107,7 +114,7 @@ def _evaluate(signals, degradation=None):
         bias={"raw": "BULLISH"},
         entry=entry,
         risk={"risk_valid": True, "risk_reason": "OK",
-              "risk_regime": "NORMAL RISK",
+              "t1_net_pct": 4.0, "risk_regime": "NORMAL RISK",
               "targets": [1.1, 1.2, 1.3]},
         degradation=degradation,
     )
@@ -346,10 +353,16 @@ def test_on_the_engine_path_a_low_adx_refuses_the_pinned_long():
     # it a WAIT -- after the signal confirmed the long, which is what this
     # control is for: the low ADX below is refused by the signal, the gate
     # before the trigger, and takes the signal's label, not the WAIT.
-    assert control["exit"]["action"] == "WAIT", control["exit"]["action"]
+    # 20 December 2026 (entry 9): the floor under Target 1 comes after the
+    # signal and before gate 8, and the pinned plan's Target 1 nets 1.48%
+    # after the fee, so the control is that floor's refusal now, one gate
+    # earlier than the WAIT -- still after the signal confirmed the long,
+    # which is what the control is for.
+    assert control["exit"]["action"] == "NO-TRADE (TARGET TOO CLOSE)", (
+        control["exit"]["action"])
     assert any(r.startswith("Structural confirmation holds for the long")
                for r in control["explanation"]["reasons"]), control["explanation"]
-    assert "no resumption candle yet" in control["explanation"]["summary"], (
+    assert "under the floor of 3%" in control["explanation"]["summary"], (
         control["explanation"])
 
     low = _run_pinned_with_trend_adx(15.0)

@@ -47,6 +47,13 @@ No fixtures and no pytest import outside the skips: run_tests.py calls each
 test with no arguments.
 """
 
+# Entries 9 and 4, 20 December 2026: every run the decision model reads now
+# carries Target 1's distance after fees (risk.t1_net_pct) and whether the
+# HVN lies in the way (entry.hvn_before_t1), and a reading that is absent
+# refuses the side. The inputs below give both, set to pass -- 4.0%, over
+# the floor of 3%, and a clear way -- so the gates these tests are about
+# are still the ones that decide.
+
 import math
 import os
 import sys
@@ -77,10 +84,10 @@ def _gate9(quality, inside=False, regime="NORMAL RISK", side="LONG",
     reasons = []
     if status is None:
         status = "INSIDE THE BAND" if inside else "ABOVE THE BAND"
-    entry = {"score": quality, "close_inside_band": inside,
+    entry = {"score": quality, "hvn_before_t1": False, "close_inside_band": inside,
              "entry_status": status}
     out = DecisionModel()._apply_quality_gate(
-        action or side, entry, {"risk_regime": regime}, reasons)
+        action or side, entry, {"t1_net_pct": 4.0, "risk_regime": regime}, reasons)
     return out, reasons
 
 
@@ -90,7 +97,7 @@ def _evaluate(quality, inside=False, regime="NORMAL RISK", raw="BULLISH",
     long_side = raw != "BEARISH"
     if signals is None:
         signals = _signals("long" if long_side else "short")
-    entry = {"score": quality, "close_inside_band": inside,
+    entry = {"score": quality, "hvn_before_t1": False, "close_inside_band": inside,
              "entry_status": "INSIDE THE BAND" if inside else "ABOVE THE BAND",
              **signals, **(TRIGGERED if trigger is None else trigger)}
     return DecisionModel().evaluate(
@@ -101,7 +108,7 @@ def _evaluate(quality, inside=False, regime="NORMAL RISK", raw="BULLISH",
         # gone with it: neither is a field the engine writes now.
         bias={"raw": raw},
         entry=entry,
-        risk={"risk_valid": True, "risk_reason": "OK", "risk_regime": regime,
+        risk={"risk_valid": True, "risk_reason": "OK", "t1_net_pct": 4.0, "risk_regime": regime,
               "targets": [1.1, 1.2, 1.3] if long_side else [0.9, 0.8, 0.7]},
         degradation=None,
     )
@@ -215,7 +222,7 @@ def test_close_inside_band_anything_but_true_is_not_inside():
         if forged is not absent:
             entry["close_inside_band"] = forged
         action = DecisionModel()._apply_quality_gate(
-            "LONG", entry, {"risk_regime": "NORMAL RISK"}, reasons)
+            "LONG", entry, {"t1_net_pct": 4.0, "risk_regime": "NORMAL RISK"}, reasons)
         assert action == "LONG", (forged, action)
         # It is the plain side, not a WAIT: the quality passed its line, so
         # the trade stands; only the intensity is withheld.

@@ -11599,6 +11599,122 @@ and HISTORY. Nothing is built. Viktor runs the commands, and may reverse it. Wit
 entry every entry of wave 4 is ruled; the patch that carries entries 9, 71, 72, 25 and 4
 waits for entry 9's fee, his to give.
 
+## Ruling, 20 December 2026 — entry 9's fee: a round trip of 0.10%, MEXC's standard spot taker fee on the entry and on the exit
+
+*New in this file on 20 December 2026. Viktor's ruling of 01:11 on 20 December, by
+agreeing to Claude's suggestion; filed by the commit after `2824d5b`, the patch that
+carries entries 9, 71, 72, 25 and 4, which builds it. "Ruling, 18 December 2026 — entry
+9 …" left the fee his to give and is not edited (the ruling of 20 September).*
+
+**How it was made.** Claude suggested the figure in the session that opened at 23:54 on
+19 December; at 01:11 on 20 December Viktor agreed to it, and gave it in the message that
+opened the next session, in these words: "0.10% round trip, MEXC's standard spot taker
+fee of 0.05% on entry and on exit, counted over the zero-fee programme because that may
+be a promotion and both fills are taker; my actual fills were not checked." This session
+did not read the suggestion itself; the ruling is filed from his message.
+
+**What was ruled.** The fee entry 9's floor nets Target 1 of is 0.10% of the price, one
+round trip: MEXC's standard spot taker fee, 0.05% on the entry fill and 0.05% on the exit
+fill. It is counted at the standard rate and not at the zero of MEXC's zero-fee
+programme, because that may be a promotion, and as taker on both fills. His own fills
+were not checked.
+
+**What it changes.** `ROUND_TRIP_FEE_PCT = 0.10` in `models/risk_model.py`, with the floor
+it is netted for, in the same commit (its own entry in Decisions, below, and the commit's
+message).
+
+**What it weakens.** Nothing in force; it gives a number the ruling of 18 December
+waited for. What it accepts: where his fills cost less (a maker fill, or the zero-fee
+programme), the floor is up to 0.10 point stricter than his real cost; where they cost
+more, looser by the difference.
+
+**Who does what.** Claude files and builds it. Viktor may give another figure once his
+fills are read, which is a change to that one constant and moves `run_hash`.
+
+## Decision, 20 December 2026 — what the patch of entries 9, 71, 72, 25 and 4 read into their rulings
+
+*New in this file on 20 December 2026. Claude's, under Viktor's delegation of 23:01 on
+18 December ("Ruling, 18 December 2026 — entry 17 …", "The delegation of 23:01") and his
+ruling of 01:11 on 20 December (the entry above), his to reverse; filed by the commit
+after `2824d5b`, the patch it describes. The rulings and decisions it builds — on entry 71
+(18 December, 20:11), entry 9 (18 December, 20:58), entry 72 (18 December, 21:47) and
+entries 4 and 25 (19 December) — left the points below to the build, and are not edited
+(the ruling of 20 September).*
+
+1. **Where the two new gates sit: after gate 7 and before gate 8, the floor under Target 1
+   first, then the HVN in the way.** Both refuse the side outright, as gates 6 and 7 do,
+   and the ladder takes the label of the first gate in its order that fails, so they come
+   before the two gates that answer WAIT; and before gate 9, which chooses the tier only
+   once every gate has passed. The floor comes first because the decision on entry 4
+   reads "the T1 the plan prints — after entry 9's floor". Their labels are NO-TRADE
+   (TARGET TOO CLOSE) and NO-TRADE (HVN IN THE WAY). A consequence, named: a run that
+   passed gates 1 to 7 and would have waited at gate 8 or 9 is now labelled by the floor
+   or the HVN gate when either refuses, so the forward measurement will read fewer WAITs
+   with a side and more of the two new labels. The first pinned decision is such a run:
+   a WAIT at gate 8 until this patch, refused by the floor now (its Target 1 nets 1.48%).
+2. **"Both sides" on spot.** A SHORT is a sale to USDT, and its Target 1 the price the
+   coin is bought back at; the sale and the buy-back are two fills like a LONG's, so the
+   floor takes the same fee off the same distance, measured downward
+   (`t1_net_percent`). Whether a run that sells to USDT needs a floor at all, which the
+   ruling of 18 December left to this scope, is read as yes, by that ruling's words "on
+   both sides".
+3. **An unread reading refuses the side, in its own words**, as gates 8 and 9 do: a
+   distance that is not a finite number does not clear the floor, and an HVN answer that
+   is not True or False is not a clear way. On the engine's path gate 1 refuses a plan
+   whose targets are not finite before the floor is reached, and an HVN the volume profile
+   did not locate is named as not measured by entry quality, so such a run is degraded
+   too.
+4. **Both readings are taken for the side the direction gives**, as gate 8's trigger is:
+   under NEUTRAL they are null in the record and the panel prints "not read -- no side to
+   read it for". They are recorded beside what they are judged against:
+   `risk.t1_net_pct` with `risk.t1_net_floor_pct` and `risk.round_trip_fee_pct`, and
+   `entry.hvn_before_t1`, all declared in `core/decision_contract.py`. The floor and the
+   fee are in the run-hash payload; the HVN gate adds no number.
+5. **The second pinned decision is seed 296's series, searched again.** Entry 9's floor
+   refuses seed 32's (its Target 1 nets 2.28%), and the record of that seed said a
+   refused trade means the seed is searched again, not the snapshot re-baselined. Searched
+   by the method stated in `docs/build/make_pinned.py`, unchanged but for the two new
+   gates, before the search was run: seeds 1 to 295 stopped at gates 3 to 5 in 135, the
+   floor in 104, gate 2 in 43, gate 8 in 10, gate 9 in 2 and gate 6 in 1; seed 296 is the
+   first that passes, a CONSERVATIVE LONG — Target 1 nets 3.15%, entry quality 51.95, ADX
+   21.11 (Linux sandbox, Python 3.12.3). Of the six test files that read that series, four
+   now expect a CONSERVATIVE LONG where they expected a LONG.
+6. **The committed pinned daily series keeps its 120 candles.** It is synthetic
+   (`tests/fixtures/pinned/AEROUSDT_1d.csv`, from seed 20260829); with 201 asked, a pinned
+   run reads all 120, the path the decision of 19 December names for a pair with fewer
+   than 200. Lengthening it would regenerate it as a different walk. The golden harness's
+   daily series is 75 candles, read whole before and after, so no golden reading moves by
+   entry 25 but the recorded limit. That 201 are read where 201 exist is held by a test on
+   a pinned daily series of 250.
+7. **What entry 25's decision left to the build.** MEXC's largest daily fetch was not read
+   from MEXC: the sandbox cannot reach it. What was read: every live run asks for 450 4h
+   candles in one request and records 449 closed (the newest 300 records in
+   `decision_log_backups` at `2824d5b`, all `effective_rows.struct` 449), so a request of
+   201 is within what MEXC serves. A short history shows in the record as it does now:
+   `provenance.fetch.macro_requested_limit` 201 beside `effective_rows.macro`.
+8. **Entry 71 keeps the failure's whole sentence** in `lineage.struct_unread`
+   (`"SuperTrend: <reason> — <consequence>"`), where entry 67 kept the daily frame's as its
+   indicator and reason only, because the SuperTrend's consequence ("Exit Watch cannot
+   detect a SuperTrend flip against the previous run, and the next run cannot either") is
+   still true of it. The names routed are the two the indicator pass gives the 4h
+   SuperTrend, `SuperTrend` and `ST_Direction`.
+9. **Entry 72's state.** The state file counts the unmeasured runs since the last measured
+   bias under `direction_unmeasured_runs`; a run with nothing to keep saves `raw_bias` as
+   null. A state file written before this patch has no count and reads as 0.
+
+**What it changes.** The patch's code, tests and fixtures, listed in its commit message
+and in `docs/audit_change_list.md`.
+
+**What it weakens.** Entry 71's ruling accepted it: a run whose 4h SuperTrend fails alone
+can trade. Point 1 relabels runs; it refuses no run the rulings do not. No engine-path
+fixture now reaches gate 8's refusal: the first pinned decision is refused by the floor
+before it, so gate 8's refusing is held by the tests that call the decision model
+directly (`tests/test_gates_6_to_8.py`), and its passing by the second pinned decision.
+The second pinned decision is thinner than seed 32's: 0.15 over the floor, 1.95 over the
+CONSERVATIVE line.
+
+**Who does what.** Claude built it; Viktor runs the commands, and may reverse any point.
+
 ## Working practice
 
 - **Deliver as a `.patch`, never a zip.** `git apply --check <file>.patch` first, then

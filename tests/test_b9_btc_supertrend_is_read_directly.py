@@ -278,12 +278,20 @@ def test_control_a_healthy_btc_supertrend_keeps_the_section():
     assert "BTC BIAS" in render_panel(decision)
 
 
-def test_control_the_assets_own_supertrend_failure_still_degrades_the_run():
+def test_control_the_assets_own_supertrend_failure_is_recorded_and_ends_no_run():
     """
     The other half of the ruling. The asset's own read keeps its 0.0: a
     failed SuperTrend there is named in the degradation block, which
     authorizes no trade. Reading it directly as well would end the run with
     an error instead, which the 29 August ruling forbids.
+
+    20 DECEMBER 2026, entry 71 (DECISIONS, "Ruling, 18 December 2026 --
+    entry 71 ..."): until then this was test_control_the_assets_own_
+    supertrend_failure_still_degrades_the_run. The asset's 4h SuperTrend is
+    read by Exit Watch alone, so its failure is recorded in
+    lineage.struct_unread and no longer in the degradation block, and it no
+    longer refuses a trade. What the control is for is unchanged: the run
+    does not end in an error, and BTC's section stands.
     """
     if not _engine_available():
         pytest.skip("pandas_ta not installed")
@@ -295,12 +303,9 @@ def test_control_the_assets_own_supertrend_failure_still_degrades_the_run():
     )
 
     block = decision["degradation"]
-    assert block["degraded"] is True, block
-    assert any("SuperTrend" in m for m in block["missing_inputs"]), block
-    action = decision["exit"]["action"]
-    assert not any(side in action for side in ("LONG", "SHORT")), (
-        f"a degraded run authorized {action}"
-    )
+    assert not any("SuperTrend" in m for m in block["missing_inputs"]), block
+    unread = decision["lineage"]["struct_unread"]
+    assert len(unread) == 1 and unread[0].startswith("SuperTrend: "), unread
     assert decision["btc_context"]["available"] is True, (
         "the asset's own failure took the BTC section with it"
     )

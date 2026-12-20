@@ -34,6 +34,13 @@ generate_entry_signals, not written by hand, so the two modules are tested
 together: a record shape one produces and the other misreads would fail here.
 """
 
+# Entries 9 and 4, 20 December 2026: every run the decision model reads now
+# carries Target 1's distance after fees (risk.t1_net_pct) and whether the
+# HVN lies in the way (entry.hvn_before_t1), and a reading that is absent
+# refuses the side. The inputs below give both, set to pass -- 4.0%, over
+# the floor of 3%, and a clear way -- so the gates these tests are about
+# are still the ones that decide.
+
 import inspect
 import os
 import sys
@@ -83,7 +90,7 @@ def _evaluate(raw="BULLISH", score=78.0, health=90.0, entry_score=80.0,
     the one the field prints as. With entry_score at 80, over the upper
     tiers' line of 70, the default is still an AGGRESSIVE trade.
     """
-    entry = {"score": entry_score, "close_inside_band": inside,
+    entry = {"score": entry_score, "hvn_before_t1": False, "close_inside_band": inside,
              "entry_status": "INSIDE THE BAND" if inside else "ABOVE THE BAND",
              **TRIGGERED}
     if signals is not None:
@@ -99,7 +106,7 @@ def _evaluate(raw="BULLISH", score=78.0, health=90.0, entry_score=80.0,
         entry=entry,
         risk={"risk_valid": risk_valid,
               "risk_reason": "Stop distance exceeds maximum allowable threshold (15%).",
-              "risk_regime": "NORMAL RISK",
+              "t1_net_pct": 4.0, "risk_regime": "NORMAL RISK",
               "targets": [1.1, 1.2, 1.3] if long_plan else [0.9, 0.8, 0.7]},
         # Work order G, 27 September 2026: evaluate() no longer takes
         # macro_bias; the `macro` parameter this helper had is gone with it.
@@ -283,9 +290,9 @@ def test_the_ladder_no_longer_reads_divergence_at_all():
         f"ladder reads none of them.")
     action = dm._determine_final_action(
         bias={"raw": "BULLISH", "score": 78.0},
-        entry={"score": 80.0, "close_inside_band": True,
+        entry={"score": 80.0, "hvn_before_t1": False, "close_inside_band": True,
                "entry_status": "INSIDE THE BAND"},
-        risk={"risk_valid": True, "risk_regime": "NORMAL RISK",
+        risk={"risk_valid": True, "t1_net_pct": 4.0, "risk_regime": "NORMAL RISK",
               "validation_state": "NEUTRAL"},
         reasons=[])
     assert action == "LONG", action
@@ -307,7 +314,7 @@ def test_an_opposing_macro_blocks_a_long_and_not_a_short():
     from models.signal_router import SignalRouter
 
     def routed(raw, structure, macro, targets):
-        entry = {"score": 80.0, "close_inside_band": True,
+        entry = {"score": 80.0, "hvn_before_t1": False, "close_inside_band": True,
                  "entry_status": "INSIDE THE BAND", **TRIGGERED,
                  **_signals(structure=structure, macro=macro)}
         sign = 1 if raw == "BULLISH" else -1
@@ -318,7 +325,7 @@ def test_an_opposing_macro_blocks_a_long_and_not_a_short():
                    "trend_exhaustion": False, "price_rsi_disagreement": False},
             structure={}, entry=entry,
             risk={"risk_valid": True, "risk_reason": "OK",
-                  "risk_regime": "NORMAL RISK", "validation_state": "NEUTRAL",
+                  "t1_net_pct": 4.0, "risk_regime": "NORMAL RISK", "validation_state": "NEUTRAL",
                   "targets": targets},
             exit_data={"current_price": 1.0},
             macro_bias=macro, macro_note="The higher timeframe is neutral.", chart_path="",

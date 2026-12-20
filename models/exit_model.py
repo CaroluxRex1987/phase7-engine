@@ -65,6 +65,26 @@ TARGET1_NOTE_PREFIX = "If you're already in this trade"
 # or the state file is missing/corrupt), those two flags are simply skipped
 # rather than guessed at.
 
+# ENTRY 72, 20 December 2026: the key under which the state file counts the
+# runs since the one whose measured bias it holds under "raw_bias" -- runs
+# whose direction could not be read. 0, or absent, when that run was the last.
+UNMEASURED_RUNS_KEY = "direction_unmeasured_runs"
+
+
+def unmeasured_runs_in(state: Any) -> int:
+    """
+    How many runs since the last measured bias a state file records, read
+    safely: a count that is absent, not a whole number, a bool or negative
+    reads as 0, which is what a state file from before entry 72 means.
+    """
+    if not isinstance(state, dict):
+        return 0
+    count = state.get(UNMEASURED_RUNS_KEY)
+    if isinstance(count, bool) or not isinstance(count, int) or count < 0:
+        return 0
+    return count
+
+
 def build_exit_watch(
     trend: Dict[str, Any],
     structure: Dict[str, Any],
@@ -73,11 +93,17 @@ def build_exit_watch(
     supertrend_direction: Optional[float],
     target_t1: float,
     prior_state: Optional[Dict[str, Any]] = None,
+    direction_measured: bool = True,
 ) -> List[str]:
     """
     Returns a list of plain-language advisory flags. An empty-looking
     result still returns one line saying nothing is active, so the panel
     section is never blank/ambiguous.
+
+    ENTRY 72, 20 December 2026: `direction_measured` is False on a run whose
+    direction could not be read (core/engine_core.py, direction_from_emas
+    answered None). bias.raw is then NEUTRAL because there is no side, not
+    because anything was measured, so that run prints no bias change.
     """
     flags: List[str] = []
     prior_state = prior_state if isinstance(prior_state, dict) else {}
@@ -203,9 +229,21 @@ def build_exit_watch(
         # file from before this stage has no "raw_bias", so the first run
         # after it compares nothing and reports no flip (core/engine_core.py,
         # where the state is saved).
+        #
+        # ENTRY 72, 20 December 2026 (DECISIONS, "Ruling, 18 December 2026 --
+        # entry 72 ..."): a run whose direction could not be read compares
+        # nothing, and the state it leaves keeps the last measured bias as
+        # the next run's prior (core/engine_core.py, where the state is
+        # saved), with the count of such runs since that measurement. A
+        # change read after one or more of them is "since the last measured
+        # run", not "since the last run". Until this patch the run printed a
+        # change to NEUTRAL and the next a change from it, two changes nobody
+        # measured; none of 693 records had an unmeasured direction.
         prior_bias = prior_state.get("raw_bias")
-        if prior_bias and str(prior_bias) != raw_bias:
-            flags.append(f"Bias state changed from {prior_bias} to {raw_bias} since the last run.")
+        if direction_measured and prior_bias and str(prior_bias) != raw_bias:
+            since = ("the last measured run"
+                     if unmeasured_runs_in(prior_state) > 0 else "the last run")
+            flags.append(f"Bias state changed from {prior_bias} to {raw_bias} since {since}.")
 
         # --- Always-on informational note (not a warning) ---
         if target_t1 and float(target_t1) > 0:

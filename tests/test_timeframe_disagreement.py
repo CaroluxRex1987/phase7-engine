@@ -407,10 +407,25 @@ def test_the_engine_still_reaches_a_side_when_the_timeframes_agree():
     assert entry["quote_volume"] > entry["liquidity_floor"], entry
     assert decision["risk"]["risk_valid"] is True
 
+    # 20 DECEMBER 2026, entry 9: the floor under Target 1 sits after gate 7
+    # and before gate 8, and this rally is calm -- its plan's Target 1 nets
+    # 1.14% after the 0.10% fee, under the floor of 3% (Linux sandbox) -- so
+    # the floor refuses it, before gates 8 and 9. That is still read off how
+    # far the run got: gates 3 to 7 confirmed the long (the sentence below
+    # is written only for a side the ladder chose, so an always-WAIT ladder
+    # fails here), and the floor's label is exact. The branches after it
+    # held until this patch and are kept for a rally whose Target 1 clears
+    # the floor.
     from models.decision_model import DecisionModel
     quality = entry["score"]
     assert quality is not None, entry
-    if quality >= DecisionModel.CONSERVATIVE_ENTRY_QUALITY_MIN:
+    if decision["risk"]["t1_net_pct"] < decision["risk"]["t1_net_floor_pct"]:
+        assert decision["exit"]["action"] == "NO-TRADE (TARGET TOO CLOSE)", (
+            decision["exit"])
+        assert any(r.startswith("Structural confirmation holds for the long")
+                   for r in decision["explanation"]["reasons"]), (
+            decision["explanation"])
+    elif quality >= DecisionModel.CONSERVATIVE_ENTRY_QUALITY_MIN:
         assert "LONG" in decision["exit"]["action"], (
             f"bias and macro agree BULLISH, entry quality is {quality} and "
             f"every gate passed, but exit.action came back "
@@ -437,8 +452,15 @@ def test_the_engine_still_reaches_a_side_when_the_timeframes_agree():
     assert waiting["entry"]["trigger"] is True, waiting["entry"]
     assert (waiting["entry"]["trigger_volume"]
             < waiting["entry"]["trigger_volume_median"]), waiting["entry"]
-    assert waiting["exit"]["action"] == "WAIT", waiting["exit"]["action"]
+    # 20 December 2026: this cut's Target 1 nets 1.17% after the fee, and the
+    # floor refuses it before gate 8 can; the trigger's readings above are
+    # still taken. It was a WAIT at gate 8 until then.
+    assert waiting["risk"]["t1_net_pct"] < waiting["risk"]["t1_net_floor_pct"]
+    assert waiting["exit"]["action"] == "NO-TRADE (TARGET TOO CLOSE)", (
+        waiting["exit"]["action"])
+    # Until then the summary was gate 8's sentence, naming the volume alone
+    # and not the candle's close; gate 8 is not reached now, and that
+    # sentence is held where gate 8 is called directly (test_gates_6_to_8.py).
     summary = waiting["explanation"]["summary"]
-    assert "no resumption candle yet" in summary, waiting["explanation"]
-    assert "is not above the median of the 20 candles before it" in summary, summary
-    assert "did not close" not in summary, summary
+    assert "under the floor of 3%" in summary, summary
+    assert "no resumption candle yet" not in summary, summary

@@ -673,14 +673,21 @@ def render_panel(decision):
 
             return zone_line + distance_line
 
-        def _gate_lines(entry, bias):
+        def _gate_lines(entry, bias, risk):
             """
             THE REDESIGN'S STAGE 3, 15 November 2026: what gates 7 and 8
             read, so that a refusal named in Decision Reasoning points at
             something visible on the panel, and a gate that passed is
             visible too.
 
+            ENTRIES 9 AND 4, 20 December 2026: and what the two gates
+            between them read, in the ladder's order -- the floor under
+            Target 1, then the HVN in the way. Each says "not read" under a
+            NEUTRAL direction, as the trigger does: there is no side.
+
                 TURNOVER      : 67902 USDT on the decision candle (floor 10000)
+                T1 NET        : 1% after a 0.1% round trip fee (floor 3%) -- UNDER THE FLOOR
+                HVN BEFORE T1 : NO -- the HVN at $0.6422 is not between the close and Target 1
                 TRIGGER       : NO -- the candle did not close beyond its open and the previous close
                 TRIGGER VOLUME: 84694 against a median of 179247.8923 before it -- not above it
 
@@ -712,8 +719,44 @@ def render_panel(decision):
                     f"USDT on the decision candle (floor {floor:g}){verdict}\n"
                 )
 
-            trigger = entry.get("trigger")
             raw = bias.get("raw")
+            has_side = raw == "BULLISH" or raw == "BEARISH"
+
+            def signed(value):
+                if isinstance(value, bool) or not isinstance(value, (int, float)):
+                    return None
+                number = float(value)
+                return number if math.isfinite(number) else None
+
+            net = signed(risk.get("t1_net_pct"))
+            net_floor = amount(risk.get("t1_net_floor_pct"))
+            fee = amount(risk.get("round_trip_fee_pct"))
+            if not has_side:
+                t1_line = "T1 NET        : not read -- no side to read it for\n"
+            elif net is None or net_floor is None or fee is None:
+                t1_line = "T1 NET        : not measured\n"
+            else:
+                verdict = "" if net >= net_floor else " -- UNDER THE FLOOR"
+                t1_line = (
+                    f"T1 NET        : {compared_value_text(net, net_floor)}% "
+                    f"after a {fee:g}% round trip fee (floor {net_floor:g}%)"
+                    f"{verdict}\n"
+                )
+
+            in_the_way = entry.get("hvn_before_t1")
+            node = signed(structure.get("hvn"))
+            if not has_side:
+                hvn_line = "HVN BEFORE T1 : not read -- no side to read it for\n"
+            elif in_the_way is True and node is not None:
+                hvn_line = (f"HVN BEFORE T1 : YES -- the HVN at ${node:.{price_dp}f} "
+                            f"lies between the close and Target 1\n")
+            elif in_the_way is False and node is not None:
+                hvn_line = (f"HVN BEFORE T1 : NO -- the HVN at ${node:.{price_dp}f} "
+                            f"is not between the close and Target 1\n")
+            else:
+                hvn_line = "HVN BEFORE T1 : not measured\n"
+
+            trigger = entry.get("trigger")
             if trigger is True:
                 trigger_line = ("TRIGGER       : YES -- the candle closed "
                                 "beyond its open and the previous close\n")
@@ -741,7 +784,7 @@ def render_panel(decision):
                     f"{exact_median} before it -- {verdict}\n"
                 )
 
-            return turnover_line + trigger_line + volume_line
+            return turnover_line + t1_line + hvn_line + trigger_line + volume_line
 
         def _correlation_lines(btc, colorize_val):
             """
@@ -1064,7 +1107,7 @@ def render_panel(decision):
             # with the tier (models/entry_model.py; Viktor's ruling of
             # 7 November 2026). ZONE NOT AVAILABLE and NO DATA stay.
             f"STATUS        : {colorize_val(entry.get('entry_status', 'UNKNOWN'))}\n"
-            f"{_gate_lines(entry, bias)}"
+            f"{_gate_lines(entry, bias, risk)}"
             f"{swing_struct_line}\n"
             f"{plan_lines}\n"
             f"{divider}"

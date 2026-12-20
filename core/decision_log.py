@@ -400,6 +400,11 @@ FINGERPRINTED_MODULES = {
         # archive's file name.
         "REGIME_EXTREME_STOP_PCT",
         "MAX_STOP_DISTANCE_PCT", "MIN_STOP_DISTANCE_PCT",
+        # ENTRY 9, 20 December 2026: the floor under Target 1 and the fee it
+        # is netted of. Each decides which runs may trade, so each is in the
+        # run-hash payload; adding them moves run_hash, and with it the
+        # archive's file name.
+        "T1_NET_FLOOR_PCT", "ROUND_TRIP_FEE_PCT",
     ],
     # ROUND 6 (Meta Muse Spark 1.3), F1, 13 September 2026. Three more of
     # Kimi Finding 3's six unnameable literals, closed the same way as the

@@ -1,51 +1,59 @@
 # Next step — read this first
 
-*20 December 2026, in the session that opened at 23:54 on 19 December, on Opus 5.5.
-Written by the commit that follows `c432ea5`: it files Claude's decision on entry 3
-(DECISIONS, "Decision, 20 December 2026 — entry 3 …"), made under Viktor's delegation of
-23:01 on 18 December and his to reverse, with the script that measured it and its tests;
-`code_hash` does not move. **Entry 3: not built — the plan stays measured from the
-decision close, and a limit order at the band is tested as a variant once Goal B's
-harness exists.** Of the 164 WAIT records with a side since the merge, 156 had the close
-away from the band on their side. A limit order at the band's near edge, held for six
-candles, filled 79 and missed 77, and 66 of the 77 reached T1 before the stop from the
-next candle's open. The 79 filled reached T1 first in 32 to 52 (41% to 66%; in 20 the 4h
-candles cannot tell which came first), against 94 of the 156 (60%) entered at the next
-open. **With it, every entry of wave 4 is ruled.** **`c432ea5`'s landing** was checked
-by the message that opened this session and holds: its tree `5319d013…`, its message the
-delivered one, both suites after the apply (pytest 1152 by his proceeding;
-`run_tests.py` 1083 / 0 / 0 with 31 not run, finished 23:01:44), pushed at 23:02:51;
+*20 December 2026, in the session that opened at 01:11 that day, on Opus 5.5. Written by
+the commit that follows `2824d5b`: wave 4's code patch, which carries entries 9, 71, 72,
+25 and 4, and files Viktor's ruling of 01:11 on entry 9's fee (DECISIONS, "Ruling,
+20 December 2026 — entry 9's fee …") and Claude's decision on what the patch read into
+its rulings (DECISIONS, "Decision, 20 December 2026 — what the patch of entries 9, 71,
+72, 25 and 4 read into their rulings"). **Entry 9:** no trade whose Target 1 nets under
+3% after a 0.10% round trip, on either side — NO-TRADE (TARGET TOO CLOSE). **Entry 4:** a
+side whose way from the close to Target 1 crosses the HVN is refused — NO-TRADE (HVN IN
+THE WAY). Both gates sit after gate 7 and before gate 8, the floor first. **Entry 71:** a
+failed 4h SuperTrend is recorded in `lineage.struct_unread` and refuses nothing.
+**Entry 72:** a run whose direction could not be read prints no bias change and keeps
+the last measured bias, and the next change says "since the last measured run".
+**Entry 25:** macro reads 200 closed daily candles (`macro_limit` 201). The floor
+refused the second pinned decision's seed 32, so the seed was searched again: **seed 296,
+a CONSERVATIVE LONG** (Target 1 nets 3.15%, entry quality 51.95, ADX 21.11), and the
+first pinned decision is refused by the floor now, where it waited at gate 8. `code_hash`
+moves, to `b0e035b3…` under the sandbox's Python 3.12.3 (his 3.12.10's value is read at
+the live run and the landing); `run_hash` moves; both golden snapshots move (the first by
+the leaves the commit message names, the second re-baselined whole on the new series).
+**With it, wave 4 is done:** entries 4, 9 and 25 built; 3, 6, 16 and 17 ruled not to be
+built, 6 and 17 to be revisited after the paper-trading year. **`2824d5b`'s landing** was
+checked by the message that opened this session and holds: its tree `5fdfc683…`, its
+message the delivered one, both suites after the apply (pytest 1157 by his proceeding;
+`run_tests.py` 1088 / 0 / 0 with 31 not run, finished 01:02:18), pushed at 01:03:01;
 `code_hash` did not move. **The patch-delivery skill** is current with DECISIONS at
-`52db05e`: none of `d428b6f`'s entry, `c432ea5`'s and this commit's changes a procedure
-in it. Counts: 1157 tests; without `pandas_ta` 943 passed and 210 skipped, with it 1157
-passed, and `run_tests.py` 1088 / 0 / 0 with 31 not run (Linux sandbox, Python 3.12.3,
-an autocrlf checkout of `c432ea5` with this commit's patch applied). **The tester gets a
-version on 10 January 2027, labelled not yet re-audited; the range-trading mode (entry
-10) moves after Amazon's audit; entry 23, the Constitution read with hostile intent,
-stays before it** (DECISIONS, "Ruling, 19 December 2026 — the tester gets a version on
-10 January 2027 …"). What the tester will test is his, not yet said. On 10 January the
-release gate stays closed, and the audit is late January at the earliest, more likely
-February (DECISIONS, "Correction, 19 December 2026 — the 10 January plan …", Claude's
-estimate, not measured). **Wave 4 comes before the audit** (DECISIONS, "Decision, 19
-December 2026 — wave 4 comes before Amazon's audit …"). **Entry 9**, ruled at 20:58 on
-18 December: the floor of 3% net on T1 applies to both sides, its fee is the one on his
-MEXC account (not yet given). Entry 16 is closed: the spike guard keeps its 20 candles;
-so is entry 3, not built. Viktor asked at 21:44 on 18 December to leave the stop loss
-for now; nothing on it is ruled. **The daily frame refuses a trade only for what it is
-read for**, its last close and `EMA_50` (`66d0a2c`). POWERUSDT is refused while it moves
-as it does: its ATR was 20.7% of its price at 21:13:13 on 17 December, against the 4%
-past which any pair is refused. The redesign is built and merged (THE REDESIGN'S BUILD,
+`52db05e`: none of `2824d5b`'s entry and this commit's two changes a procedure in it.
+Counts: 1195 tests; without `pandas_ta` 968 passed and 223 skipped, with it 1195 passed, and
+`run_tests.py` 1126 / 0 / 0 with 31 not run (Linux sandbox, Python 3.12.3, an autocrlf checkout of `2824d5b`
+with this commit's patch applied). **Found on 20 December at 01:07, by Viktor:**
+`entry17_gate5_measurement_v1.md` is in neither `E:\phase7_engine` nor
+`G:\Phase_7_Engine_Random_Files` (both listed over the bridge, read only); Open items.
+**The tester gets a version on 10 January 2027, labelled not yet re-audited; the
+range-trading mode (entry 10) moves after Amazon's audit; entry 23, the Constitution read
+with hostile intent, stays before it** (DECISIONS, "Ruling, 19 December 2026 — the tester
+gets a version on 10 January 2027 …"). What the tester will test is his, not yet said.
+On 10 January the release gate stays closed, and the audit is late January at the
+earliest, more likely February (DECISIONS, "Correction, 19 December 2026 — the 10 January
+plan …", Claude's estimate, not measured). Viktor asked at 21:44 on 18 December to leave
+the stop loss for now; nothing on it is ruled. POWERUSDT is refused while it moves as it
+does: its ATR was 20.7% of its price at 21:13:13 on 17 December, against the 4% past
+which any pair is refused. The redesign is built and merged (THE REDESIGN'S BUILD,
 below), and `master` runs it. `origin/redesign` is still on GitHub: deleting it is his
-call. The Engineering Notes are current through Entry #324, `7a4007d`, and eighteen
+call. The Engineering Notes are current through Entry #324, `7a4007d`, and nineteen
 commits behind: `2fed6cd`, `4160d27`, `b4c5bce`, `96d9abe`, `deddb2e`, `5459a91`,
 `f834c65`, `85e7fe3`, `66d0a2c`, `fc2d4d1`, `03ec41a`, `b8641d5`, `cb4d099`, `9cb82f4`,
-`52db05e`, `d428b6f`, `c432ea5` and the commit that writes this line. **The backup:**
-`fc2d4d1`'s copies hold every live record through 18:58:23 UTC on 18 December; a push
-before about 25 December is not stopped for the backup (read from the rule, not run).
-The lines this commit removed from the version at `c432ea5` are in HISTORY, which points
-to that whole version in git. **Next: the patch that carries entries 9, 71, 72, 25 and
-4, which waits only for entry 9's fee, his to give; until he gives it, a session takes
-Claude's work by the order ruled on 19 October.** Viktor's open calls are in Open items.
+`52db05e`, `d428b6f`, `c432ea5`, `2824d5b` and the commit that writes this line. **The
+backup:** `fc2d4d1`'s copies hold every live record through 18:58:23 UTC on
+18 December; a push before about 25 December is not stopped for the backup (read from
+the rule, not run). The lines this commit removed from the version at `2824d5b` are in
+HISTORY, which points to that whole version in git. Viktor's usage is tight this week
+(23% of the week used on day 2, at 01:09 on 20 December, the limit projected for
+Wednesday night, his reading): this patch is the week's one large piece. **Next: this
+commit's landing check; then a session takes Claude's work by the order ruled on
+19 October.** Viktor's open calls are in Open items.
 This file is the project's current-state entry point: it states only what is true right
 now and what to do next, and is rewritten each session, not appended to. Standing
 rules, ratified specifications and rulings in force live in docs/PHASE7_DECISIONS.md.
@@ -5088,9 +5096,11 @@ only: no engine code, no test, no tooling; it moves no `code_hash`.
   `22a9a35`, 4 leaves (the confirmation reason, `volume_sentiment` twice and
   `validation_note`'s volume half: VOLUME DIVERGENCE → FADING VOLUME); before that at
   `6469a67`, 8 leaves.
-- **Test suite** — **1142 passed / 0 failed, no warnings line** with `pandas_ta`;
-  **930 passed / 208 skipped** without it; `run_tests.py` **1073 passed / 0 failed /
-  0 errors, 31 not run**: the 31 tests that take arguments, a fixture or a parametrize
+- **Test suite** — **1195 passed / 0 failed, no warnings line** with `pandas_ta`;
+  **968 passed / 223 skipped** without it; `run_tests.py` **1126 passed / 0 failed /
+  0 errors, 31 not run** (20 December 2026, wave 4's code patch; these three counts
+  stood at `52db05e`'s until this commit, three commits behind the head block, which
+  carried each commit's): the 31 tests that take arguments, a fixture or a parametrize
   mark's values, which it does not call since `dbc239d` (entry 35) and pytest
   runs. Until then they were its 31 errors, all
   fixture-collection `TypeError`s: the 32 of `e88e0dd` less
@@ -6514,7 +6524,10 @@ the work before the audit, entry 1 apart.
   lies between the close and T1 on its side. The redesign's entry quality reads the HVN
   through H, which scores a node near the close on either side, so a node in the way
   raised the score; the redesign removed the structure points and trend_health named
-  above.
+  above. **20 December: built**, by the commit after `2824d5b`: `hvn_before_t1` in
+  `models/entry_model.py`, `entry.hvn_before_t1`, and the HVN gate after the floor under
+  Target 1, NO-TRADE (HVN IN THE WAY) (DECISIONS, "Decision, 20 December 2026 — what the
+  patch of entries 9, 71, 72, 25 and 4 read into their rulings"). Closed.
 - **Under a NEUTRAL bias the entry score is measured for a side nothing chose.**
   `core/engine_core.py` scores entry quality for `eq_trade_direction`, which under a
   NEUTRAL bias is the sign of `bias_score` (the line `eq_trade_direction = "LONG" if
@@ -6580,7 +6593,11 @@ the work before the audit, entry 1 apart.
   with entry 71 in the same patch (Claude's reading, his to reverse), and entry 72 with
   them (ruled 21:47). The ruling's "after the audit" is a slip carried from the wording
   of 28 September (DECISIONS, "Decision, 19 December 2026 — wave 4 comes before Amazon's
-  audit …"). Still open: the fee.
+  audit …"). **20 December: the fee given and the floor built.** Viktor ruled at 01:11,
+  by agreeing to Claude's suggestion, a round trip of 0.10%, MEXC's standard spot taker
+  fee on both fills, his own fills not checked (DECISIONS, "Ruling, 20 December 2026 —
+  entry 9's fee …"); the commit after `2824d5b` builds the floor after gate 7 and before
+  gate 8, NO-TRADE (TARGET TOO CLOSE), on both sides. Closed.
 - **A range-trading mode.** Buying at support and selling at resistance, on levels,
   with stops at the levels — Viktor's own style, and a second strategy with its own log
   and its own verdict (point 9 of the same ruling, which describes its first test case,
@@ -6815,7 +6832,8 @@ the work before the audit, entry 1 apart.
   23:01, his to reverse): 200 closed daily candles, `macro_limit` 201, built in the
   patch that carries entries 9, 71 and 72. On 99 candles about 14% of EMA_50 is still
   its starting mean, on 200 about 0.25%; measured on the archives, 0.30% to 0.90% apart,
-  and no side changed in 157 comparisons.
+  and no side changed in 157 comparisons. **20 December: built**, `macro_limit` 201, by
+  the commit after `2824d5b`. Closed.
 - **Goal B's precondition 2 would let the day's candle leak in** — an observation on the
   ratified text, made on 5 October from two documents, not from code: nothing of the
   harness exists. The precondition truncates every series by candle open time strictly
@@ -7672,7 +7690,9 @@ the work before the audit, entry 1 apart.
   (DECISIONS, "Ruling, 18 December 2026 — entry 71 …"): no patch of its own; it is fixed in
   the next patch that moves `code_hash` for its own reason. **18 December, later:** that
   patch is the one that carries entry 9 (Claude's reading of his "i agree" to Claude's
-  suggestion, his to reverse), and entry 72 too (ruled 21:47). Still open.
+  suggestion, his to reverse), and entry 72 too (ruled 21:47). **20 December: fixed** by
+  the commit after `2824d5b`: the failure is recorded in `lineage.struct_unread`, with its
+  sentence, and refuses nothing. Closed.
 - **Exit Watch reports a bias change into and out of a direction that was not
   measured** (found 5 December, reading entry 33 against the code at `eb0819a`; read,
   not run). When the direction cannot be read, `core/engine_core.py` sets `raw_bias` to
@@ -7688,7 +7708,9 @@ the work before the audit, entry 1 apart.
   sandbox, Python 3.12.3); it never fired in the 693 records of the redesign's form at
   `fc2d4d1`. Ruled: an unmeasured direction keeps the last measured bias as the next
   run's prior and prints no change, and a later change says "since the last measured
-  run"; fixed in the patch that carries entries 9 and 71, in wave 4. Still open.
+  run"; fixed in the patch that carries entries 9 and 71, in wave 4. **20 December:
+  fixed** by the commit after `2824d5b`; the state counts the unmeasured runs under
+  `direction_unmeasured_runs`. Closed.
 - **`DecisionModel.evaluate` reads a missing `degradation` as `[]`** (found 5 December,
   landing entry 33; `models/decision_model.py`, the parameter's default of `None` and
   `list(degradation) if degradation else []`, read at `eb0819a`). The router passes the
@@ -8079,10 +8101,10 @@ give, not a decision.
 
 - **Owed to the next commit:** nothing, unless this commit's push deviates from its
   prediction (ruling on proposal (b), 27 September).
-- **Viktor's, entry 9's fee:** the round-trip fee on his MEXC account, which the floor
-  of 3% net on T1 is counted from. Ruled 18 December without a figure.
 - **Claude's, entry 17, two things.** Read `entry17_gate5_measurement_v1.md` when it is
-  on his disk (it did not reach the session of 18 December that filed the ruling) and
+  on his disk (it did not reach the session of 18 December that filed the ruling;
+  Viktor listed both `E:\phase7_engine` and `G:\Phase_7_Engine_Random_Files` over the
+  bridge at 01:07 on 20 December, read only, and it is in neither) and
   check the 15 and the 3 of 14 against it before anyone cites them as measured. After
   the paper-trading year, judge gate 5 on that year's records, LONG included (never
   tested: 0 of 8 LONG sides had the disagreement as their only blocker). The message

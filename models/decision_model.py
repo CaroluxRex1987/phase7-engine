@@ -6,6 +6,11 @@ import math
 # total function rather than with a permissive default at each call site.
 # See models/risk_model.py's read_risk_verdict().
 from models.risk_model import read_risk_verdict
+# Entry 9, 20 December 2026: the module, for the floor and the fee. Read as
+# attributes, never imported by name: a constant imported by name into this
+# fingerprinted module would become this module's constant too (fix 2,
+# 5-6 October 2026).
+from models import risk_model
 # Fix 2, 5 October 2026: the confirmation sentence in _apply_signal_gate names
 # the gate's ADX threshold, read from the gate's own constant so the sentence
 # cannot drift from the rule it describes. The module is imported, not the
@@ -174,6 +179,21 @@ class DecisionModel:
         before = len(reasons)
         final_action = self._apply_signal_gate(final_action, bias, entry, reasons)
         if final_action != action_before_gate and len(reasons) > before:
+            action_reason_index = len(reasons) - 1
+
+        # ENTRIES 9 AND 4, 20 December 2026: the floor under Target 1, then
+        # the HVN in the way. Both refuse the side outright, as gates 6 and 7
+        # do, so they come after gate 7 and before the two gates that answer
+        # WAIT; and before gate 9, which chooses the tier only once every
+        # gate has passed. The floor comes first, as the decision on entry 4
+        # reads the T1 the plan prints "after entry 9's floor". Where they
+        # sit is Claude's reading at the build (that decision, "Not decided
+        # here"), Viktor's to reverse.
+        action_before_plan_gates = final_action
+        before = len(reasons)
+        final_action = self._apply_target_floor_gate(final_action, risk, reasons)
+        final_action = self._apply_hvn_gate(final_action, entry, reasons)
+        if final_action != action_before_plan_gates and len(reasons) > before:
             action_reason_index = len(reasons) - 1
 
         # THE REDESIGN'S STAGE 3, 15 November 2026: gate 8, the trigger and
@@ -371,6 +391,101 @@ class DecisionModel:
                             f"refusal is the label; this is recorded so the "
                             f"log shows both failures."
                         )
+        return final_action
+
+    TARGET_TOO_CLOSE = "NO-TRADE (TARGET TOO CLOSE)"
+    HVN_IN_THE_WAY = "NO-TRADE (HVN IN THE WAY)"
+
+    def _apply_target_floor_gate(self, final_action: str, risk: Any,
+                                 reasons: List[str]) -> str:
+        """
+        ENTRY 9, 20 December 2026 (DECISIONS, "Ruling, 18 December 2026 --
+        entry 9 ..."; the fee given on 20 December): no trade is issued
+        whose Target 1 nets under models/risk_model.py's T1_NET_FLOOR_PCT
+        after ROUND_TRIP_FEE_PCT, on either side. This reads the distance
+        engine_core recorded in `risk` (t1_net_percent) and does not compute
+        it again. At the floor exactly, the trade passes: "at least 3%".
+
+        Fails safe: a distance that is absent or not a finite number is not
+        one that clears the floor. That refuses with its own sentence, never
+        the sentence of a distance that was read and fell short. Gate 1
+        refuses a plan whose targets are not finite before this is reached,
+        so on the engine's path an unread distance here means a broken
+        record.
+        """
+        if not any(side in final_action for side in ("LONG", "SHORT")):
+            return final_action
+        side = "long" if "LONG" in final_action else "short"
+        risk = risk if isinstance(risk, dict) else {}
+        floor = risk_model.T1_NET_FLOOR_PCT
+        fee = risk_model.ROUND_TRIP_FEE_PCT
+
+        net = entry_model._finite(risk.get("t1_net_pct"))
+        if net is None:
+            reasons.append(
+                f"No earlier gate refused the {side}, but Target 1's distance "
+                f"after the {fee:g}% round trip fee was not measured, and a "
+                f"distance that was not measured does not clear the floor of "
+                f"{floor:g}%, so no trade is taken."
+            )
+            return self.TARGET_TOO_CLOSE
+        if net < floor:
+            # Entry 58's rule: the distance is printed on its own side of
+            # the floor.
+            reasons.append(
+                f"No earlier gate refused the {side}, but Target 1 nets "
+                f"{compared_value_text(net, floor)}% after the {fee:g}% round "
+                f"trip fee, under the floor of {floor:g}%, so no trade is "
+                f"taken."
+            )
+            return self.TARGET_TOO_CLOSE
+        reasons.append(
+            f"Target 1 nets {compared_value_text(net, floor)}% after the "
+            f"{fee:g}% round trip fee, at or over the floor of {floor:g}%."
+        )
+        return final_action
+
+    def _apply_hvn_gate(self, final_action: str, entry: Any,
+                        reasons: List[str]) -> str:
+        """
+        ENTRY 4, 20 December 2026 (DECISIONS, "Decision, 19 December 2026 --
+        entries 4 and 6 ..."; Claude's, under Viktor's delegation, his to
+        reverse): a side is refused when the HVN lies between the close and
+        Target 1 on its way. This reads what models/entry_model.py's
+        hvn_before_t1 recorded in `entry` and does not compute it again. It
+        adds no number.
+
+        Fails safe: an answer that is absent or not True/False is not a
+        clear way. That refuses with its own sentence. On the engine's path
+        such a run has an HVN the volume profile did not locate, and entry
+        quality's H names it as not measured, so the run is degraded too.
+        """
+        if not any(side in final_action for side in ("LONG", "SHORT")):
+            return final_action
+        side = "long" if "LONG" in final_action else "short"
+        entry = entry if isinstance(entry, dict) else {}
+
+        in_the_way = entry.get("hvn_before_t1")
+        if not isinstance(in_the_way, bool):
+            reasons.append(
+                f"No earlier gate refused the {side}, but whether the HVN "
+                f"lies between the close and Target 1 was not measured, and a "
+                f"way that was not measured is not a clear one, so no trade "
+                f"is taken."
+            )
+            return self.HVN_IN_THE_WAY
+        if in_the_way:
+            reasons.append(
+                f"No earlier gate refused the {side}, but the HVN lies "
+                f"between the close and Target 1 — the price traded most "
+                f"over the frame, where a move is most likely to stall — so "
+                f"no trade is taken."
+            )
+            return self.HVN_IN_THE_WAY
+        reasons.append(
+            f"The HVN does not lie between the close and Target 1 on the "
+            f"{side}'s way."
+        )
         return final_action
 
     def _apply_trigger_gate(self, final_action: str, entry: Any,

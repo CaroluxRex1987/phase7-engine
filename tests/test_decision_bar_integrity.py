@@ -880,7 +880,9 @@ def test_a_zero_volume_decision_window_no_longer_degrades_the_routed_run():
     computed now, so the same input degrades nothing on its account. What the
     zeroed volume still decides is gate 8: the decision candle's volume, 0.0,
     is not above the median of the twenty before it, so the action is WAIT,
-    and the trigger records both numbers.
+    and the trigger records both numbers. Since 20 December 2026 the floor
+    under Target 1 (entry 9) refuses the run before gate 8 is reached; the
+    trigger still records both numbers.
     """
     if not _engine_available():
         pytest.skip("pandas_ta not installed")
@@ -912,4 +914,9 @@ def test_a_zero_volume_decision_window_no_longer_degrades_the_routed_run():
     entry = decision["entry"]
     assert entry["trigger_volume"] == 0.0, entry["trigger_volume"]
     assert entry["trigger_volume_median"] == 0.0, entry["trigger_volume_median"]
-    assert decision["exit"]["action"] == "WAIT", decision["exit"]["action"]
+    # 20 December 2026 (entry 9): the floor under Target 1 comes before gate
+    # 8, and this plan's Target 1 nets 1.48% after the fee, so the run is
+    # refused there, one gate before the WAIT the zeroed volume would give.
+    # The trigger's two numbers are still read and recorded, above.
+    assert decision["exit"]["action"] == "NO-TRADE (TARGET TOO CLOSE)", (
+        decision["exit"]["action"])

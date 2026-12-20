@@ -18,18 +18,25 @@ This file holds the SERIES: that the committed bytes are the ones the
 search found, and that the series is clean by the engine's own standards.
 
 WHY THE HASH IS PINNED. The series is written by docs/build/make_pinned.py
-from seed 32 through random.Random.gauss, which is not promised to be
+from seed 296 through random.Random.gauss, which is not promised to be
 stable across Python versions. The committed file is the source of truth
 and this hash is what catches a drift -- in the file, or in the
-reproduction. It is the hash section 10.1 recorded when the seed was
-searched, on 15 November 2026, before any of this stage's code existed.
+reproduction. Until 20 December 2026 the seed was 32, and the hash the one
+section 10.1 recorded when it was searched on 15 November 2026. Entry 9's
+floor refuses seed 32 (its Target 1 nets 2.28% after the fee), so the seed
+was searched again by the same method with the patch's two new gates added,
+and this is seed 296's hash, recorded in that search (make_pinned.py's
+block says how, and what stopped seeds 1 to 295).
 
-HOW THIN THE TRADE IS. Its ADX is 21.59, 1.59 over the floor of 20, and its
-entry quality 79.83, 9.83 over the line of 70. A change to how ADX is
-computed, or an ADX floor tuned above 21.59 (the tunable list, ruled on
-12 November 2026), makes it stop being a trade -- and then the seed is
-searched again rather than the snapshot re-baselined. The golden test says
-so in its own failure message.
+HOW THIN THE TRADE IS. Seed 296 is a CONSERVATIVE LONG. Its Target 1 nets
+3.15% after the fee, 0.15 over the floor of 3%; its entry quality is 51.95,
+1.95 over the line of 50; its ADX is 21.11, 1.11 over the floor of 20. A
+floor or fee raised by 0.15, an ADX floor tuned above 21.11 (the tunable
+list, ruled on 12 November 2026), or a change to how entry quality or ADX is
+computed makes it stop being a trade -- and then the seed is searched again
+rather than the snapshot re-baselined. The golden test says so in its own
+failure message. (Seed 32's were an ADX of 21.59 and an entry quality of
+79.83, a LONG.)
 
 No fixtures and no pytest import outside the skip: run_tests.py calls each
 test with no arguments.
@@ -46,9 +53,11 @@ FIXTURES = os.path.join(os.path.dirname(os.path.abspath(__file__)), "fixtures")
 TRADE_4H = os.path.join(FIXTURES, "ohlcv_trade_4h.csv")
 CLEAN_4H = os.path.join(FIXTURES, "ohlcv_clean_4h.csv")
 
-# docs/redesign_entry53_draft.md, section 10.1, version 13, recorded when the
-# seed was searched.
-SHA256_LF = "aa85f0ec9ea886ffe510ea37f8d59f2102dea6fa9f8fe9822776744d9b207824"
+# Seed 296's, recorded when the seed was searched again on 20 December 2026
+# (docs/build/make_pinned.py). Seed 32's, until then, was
+# aa85f0ec9ea886ffe510ea37f8d59f2102dea6fa9f8fe9822776744d9b207824
+# (docs/redesign_entry53_draft.md, section 10.1, version 13).
+SHA256_LF = "9bea0ae006deb6498b7d6596bce59ac6bcfd9b3e1f04a6ee2c018686d3f69a2f"
 FOUR_HOURS_MS = 4 * 60 * 60 * 1000
 CANDLES = 450
 
@@ -74,7 +83,7 @@ def _sha256_lf(path):
 
 def test_the_committed_series_is_the_one_the_seed_search_found():
     assert _sha256_lf(TRADE_4H) == SHA256_LF, (
-        "tests/fixtures/ohlcv_trade_4h.csv is not the series seed 32 "
+        "tests/fixtures/ohlcv_trade_4h.csv is not the series seed 296 "
         "produced when it was searched. Either the file changed, or "
         "random.Random.gauss did -- read docs/build/make_pinned.py's block "
         "for the method before deciding which."
@@ -187,7 +196,7 @@ def test_make_pinned_reproduces_it_byte_for_byte_in_content():
             price, ts = c, ts + step_ms
         return rows
 
-    rebuilt = synth(32, start_ms=1735689600000, step_ms=FOUR_HOURS_MS,
+    rebuilt = synth(296, start_ms=1735689600000, step_ms=FOUR_HOURS_MS,
                     count=CANDLES, start_price=0.5, drift=0.0011, vol=0.0105,
                     vol_base=145_000.0)
     committed = _rows(TRADE_4H)

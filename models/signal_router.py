@@ -537,6 +537,10 @@ class SignalRouter:
                     # band nobody located, and _optional_flag never writes
                     # False for an absence.
                     "close_inside_band": self._optional_flag(entry.get("close_inside_band")),
+                    # Entry 4, 20 December 2026: whether the HVN lies on the
+                    # side's way to Target 1, the fact the HVN gate reads.
+                    # None under NEUTRAL and when it was not measured.
+                    "hvn_before_t1": self._optional_flag(entry.get("hvn_before_t1")),
                     "distance_from_zone": self._finite_or_nan(entry.get("distance_from_zone")),
                     "entry_status": str(entry.get("entry_status", "UNKNOWN")),
 
@@ -589,6 +593,14 @@ class SignalRouter:
                     # directional conviction is no longer the only thing
                     # deciding it.
                     "risk_regime": str(risk.get("risk_regime", "UNKNOWN RISK")),
+                    # Entry 9, 20 December 2026: Target 1's distance after the
+                    # round trip fee, the fact the floor reads -- None under
+                    # NEUTRAL and when it was not measured, and negative when
+                    # Target 1 lies on the wrong side -- and the floor and fee
+                    # it is judged against.
+                    "t1_net_pct": self._optional_number(risk.get("t1_net_pct")),
+                    "t1_net_floor_pct": self._finite_or_nan(risk.get("t1_net_floor_pct")),
+                    "round_trip_fee_pct": self._finite_or_nan(risk.get("round_trip_fee_pct")),
                     # SEQUENCE ITEM 13: the five position-sizing fields were
                     # removed here under Viktor's ruling of 29 August 2026.
                     # They were fed by engine_core.py from a placeholder

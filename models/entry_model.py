@@ -101,6 +101,46 @@ def _reading(df: Any, column: str) -> Optional[float]:
     except (AttributeError, IndexError, KeyError, TypeError, ValueError):
         return None
 
+
+def hvn_before_t1(side: Any, close: Any, target_t1: Any, hvn: Any) -> Optional[bool]:
+    """
+    ENTRY 4, 20 December 2026 (DECISIONS, "Decision, 19 December 2026 --
+    entries 4 and 6 ..."; Claude's, under Viktor's delegation of 23:01 on
+    18 December, his to reverse): whether the HVN lies on the side's way
+    from the close to Target 1.
+
+        LONG    close < HVN <= T1    above the close, at or below T1
+        SHORT   T1 <= HVN < close    below the close, at or above T1
+
+    True when it does: models/decision_model.py then refuses the side. The
+    HVN is the price traded most over the frame, the level a move is most
+    likely to stall at, and the success line ruled on 28 September is T1
+    reached before the stop. An HVN AT the close is not between the close and
+    T1 and does not refuse; one AT T1 does.
+
+    Entry quality's H is not changed by this. It still gives up to
+    HVN_MAX_POINTS for an HVN within HVN_ZERO_ATR of the close on either
+    side, so an HVN in the trade's way still scores -- and can no longer
+    reach a trade, because this refuses it first. An HVN past T1 is left to
+    score.
+
+    None when there is nothing to read: a side that is not LONG or SHORT, or
+    a close, target or HVN that is not a finite positive number (the HVN is
+    NaN when the volume profile did not locate one). The caller decides what
+    an unread answer means. Adds no number to the run-hash payload: it
+    compares three prices the run already has.
+    """
+    if side not in ("LONG", "SHORT"):
+        return None
+    readings = [_finite(close), _finite(target_t1), _finite(hvn)]
+    if any(value is None or value <= 0.0 for value in readings):
+        return None
+    price, target, node = readings
+    if side == "LONG":
+        return price < node <= target
+    return target <= node < price
+
+
 def calculate_entry_quality(
     df: Optional[Any],
     zone_lower: float,
@@ -323,6 +363,13 @@ def calculate_entry_quality(
 #                               reversal reading read it -- but vetoes
 #                               nothing. On the list for after the audit
 #                               (Viktor, point 3 of the finding 6 ruling).
+#                               ENTRY 4, 20 December 2026: both readers
+#                               named above left with the redesign (stages
+#                               4 and 5); the HVN weighs through entry
+#                               quality's H. And it vetoes again: a side
+#                               whose way to Target 1 crosses it is refused
+#                               (hvn_before_t1 below; models/decision_model
+#                               .py, the HVN gate).
 #   trend exhaustion            KEPT -- Viktor. Structure must match the side,
 #                               so every confirmed trade runs with the trend,
 #                               and exhaustion is always against it.

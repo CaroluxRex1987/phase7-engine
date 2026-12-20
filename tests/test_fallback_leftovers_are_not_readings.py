@@ -265,8 +265,14 @@ def test_a_failed_supertrend_is_saved_as_null_and_its_consequence_is_true():
         f"a failed SuperTrend saved {saved['supertrend_direction']!r} as the "
         f"next run's prior direction; until entry 33 it saved 0.0")
 
-    line = [x for x in decision["degradation"] if x.startswith("SuperTrend:")]
-    assert len(line) == 1, decision["degradation"]
+    # Entry 71, 20 December 2026: the failure is recorded in the lineage's
+    # struct_unread, where it was in `degradation` -- the 4h SuperTrend is
+    # read by Exit Watch alone and refuses nothing. Its sentence is the same.
+    assert not any(x.startswith("SuperTrend:") for x in decision["degradation"]), (
+        decision["degradation"])
+    line = [x for x in decision["lineage"]["struct_unread"]
+            if x.startswith("SuperTrend:")]
+    assert len(line) == 1, decision["lineage"]["struct_unread"]
     assert "bias" not in line[0].lower(), (
         f"the failure's consequence names a bias factor, gone since the "
         f"redesign's stage 5: {line[0]!r}")

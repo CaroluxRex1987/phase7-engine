@@ -30,6 +30,7 @@
     "distance_from_zone": 4.22162838,
     "distance_pts": 0.0,
     "entry_status": "ABOVE THE BAND",
+    "hvn_before_t1": false,
     "hvn_distance_atr": 15.12021411,
     "hvn_pts": 0.0,
     "liquidity_floor": 10000.0,
@@ -50,7 +51,7 @@
     "zone_upper": 0.77559759
   },
   "exit": {
-    "action": "WAIT",
+    "action": "NO-TRADE (TARGET TOO CLOSE)",
     "current_price": 0.80173175
   },
   "exit_watch": [
@@ -60,13 +61,13 @@
     "reasons": [
       "The direction is BULLISH: EMA50 is rising and EMA20 is above it, so the long is the side the remaining gates are read for.",
       "Structural confirmation holds for the long: structure agrees with the direction, ADX is 20 or more, and no price/RSI disagreement over four candles points against it.",
-      "No earlier gate refused the long, but there is no resumption candle yet: the last closed candle did not close above both its open and the previous candle's close, and its volume, 84694, is not above the median of the 20 candles before it, 179247.8923 \u2014 WAIT."
+      "No earlier gate refused the long, but Target 1 nets 1% after the 0.1% round trip fee, under the floor of 3%, so no trade is taken."
     ],
-    "summary": "WAIT \u2014 No earlier gate refused the long, but there is no resumption candle yet: the last closed candle did not close above both its open and the previous candle's close, and its volume, 84694, is not above the median of the 20 candles before it, 179247.8923 \u2014 WAIT."
+    "summary": "NO-TRADE (TARGET TOO CLOSE) \u2014 No earlier gate refused the long, but Target 1 nets 1% after the 0.1% round trip fee, under the floor of 3%, so no trade is taken."
   },
   "lineage": {
     "archive": {
-      "path": "logs/pinned/archive/testusdt_4h_0d55eb85c3955442.json.gz",
+      "path": "logs/pinned/archive/testusdt_4h_88e5d1b49ccd58cb.json.gz",
       "pruned_this_run": 0,
       "retention_days": 90
     },
@@ -145,12 +146,13 @@
       "side": "LONG",
       "volatility_state": "MEDIUM VOLATILITY"
     },
-    "run_hash": "0d55eb85c3955442ffeb729a81e7a24d781f36a3e0a3cf8ec3aa273537460a8a"
+    "run_hash": "88e5d1b49ccd58cb34703466aa8ffa712e1d3a6d2f0d71b0456653ea129b4bd1",
+    "struct_unread": []
   },
   "macro_bias": "BULLISH",
   "macro_note": "The higher timeframe agrees with this bias.",
   "provenance": {
-    "archive_path": "logs/pinned/archive/testusdt_4h_0d55eb85c3955442.json.gz",
+    "archive_path": "logs/pinned/archive/testusdt_4h_88e5d1b49ccd58cb.json.gz",
     "canonical_format": 1,
     "decision_candles": {
       "btc": {
@@ -185,7 +187,7 @@
         "macro": 75,
         "struct": 450
       },
-      "macro_requested_limit": 100,
+      "macro_requested_limit": 201,
       "pinned": true,
       "requested_limit": 450
     },
@@ -223,6 +225,8 @@
         "MAX_STOP_DISTANCE_PCT": 15.0,
         "MIN_STOP_DISTANCE_PCT": 0.2,
         "REGIME_EXTREME_STOP_PCT": 8.0,
+        "ROUND_TRIP_FEE_PCT": 0.1,
+        "T1_NET_FLOOR_PCT": 3.0,
         "TARGET1_MULT": 1.0,
         "TARGET2_MULT": 2.0,
         "TARGET3_MULT": 3.0,
@@ -236,7 +240,7 @@
     },
     "prior_state": {},
     "row_count": 450,
-    "run_hash": "0d55eb85c3955442ffeb729a81e7a24d781f36a3e0a3cf8ec3aa273537460a8a",
+    "run_hash": "88e5d1b49ccd58cb34703466aa8ffa712e1d3a6d2f0d71b0456653ea129b4bd1",
     "source": "pinned"
   },
   "risk": {
@@ -244,6 +248,9 @@
     "risk_reason": "OK",
     "risk_regime": "NORMAL RISK",
     "risk_valid": true,
+    "round_trip_fee_pct": 0.1,
+    "t1_net_floor_pct": 3.0,
+    "t1_net_pct": 1.47964001,
     "targets": [
       0.81439623,
       0.8270607,

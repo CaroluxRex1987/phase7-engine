@@ -55,6 +55,13 @@ The property worth pinning is the one an operator depends on: the engine never
 labels a plan with a direction the plan does not have.
 """
 
+# Entries 9 and 4, 20 December 2026: every run the decision model reads now
+# carries Target 1's distance after fees (risk.t1_net_pct) and whether the
+# HVN lies in the way (entry.hvn_before_t1), and a reading that is absent
+# refuses the side. The inputs below give both, set to pass -- 4.0%, over
+# the floor of 3%, and a clear way -- so the gates these tests are about
+# are still the ones that decide.
+
 import math
 import pytest
 
@@ -77,11 +84,11 @@ TRIGGERED = {"trigger": True, "trigger_volume": 2.0, "trigger_volume_median": 1.
 LONG_CONFIRMED = {"long_signal": True, "short_signal": False,
                   "long_signal_blockers": [],
                   "short_signal_blockers": ["structure is BULLISH TREND, not BEARISH TREND"],
-                  **TRIGGERED}
+                  **TRIGGERED, "hvn_before_t1": False}
 SHORT_CONFIRMED = {"long_signal": False, "short_signal": True,
                    "long_signal_blockers": ["structure is BEARISH TREND, not BULLISH TREND"],
                    "short_signal_blockers": [],
-                   **TRIGGERED}
+                   **TRIGGERED, "hvn_before_t1": False}
 
 
 # The live run, as close to the panel as the inputs allow.
@@ -91,10 +98,10 @@ BEARISH_TREND = {"trend_health": 69.14, "trend_exhaustion": False,
 APPROACHING_ENTRY = {"score": 59.21, "entry_status": "APPROACHING ZONE",
                      **LONG_CONFIRMED}
 SHORT_PLAN = {"atr_stop": 0.4889, "targets": (0.4561, 0.4397, 0.4233),
-              "risk_valid": True, "risk_regime": "HIGH VOLATILITY RISK",
+              "risk_valid": True, "t1_net_pct": 4.0, "risk_regime": "HIGH VOLATILITY RISK",
               "validation_state": "NEUTRAL", "validation_score": 45.0}
 LONG_PLAN = {"atr_stop": 0.45, "targets": (0.49, 0.51, 0.53),
-             "risk_valid": True, "risk_regime": "NORMAL",
+             "risk_valid": True, "t1_net_pct": 4.0, "risk_regime": "NORMAL",
              "validation_state": "NEUTRAL", "validation_score": 45.0}
 
 

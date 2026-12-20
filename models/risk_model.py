@@ -1,5 +1,7 @@
 from typing import Tuple, Optional
 import logging
+import math
+import numbers
 import numpy as np
 
 logger = logging.getLogger(__name__)
@@ -131,6 +133,53 @@ REGIME_EXTREME_STOP_PCT = 8.0
 # Hard validity limits on the stop distance.
 MAX_STOP_DISTANCE_PCT = 15.0   # wider than this is not a stop, it is a hope
 MIN_STOP_DISTANCE_PCT = 0.2    # tighter than this sits inside market noise
+
+# ENTRY 9, 20 December 2026 -- the floor under Target 1 (DECISIONS, "Ruling,
+# 18 December 2026 -- entry 9 ..."; "Ruling, 28 September 2026 -- what
+# "finished" means ...", point 2: "T1 must net at least 3% after fees"). A
+# trade whose Target 1 nets under T1_NET_FLOOR_PCT after ROUND_TRIP_FEE_PCT
+# is not issued, on either side; models/decision_model.py refuses it, reading
+# t1_net_percent() below. Both decide which runs may trade, so both are in the
+# run-hash payload (core/decision_log.py).
+T1_NET_FLOOR_PCT = 3.0
+# Viktor's ruling of 01:11 on 20 December 2026, by agreeing to Claude's
+# suggestion: MEXC's standard spot taker fee, 0.05% on the entry and 0.05% on
+# the exit. Counted over the exchange's zero-fee programme, which may be a
+# promotion, and as taker on both fills. His own fills were not checked.
+ROUND_TRIP_FEE_PCT = 0.10
+
+
+def t1_net_percent(side, current_price, target_t1) -> Optional[float]:
+    """
+    ENTRY 9: Target 1's distance from the plan's price, on the side the run
+    takes, as a percentage of that price, less the round trip fee.
+
+        LONG    (T1 - price) / price x 100 - ROUND_TRIP_FEE_PCT
+        SHORT   (price - T1) / price x 100 - ROUND_TRIP_FEE_PCT
+
+    "Net of fees" is the distance less one round trip, not two fees and a
+    spread (Claude's reading in the ruling of 18 December). On spot a SHORT
+    is a sale to USDT, and Target 1 the price the coin is bought back at; the
+    sale and the buy-back are two fills like a LONG's, so the same fee is
+    taken off the same distance (Claude's reading of "both sides", Viktor's
+    to reverse). A Target 1 on the wrong side of the price gives a negative
+    distance, which the floor refuses.
+
+    None when there is nothing to read: a side that is not LONG or SHORT,
+    a price or target that is not a finite real number (a bool or a string
+    is not one), or a price at or below zero. The caller decides what an unread distance means.
+    """
+    if side not in ("LONG", "SHORT"):
+        return None
+    for value in (current_price, target_t1):
+        if isinstance(value, bool) or not isinstance(value, numbers.Real):
+            return None
+    price = float(current_price)
+    target = float(target_t1)
+    if not (math.isfinite(price) and math.isfinite(target)) or price <= 0.0:
+        return None
+    gap = target - price if side == "LONG" else price - target
+    return gap / price * 100.0 - ROUND_TRIP_FEE_PCT
 
 
 # ==================================================================
