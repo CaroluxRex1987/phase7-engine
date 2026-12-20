@@ -1,29 +1,26 @@
 # Next step — read this first
 
-*20 December 2026, in the session that opened at 19:50 that day, on Opus 5.5. Written by
-the commit that follows `88877af`, docs only, filing what the session of 20 December
-from 17:56 ruled in chat: **entry 23's C3 to C7, each by Viktor's agreeing to Claude's
-suggestion** (DECISIONS, the three entries of 20 December after C2's). C3 and C4 (19:45):
-no amendment; rev 10, the instruction Amazon gets, counts a defect no rule covers as a
-finding when Part 6 names it with file and line, and has every Tier 1 finding say whether
-it can reach a live decision and by which path; the rubric stays. C5 (19:46): no
-amendment; a standing ruling for every audit, the auditor's instruction reviewed before
-the send by the drafts' outside reviewer, citing rulings and code rather than
-paraphrasing them, with "Found means" fixed before the send and the report scored by the
-reviewer as well as Claude. C6 and C7 (19:48): four stale passages of the Constitution
-repaired in v1.1 with the Item 16 and Item 7 drafts, under the same review; the
-failed-run point closed by entry 24; C7 closed. **Entry 23 is fully ruled.** The
-Constitution's PDF is not edited until the review and his approval. No `code_hash`,
-`run_hash`, golden snapshot or test count moves. **`88877af`'s landing** was checked on
-20 December at 18:26 and holds (the message that opened this session). This session read
-off his disk the three files this commit's patch modifies, byte for byte an autocrlf
-checkout of `88877af`. **The patch-delivery skill** is current with DECISIONS at
-`52db05e`: the eleven entries added since change no procedure in it (compared by their
-headings and a search of their text; six say so in their own text), and this commit's
-three say so in theirs. Counts, unchanged by this commit: 1195 tests; without `pandas_ta`
-968 passed and 223 skipped, with it 1195 passed, and `run_tests.py` 1126 / 0 / 0 with 31
-not run (Linux sandbox, Python 3.12.3, an autocrlf checkout of `88877af` with this
-commit's patch applied). **Found on 20 December at 01:07, by Viktor:**
+*20 December 2026, in the session that opened at 23:16 that day, on Opus 5.5. Written by
+the commit that follows `01501c4`, docs only, filing **Viktor's ruling of 23:15, by
+agreeing to Claude's suggestion: entry 23's outside reviewer is GPT-6 Astra (OpenAI),
+pinned `openai/gpt-6-astra-20260903` on OpenRouter through the send script** (DECISIONS,
+"Ruling, 20 December 2026 — entry 23's outside reviewer is GPT-6 Astra …"). Two requests,
+each in a fresh conversation: the review (the Item 16 and Item 7 drafts, v1.1's four
+repairs, rev 10) right before Amazon's send, and the score check after Amazon's report.
+The model facts are of 12 September and are re-checked by the roster's section 7 at the
+send; if the checkpoint is no longer served, Claude brings it back to him. This closes
+Claude's Open item to propose the reviewer. No `code_hash`, `run_hash`, golden snapshot
+or test count moves. **`01501c4`'s landing** was checked on 20 December at 22:47 and
+holds (the message that opened this session). This session read off his disk the three
+files this commit's patch modifies, byte for byte an autocrlf checkout of `01501c4`.
+**The patch-delivery skill** is current with DECISIONS at `52db05e`: of the fourteen
+entries added since, nine say in their own text that they change no procedure in it and
+the other five are wave 4's decisions on the engine (compared by their headings and a
+search of their text for the skill and for procedure), and this commit's entry says so in
+its own. Counts, unchanged by this commit: 1195 tests; without `pandas_ta` 968 passed and
+223 skipped, with it 1195 passed, and `run_tests.py` 1126 / 0 / 0 with 31 not run (Linux
+sandbox, Python 3.12.3, an autocrlf checkout of `01501c4` with this commit's patch
+applied). **Found on 20 December at 01:07, by Viktor:**
 `entry17_gate5_measurement_v1.md` is in neither `E:\phase7_engine` nor
 `G:\Phase_7_Engine_Random_Files`; Open items. **The tester gets a version on 10 January
 2027, labelled not yet re-audited; the range-trading mode (entry 10) moves after Amazon's
@@ -33,18 +30,17 @@ the earliest, more likely February (DECISIONS, "Correction, 19 December 2026 —
 10 January plan …", Claude's estimate, not measured). The redesign is built and merged
 (THE REDESIGN'S BUILD, below), and `master` runs it. `origin/redesign` is still on
 GitHub: deleting it is his call. The Engineering Notes are current through Entry #324,
-`7a4007d`, and twenty-three commits behind: `2fed6cd`, `4160d27`, `b4c5bce`, `96d9abe`,
+`7a4007d`, and twenty-four commits behind: `2fed6cd`, `4160d27`, `b4c5bce`, `96d9abe`,
 `deddb2e`, `5459a91`, `f834c65`, `85e7fe3`, `66d0a2c`, `fc2d4d1`, `03ec41a`, `b8641d5`,
 `cb4d099`, `9cb82f4`, `52db05e`, `d428b6f`, `c432ea5`, `2824d5b`, `7c8c799`, `45c8257`,
-`d952d85`, `88877af` and the commit that writes this line. **The backup:** `fc2d4d1`'s
-copies hold every live record through 18:58:23 UTC on 18 December; a push before about
-25 December is not stopped for the backup (read from the rule, not run). The lines this
-commit removed from the version at `88877af` are in HISTORY, which points to that whole
-version in git. Viktor's usage is tight this week (his word at 14:21 on 20 December, and
-again at 19:50): nothing else large. **Next: this commit's landing check; then Claude's
-proposal of the one outside reviewer (Open items), which now covers the Item 16 and
-Item 7 drafts, v1.1's wording, rev 10 and the score check.** Viktor's open calls are in
-Open items.
+`d952d85`, `88877af`, `01501c4` and the commit that writes this line. **The backup:**
+`fc2d4d1`'s copies hold every live record through 18:58:23 UTC on 18 December; a push
+before about 25 December is not stopped for the backup (read from the rule, not run). The
+lines this commit removed from the version at `01501c4` are in HISTORY, which points to
+that whole version in git. Viktor's usage is tight this week (his word at 14:21 on
+20 December, and again at 19:50): nothing else large. **Next: this commit's landing
+check; then the next piece of work by section 10's order of the patch-delivery skill.**
+Viktor's open calls are in Open items.
 This file is the project's current-state entry point: it states only what is true right
 now and what to do next, and is rewritten each session, not appended to. Standing
 rules, ratified specifications and rulings in force live in docs/PHASE7_DECISIONS.md.
@@ -6802,8 +6798,11 @@ the work before the audit, entry 1 apart.
   by which path); C5 is a standing ruling on every audit's instruction (outside review
   before the send, rulings and code cited not paraphrased, "Found means" fixed before
   the send); C6 repairs four stale passages in v1.1 with the drafts, the failed-run
-  point closed by entry 24; C7 closes. **Fully ruled.** What remains is the Open item
-  on the reviewer.
+  point closed by entry 24; C7 closes. **Fully ruled.** **20 December, 23:15: the
+  reviewer ruled** (DECISIONS, "Ruling, 20 December 2026 — entry 23's outside reviewer is
+  GPT-6 Astra …", Viktor's, by agreeing to Claude's suggestion): GPT-6 Astra, pinned
+  `openai/gpt-6-astra-20260903` on OpenRouter; the review right before Amazon's send, the
+  score check after Amazon's report, each in a fresh conversation (Open items).
 - **Two points of round 8's Part 7 reply.** §1(3): `models/entry_model.py`'s and
   `indicators/trend_health.py`'s default responses return finite zeros, which the panel
   prints as `0.00/100` where "not computed" is available. §1(5): a failed run returns
@@ -8092,14 +8091,14 @@ Each code commit is its own commit and updates this file for its own landing.
 
 ## Resolved this session
 
-- **Done this session: entry 23's C3 to C7 are filed** (DECISIONS, the three entries of
-  20 December after C2's), ruled in chat in the session of 20 December from 17:56, each
-  by Viktor's agreeing to Claude's suggestion: C3 and C4 at 19:45, C5 at 19:46, C6 and
-  C7 at 19:48. Entry 23 is fully ruled. Docs only.
-- **`88877af`'s landing:** checked on 20 December at 18:26 and holding, as the message
+- **Done this session: entry 23's outside reviewer is filed** (DECISIONS, "Ruling,
+  20 December 2026 — entry 23's outside reviewer is GPT-6 Astra …"), ruled in chat at
+  23:15 by Viktor's agreeing to Claude's suggestion. Closes Claude's Open item to propose
+  the reviewer. Docs only.
+- **`01501c4`'s landing:** checked on 20 December at 22:47 and holding, as the message
   that opened this session says; not repeated. This session read off his disk, before
   the patch was generated, the three files this commit's patch modifies, byte for byte
-  an autocrlf checkout of `88877af`, and found no `.patch` or commit message file in the
+  an autocrlf checkout of `01501c4`, and found no `.patch` or commit message file in the
   root.
 - **By which model:** this session's work and its commit were Claude Opus 5.5's.
 
@@ -8128,13 +8127,18 @@ give, not a decision.
   the code, the trading logic or the outputs — and with it how the version of 10 January
   is handed over (DECISIONS, "Ruling, 20 December 2026 — what the tester will test is
   deferred …"; his words at 17:37: "no rush"). Nothing waits on it meanwhile.
-- **Claude's: propose the one outside reviewer for entry 23**, a reviewer who is neither
-  Claude nor Amazon's model. Its one review covers the Item 16 and Item 7 drafts (C1,
-  C2), v1.1's wording of the four repairs (C6), rev 10 of Amazon's instruction checked
-  sentence by sentence against the code (C3, C4, C5), and, after the audit, the score
-  check against the "Found means" sentences (C5 (c)); then Viktor's approval. The drafts
-  and v1.1 land before Amazon's audit, and the send waits for the review (DECISIONS,
-  "Ruling, 20 December 2026 — entry 23, C1 …", "The review"; "… C5 …").
+- **Claude's: entry 23's two requests to GPT-6 Astra** (DECISIONS, "Ruling,
+  20 December 2026 — entry 23's outside reviewer is GPT-6 Astra …"), pinned
+  `openai/gpt-6-astra-20260903` on OpenRouter, model and provider pinned, each in a fresh
+  conversation. The review, right before Amazon's send: the Item 16 and Item 7 drafts
+  (C1, C2), v1.1's four repairs (C6), rev 10 of Amazon's instruction checked sentence by
+  sentence against the code (C3, C4, C5); then Viktor's approval of the drafts and v1.1,
+  which land before Amazon's audit. After Amazon's report: the score check against the
+  "Found means" sentences (C5 (c)). Before the review's send, the roster's section 7
+  re-checks the model facts (of 12 September); not checked yet: whether OpenRouter still
+  serves the checkpoint, and whether the send script takes the dated name (round 5
+  requested `openai/gpt-6-astra`, and OpenRouter recorded the dated one as served). If
+  the checkpoint is no longer served, back to Viktor. Viktor sends.
 - **Viktor's call: whether to delete `origin/redesign`** on GitHub. The local branch
   and the worktree are gone (Resolved this session); nothing reads the remote branch.
 - **Viktor's, when he reads it: stage 2's three readings, stage 3's four, stage

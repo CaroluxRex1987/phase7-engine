@@ -12095,6 +12095,63 @@ procedure the patch-delivery skill describes changes.
 **Who does what.** Viktor ruled it and approves v1.1 after the review, or does not;
 Claude writes v1.1's repairs, proposes the reviewer and files this.
 
+## Ruling, 20 December 2026 — entry 23's outside reviewer is GPT-6 Astra (OpenAI), pinned `openai/gpt-6-astra-20260903` on OpenRouter; two requests in fresh conversations, the review right before Amazon's send and the score check after Amazon's report
+
+*New in this file on 20 December 2026. Viktor's, at 23:15, by agreeing to Claude's
+suggestion. Made and filed in the session of 20 December that opened at 23:16, by the
+commit after `01501c4`. Closes Claude's Open item to propose the reviewer ("Ruling,
+20 December 2026 — entry 23, C6 and C7 …", its last section). No earlier entry is
+edited.*
+
+**What was ruled.**
+
+1. **The reviewer is GPT-6 Astra, OpenAI's**, pinned as `openai/gpt-6-astra-20260903` on
+   OpenRouter through the send script, model and provider both pinned, as every audit
+   send is. It is the one outside reviewer of C1 and C5: neither Claude nor Amazon's
+   model.
+2. **Two requests, each in a fresh conversation.** The review, sent right before
+   Amazon's send: the Item 16 and Item 7 drafts (C1, C2), v1.1's four repairs (C6) and
+   rev 10 of Amazon's instruction, checked sentence by sentence against the code (C3,
+   C4, C5 (a) and (b)). Then, after Amazon's report, the score check against the "Found
+   means" sentences (C5 (c)). Viktor's approval of the drafts and v1.1 comes between the
+   review and Amazon's send, as C1 and C6 require.
+3. **The model facts are re-checked at the send** by section 7 of the model roster
+   (outside the repository). If the pinned checkpoint is no longer served, Claude brings
+   it back to Viktor; no other model is substituted without him.
+
+**Why, the reasons given when it was ruled.**
+
+- **A spent lab is required.** A review spends a clean lab, and the clean labs, Upstage,
+  NVIDIA, Cohere and AI21, are Amazon's fallback ("Decision, 4 October 2026 — the
+  fallback: scoped packages"). OpenAI is spent: Astra audited round 5. A review is not
+  an audit, so authorship and an earlier audit do not bar it ("a model can be used to
+  review and build but not for audit", Viktor, 26 September).
+- **The best record on this code:** round 5's three Criticals, F1 to F3, all fixed
+  ("Two goals, and the order they finish in — 3 September 2026", point 1).
+- **It has taken a prompt of this size:** 435,612 prompt tokens on 12 September
+  (`docs/audit_reports/round5_gpt-6-astra_2026-09-12/run_metadata.json`).
+
+**What was read for this entry, and what was not.** The checkpoint's name is the one
+OpenRouter recorded as served on 12 September (`model` and `model_permaslug` in that
+round's `generation.json`); that send requested the undated `openai/gpt-6-astra`
+(`run_metadata.json`). Whether the send script takes the dated name as its model, and
+whether OpenRouter still serves it, were not checked in this session: both are the
+send's checks, by roster section 7. The model facts behind the ruling are of
+12 September.
+
+**What it weakens.** Nothing in force. It spends no clean lab.
+
+**What it costs.** Two paid requests to OpenRouter, the review's the larger.
+
+**What it changes now.** Nothing in the engine: no code, no test, no count; `code_hash`,
+`run_hash` and the golden snapshots do not move. Nothing is sent by this entry. No
+procedure the patch-delivery skill describes changes: the skill covers patches, not
+review sends.
+
+**Who does what.** Viktor ruled it and sends, on his machine. Claude builds both
+requests, runs roster section 7's check before the review's send, and brings a changed
+model back to him.
+
 ## Working practice
 
 - **Deliver as a `.patch`, never a zip.** `git apply --check <file>.patch` first, then

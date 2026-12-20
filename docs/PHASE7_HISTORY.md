@@ -230816,3 +230816,102 @@ Lines 8122–8125 of the version at `88877af`:
   Viktor's approval. Both land before Amazon's audit (DECISIONS, "Ruling, 20 December
   2026 — entry 23, C1 …", "The review").
 ~~~~~
+
+## 20 December 2026 — the lines the rewrite of PHASE7_NEXT.md removed from its version at `01501c4`
+
+*Moved here on 20 December 2026 by the commit after `01501c4`, which files Viktor's
+ruling of 23:15 that day (entry 23's outside reviewer is GPT-6 Astra), under "Ruling,
+4 November 2026 — HISTORY keeps what each rewrite of PHASE7_NEXT.md removes, not the
+whole file" (DECISIONS). Below the rule, each block is a run of lines of the file as it
+stood at `01501c4` that the rewrite deleted or replaced, word for word, labelled with its
+line numbers in that version. "This commit", "this session" and "the commit that writes
+this line" in them name `01501c4`, the commit that wrote that version, and its session,
+which opened at 19:50 on 20 December. The whole version:
+`git show 01501c4:docs/PHASE7_NEXT.md`. Checked by
+`python docs/build/check_history_move.py`.*
+
+---
+
+Lines 3–26 of the version at `01501c4`:
+
+~~~~~
+*20 December 2026, in the session that opened at 19:50 that day, on Opus 5.5. Written by
+the commit that follows `88877af`, docs only, filing what the session of 20 December
+from 17:56 ruled in chat: **entry 23's C3 to C7, each by Viktor's agreeing to Claude's
+suggestion** (DECISIONS, the three entries of 20 December after C2's). C3 and C4 (19:45):
+no amendment; rev 10, the instruction Amazon gets, counts a defect no rule covers as a
+finding when Part 6 names it with file and line, and has every Tier 1 finding say whether
+it can reach a live decision and by which path; the rubric stays. C5 (19:46): no
+amendment; a standing ruling for every audit, the auditor's instruction reviewed before
+the send by the drafts' outside reviewer, citing rulings and code rather than
+paraphrasing them, with "Found means" fixed before the send and the report scored by the
+reviewer as well as Claude. C6 and C7 (19:48): four stale passages of the Constitution
+repaired in v1.1 with the Item 16 and Item 7 drafts, under the same review; the
+failed-run point closed by entry 24; C7 closed. **Entry 23 is fully ruled.** The
+Constitution's PDF is not edited until the review and his approval. No `code_hash`,
+`run_hash`, golden snapshot or test count moves. **`88877af`'s landing** was checked on
+20 December at 18:26 and holds (the message that opened this session). This session read
+off his disk the three files this commit's patch modifies, byte for byte an autocrlf
+checkout of `88877af`. **The patch-delivery skill** is current with DECISIONS at
+`52db05e`: the eleven entries added since change no procedure in it (compared by their
+headings and a search of their text; six say so in their own text), and this commit's
+three say so in theirs. Counts, unchanged by this commit: 1195 tests; without `pandas_ta`
+968 passed and 223 skipped, with it 1195 passed, and `run_tests.py` 1126 / 0 / 0 with 31
+not run (Linux sandbox, Python 3.12.3, an autocrlf checkout of `88877af` with this
+commit's patch applied). **Found on 20 December at 01:07, by Viktor:**
+~~~~~
+
+Line 36 of the version at `01501c4`:
+
+~~~~~
+`7a4007d`, and twenty-three commits behind: `2fed6cd`, `4160d27`, `b4c5bce`, `96d9abe`,
+~~~~~
+
+Lines 39–47 of the version at `01501c4`:
+
+~~~~~
+`d952d85`, `88877af` and the commit that writes this line. **The backup:** `fc2d4d1`'s
+copies hold every live record through 18:58:23 UTC on 18 December; a push before about
+25 December is not stopped for the backup (read from the rule, not run). The lines this
+commit removed from the version at `88877af` are in HISTORY, which points to that whole
+version in git. Viktor's usage is tight this week (his word at 14:21 on 20 December, and
+again at 19:50): nothing else large. **Next: this commit's landing check; then Claude's
+proposal of the one outside reviewer (Open items), which now covers the Item 16 and
+Item 7 drafts, v1.1's wording, rev 10 and the score check.** Viktor's open calls are in
+Open items.
+~~~~~
+
+Lines 6805–6806 of the version at `01501c4`:
+
+~~~~~
+  point closed by entry 24; C7 closes. **Fully ruled.** What remains is the Open item
+  on the reviewer.
+~~~~~
+
+Lines 8095–8099 of the version at `01501c4`:
+
+~~~~~
+- **Done this session: entry 23's C3 to C7 are filed** (DECISIONS, the three entries of
+  20 December after C2's), ruled in chat in the session of 20 December from 17:56, each
+  by Viktor's agreeing to Claude's suggestion: C3 and C4 at 19:45, C5 at 19:46, C6 and
+  C7 at 19:48. Entry 23 is fully ruled. Docs only.
+- **`88877af`'s landing:** checked on 20 December at 18:26 and holding, as the message
+~~~~~
+
+Line 8102 of the version at `01501c4`:
+
+~~~~~
+  an autocrlf checkout of `88877af`, and found no `.patch` or commit message file in the
+~~~~~
+
+Lines 8131–8137 of the version at `01501c4`:
+
+~~~~~
+- **Claude's: propose the one outside reviewer for entry 23**, a reviewer who is neither
+  Claude nor Amazon's model. Its one review covers the Item 16 and Item 7 drafts (C1,
+  C2), v1.1's wording of the four repairs (C6), rev 10 of Amazon's instruction checked
+  sentence by sentence against the code (C3, C4, C5), and, after the audit, the score
+  check against the "Found means" sentences (C5 (c)); then Viktor's approval. The drafts
+  and v1.1 land before Amazon's audit, and the send waits for the review (DECISIONS,
+  "Ruling, 20 December 2026 — entry 23, C1 …", "The review"; "… C5 …").
+~~~~~
