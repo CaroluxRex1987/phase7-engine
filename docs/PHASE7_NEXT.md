@@ -1,51 +1,45 @@
 # Next step — read this first
 
-*20 December 2026, in the session that opened at 16:18 that day, on Opus 5.5. Written by
-the commit that follows `45c8257`: **the stop and T1, T2 and T3 stay as they are**, by
-Viktor's ruling of 16:49 on 20 December, his position written first and critiqued by
-Claude before filing (DECISIONS, "Ruling, 20 December 2026 — the stop and the three
-targets stay as they are …"); it closes his open item on the stop, raised at 14:10 that
-day. **Found setting that question out, Claude's correction:** with entry 9's floor a
-stop under 3.1% never trades, so low and medium volatility never trade and only HIGH
-VOLATILITY can; `7c8c799`'s message did not say so (DECISIONS, "Correction, 20 December
-2026 — with entry 9's floor, a stop under 3.1% never trades …"), measured on 731 records
-off his disk: 180 at medium volatility, every stop 1.66% to 2.40%. Docs only: no
-`code_hash`, `run_hash`, golden snapshot or test count moves. **`45c8257`'s landing** was
-checked by the message that opened this session, from 15:22 on 20 December, and holds;
-committed 15:15:56 on 20 December, and his live runs of BLESSUSDT at 15:10:41 and
-15:16:39 recorded `code_hash` `02a1c9e7…`, the sandbox's 3.12.3 value as predicted. This
-session read off his disk the three files this commit's patch modifies, byte for byte an
-autocrlf checkout of `45c8257`. **The held-back defects** were put to Viktor in this
-session on his question: H3, H6, H7 and H8, real defects left unfixed for Amazon's audit,
-none planted ("Ruling, 29 September 2026 — what the auditor sees, and no planted bugs");
-all four re-read in the code at `45c8257` and standing. **The patch-delivery skill** is
-current with DECISIONS at `52db05e`: the six entries added since change no procedure in
-it (compared by their headings and a search of their text), and this commit's two say so
-in their own text. Counts, unchanged by this commit: 1195 tests; without `pandas_ta` 968
-passed and 223 skipped, with it 1195 passed, and `run_tests.py` 1126 / 0 / 0 with 31 not
-run (Linux sandbox, Python 3.12.3, an autocrlf checkout of `45c8257` with this commit's
-patch applied). **Found on 20 December at 01:07, by Viktor:**
-`entry17_gate5_measurement_v1.md` is in neither `E:\phase7_engine` nor
-`G:\Phase_7_Engine_Random_Files` (both listed over the bridge, read only); Open items.
-**The tester gets a version on 10 January 2027, labelled not yet re-audited; the
-range-trading mode (entry 10) moves after Amazon's audit; entry 23, the Constitution read
-with hostile intent, stays before it** (DECISIONS, "Ruling, 19 December 2026 — the tester
-gets a version on 10 January 2027 …"). What the tester will test is his, not yet said.
-On 10 January the release gate stays closed, and the audit is late January at the
-earliest, more likely February (DECISIONS, "Correction, 19 December 2026 — the 10 January
-plan …", Claude's estimate, not measured). The redesign is built and merged (THE
-REDESIGN'S BUILD, below), and `master` runs it. `origin/redesign` is still on GitHub:
-deleting it is his call. The Engineering Notes are current through Entry #324,
-`7a4007d`, and twenty-one commits behind: `2fed6cd`, `4160d27`, `b4c5bce`, `96d9abe`,
-`deddb2e`, `5459a91`, `f834c65`, `85e7fe3`, `66d0a2c`, `fc2d4d1`, `03ec41a`, `b8641d5`,
-`cb4d099`, `9cb82f4`, `52db05e`, `d428b6f`, `c432ea5`, `2824d5b`, `7c8c799`, `45c8257`
-and the commit that writes this line. **The backup:** `fc2d4d1`'s copies hold every live
-record through 18:58:23 UTC on 18 December; a push before about 25 December is not
-stopped for the backup (read from the rule, not run). The lines this commit removed from
-the version at `45c8257` are in HISTORY, which points to that whole version in git.
-Viktor's usage is tight this week (his word at 14:21 on 20 December): nothing else large.
-**Next: this commit's landing check; then what the tester will test, his; then entry 23,
-by the order he gave at 16:18 on 20 December.** Viktor's open calls are in Open items.
+*20 December 2026, in the session that opened at 17:56 that day, on Opus 5.5. Written by
+the commit that follows `d952d85`, docs only, filing what the session of 20 December from
+17:30 ruled in chat: **what the tester will test waits until the tester is back**, in
+about two weeks, and stays Viktor's (his ruling of 17:37); **entry 23's C1 and C2 are
+ruled as two drafted amendments to Tier 1**, Item 16 rewritten and one sentence added to
+Item 7, by his agreeing to Claude's suggestions at 17:46 and 17:52; both stand only after
+one review by a reviewer who is neither Claude nor Amazon's model, and his approval, and
+land before Amazon's audit (DECISIONS, the three entries of 20 December after the
+correction on entry 9's floor). The Constitution's PDF is not edited until then. **New
+on the list, Claude's, entry 78:** the panel prints nothing saying an action is
+untested; one panel line, in the next patch that moves `code_hash` for its own reason.
+No `code_hash`, `run_hash`, golden snapshot or test count moves. **`d952d85`'s landing**
+was checked by the session from 17:26 on 20 December and holds (the message that opened
+this session). This session read off his disk the three files this commit's patch
+modifies, byte for byte an autocrlf checkout of `d952d85`. **The patch-delivery skill**
+is current with DECISIONS at `52db05e`: the eight entries added since change no procedure
+in it (compared by their headings and a search of their text; three say so in their own
+text), and this commit's three say so in theirs. Counts, unchanged by this commit: 1195
+tests; without `pandas_ta` 968 passed and 223 skipped, with it 1195 passed, and
+`run_tests.py` 1126 / 0 / 0 with 31 not run (Linux sandbox, Python 3.12.3, an autocrlf
+checkout of `d952d85` with this commit's patch applied). **Found on 20 December at 01:07,
+by Viktor:** `entry17_gate5_measurement_v1.md` is in neither `E:\phase7_engine` nor
+`G:\Phase_7_Engine_Random_Files`; Open items. **The tester gets a version on 10 January
+2027, labelled not yet re-audited; the range-trading mode (entry 10) moves after Amazon's
+audit; entry 23 stays before it** (DECISIONS, "Ruling, 19 December 2026 — the tester gets
+a version on 10 January 2027 …"). On 10 January the release gate stays closed, and the
+audit is late January at the earliest, more likely February (DECISIONS, "Correction,
+19 December 2026 — the 10 January plan …", Claude's estimate, not measured). The redesign
+is built and merged (THE REDESIGN'S BUILD, below), and `master` runs it.
+`origin/redesign` is still on GitHub: deleting it is his call. The Engineering Notes are
+current through Entry #324, `7a4007d`, and twenty-two commits behind: `2fed6cd`,
+`4160d27`, `b4c5bce`, `96d9abe`, `deddb2e`, `5459a91`, `f834c65`, `85e7fe3`, `66d0a2c`,
+`fc2d4d1`, `03ec41a`, `b8641d5`, `cb4d099`, `9cb82f4`, `52db05e`, `d428b6f`, `c432ea5`,
+`2824d5b`, `7c8c799`, `45c8257`, `d952d85` and the commit that writes this line. **The
+backup:** `fc2d4d1`'s copies hold every live record through 18:58:23 UTC on 18 December;
+a push before about 25 December is not stopped for the backup (read from the rule, not
+run). The lines this commit removed from the version at `d952d85` are in HISTORY, which
+points to that whole version in git. Viktor's usage is tight this week (his word at 14:21
+on 20 December): nothing else large. **Next: this commit's landing check; then entry 23
+at C3, by the order he gave at 17:56 on 20 December.** Viktor's open calls are in Open items.
 This file is the project's current-state entry point: it states only what is true right
 now and what to do next, and is rewritten each session, not appended to. Standing
 rules, ratified specifications and rulings in force live in docs/PHASE7_DECISIONS.md.
@@ -6787,6 +6781,15 @@ the work before the audit, entry 1 apart.
   self-contradicting text (C6). C7 lists candidate amendments, not proposals. Viktor's; an
   amendment to Tier 1 or Tier 2 needs a reviewer who is not Claude. **Stays before
   Amazon's audit**, on its own track (the ruling of 19 December on entry 10).
+  **20 December: C1 and C2 ruled, as drafts** (DECISIONS, "Ruling, 20 December 2026 —
+  entry 23, C1 …" and "… C2 …", Viktor's, by agreeing to Claude's suggestions). C1:
+  whether the engine makes money stays with Goal B; one amendment, Item 16 rewritten so
+  every part, new or already in the engine, is shown able to change a decision; Items 9
+  and 15 unchanged. C2: Item 7 gains one sentence, a LONG or SHORT is a prediction and
+  is shown as untested until Goal B's verdict supports it; the panel's line is entry 78.
+  Both stand only after one review by a reviewer who is neither Claude nor Amazon's
+  model, Claude to propose the reviewer, and his approval; they land before Amazon's
+  audit. Next: C3.
 - **Two points of round 8's Part 7 reply.** §1(3): `models/entry_model.py`'s and
   `indicators/trend_health.py`'s default responses return finite zeros, which the panel
   prints as `0.00/100` where "not computed" is available. §1(5): a failed run returns
@@ -7768,6 +7771,24 @@ the work before the audit, entry 1 apart.
   spacing and moves `code_hash`. Entry 77; not in the sort. Claude's suggestion, his to
   change: label, Claude, S, with the next change of `utils/plotting.py` made for another
   reason.
+- **The panel prints nothing saying an action is untested** (found 20 December, in the
+  session from 17:30 that ruled entry 23's C2). "Expected value (illustrative, not
+  backtested): …" was the panel's only such line, and it went with the EV line at the
+  redesign's stage 5, `f6fff24`, committed 16 November (read by `git show` in the session
+  that opened at 17:56; the chat of 17:52 said 15 November, the date of stage 4,
+  `ebd98e5`, which did not touch the line). Read on 20 December in
+  `core/panel_render.py`, `models/signal_router.py`, `models/decision_model.py`,
+  `core/engine_core.py` and `models/risk_model.py`; then, in the session that opened at
+  17:56, a text search of every `.py` file outside `tests/` and `docs/` at `d952d85`,
+  `main.py`, `utils/plotting.py` and every model included, for "backtest", "untested",
+  "unproven", "not proven", "hypothes", "no evidence" and "untried" found comments only,
+  which print nothing. The chart does not name the action (a search of
+  `utils/plotting.py` for "action"). The README says plainly that backtesting is not yet
+  rebuilt and is closed. Not inventoried: every other place an action is shown; the
+  fix's patch does that. A fix moves `code_hash`. Entry 78; not in the sort. Claude's:
+  one panel line, its wording Claude's, his to reverse, in the next patch that moves
+  `code_hash` for its own reason (DECISIONS, "Ruling, 20 December 2026 — entry 23, C2
+  …").
 
 ## Work order — Claude's, under Viktor's delegation
 
@@ -8057,20 +8078,20 @@ Each code commit is its own commit and updates this file for its own landing.
 
 ## Resolved this session
 
-- **Done this session: Viktor's stop question of 14:10 on 20 December is closed** by his
-  ruling of 16:49 that the stop and T1, T2 and T3 stay as they are, his position written
-  first and critiqued by Claude, and Claude's correction found setting it out (DECISIONS,
-  the two entries of 20 December after the one on BLESSUSDT). His open item on the stop
-  leaves Open items. Docs only.
-- **`45c8257`'s landing:** checked by the message that opened this session, from 15:22 on
-  20 December, and holding. This session read off his disk, before the patch was
-  generated, the three files this commit's patch modifies, byte for byte an autocrlf
-  checkout of `45c8257`, and in his live logs the BLESSUSDT runs of 15:10:41 and
-  15:16:39 with `code_hash` `02a1c9e7…`.
-- **The held-back defects, put to Viktor on his question:** H3, H6, H7 and H8, re-read in
-  the code at `45c8257` and standing as the rulings of 18 October and 17 November describe
-  them (line numbers have moved). He asked whether they were planted; they were not, and
-  the record shows his two choices of 29 September against planting.
+- **Done this session: the rulings of the session of 20 December from 17:30 are filed**
+  (DECISIONS, the three entries of 20 December after the correction on entry 9's floor):
+  what the tester will test waits until he is back, his (17:37); entry 23's C1 and C2 as
+  two drafted Tier 1 amendments, Item 16 and Item 7, by his agreeing to Claude's
+  suggestions (17:46, 17:52), under one review by a reviewer who is neither Claude nor
+  Amazon's model, and his approval; entry 78 added to the list. Docs only.
+- **`d952d85`'s landing:** checked by the session from 17:26 on 20 December and holding,
+  as the message that opened this session says; not repeated. This session read off his
+  disk, before the patch was generated, the three files this commit's patch modifies,
+  byte for byte an autocrlf checkout of `d952d85`, and found no `.patch` or commit
+  message file in the root.
+- **One date corrected on filing:** stage 5, which removed the panel's "illustrative, not
+  backtested" line, is `f6fff24`, committed 16 November; the chat of 17:52 said
+  15 November (entry 78).
 - **By which model:** this session's work and its commit were Claude Opus 5.5's.
 
 ## Open items
@@ -8094,9 +8115,14 @@ give, not a decision.
   tested: 0 of 8 LONG sides had the disagreement as their only blocker). The message
   that opened the session of 19 December reports entry 17 re-read on Opus 5.5 and
   holding; whether that read the measurement file it does not say, so this item stands.
-- **Viktor's: what the tester will test** — the code, the trading logic or the outputs
-  (DECISIONS, "Ruling, 19 December 2026 — the tester gets a version on 10 January 2027
-  …", "Not ruled here"), and with it how the version of 10 January is handed over.
+- **Viktor's, when the tester is back, in about two weeks: what the tester will test** —
+  the code, the trading logic or the outputs — and with it how the version of 10 January
+  is handed over (DECISIONS, "Ruling, 20 December 2026 — what the tester will test is
+  deferred …"; his words at 17:37: "no rush"). Nothing waits on it meanwhile.
+- **Claude's: propose the reviewer of the two drafts of entry 23** (Item 16 and Item 7),
+  one review for both, a reviewer who is neither Claude nor Amazon's model; then
+  Viktor's approval. Both land before Amazon's audit (DECISIONS, "Ruling, 20 December
+  2026 — entry 23, C1 …", "The review").
 - **Viktor's call: whether to delete `origin/redesign`** on GitHub. The local branch
   and the worktree are gone (Resolved this session); nothing reads the remote branch.
 - **Viktor's, when he reads it: stage 2's three readings, stage 3's four, stage

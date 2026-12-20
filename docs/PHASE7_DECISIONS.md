@@ -11847,6 +11847,123 @@ patch-delivery skill describes changes.
 
 **Who does what.** Claude found and files it; nothing is owed for it.
 
+## Ruling, 20 December 2026 — what the tester will test is deferred until the tester is back, in about two weeks; it stays Viktor's
+
+*New in this file on 20 December 2026. Viktor's, at 17:37, in the session of 20 December
+from 17:30; filed by the commit after `d952d85`, in the session that opened at 17:56. No
+earlier entry is edited (the ruling of 20 September).*
+
+**What was ruled.** What the tester will test (the code, the trading logic or the
+outputs), and with it how the version of 10 January 2027 is handed over, waits until the
+tester is back, in about two weeks. His words at 17:37: "i dont have the answers now, he
+will be back in about two weeks, we can look at it then, no rush". It stays his. Work on
+the engine goes on meanwhile; nothing waits on it.
+
+**What it changes.** Nothing in the engine. "Ruling, 19 December 2026 — the tester gets a
+version on 10 January 2027 …" stands: its date and its label are not moved by this. No
+procedure the patch-delivery skill describes changes.
+
+**What it weakens.** Nothing in force.
+
+**Who does what.** Viktor answers it when the tester is back; Claude files it.
+
+## Ruling, 20 December 2026 — entry 23, C1: whether the engine makes money stays with Goal B; one Tier 1 amendment drafted, Item 16 rewritten; it stands only after review by a reviewer who is neither Claude nor Amazon's model, and Viktor's approval
+
+*New in this file on 20 December 2026. Viktor's, at 17:46, by agreeing to Claude's
+suggestion: he asked "Suggestion?" and answered "i agree". Made in the session of
+20 December from 17:30; filed by the commit after `d952d85`, in the session that opened at
+17:56. A draft, not an amendment: the Constitution is not edited by this entry. No
+earlier entry is edited.*
+
+**C1**, entry 23 of the list, from Claude's review of 5 October
+(`Phase7_Claude_Self_Review_2026-10-05`, in `G:\Phase_7_Engine_Random_Files`; "Ruling,
+5 October 2026 — round 8 triaged …"): the Constitution checks how the engine reports,
+not whether it works. The review proposed two amendments for it; this session did not
+re-read the review, and what is said of it here is from the ruling's chat.
+
+**What was ruled.**
+
+1. **Whether the engine makes money stays with Goal B, not the Constitution.** Goal B's
+   ratified specification and its pre-registered verdict answer it.
+2. **One Tier 1 amendment, to Item 16, instead of the review's two.** Items 9 and 15 are
+   unchanged.
+3. **The draft.** Item 16's rule becomes: "Every indicator, model, calculation or layer,
+   whether new or already in the engine, must exist because it solves a demonstrated
+   problem or provides measurable value, not merely because it can be added. Each must be
+   shown able to change a decision: in the engine's live records, or, for a condition the
+   engine treats as rare by design and names as such, by a test. A part that cannot be
+   shown to do so is an audit finding." Its reason becomes: "More code is not a better
+   engine. Every part, from the original build or added since, should be able to point to
+   the problem it solved and show that it can change an outcome. A part that never
+   changes anything only looks like judgment."
+
+   Item 16 as ratified, for comparison (read in the session that opened at 17:56 from
+   `docs/Phase7_Engineering_Constitution_v1.0_RATIFIED.pdf`, by `pdftotext`): "New
+   indicators, models, calculations, or layers must exist because they solve a
+   demonstrated problem or provide measurable value — not merely because they can be
+   added." Its reason: "More code is not a better engine. Every layer added since the
+   original build should be able to point to the specific problem it solved; if it can't,
+   that's a finding for the audit, not a reason to feel bad about it."
+
+**What it weakens** (every amendment says so). On purpose: a part already in the engine
+can no longer stay on reasoning alone. The ratified text reached new parts and those
+added since the original build.
+
+**What it costs.** Every audit checks every part against the live records; a part rare by
+design needs its rarity named and a test; findings in today's engine are likely before
+Amazon's audit (an expectation, not counted).
+
+**The review, for C1 and C2 together.** Both drafts (this one and "Ruling, 20 December
+2026 — entry 23, C2 …") stand only after review by a reviewer who is not Claude and not
+Amazon's model, and after Viktor's approval. One review covers both. Claude proposes the
+reviewer later. They land before Amazon's audit.
+
+**What it changes now.** Nothing in the engine: no code, no test, no count; `code_hash`,
+`run_hash` and the golden snapshots do not move. No procedure the patch-delivery skill
+describes changes.
+
+**Who does what.** Viktor ruled it and approves the text after the review, or does not;
+Claude drafted the text he agreed to, files it and proposes the reviewer.
+
+## Ruling, 20 December 2026 — entry 23, C2: Item 7 keeps its text and gains one sentence, a LONG or SHORT is a prediction and every place an action is shown says it is untested until Goal B's verdict; the panel's line is entry 78
+
+*New in this file on 20 December 2026. Viktor's, at 17:52, by agreeing to Claude's
+suggestion: he asked "Suggestion?" and answered "Agree". Made in the session of
+20 December from 17:30; filed by the commit after `d952d85`, in the session that opened at
+17:56. A draft, not an amendment: the Constitution is not edited by this entry. No
+earlier entry is edited.*
+
+**C2**, from the same review: Item 7 is satisfied by a label.
+
+**What was ruled.**
+
+1. **Item 7 keeps its text and gains one sentence:** "A LONG or SHORT is a prediction
+   that price reaches T1 before the stop. Until Goal B's pre-registered verdict supports
+   it, every place an action is shown says that it is untested." Item 7 as ratified (read
+   as Item 16 was, above): "The engine must distinguish between describing current market
+   conditions and predicting future price behavior. Any predictive component must be
+   empirically tested before it is presented as predictive."
+2. **Under the same review and approval as C1** ("Ruling, 20 December 2026 — entry 23,
+   C1 …", "The review").
+
+**What it weakens.** On purpose: untested actions may be shown, labelled, until the
+verdict. That is today's practice, now stated.
+
+**What it costs.** One line wherever an action is shown.
+
+**Entry 78, Claude's, found putting C2.** The panel prints nothing saying an action is
+untested; the "illustrative, not backtested" line went with the EV line at the redesign's
+stage 5, `f6fff24`, committed 16 November 2026 (the chat said 15 November). What was read
+and searched is in PHASE7_NEXT.md, entry 78. The fix: one panel line, its wording
+Claude's, his to reverse, in the next patch that moves `code_hash` for its own reason.
+
+**What it changes now.** Nothing in the engine; `code_hash`, `run_hash` and the golden
+snapshots do not move until entry 78's patch. No procedure the patch-delivery skill
+describes changes.
+
+**Who does what.** Viktor ruled it; Claude drafted the sentence, files it, writes the
+panel's line and proposes the reviewer.
+
 ## Working practice
 
 - **Deliver as a `.patch`, never a zip.** `git apply --check <file>.patch` first, then

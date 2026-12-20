@@ -230624,3 +230624,97 @@ Lines 8119–8123 of the version at `45c8257`:
   is, ATR(14) × 1.2 × the volatility factor …"), left for now at his word of 21:44 on
   18 December; nothing on it is ruled since.
 ~~~~~
+
+## 20 December 2026 — the lines the rewrite of PHASE7_NEXT.md removed from its version at `d952d85`
+
+*Moved here on 20 December 2026 by the commit after `d952d85`, which files what the
+session of 20 December from 17:30 ruled in chat (the tester's question deferred, entry
+23's C1 and C2 as two drafted Tier 1 amendments, and entry 78), under "Ruling,
+4 November 2026 — HISTORY keeps what each rewrite of PHASE7_NEXT.md removes, not the
+whole file" (DECISIONS). Below the rule, each block is a run of lines of the file as it
+stood at `d952d85` that the rewrite deleted or replaced, word for word, labelled with its
+line numbers in that version. "This commit", "this session" and "the commit that writes
+this line" in them name `d952d85`, the commit that wrote that version, and its session,
+which opened at 16:18 on 20 December. The whole version:
+`git show d952d85:docs/PHASE7_NEXT.md`. Checked by
+`python docs/build/check_history_move.py`.*
+
+---
+
+Lines 3–48 of the version at `d952d85`:
+
+~~~~~
+*20 December 2026, in the session that opened at 16:18 that day, on Opus 5.5. Written by
+the commit that follows `45c8257`: **the stop and T1, T2 and T3 stay as they are**, by
+Viktor's ruling of 16:49 on 20 December, his position written first and critiqued by
+Claude before filing (DECISIONS, "Ruling, 20 December 2026 — the stop and the three
+targets stay as they are …"); it closes his open item on the stop, raised at 14:10 that
+day. **Found setting that question out, Claude's correction:** with entry 9's floor a
+stop under 3.1% never trades, so low and medium volatility never trade and only HIGH
+VOLATILITY can; `7c8c799`'s message did not say so (DECISIONS, "Correction, 20 December
+2026 — with entry 9's floor, a stop under 3.1% never trades …"), measured on 731 records
+off his disk: 180 at medium volatility, every stop 1.66% to 2.40%. Docs only: no
+`code_hash`, `run_hash`, golden snapshot or test count moves. **`45c8257`'s landing** was
+checked by the message that opened this session, from 15:22 on 20 December, and holds;
+committed 15:15:56 on 20 December, and his live runs of BLESSUSDT at 15:10:41 and
+15:16:39 recorded `code_hash` `02a1c9e7…`, the sandbox's 3.12.3 value as predicted. This
+session read off his disk the three files this commit's patch modifies, byte for byte an
+autocrlf checkout of `45c8257`. **The held-back defects** were put to Viktor in this
+session on his question: H3, H6, H7 and H8, real defects left unfixed for Amazon's audit,
+none planted ("Ruling, 29 September 2026 — what the auditor sees, and no planted bugs");
+all four re-read in the code at `45c8257` and standing. **The patch-delivery skill** is
+current with DECISIONS at `52db05e`: the six entries added since change no procedure in
+it (compared by their headings and a search of their text), and this commit's two say so
+in their own text. Counts, unchanged by this commit: 1195 tests; without `pandas_ta` 968
+passed and 223 skipped, with it 1195 passed, and `run_tests.py` 1126 / 0 / 0 with 31 not
+run (Linux sandbox, Python 3.12.3, an autocrlf checkout of `45c8257` with this commit's
+patch applied). **Found on 20 December at 01:07, by Viktor:**
+`entry17_gate5_measurement_v1.md` is in neither `E:\phase7_engine` nor
+`G:\Phase_7_Engine_Random_Files` (both listed over the bridge, read only); Open items.
+**The tester gets a version on 10 January 2027, labelled not yet re-audited; the
+range-trading mode (entry 10) moves after Amazon's audit; entry 23, the Constitution read
+with hostile intent, stays before it** (DECISIONS, "Ruling, 19 December 2026 — the tester
+gets a version on 10 January 2027 …"). What the tester will test is his, not yet said.
+On 10 January the release gate stays closed, and the audit is late January at the
+earliest, more likely February (DECISIONS, "Correction, 19 December 2026 — the 10 January
+plan …", Claude's estimate, not measured). The redesign is built and merged (THE
+REDESIGN'S BUILD, below), and `master` runs it. `origin/redesign` is still on GitHub:
+deleting it is his call. The Engineering Notes are current through Entry #324,
+`7a4007d`, and twenty-one commits behind: `2fed6cd`, `4160d27`, `b4c5bce`, `96d9abe`,
+`deddb2e`, `5459a91`, `f834c65`, `85e7fe3`, `66d0a2c`, `fc2d4d1`, `03ec41a`, `b8641d5`,
+`cb4d099`, `9cb82f4`, `52db05e`, `d428b6f`, `c432ea5`, `2824d5b`, `7c8c799`, `45c8257`
+and the commit that writes this line. **The backup:** `fc2d4d1`'s copies hold every live
+record through 18:58:23 UTC on 18 December; a push before about 25 December is not
+stopped for the backup (read from the rule, not run). The lines this commit removed from
+the version at `45c8257` are in HISTORY, which points to that whole version in git.
+Viktor's usage is tight this week (his word at 14:21 on 20 December): nothing else large.
+**Next: this commit's landing check; then what the tester will test, his; then entry 23,
+by the order he gave at 16:18 on 20 December.** Viktor's open calls are in Open items.
+~~~~~
+
+Lines 8060–8073 of the version at `d952d85`:
+
+~~~~~
+- **Done this session: Viktor's stop question of 14:10 on 20 December is closed** by his
+  ruling of 16:49 that the stop and T1, T2 and T3 stay as they are, his position written
+  first and critiqued by Claude, and Claude's correction found setting it out (DECISIONS,
+  the two entries of 20 December after the one on BLESSUSDT). His open item on the stop
+  leaves Open items. Docs only.
+- **`45c8257`'s landing:** checked by the message that opened this session, from 15:22 on
+  20 December, and holding. This session read off his disk, before the patch was
+  generated, the three files this commit's patch modifies, byte for byte an autocrlf
+  checkout of `45c8257`, and in his live logs the BLESSUSDT runs of 15:10:41 and
+  15:16:39 with `code_hash` `02a1c9e7…`.
+- **The held-back defects, put to Viktor on his question:** H3, H6, H7 and H8, re-read in
+  the code at `45c8257` and standing as the rulings of 18 October and 17 November describe
+  them (line numbers have moved). He asked whether they were planted; they were not, and
+  the record shows his two choices of 29 September against planting.
+~~~~~
+
+Lines 8097–8099 of the version at `d952d85`:
+
+~~~~~
+- **Viktor's: what the tester will test** — the code, the trading logic or the outputs
+  (DECISIONS, "Ruling, 19 December 2026 — the tester gets a version on 10 January 2027
+  …", "Not ruled here"), and with it how the version of 10 January is handed over.
+~~~~~
