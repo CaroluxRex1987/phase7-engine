@@ -1,51 +1,51 @@
 # Next step — read this first
 
-*19 December 2026, in the session that opened at 13:02 that day, on Opus 5.5. Written by
-the commit that follows `d428b6f`: it files Claude's decision on entries 4 and 6
-(DECISIONS, "Decision, 19 December 2026 — entries 4 and 6 …"), made under Viktor's
-delegation of 23:01 on 18 December and his to reverse, with the script that measured
-them and its tests; `code_hash` does not move. **Entry 4: a side is refused when the HVN
-lies between the close and T1 on its side**, built in the patch that carries entries 9,
-71, 72 and 25, so that `code_hash` moves once. Since the redesign, entry quality's H
-scores an HVN near the close on either side: of 578 records with a side since the
-merge, 31 had the HVN in the way to T1, all scored for it, and it lifted the only
-upper-tier trade, ADAUSDT SHORT on 29 November, over 70. **Entry 6: no side must hold for
-N candles**; none of the 8 trades since the merge came on a side younger than 4 candles.
-Read again on the paper-trading year's records. **`d428b6f`'s landing** was checked by
-the message that opened this session and holds; `code_hash` on his machine read
-`3.12.10 218b97a0…` at its step 6, by his proceeding, the first reading of `52db05e`'s
-code. **The patch-delivery skill** is current with DECISIONS at `52db05e`: neither
-`d428b6f`'s entry nor this commit's changes a procedure in it. Counts: 1152 tests;
-without `pandas_ta` 938 passed and 210 skipped, with it 1152 passed, and `run_tests.py`
-1083 / 0 / 0 with 31 not run (Linux sandbox, Python 3.12.3, an autocrlf checkout of
-`d428b6f` with this commit's patch applied). **The tester gets a version on 10 January
-2027, labelled not yet re-audited; the range-trading mode (entry 10) moves after
-Amazon's audit; entry 23, the Constitution read with hostile intent, stays before it**
-(DECISIONS, "Ruling, 19 December 2026 — the tester gets a version on 10 January 2027 …").
-What the tester will test is his, not yet said. On 10 January the release gate stays
-closed, and the audit is late January at the earliest, more likely February (DECISIONS,
-"Correction, 19 December 2026 — the 10 January plan …", Claude's estimate, not
-measured). **Wave 4 comes before the audit** (DECISIONS, "Decision, 19 December 2026 —
-wave 4 comes before Amazon's audit …"). **Entry 9**, ruled at 20:58 on 18 December: the
-floor of 3% net on T1 applies to both sides, its fee is the one on his MEXC account (not
-yet given). Entry 16 is closed: the spike guard keeps its 20 candles. Entry 3 is held
-until it is measured whether a limit order at the band would have filled. Viktor asked
-at 21:44 on 18 December to leave the stop loss for now; nothing on it is ruled. **The
-daily frame refuses a trade only for what it is read for**, its last close and `EMA_50`
-(`66d0a2c`). POWERUSDT is refused while it moves as it does: its ATR was 20.7% of its
-price at 21:13:13 on 17 December, against the 4% past which any pair is refused. The
-redesign is built and merged (THE REDESIGN'S BUILD, below), and `master` runs it.
-`origin/redesign` is still on GitHub: deleting it is his call. The Engineering Notes are
-current through Entry #324, `7a4007d`, and seventeen commits behind: `2fed6cd`,
-`4160d27`, `b4c5bce`, `96d9abe`, `deddb2e`, `5459a91`, `f834c65`, `85e7fe3`, `66d0a2c`,
-`fc2d4d1`, `03ec41a`, `b8641d5`, `cb4d099`, `9cb82f4`, `52db05e`, `d428b6f` and the
-commit that writes this line. **The backup:** `fc2d4d1`'s copies hold every live record
-through 18:58:23 UTC on 18 December; a push before about 25 December is not stopped for
-the backup (read from the rule, not run). The lines this commit removed from the version
-at `d428b6f` are in HISTORY, which points to that whole version in git. **Next: wave 4's
-rest, which Claude rules: entry 3, once it is measured whether a limit order at the band
-would have filled. Entries 9, 71, 72, 25 and 4 wait for one patch, once he has given
-entry 9's fee.** Viktor's open calls are in Open items.
+*20 December 2026, in the session that opened at 23:54 on 19 December, on Opus 5.5.
+Written by the commit that follows `c432ea5`: it files Claude's decision on entry 3
+(DECISIONS, "Decision, 20 December 2026 — entry 3 …"), made under Viktor's delegation of
+23:01 on 18 December and his to reverse, with the script that measured it and its tests;
+`code_hash` does not move. **Entry 3: not built — the plan stays measured from the
+decision close, and a limit order at the band is tested as a variant once Goal B's
+harness exists.** Of the 164 WAIT records with a side since the merge, 156 had the close
+away from the band on their side. A limit order at the band's near edge, held for six
+candles, filled 79 and missed 77, and 66 of the 77 reached T1 before the stop from the
+next candle's open. The 79 filled reached T1 first in 32 to 52 (41% to 66%; in 20 the 4h
+candles cannot tell which came first), against 94 of the 156 (60%) entered at the next
+open. **With it, every entry of wave 4 is ruled.** **`c432ea5`'s landing** was checked
+by the message that opened this session and holds: its tree `5319d013…`, its message the
+delivered one, both suites after the apply (pytest 1152 by his proceeding;
+`run_tests.py` 1083 / 0 / 0 with 31 not run, finished 23:01:44), pushed at 23:02:51;
+`code_hash` did not move. **The patch-delivery skill** is current with DECISIONS at
+`52db05e`: none of `d428b6f`'s entry, `c432ea5`'s and this commit's changes a procedure
+in it. Counts: 1157 tests; without `pandas_ta` 943 passed and 210 skipped, with it 1157
+passed, and `run_tests.py` 1088 / 0 / 0 with 31 not run (Linux sandbox, Python 3.12.3,
+an autocrlf checkout of `c432ea5` with this commit's patch applied). **The tester gets a
+version on 10 January 2027, labelled not yet re-audited; the range-trading mode (entry
+10) moves after Amazon's audit; entry 23, the Constitution read with hostile intent,
+stays before it** (DECISIONS, "Ruling, 19 December 2026 — the tester gets a version on
+10 January 2027 …"). What the tester will test is his, not yet said. On 10 January the
+release gate stays closed, and the audit is late January at the earliest, more likely
+February (DECISIONS, "Correction, 19 December 2026 — the 10 January plan …", Claude's
+estimate, not measured). **Wave 4 comes before the audit** (DECISIONS, "Decision, 19
+December 2026 — wave 4 comes before Amazon's audit …"). **Entry 9**, ruled at 20:58 on
+18 December: the floor of 3% net on T1 applies to both sides, its fee is the one on his
+MEXC account (not yet given). Entry 16 is closed: the spike guard keeps its 20 candles;
+so is entry 3, not built. Viktor asked at 21:44 on 18 December to leave the stop loss
+for now; nothing on it is ruled. **The daily frame refuses a trade only for what it is
+read for**, its last close and `EMA_50` (`66d0a2c`). POWERUSDT is refused while it moves
+as it does: its ATR was 20.7% of its price at 21:13:13 on 17 December, against the 4%
+past which any pair is refused. The redesign is built and merged (THE REDESIGN'S BUILD,
+below), and `master` runs it. `origin/redesign` is still on GitHub: deleting it is his
+call. The Engineering Notes are current through Entry #324, `7a4007d`, and eighteen
+commits behind: `2fed6cd`, `4160d27`, `b4c5bce`, `96d9abe`, `deddb2e`, `5459a91`,
+`f834c65`, `85e7fe3`, `66d0a2c`, `fc2d4d1`, `03ec41a`, `b8641d5`, `cb4d099`, `9cb82f4`,
+`52db05e`, `d428b6f`, `c432ea5` and the commit that writes this line. **The backup:**
+`fc2d4d1`'s copies hold every live record through 18:58:23 UTC on 18 December; a push
+before about 25 December is not stopped for the backup (read from the rule, not run).
+The lines this commit removed from the version at `c432ea5` are in HISTORY, which points
+to that whole version in git. **Next: the patch that carries entries 9, 71, 72, 25 and
+4, which waits only for entry 9's fee, his to give; until he gives it, a session takes
+Claude's work by the order ruled on 19 October.** Viktor's open calls are in Open items.
 This file is the project's current-state entry point: it states only what is true right
 now and what to do next, and is rewritten each session, not appended to. Standing
 rules, ratified specifications and rulings in force live in docs/PHASE7_DECISIONS.md.
@@ -6495,7 +6495,14 @@ the work before the audit, entry 1 apart.
   trade needs. Not measured: how many of
   those a limit order at the band would have filled, and at what R:R; the backups hold no
   candles after a record, and whether `logs/archive/*.json.gz` do has not been checked.
-  Held until that is measured.
+  **20 December: decided, not built** (DECISIONS, "Decision, 20 December 2026 — entry 3
+  …", Claude's, his to reverse; measured by `docs/build/measure_entry_3.py` on the
+  archives, which do hold the candles after each record). Of the 164, 156 had the close
+  away from the band; a limit order at its near edge held for six candles filled 79, and
+  66 of the 77 it missed reached T1 before the stop from the next open. The 79 reached T1
+  first in 32 to 52, against 94 of the 156 entered at the next open. The R:R is the same
+  from any entry, by the risk model's construction. Tested as a variant once Goal B's
+  harness exists.
 - **Nothing gates on HVN proximity.** Work order F removed HVN proximity from the
   confirmation gate because the HVN stop acted on that area; finding 6 removed the HVN
   stop. The HVN still weighs — the entry score's structure points and trend_health's
@@ -8065,8 +8072,8 @@ Each code commit is its own commit and updates this file for its own landing.
 Items marked **Viktor's call** are his to decide; he wrote his position first and
 Claude critiqued it, until 23:01 on 18 December 2026, when he wrote "Stop asking me for
 my position and simply do what is best for the project" (DECISIONS, "Ruling,
-18 December 2026 — entry 17 …", its last section). For wave 4's entries 4, 6, 16 and 25,
-all decided on 19 December, and entry 3 once measured, Claude rules and marks the
+18 December 2026 — entry 17 …", its last section). Wave 4's entries 4, 6, 16 and 25,
+decided on 19 December, and entry 3, on 20 December, Claude ruled and marked each
 ruling its reading, his to reverse; a fact about his account (entry 9's fee) is his to
 give, not a decision.
 

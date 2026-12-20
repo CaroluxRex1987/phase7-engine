@@ -11517,6 +11517,88 @@ PHASE7_NEXT.md and HISTORY; builds entry 4 in wave 4's patch once Viktor has giv
 entry 9's fee; and reads entry 6 again on the paper-trading year's records. Viktor runs
 the commands, and may reverse either decision.
 
+## Decision, 20 December 2026 — entry 3: a limit order at the band is not built; the plan stays measured from the decision close, and the order is tested as a variant once Goal B's harness exists
+
+*New in this file on 20 December 2026. Claude's, under Viktor's delegation of 23:01 on
+18 December ("Ruling, 18 December 2026 — entry 17 …", "The delegation of 23:01"), his to
+reverse; filed by the commit after `c432ea5`. Entry 3 is in PHASE7_NEXT.md's list for
+after the audit, wave 4, trading rules ("Ruling, 19 October 2026 — the list for after the
+audit, sorted …", row 3, "measure first"): option B of finding 4, the plan as a limit
+order at the band's edge, which went on that list by point 4 of "Ruling, 27 September
+2026 — the plan is measured from the decision close (finding 4)". On 18 December it was
+held until it was measured whether such an order would have filled. Claude gave the
+decision to Viktor in chat in the session that opened at 23:54 on 19 December; at 00:02 on
+20 December he said "Go" to filing it.*
+
+**How it was measured.** `docs/build/measure_entry_3.py`, filed with this entry. The
+records: the repository's `decision_log_backups` at `c432ea5`'s tree, one per pair and
+candle, carrying the redesign's fields, decision candle no later than 12:00 UTC on
+18 December — 674 records, and of them the 164 WAIT records with a side that
+PHASE7_NEXT.md counted on 18 December, all on the scheduled task's ten pairs, candles from
+22 November to 16 December. The candles after each record: the ten archives
+`measure_entries_4_6.py` names, staged off Viktor's disk on 19 December, each ending at
+12:00 UTC on 18 December, so every record has at least nine candles after it and every
+trade measured ended inside them. Every record's close equals its archive's close at its
+candle. Linux sandbox, Python 3.12.3; three records checked by hand against their candles.
+
+The order measured: a limit at the band's near edge — its top for BULLISH, its bottom for
+BEARISH, the record's `entry.zone_upper` and `zone_lower`, the two EMAs at the decision
+candle — held for N candles and filled on the first whose low (BULLISH) or high (BEARISH)
+reaches it, at the edge or at a better open. The stop and T1 sit one stop distance either
+side of the fill, the stop distance being the record's (ATR × 1.2 × the volatility
+factor), and a candle reaching both is the stop (Viktor's ruling of 29 October). On the
+fill candle, T1 counts only when the open was the fill; otherwise the high (BULLISH) may
+have come first, and the trade is counted as unknown. Compared with an entry at the next
+candle's open, the rule a backtest fills at (finding 4's point 3).
+
+**What it printed.**
+
+- Of the 164, 156 had the close away from the band on their side, a pullback a limit
+  order could wait for; 8 had it inside the band, where the order fills at once; none was
+  through it.
+- Held for six candles (24 hours): 79 filled and 77 did not. Of the 77, 66 reached T1
+  before the stop from the next candle's open, 11 the stop. Of the 79, 32 reached T1
+  first, 27 the stop, and in 20 T1 fell in the fill's own candle after an open that was
+  not the fill: between 32 and 52 of 79, 41% to 66%.
+- The same 156 entered at the next candle's open: 94 reached T1 first, 62 the stop, 60%.
+- Held for one, two or three candles: 32, 50 and 60 filled, and of those not filled, 82 of
+  124, 79 of 106 and 75 of 96 reached T1 from the next open.
+- The 79 filled, against the next open on the same record: the limit order turned 14 of
+  the next open's stops into T1 and 3 of its T1s into stops; 24 reached the stop both
+  ways, 18 T1 both ways, and 20 are the unknown ones.
+- The 8 trades since the merge, entered at the next open: 6 reached T1 first, 2 the stop.
+
+**1. Entry 3 — not built. The plan stays measured from the decision close, as finding 4's
+option A ruled.** On these records a limit order at the band does not pick out better
+trades. What it misses is mostly trades that went to T1 without coming back to the band;
+what it fills is a pullback that went on through the stop about as often as it turned. The
+part of option B that was about entering on a pullback is in the redesign already: a trade
+needs the close inside the band, for the upper tier, and a resumption candle. The R:R the
+entry asked about has one answer by construction: the risk model puts T1, T2 and T3 at one,
+two and three stop distances from whatever entry it is given (`models/risk_model.py`,
+`calculate_stop_targets`, read at `c432ea5`), so an entry at the band changes whether the
+order fills and how the trade ends, not the R:R. Of the 79 fills, 67 had T1 at 3% or more
+of the entry before fees: entry 9's floor, without the fee he has not yet given.
+
+**2. Tested as a variant once Goal B's harness exists.** The ruling of 27 September said
+option B changes which trades are taken and that only backtest evidence can judge it; this
+measurement is not that evidence, and does not replace it.
+
+**What it rests on, and what it weakens.** Four weeks of one market on ten pairs that moved
+together. The 164 records fall into 100 runs of consecutive candles of one pair on one
+side, so the 156 are not 156 independent cases. A touch is counted as a fill, which
+favours the limit order; no fee or slippage is counted either way. The 20 unknown cannot
+be split on 4h candles. Not measured: other edges (the band's middle or far edge), other
+expiries, and the NO-TRADE records, which were outside the population PHASE7_NEXT.md named
+on 18 December. Kept by this decision: every trade still needs the resumption candle, so a
+pullback that never turns is never entered, and one that turns is entered a candle later
+than a limit order would have been.
+
+**Who does what.** Claude files it: this entry, the script and its tests, PHASE7_NEXT.md
+and HISTORY. Nothing is built. Viktor runs the commands, and may reverse it. With this
+entry every entry of wave 4 is ruled; the patch that carries entries 9, 71, 72, 25 and 4
+waits for entry 9's fee, his to give.
+
 ## Working practice
 
 - **Deliver as a `.patch`, never a zip.** `git apply --check <file>.patch` first, then

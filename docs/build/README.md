@@ -216,6 +216,26 @@ python docs/build/measure_entries_4_6.py decision_log_backups logs\archive
 `tests/test_measure_entries_4_6.py` checks its counting on made-up values only and never
 reads the logs or the archives.
 
+## Entry 3: a limit order at the EMA band
+
+`measure_entry_3.py` builds no document either. Added on 20 December 2026 for
+PHASE7_DECISIONS.md's "Decision, 20 December 2026 — entry 3 …", it reads the decision
+records in the folder given first, one per pair and candle up to 12:00 UTC on
+18 December, and takes the WAIT records with a side. From the ten archived runs that
+`measure_entries_4_6.py` names, in the folder given second, it reads the candles after
+each record and prints how many limit orders at the band's near edge, held for 1, 2, 3 or
+6 candles, would have filled, how each filled trade would have ended (T1 or the stop, one
+stop distance either side of the fill), and the same records and the trades entered at
+the next candle's open instead. Where it and the entry differ, the entry holds; the
+choices it had to make are listed in its docstring. It does not need pandas_ta.
+
+```
+python docs/build/measure_entry_3.py decision_log_backups logs\archive
+```
+
+`tests/test_measure_entry_3.py` checks its functions on made-up candles only and never
+reads the logs or the archives.
+
 ## HISTORY's entry for each rewrite of PHASE7_NEXT.md
 
 `check_history_move.py` builds no document either. Added on 4 November 2026 with
