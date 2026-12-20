@@ -230510,3 +230510,117 @@ Lines 5885–5887 of the version at `7c8c799`:
   this line:** it gives BLESSUSDT as the default pair, which is POWERUSDT now; to bring
   current with its next revision.
 ~~~~~
+
+## 20 December 2026 — the lines the rewrite of PHASE7_NEXT.md removed from its version at `45c8257`
+
+*Moved here on 20 December 2026 by the commit after `45c8257`, which files Viktor's ruling
+of 16:49 that day that the stop and the three targets stay as they are, and Claude's
+correction that with entry 9's floor low and medium volatility never trade, under
+"Ruling, 4 November 2026 — HISTORY keeps what each rewrite of PHASE7_NEXT.md removes, not
+the whole file" (DECISIONS). Below the rule, each block is a run of lines of the file as
+it stood at `45c8257` that the rewrite deleted or replaced, word for word, labelled with
+its line numbers in that version. "This commit", "this session" and "the commit that
+writes this line" in them name `45c8257`, the commit that wrote that version, and its
+session, which opened at 14:23 on 20 December; the "Resolved this session" lines below
+are older, from the session that opened at 21:18 on 17 December, and stood unrewritten
+until now. The whole version: `git show 45c8257:docs/PHASE7_NEXT.md`. Checked by
+`python docs/build/check_history_move.py`.*
+
+---
+
+Lines 3–33 of the version at `45c8257`:
+
+~~~~~
+*20 December 2026, in the session that opened at 14:23 that day, on Opus 5.5. Written by
+the commit that follows `7c8c799`: **BLESSUSDT is the default pair again**, in place of
+POWERUSDT, by Viktor's ruling of 14:21 on 20 December (DECISIONS, "Ruling, 20 December
+2026 — BLESSUSDT is the default pair again …"); the ten scheduled pairs stay. It changes
+`core/config.py`'s `SYMBOL` and its comment, a comment in `main.py` and a docstring in
+`tests/test_main_takes_pairs.py`. `code_hash` moves, to `02a1c9e7…` under the sandbox's
+Python 3.12.3, `core/config.py` alone of the 34 files (his 3.12.10's value is read at the
+live run and the landing); no golden snapshot, no `run_hash` and no test count moves.
+**Why BLESSUSDT was refused on 16 December**, read off his disk's BLESSUSDT log (36
+records, 22 November to 17 December): at 23:03:40 its ATR was 9.44% of the decision
+close, over the 4% past which a pair is EXTREME VOLATILITY and so EXTREME RISK, and its
+stop lay 18.1% away, over the 15% the risk check allows; its SHORT side had a signal and
+nothing else in the way. All 36 records are that refusal, the stop 18.1% to 32.8% away.
+**`7c8c799`'s landing** was checked by the message that opened this session and holds:
+its tree `a43a2294…`, its message the delivered one, both suites after the apply (pytest
+1195 by his proceeding, `nodeids` written 13:49:21; `run_tests.py` 1126 / 0 / 0 with 31
+not run, finished 14:00:34), committed 14:16:11 and pushed 14:16:27 on 20 December;
+`code_hash` `b0e035b3…`, read on 3.12.10 in the live records of 14:04. This session read
+off his disk `master` and `origin/master` at `7c8c799`, written at those two times, and
+the seven files this commit's patch modifies, byte for byte an autocrlf checkout of it.
+**Viktor's question of 14:10 on 20 December, on ADA's short stop and targets,** was
+answered in `7c8c799`'s message: that patch changes no stop or target computation; ADA's
+stop narrowed on 19 December under `2824d5b`'s code, when its volatility went from HIGH
+to MEDIUM (1.62 × ATR to 1.20 × ATR), and its targets are 1R, 2R and 3R from that stop.
+He said at 14:10 that the stop is too short; whether it changes is his (Open items).
+**The patch-delivery skill** is current with DECISIONS at `52db05e`: the five entries
+added since and this commit's change no procedure in it (compared by their headings and
+a search of their text). Counts, unchanged by this commit: 1195 tests; without
+`pandas_ta` 968 passed and 223 skipped, with it 1195 passed, and `run_tests.py` 1126 / 0
+/ 0 with 31 not run (Linux sandbox, Python 3.12.3, an autocrlf checkout of `7c8c799`
+with this commit's patch applied). **Found on 20 December at 01:07, by Viktor:**
+~~~~~
+
+Line 45 of the version at `45c8257`:
+
+~~~~~
+`7a4007d`, and twenty commits behind: `2fed6cd`, `4160d27`, `b4c5bce`, `96d9abe`,
+~~~~~
+
+Lines 47–54 of the version at `45c8257`:
+
+~~~~~
+`cb4d099`, `9cb82f4`, `52db05e`, `d428b6f`, `c432ea5`, `2824d5b`, `7c8c799` and the commit
+that writes this line. **The backup:** `fc2d4d1`'s copies hold every live record through
+18:58:23 UTC on 18 December; a push before about 25 December is not stopped for the
+backup (read from the rule, not run). The lines this commit removed from the version at
+`7c8c799` are in HISTORY, which points to that whole version in git. Viktor's usage is
+tight this week (his word at 14:21 on 20 December): nothing else large. **Next: this
+commit's landing check; then a session takes Claude's work by the order ruled on
+19 October.** Viktor's open calls are in Open items.
+~~~~~
+
+Lines 8066–8092 of the version at `45c8257`:
+
+~~~~~
+- **Done this session: POWERUSDT made the default pair, and the current price shown on
+  the panel and the chart**, by Viktor's two rulings in his opening message of 21:18 on
+  17 December, the second by agreeing to Claude's suggestion, both filed by the commit
+  that writes this line (DECISIONS, the two entries of 17 December after the one on
+  entries 61 and 67). His open call on BLESSUSDT is closed by the first and leaves Open
+  items. It moves `code_hash`; its live run before the commit is read in the commit's
+  message. **H6, H7 and H8 re-checked on this commit's tree**, as the ruling of
+  17 November asks when a file of theirs changes, H7's being `core/panel_render.py`: all
+  three stand as described, and what this commit changes in that file is the current
+  price's line and its colour. Found doing it, and not fixed: entry 77, the chart's candle
+  bodies.
+- **`f834c65`'s landing:** checked by the session that delivered it, and holding
+  (Viktor's message of 21:18 on 17 December): committed at 21:12:46 and pushed at
+  21:13:00 on 17 December; its tree `a1a094c1…`, its `Verified-Tree:`; its message the
+  delivered one less CRs; its loose commit object GitHub's, with no CR; `COMMIT_EDITMSG`
+  the message; the index the tip's tree; `master` and `origin/master` at `f834c65`; its
+  eighteen files applied at 20:44:09, byte for byte the tip's; pytest's `nodeids` at
+  20:49:20, with the twenty-seven new ids, `lastfailed` `{}`;
+  `.run_tests_cache\last_run.json` 1053 / 0 / 0 and 31 not run, `filters` `[]`, at
+  20:55:23; `check_history_move` on the tip, 97 lines in 20 runs; GitHub's tip read at
+  21:15:09 with no credentials; no delivery file in the root. Its message has no
+  `Claude-Session:` line, that session having been given no link. This session read, off
+  his disk: `master` and `origin/master` at `f834c65`; `HEAD`'s reflog, ending in its
+  commit; `last_run.json`, the same; no delivery file in the root; and, before the patch
+  was generated, the fifteen files this commit's patch modifies, byte for byte an
+  autocrlf checkout of `f834c65`. GitHub's tip read as `f834c65` at 21:24:24 on
+  17 December with no credentials.
+~~~~~
+
+Lines 8119–8123 of the version at `45c8257`:
+
+~~~~~
+- **Viktor's: whether the stop changes.** He said at 14:10 on 20 December, on ADAUSDT's
+  panel after applying `7c8c799`, that the engine's stop loss is too short. The rule is
+  his ruling of 16 December (DECISIONS, "Ruling, 16 December 2026 — the stop stays as it
+  is, ATR(14) × 1.2 × the volatility factor …"), left for now at his word of 21:44 on
+  18 December; nothing on it is ruled since.
+~~~~~

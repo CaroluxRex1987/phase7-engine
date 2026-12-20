@@ -11753,6 +11753,100 @@ patch-delivery skill describes changes.
 
 **Who does what.** Viktor ruled it; Claude builds and files it; Viktor runs the commands.
 
+## Ruling, 20 December 2026 — the stop and the three targets stay as they are; Viktor's question of 14:10 is closed
+
+*New in this file on 20 December 2026. Viktor's own position, written first, at 16:49 on
+20 December, and critiqued by Claude before filing; made in the session that opened at
+16:18 that day, after `45c8257`'s landing was checked, and filed by the commit after
+`45c8257`. No earlier entry is edited (the ruling of 20 September).*
+
+**How it was made.** At 14:10 on 20 December, on ADAUSDT's panel after applying
+`7c8c799`, Viktor said that the stop loss is too short and that T1, T2 and T3 differed
+substantially from the time before. `45c8257`'s message answered the second half: no
+patch changed a stop or target computation; ADA's volatility state went from HIGH to
+MEDIUM on 19 December, and its stop from 1.62 × ATR to 1.20 × ATR. In this session Claude
+put to him what bears on whether the stop changes — the correction below, the 731
+records it rests on, and what a change would cost — split into two questions: should
+medium volatility be able to trade, and is the stop too short at high volatility, the
+only state that can trade. At 16:49 he wrote: "we can leave the stop loss, T1, T2, T3 as
+they are right now, they are back to what is familiar to me, perhaps i raised the
+question to early during a ongoing patch".
+
+**Claude's critique, given before filing.** The conclusion holds, on a ground other
+than familiarity: no evidence for another number exists until the paper-trading year
+(backtesting is closed, and the 1.2 is on the list that may be tuned after it), and a
+change now would move `code_hash` three weeks before the tester's version of
+10 January. The narrowing he saw was not the patch: ADA's ATR fell under 2% of its
+close on 19 December, and any pair that crosses that line jumps the same way, so the
+stop will look unfamiliar again; that is the rule working as built, not a reason to
+reopen it. What the ruling accepts: low and medium volatility never trade until the
+paper-year review (the correction below). If "familiar" meant BLESSUSDT's panel, its
+newest plan before this filing, at 15:16 on 20 December, put the stop 17.55% away and
+was refused as RISK TOO HIGH. At 16:50, asked whether to build this filing now, he
+answered "Yes, go ahead"; he did not change his position after the critique.
+
+**What was ruled.**
+
+1. **The stop stays ATR(14) × 1.2 × the volatility factor, and T1, T2 and T3 stay 1R,
+   2R and 3R from it.** "Ruling, 16 December 2026 — the stop stays as it is …" stands
+   unchanged, the 1.2 still judged after the paper-trading year.
+2. **His open item "whether the stop changes" is closed.**
+
+**What it changes.** Nothing in the engine: no code, no test, no count; `code_hash`,
+`run_hash` and the golden snapshots do not move. No procedure the patch-delivery skill
+describes changes.
+
+**What it weakens.** Nothing in force. What it accepts is the correction below.
+
+**Who does what.** Viktor ruled it; Claude files it: this entry and PHASE7_NEXT.md.
+
+## Correction, 20 December 2026 — with entry 9's floor, a stop under 3.1% never trades, so low and medium volatility never trade; `7c8c799`'s message did not say so
+
+*New in this file on 20 December 2026. Claude's, found in the session that opened at
+16:18 on 20 December while setting out what bears on Viktor's stop question, and filed
+by the commit after `45c8257`. Neither `7c8c799`'s message nor "Ruling, 18 December
+2026 — entry 9 …" is edited.*
+
+**The finding**, read from the code at `45c8257`. T1 lies at the stop's own distance
+(`TARGET1_MULT` = 1.0, `models/risk_model.py`), and entry 9's floor refuses a plan whose
+T1 nets under 3% after the 0.10% round trip (`T1_NET_FLOOR_PCT`, `ROUND_TRIP_FEE_PCT`),
+so a stop under 3.1% of the decision close never trades. The volatility state is set by
+ATR ÷ close (`models/bias_engine.py`): LOW at 1% or less, MEDIUM over 1% to 2%, HIGH over
+2% to 4%, EXTREME over 4%. The stop is ATR × 1.2 × the state's factor, so it lies at
+most 1.02% away at LOW, over 1.2% to 2.4% at MEDIUM, over 3.24% to 6.48% at HIGH, and
+over 7.68% at EXTREME, a state refused as EXTREME RISK whatever its stop. Under the
+rules in force only HIGH VOLATILITY can trade.
+
+**Measured**, in the Linux sandbox, off his disk's twelve live logs as they stood at
+about 16:20 on 20 December: the 731 records with a stop logged after 13:34 UTC on
+22 November (the merge's push), the first at 14:20 UTC that day and the last at
+14:16 UTC on 20 December. MEDIUM VOLATILITY: 180, stops 1.66% to 2.40%; HIGH: 447,
+3.24% to 6.47%; EXTREME: 104; LOW: none. ADA's run of 14:04 on 20 December, the panel of
+Viktor's question, was MEDIUM with the stop 2.08% away and T1 1.98% net, as was the
+scheduled run of 14:05 on the same closed candle; the floor refuses it, and its action
+names gate 6 (MACRO AGAINST), which comes first. Arithmetic on
+the recorded stops, not a run of the engine: at a base of 1.5 none of the 180 clears 3.1%
+(medium's top becomes 3.0%); at 2.0 most do, but high-volatility stops become 5.4% to
+10.8%, and the records over the 8% line go from 94 to 195. No trade's outcome is in these
+records.
+
+**What was missed, and where.** `7c8c799` built entry 9's floor. A search of its message
+for the volatility states finds only ADA's narrowing; a search of entry 9's ruling for
+"volatil" finds nothing. The ruling's measurement counted records under 3% (162 of 596
+before any fee) and did not ask which states they fall in; the ruling of 16 December had
+already said that at medium volatility the stop is 1.2 ATR, under the usual range. Nobody
+joined the two when the floor was ruled on 18 December or built on 20 December. It is
+rule 33's shape: a consequence of the change, predictable from the code, not predicted.
+
+**What it changes.** Nothing in the engine. Viktor's ruling above accepts it until the
+paper-year review. The forward measurement read before `7c8c799` counted trades the
+engine no longer issues: two of entry 9's eight trading actions had T1 under 3% (2.32%
+and 2.21%, 30 November). **Not ruled:** whether calm markets should be able to trade;
+any change would move the 1.2 or the floor, both ruled values. No procedure the
+patch-delivery skill describes changes.
+
+**Who does what.** Claude found and files it; nothing is owed for it.
+
 ## Working practice
 
 - **Deliver as a `.patch`, never a zip.** `git apply --check <file>.patch` first, then
