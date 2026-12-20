@@ -76,8 +76,8 @@ logger = logging.getLogger(__name__)
 
 # 17 October 2026 -- the pairs a run analyses come from the command line:
 #
-#     python main.py                     config.SYMBOL (POWERUSDT; BLESSUSDT until
-#                                        17 December 2026, AEROUSDT until
+#     python main.py                     config.SYMBOL (BLESSUSDT; POWERUSDT from
+#                                        17 to 20 December 2026, AEROUSDT until
 #                                        22 November 2026), as before
 #     python main.py ETHUSDT SOLUSDT     each pair in turn, in this process
 #

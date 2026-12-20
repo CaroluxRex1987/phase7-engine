@@ -1,33 +1,35 @@
 # Next step — read this first
 
-*20 December 2026, in the session that opened at 01:11 that day, on Opus 5.5. Written by
-the commit that follows `2824d5b`: wave 4's code patch, which carries entries 9, 71, 72,
-25 and 4, and files Viktor's ruling of 01:11 on entry 9's fee (DECISIONS, "Ruling,
-20 December 2026 — entry 9's fee …") and Claude's decision on what the patch read into
-its rulings (DECISIONS, "Decision, 20 December 2026 — what the patch of entries 9, 71,
-72, 25 and 4 read into their rulings"). **Entry 9:** no trade whose Target 1 nets under
-3% after a 0.10% round trip, on either side — NO-TRADE (TARGET TOO CLOSE). **Entry 4:** a
-side whose way from the close to Target 1 crosses the HVN is refused — NO-TRADE (HVN IN
-THE WAY). Both gates sit after gate 7 and before gate 8, the floor first. **Entry 71:** a
-failed 4h SuperTrend is recorded in `lineage.struct_unread` and refuses nothing.
-**Entry 72:** a run whose direction could not be read prints no bias change and keeps
-the last measured bias, and the next change says "since the last measured run".
-**Entry 25:** macro reads 200 closed daily candles (`macro_limit` 201). The floor
-refused the second pinned decision's seed 32, so the seed was searched again: **seed 296,
-a CONSERVATIVE LONG** (Target 1 nets 3.15%, entry quality 51.95, ADX 21.11), and the
-first pinned decision is refused by the floor now, where it waited at gate 8. `code_hash`
-moves, to `b0e035b3…` under the sandbox's Python 3.12.3 (his 3.12.10's value is read at
-the live run and the landing); `run_hash` moves; both golden snapshots move (the first by
-the leaves the commit message names, the second re-baselined whole on the new series).
-**With it, wave 4 is done:** entries 4, 9 and 25 built; 3, 6, 16 and 17 ruled not to be
-built, 6 and 17 to be revisited after the paper-trading year. **`2824d5b`'s landing** was
-checked by the message that opened this session and holds: its tree `5fdfc683…`, its
-message the delivered one, both suites after the apply (pytest 1157 by his proceeding;
-`run_tests.py` 1088 / 0 / 0 with 31 not run, finished 01:02:18), pushed at 01:03:01;
-`code_hash` did not move. **The patch-delivery skill** is current with DECISIONS at
-`52db05e`: none of `2824d5b`'s entry and this commit's two changes a procedure in it.
-Counts: 1195 tests; without `pandas_ta` 968 passed and 223 skipped, with it 1195 passed, and
-`run_tests.py` 1126 / 0 / 0 with 31 not run (Linux sandbox, Python 3.12.3, an autocrlf checkout of `2824d5b`
+*20 December 2026, in the session that opened at 14:23 that day, on Opus 5.5. Written by
+the commit that follows `7c8c799`: **BLESSUSDT is the default pair again**, in place of
+POWERUSDT, by Viktor's ruling of 14:21 on 20 December (DECISIONS, "Ruling, 20 December
+2026 — BLESSUSDT is the default pair again …"); the ten scheduled pairs stay. It changes
+`core/config.py`'s `SYMBOL` and its comment, a comment in `main.py` and a docstring in
+`tests/test_main_takes_pairs.py`. `code_hash` moves, to `02a1c9e7…` under the sandbox's
+Python 3.12.3, `core/config.py` alone of the 34 files (his 3.12.10's value is read at the
+live run and the landing); no golden snapshot, no `run_hash` and no test count moves.
+**Why BLESSUSDT was refused on 16 December**, read off his disk's BLESSUSDT log (36
+records, 22 November to 17 December): at 23:03:40 its ATR was 9.44% of the decision
+close, over the 4% past which a pair is EXTREME VOLATILITY and so EXTREME RISK, and its
+stop lay 18.1% away, over the 15% the risk check allows; its SHORT side had a signal and
+nothing else in the way. All 36 records are that refusal, the stop 18.1% to 32.8% away.
+**`7c8c799`'s landing** was checked by the message that opened this session and holds:
+its tree `a43a2294…`, its message the delivered one, both suites after the apply (pytest
+1195 by his proceeding, `nodeids` written 13:49:21; `run_tests.py` 1126 / 0 / 0 with 31
+not run, finished 14:00:34), committed 14:16:11 and pushed 14:16:27 on 20 December;
+`code_hash` `b0e035b3…`, read on 3.12.10 in the live records of 14:04. This session read
+off his disk `master` and `origin/master` at `7c8c799`, written at those two times, and
+the seven files this commit's patch modifies, byte for byte an autocrlf checkout of it.
+**Viktor's question of 14:10 on 20 December, on ADA's short stop and targets,** was
+answered in `7c8c799`'s message: that patch changes no stop or target computation; ADA's
+stop narrowed on 19 December under `2824d5b`'s code, when its volatility went from HIGH
+to MEDIUM (1.62 × ATR to 1.20 × ATR), and its targets are 1R, 2R and 3R from that stop.
+He said at 14:10 that the stop is too short; whether it changes is his (Open items).
+**The patch-delivery skill** is current with DECISIONS at `52db05e`: the five entries
+added since and this commit's change no procedure in it (compared by their headings and
+a search of their text). Counts, unchanged by this commit: 1195 tests; without
+`pandas_ta` 968 passed and 223 skipped, with it 1195 passed, and `run_tests.py` 1126 / 0
+/ 0 with 31 not run (Linux sandbox, Python 3.12.3, an autocrlf checkout of `7c8c799`
 with this commit's patch applied). **Found on 20 December at 01:07, by Viktor:**
 `entry17_gate5_measurement_v1.md` is in neither `E:\phase7_engine` nor
 `G:\Phase_7_Engine_Random_Files` (both listed over the bridge, read only); Open items.
@@ -37,21 +39,17 @@ with hostile intent, stays before it** (DECISIONS, "Ruling, 19 December 2026 —
 gets a version on 10 January 2027 …"). What the tester will test is his, not yet said.
 On 10 January the release gate stays closed, and the audit is late January at the
 earliest, more likely February (DECISIONS, "Correction, 19 December 2026 — the 10 January
-plan …", Claude's estimate, not measured). Viktor asked at 21:44 on 18 December to leave
-the stop loss for now; nothing on it is ruled. POWERUSDT is refused while it moves as it
-does: its ATR was 20.7% of its price at 21:13:13 on 17 December, against the 4% past
-which any pair is refused. The redesign is built and merged (THE REDESIGN'S BUILD,
-below), and `master` runs it. `origin/redesign` is still on GitHub: deleting it is his
-call. The Engineering Notes are current through Entry #324, `7a4007d`, and nineteen
-commits behind: `2fed6cd`, `4160d27`, `b4c5bce`, `96d9abe`, `deddb2e`, `5459a91`,
-`f834c65`, `85e7fe3`, `66d0a2c`, `fc2d4d1`, `03ec41a`, `b8641d5`, `cb4d099`, `9cb82f4`,
-`52db05e`, `d428b6f`, `c432ea5`, `2824d5b` and the commit that writes this line. **The
-backup:** `fc2d4d1`'s copies hold every live record through 18:58:23 UTC on
-18 December; a push before about 25 December is not stopped for the backup (read from
-the rule, not run). The lines this commit removed from the version at `2824d5b` are in
-HISTORY, which points to that whole version in git. Viktor's usage is tight this week
-(23% of the week used on day 2, at 01:09 on 20 December, the limit projected for
-Wednesday night, his reading): this patch is the week's one large piece. **Next: this
+plan …", Claude's estimate, not measured). The redesign is built and merged (THE
+REDESIGN'S BUILD, below), and `master` runs it. `origin/redesign` is still on GitHub:
+deleting it is his call. The Engineering Notes are current through Entry #324,
+`7a4007d`, and twenty commits behind: `2fed6cd`, `4160d27`, `b4c5bce`, `96d9abe`,
+`deddb2e`, `5459a91`, `f834c65`, `85e7fe3`, `66d0a2c`, `fc2d4d1`, `03ec41a`, `b8641d5`,
+`cb4d099`, `9cb82f4`, `52db05e`, `d428b6f`, `c432ea5`, `2824d5b`, `7c8c799` and the commit
+that writes this line. **The backup:** `fc2d4d1`'s copies hold every live record through
+18:58:23 UTC on 18 December; a push before about 25 December is not stopped for the
+backup (read from the rule, not run). The lines this commit removed from the version at
+`7c8c799` are in HISTORY, which points to that whole version in git. Viktor's usage is
+tight this week (his word at 14:21 on 20 December): nothing else large. **Next: this
 commit's landing check; then a session takes Claude's work by the order ruled on
 19 October.** Viktor's open calls are in Open items.
 This file is the project's current-state entry point: it states only what is true right
@@ -3037,10 +3035,16 @@ only: no engine code, no test, no tooling; it moves no `code_hash`.
 
 ## Ruled — in force
 
-- **New, 17 December, 21:18 — Viktor's: POWERUSDT is the default pair, for BLESSUSDT**
+- **New, 20 December, 14:21 — Viktor's: BLESSUSDT is the default pair again, for POWERUSDT**
+  (DECISIONS, "Ruling, 20 December 2026 — BLESSUSDT is the default pair again, for POWERUSDT; the forward measurement's ten pairs stay").
+  No rule changes, and the ten scheduled pairs stay. **Its code is in the commit that
+  writes this line.**
+
+- **17 December, 21:18 — Viktor's: POWERUSDT is the default pair, for BLESSUSDT**
   (DECISIONS, "Ruling, 17 December 2026 — POWERUSDT is the default pair, for BLESSUSDT; the forward measurement's ten pairs stay").
   No rule changes, and the limits that refused BLESSUSDT refuse this pair too while it
-  moves as it does now. **Its code is in the commit that writes this line.**
+  moves as it does now. Its code is in `85e7fe3`; its first point is replaced by the
+  ruling of 20 December, above.
 
 - **New, 17 December, 21:18 — Viktor's, by agreeing to Claude's suggestion: the panel and
   the chart show the current price**
@@ -5882,9 +5886,8 @@ only: no engine code, no test, no tooling; it moves no `code_hash`.
   One page of the new entries was rendered and looked at; the others were read as
   extracted text only.
 - **Portfolio Document and AI-Attribution Statement:** both current with their scripts.
-  **One sentence of the Portfolio Document is out of date since the commit that writes
-  this line:** it gives BLESSUSDT as the default pair, which is POWERUSDT now; to bring
-  current with its next revision.
+  Its sentence on the default pair, out of date from `85e7fe3`, is current again since
+  the commit that writes this line: it gives BLESSUSDT.
   The Attribution Statement's script and PDF last changed at `923afaf` (this bullet
   said they "change in the commit that writes this line" from `fef9b4a` to `5acbf80`;
   corrected on 26 November); its script rebuilt unchanged first gave the committed PDF's extracted text exactly
@@ -8113,6 +8116,11 @@ give, not a decision.
 - **Viktor's: what the tester will test** — the code, the trading logic or the outputs
   (DECISIONS, "Ruling, 19 December 2026 — the tester gets a version on 10 January 2027
   …", "Not ruled here"), and with it how the version of 10 January is handed over.
+- **Viktor's: whether the stop changes.** He said at 14:10 on 20 December, on ADAUSDT's
+  panel after applying `7c8c799`, that the engine's stop loss is too short. The rule is
+  his ruling of 16 December (DECISIONS, "Ruling, 16 December 2026 — the stop stays as it
+  is, ATR(14) × 1.2 × the volatility factor …"), left for now at his word of 21:44 on
+  18 December; nothing on it is ruled since.
 - **Viktor's call: whether to delete `origin/redesign`** on GitHub. The local branch
   and the worktree are gone (Resolved this session); nothing reads the remote branch.
 - **Viktor's, when he reads it: stage 2's three readings, stage 3's four, stage

@@ -11715,6 +11715,44 @@ CONSERVATIVE line.
 
 **Who does what.** Claude built it; Viktor runs the commands, and may reverse any point.
 
+## Ruling, 20 December 2026 — BLESSUSDT is the default pair again, for POWERUSDT; the forward measurement's ten pairs stay
+
+*New in this file on 20 December 2026. Viktor's own, in his message of 14:21 on
+20 December, which opened the session after `7c8c799`'s push; filed in the commit after
+`7c8c799`. It replaces point 1 of "Ruling, 17 December 2026 — POWERUSDT is the default
+pair, for BLESSUSDT …"; that entry's points 2 and 3 stand.*
+
+**What was ruled.**
+
+1. **BLESSUSDT** (MEXC spot) **is `config.SYMBOL`'s default again**, in place of
+   POWERUSDT, which was it from `85e7fe3`, 17 December.
+2. **The scheduled task's ten pairs stay as they are.**
+3. **It is a commit of its own, with a live run before it**, and BLESSUSDT's last
+   records are read first, for why it was refused on 16 December.
+
+**Why BLESSUSDT was refused on 16 December**, read in the Linux sandbox off his disk's
+`logs\phase7_decision_log_blessusdt.jsonl` (36 records, 22 November to 17 December, the
+newest at 22:25:17 on 17 December). Its run of 23:03:40 on 16 December was NO-TRADE (RISK
+TOO HIGH). Its ATR was 9.44% of the decision close, 0.009046: over the 4% past which the
+volatility state is EXTREME VOLATILITY (`models/bias_engine.py`), and that state alone
+makes the risk regime EXTREME RISK, which is refused (`models/risk_model.py`). Its stop,
+ATR × 1.2 × 1.60 for that state, lay 18.1% from the close, over the 15% the risk check
+allows, and that is the reason the record prints. Its SHORT side had a signal and no
+blocker; the risk check alone refused it. Every one of the 36 records is that refusal,
+the stop between 18.1% and 32.8% away.
+
+**What it changes.** `core/config.py`'s value and its comment, a comment in `main.py`
+and a docstring in `tests/test_main_takes_pairs.py`. `code_hash` moves with
+`core/config.py`, the one of the 34 files whose parse tree changes. No golden snapshot
+does: a record and its `run_hash` name the run's own pair, and the pinned runs are
+TESTUSDT's. A run of POWERUSDT is one argument away. The Portfolio Document's sentence on
+the default pair, out of date from `85e7fe3`, is current again. No procedure the
+patch-delivery skill describes changes.
+
+**What it weakens.** Nothing in force.
+
+**Who does what.** Viktor ruled it; Claude builds and files it; Viktor runs the commands.
+
 ## Working practice
 
 - **Deliver as a `.patch`, never a zip.** `git apply --check <file>.patch` first, then

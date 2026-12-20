@@ -26,9 +26,9 @@ the real logs/. What they hold:
   - with no pair named, main.py runs config.SYMBOL as before, and its record is
     the one naming config.SYMBOL explicitly makes (until 22 November 2026 the
     default was AEROUSDT and the comparison was with run A's AEROUSDT; since
-    then run E names the default, BLESSUSDT until 17 December 2026 and
-    POWERUSDT now, on AEROUSDT's candles copied under the default's name, as
-    neither pair's candles are pinned);
+    then run E names the default, BLESSUSDT (POWERUSDT from 17 to 20 December
+    2026), on AEROUSDT's candles copied under the default's name, as neither
+    pair's candles are pinned);
   - importing main does not change folder, and a malformed pair refuses the
     whole command with exit code 2 before any pair runs.
 

@@ -230423,3 +230423,90 @@ Line 8085 of the version at `2824d5b`:
 ~~~~~
   on his disk (it did not reach the session of 18 December that filed the ruling) and
 ~~~~~
+
+## 20 December 2026 — the lines the rewrite of PHASE7_NEXT.md removed from its version at `7c8c799`
+
+*Moved here on 20 December 2026 by the commit after `7c8c799`, which makes BLESSUSDT the
+default pair again by Viktor's ruling of 14:21 that day, under "Ruling, 4 November 2026 —
+HISTORY keeps what each rewrite of PHASE7_NEXT.md removes, not the whole file"
+(DECISIONS). Below the rule, each block is a run of lines of the file as it stood at
+`7c8c799` that the rewrite deleted or replaced, word for word, labelled with its line
+numbers in that version. "This commit", "this session" and "the commit that writes this
+line" in them name `7c8c799`, the commit that wrote that version, and its session, which
+opened at 01:11 on 20 December. The whole version: `git show 7c8c799:docs/PHASE7_NEXT.md`.
+Checked by `python docs/build/check_history_move.py`.*
+
+---
+
+Lines 3–30 of the version at `7c8c799`:
+
+~~~~~
+*20 December 2026, in the session that opened at 01:11 that day, on Opus 5.5. Written by
+the commit that follows `2824d5b`: wave 4's code patch, which carries entries 9, 71, 72,
+25 and 4, and files Viktor's ruling of 01:11 on entry 9's fee (DECISIONS, "Ruling,
+20 December 2026 — entry 9's fee …") and Claude's decision on what the patch read into
+its rulings (DECISIONS, "Decision, 20 December 2026 — what the patch of entries 9, 71,
+72, 25 and 4 read into their rulings"). **Entry 9:** no trade whose Target 1 nets under
+3% after a 0.10% round trip, on either side — NO-TRADE (TARGET TOO CLOSE). **Entry 4:** a
+side whose way from the close to Target 1 crosses the HVN is refused — NO-TRADE (HVN IN
+THE WAY). Both gates sit after gate 7 and before gate 8, the floor first. **Entry 71:** a
+failed 4h SuperTrend is recorded in `lineage.struct_unread` and refuses nothing.
+**Entry 72:** a run whose direction could not be read prints no bias change and keeps
+the last measured bias, and the next change says "since the last measured run".
+**Entry 25:** macro reads 200 closed daily candles (`macro_limit` 201). The floor
+refused the second pinned decision's seed 32, so the seed was searched again: **seed 296,
+a CONSERVATIVE LONG** (Target 1 nets 3.15%, entry quality 51.95, ADX 21.11), and the
+first pinned decision is refused by the floor now, where it waited at gate 8. `code_hash`
+moves, to `b0e035b3…` under the sandbox's Python 3.12.3 (his 3.12.10's value is read at
+the live run and the landing); `run_hash` moves; both golden snapshots move (the first by
+the leaves the commit message names, the second re-baselined whole on the new series).
+**With it, wave 4 is done:** entries 4, 9 and 25 built; 3, 6, 16 and 17 ruled not to be
+built, 6 and 17 to be revisited after the paper-trading year. **`2824d5b`'s landing** was
+checked by the message that opened this session and holds: its tree `5fdfc683…`, its
+message the delivered one, both suites after the apply (pytest 1157 by his proceeding;
+`run_tests.py` 1088 / 0 / 0 with 31 not run, finished 01:02:18), pushed at 01:03:01;
+`code_hash` did not move. **The patch-delivery skill** is current with DECISIONS at
+`52db05e`: none of `2824d5b`'s entry and this commit's two changes a procedure in it.
+Counts: 1195 tests; without `pandas_ta` 968 passed and 223 skipped, with it 1195 passed, and
+`run_tests.py` 1126 / 0 / 0 with 31 not run (Linux sandbox, Python 3.12.3, an autocrlf checkout of `2824d5b`
+~~~~~
+
+Lines 40–54 of the version at `7c8c799`:
+
+~~~~~
+plan …", Claude's estimate, not measured). Viktor asked at 21:44 on 18 December to leave
+the stop loss for now; nothing on it is ruled. POWERUSDT is refused while it moves as it
+does: its ATR was 20.7% of its price at 21:13:13 on 17 December, against the 4% past
+which any pair is refused. The redesign is built and merged (THE REDESIGN'S BUILD,
+below), and `master` runs it. `origin/redesign` is still on GitHub: deleting it is his
+call. The Engineering Notes are current through Entry #324, `7a4007d`, and nineteen
+commits behind: `2fed6cd`, `4160d27`, `b4c5bce`, `96d9abe`, `deddb2e`, `5459a91`,
+`f834c65`, `85e7fe3`, `66d0a2c`, `fc2d4d1`, `03ec41a`, `b8641d5`, `cb4d099`, `9cb82f4`,
+`52db05e`, `d428b6f`, `c432ea5`, `2824d5b` and the commit that writes this line. **The
+backup:** `fc2d4d1`'s copies hold every live record through 18:58:23 UTC on
+18 December; a push before about 25 December is not stopped for the backup (read from
+the rule, not run). The lines this commit removed from the version at `2824d5b` are in
+HISTORY, which points to that whole version in git. Viktor's usage is tight this week
+(23% of the week used on day 2, at 01:09 on 20 December, the limit projected for
+Wednesday night, his reading): this patch is the week's one large piece. **Next: this
+~~~~~
+
+Line 3040 of the version at `7c8c799`:
+
+~~~~~
+- **New, 17 December, 21:18 — Viktor's: POWERUSDT is the default pair, for BLESSUSDT**
+~~~~~
+
+Line 3043 of the version at `7c8c799`:
+
+~~~~~
+  moves as it does now. **Its code is in the commit that writes this line.**
+~~~~~
+
+Lines 5885–5887 of the version at `7c8c799`:
+
+~~~~~
+  **One sentence of the Portfolio Document is out of date since the commit that writes
+  this line:** it gives BLESSUSDT as the default pair, which is POWERUSDT now; to bring
+  current with its next revision.
+~~~~~
