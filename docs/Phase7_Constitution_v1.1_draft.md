@@ -1,9 +1,12 @@
-# The Phase-7 Engineering Constitution — v1.1, draft for the outside review
+# The Phase-7 Engineering Constitution — v1.1, second draft, after the outside review
 
 *A draft, not in force. v1.0, `docs/Phase7_Engineering_Constitution_v1.0_RATIFIED.pdf`,
-is unchanged and stays the Constitution until Viktor approves v1.1 after one review by
-GPT-6 Astra (DECISIONS, "Ruling, 20 December 2026 — entry 23's outside reviewer is
-GPT-6 Astra …"). Written on 21 December 2026 by Claude (Opus 5.5).*
+is unchanged and stays the Constitution until Viktor approves v1.1. The one outside review,
+by GPT-6 Astra, was made of the first draft (this file at `d28ca18`) on 21 December 2026:
+`docs/audit_reports/round9-review_gpt-6-astra_2026-12-21/report.md`, its Part 1. This second
+draft answers it. What was taken and what was not is in DECISIONS, "Decision, 21 December
+2026 — GPT-6 Astra's review is in …". Written by Claude (Opus 5.6); the wording of Items 16
+and 7 is a suggestion, Viktor's to approve.*
 
 *Where the ratified text is quoted, it comes from `pdftotext -layout` of the v1.0 PDF at
 `0ea01e0`. Line breaks are joined, page headers are removed, and the superscript glossary
@@ -12,10 +15,11 @@ instruction and the Part 7 document go to the same review.*
 
 ## What v1.1 changes
 
-There are six changes. Two are amendments to Tier 1, already drafted and ruled on
-20 December; this file copies their text word for word from DECISIONS. The other four are
-repairs of stale text, ruled the same day; their wording is written here for the first
-time. Each amendment states what it weakens, as the amendment rule requires.
+Seven changes. Two are amendments to Tier 1. Viktor ruled their first texts on 20 December
+(C1 and C2); the reviewer rejected both as drafted, and the texts below are new. Four are
+the repairs of stale text he ruled the same day. The seventh is five more stale passages
+the reviewer found. Each amendment states what it weakens, as the amendment rule requires.
+The count of rules stays 44.
 
 ### 1. Item 16, amended (C1) — page 17
 
@@ -31,47 +35,77 @@ Ratified:
 > original build should be able to point to the specific problem it solved; if it can't,
 > that's a finding for the audit, not a reason to feel bad about it.
 
-v1.1:
+The first draft (C1) said that every part "must be shown able to change a decision". Taken
+at its word, that made a finding of every part that is not meant to change one: the logs,
+the hashes, the Bitcoin section. It also let a part pass on a test of a state the whole
+engine cannot reach.
 
-> "Every indicator, model, calculation or layer, whether new or already in the engine,
-> must exist because it solves a demonstrated problem or provides measurable value, not
-> merely because it can be added. Each must be shown able to change a decision: in the
-> engine's live records, or, for a condition the engine treats as rare by design and
-> names as such, by a test. A part that cannot be shown to do so is an audit finding."
+v1.1, suggested:
+
+> "Every indicator, model, calculation or layer, whether new or already in the engine, must
+> exist because it solves a demonstrated problem or provides measurable value, not merely
+> because it can be added. What each part is for must be stated. A part meant to affect a
+> decision must be shown able to change one: on the same inputs, which the whole engine can
+> receive, the action, the entry, the stop or a target differs with the part and without
+> it. That is shown on recorded runs, or, where no recorded run shows it, by a test, and
+> the engine's documents say which. A part meant for something else, such as information,
+> records or safety, must be shown to do that. A part that cannot be shown to do what it is
+> for is an audit finding."
 >
-> Why it's non-negotiable: More code is not a better engine. Every part, from the
-> original build or added since, should be able to point to the problem it solved and
-> show that it can change an outcome. A part that never changes anything only looks like
-> judgment.
+> Why it's non-negotiable: More code is not a better engine. Every part, from the original
+> build or added since, should be able to point to the problem it solved and show that it
+> does its job. A part that is supposed to judge and never changes anything only looks like
+> judgment. Being able to change a decision does not show that the change is for the
+> better; that is for Goal B and the paper-trading year to answer.
 
-What it weakens (from the ruling): this is on purpose. A part already in the engine can
-no longer stay on reasoning alone. The ratified text reached only new parts and those
-added since the original build.
+What it weakens: a part already in the engine can no longer stay on reasoning alone (from
+the ruling, on purpose). Against C1's text: a part that is not meant to affect a decision no
+longer has to change one, and "rare by design" is gone; a part no recorded run shows at work
+needs a test, whatever the reason it is rare.
+
+What it would find today: the AGGRESSIVE tier, which the engine cannot reach (entry 81).
 
 ### 2. Item 7, one sentence added (C2) — page 15
 
-Ruling: DECISIONS, "Ruling, 20 December 2026 — entry 23, C2 …". The rule's ratified text
-stays as it is and gains a third sentence:
+Ruling: DECISIONS, "Ruling, 20 December 2026 — entry 23, C2 …". The rule's two ratified
+sentences stay as they are. The first draft added that every place an action is shown says
+it is untested until Goal B's verdict "supports it". Three things were wrong with that. The
+ratified sentence before it forbids what it allows, and it did not say that it is an
+exception. After a test that fails, "untested" is no longer true. And Goal B's verdict
+(POSITIVE, NEUTRAL, NEGATIVE or INCONCLUSIVE) compares risk and return with buy-and-hold;
+the share of trades that reach T1 before the stop is reported beside it, not graded, so no
+verdict "supports" the prediction as worded. The third is Claude's find, not the
+reviewer's.
+
+v1.1, suggested:
 
 > "The engine must distinguish between describing current market conditions and
 > predicting future price behavior. Any predictive component must be empirically tested
-> before it is presented as predictive. **A LONG or SHORT is a prediction that price
-> reaches T1 before the stop. Until Goal B's pre-registered verdict supports it, every
-> place an action is shown says that it is untested.**"
+> before it is presented as predictive. **One exception: a LONG or SHORT, in any of its
+> forms, is a prediction that price reaches T1 before the stop, and it may be shown before
+> it has been tested if its test status is shown with it. Every panel, chart, message or
+> file that gives a person an action or a side says that it is untested, or, once the
+> backtest specified in docs/PHASE7_DECISIONS.md (Goal B) has a recorded result, gives that
+> result, favourable or not, and names the version of the engine it tested. A version that
+> can decide differently from the one tested is untested. A record kept as data, such as the
+> decision log, needs no label.**"
 
-What it weakens (from the ruling): this is on purpose. Untested actions may be shown,
-labelled as untested, until the verdict. That is today's practice, now stated. The
-panel's line, entry 78, landed on 21 December 2026 as `8f28921`
-(`core/panel_render.py`, `UNTESTED_TEXT`). Two other places still show an action without
-it, the process log's line and the simulated order: K6 of the Part 7 document. Under the
-new sentence both would be findings.
+What it weakens: untested actions may be shown, labelled, until there is a result (from the
+ruling, on purpose; today's practice, now stated as the exception it is). The decision log
+and its archive carry no label, as "Ruling, 21 December 2026 — entry 78 …" already reads it.
+
+What it would find today: the panel has its line (entry 78, `8f28921`,
+`core/panel_render.py`, `UNTESTED_TEXT`). The process log's line and the simulated order
+give an action without one (K6 of the Part 7 document). The chart names no action (entry
+78's search).
 
 ### 3. Repair 1: the starting gate's second check names Item 18 (C6) — page 23
 
 Ruling: DECISIONS, "Ruling, 20 December 2026 — entry 23, C6 and C7 …", the first point.
 Under "New — audit independence safeguards", the second safeguard lists the gate as three
-Items. Page 21 ("New — the audit's starting gate") lists four, and Item 18's own text says
-it is checked in the first gate.
+Items. Page 21 ("New — the audit's starting gate") lists four. (The first draft said that
+Item 18's own text says so too. It does not: Items 2, 3 and 6 carry such a line, Item 18
+does not. Claude's error, found by the reviewer.)
 
 Ratified:
 
@@ -101,10 +135,9 @@ Page 21, the first paragraph of "Next Steps: The Audit Sequence". Ratified:
 
 v1.1:
 
-> This document was ratified on 26 August 2026. What follows is the sequence that
-> ratification started, in order, as it was written before ratification — two items were
-> already known well enough to flag then, and the revisions before ratification added
-> process refinements the original draft left implicit, each marked "New" below.
+> This document was ratified on 26 August 2026. The audit sequence below is in force. Two
+> items were already known well enough to flag before ratification, and each says what has
+> become of it; the process refinements the original draft left implicit are marked "New".
 
 Page 13, "The Scope Freeze", its paragraph beginning "One point of precision". Ratified:
 
@@ -143,7 +176,7 @@ Pages 21 and 22, ratified:
 
 v1.1:
 
-> This document does not name the auditor. Viktor chooses it for each audit, and
+> This document does not fix who the auditor is. Viktor chooses it for each audit, and
 > docs/PHASE7_DECISIONS.md records the choice and its reasons. The requirement is the one
 > above, a model with no stake in this engine and no shared authorship; the choice can
 > change without touching a rule.
@@ -160,15 +193,16 @@ Page 22, ratified:
 
 v1.1:
 
-> An auditor from a genuinely different model family from Claude, built by a different
-> company on different training data, satisfies the exact concern this paragraph raises.
-> What it doesn't satisfy on its own is the earlier requirement — a model with no stake
-> in the outcome and no shared authorship. Different lineage is necessary for judgment
-> independence; it was never sufficient by itself for the whole thing Steps 3, 4, and 8
-> need.
+> An auditor from a genuinely different model family, built by a different company, answers
+> the concern this paragraph raises about shared lineage. It does not prove independent
+> judgment, since training data overlap between companies too, and it does not by itself
+> meet the earlier requirement — a model with no stake in the outcome and no shared
+> authorship. Different lineage is necessary for judgment independence; it was never
+> sufficient by itself for the whole thing Steps 3, 4, and 8 need.
 
-What it weakens: one statement goes. The ratified text said that the auditor *chosen* was
-from a different family; v1.1 says only what such an auditor would satisfy. Whether a
+What it weakens: two statements go. The ratified text said that the auditor *chosen* was
+from a different family, and that this "satisfies the exact concern"; v1.1 says what such an
+auditor answers and what it does not prove. Whether a
 given choice meets that is now recorded in DECISIONS, not here. No rule changes.
 
 ### 6. Repair 4: Item 7's "why" no longer names a removed feature (C6) — pages 15 and 21
@@ -196,54 +230,96 @@ other Item has a "why". The replacement is Claude's wording, his to reverse; the
 alternative is to drop the line and leave Item 7 with no "why".
 
 Page 21, "Already known — Prediction V1's epistemic status", describes the feature in the
-present tense. v1.1 keeps the paragraph, because the "tension" paragraph on page 22
-refers back to it, and adds one sentence at its end:
+present tense. v1.1 keeps the paragraph, because page 22 refers back to it, and puts one
+sentence before it:
 
-> The feature was removed on 9 October 2026, by Viktor's ruling of 5 October that Bitcoin
-> is reference only; this paragraph records what was known before the first audit.
+> Closed: the feature described here was removed on 9 October 2026, by Viktor's ruling of
+> 5 October that Bitcoin is reference only. What follows is what was known before the first
+> audit, not a question about the current engine.
 
 Treating this paragraph as part of repair 4 is Claude's reading, his to reverse. The
 ruling names only Item 7's "why".
 
 What it weakens: nothing in force. The feature no longer exists.
 
+### 7. More stale passages, found by the reviewer — pages 12, 13, 16, 21, 22 and 23
+
+Not in Viktor's ruling of C6, which named four repairs; his to accept with the rest or to
+strike. Each was read in the ratified text by Claude before it was taken. None changes what
+a rule requires.
+
+- **Layer 5** (page 21, and its mentions on pages 12, 16 and 22). Entry quality's
+  multipliers are gone, so the open question about them is too. Before the paragraph on
+  page 21: "Closed: the multipliers described here left the engine with the redesign of
+  November 2026. Entry quality is now two distances with no multiplier." Page 12's "This
+  document already uses that status once, on purpose: see Layer 5" becomes "This document
+  used that status once before ratification, on purpose: see Layer 5". Item 11's "why" drops
+  its last sentence, which sends the audit to Layer 5. On page 22 the paragraph on the
+  "tension" gains at its start: "Both items are closed now; the reasoning below still holds
+  for any item flagged before an audit."
+- **Page 23, who audits.** "is also the party positioned to audit the engine against them"
+  becomes "was, when this was written, also the party positioned to audit the engine against
+  them". "Where Claude marks something Compliant" becomes "where anyone marks something
+  Compliant".
+- **Page 22, the audit package.** "all sixteen modules" becomes "every module of the
+  engine".
+- **Page 13, the amendment candidates.** "currently six drafted principles, none adopted"
+  becomes "the candidates listed there, none adopted": the appendix holds more than six.
+
+What it weakens: nothing.
+
 ## Found and left as they are
 
 These passages also name Grok, say "not ratified", or list the gate as Items 2, 3 and 6.
-Each is an account of what an earlier revision did, which makes it part of the version
-history. The ruling says the version history is not edited. Reading these passages as
+Except for pages 12, 16 and 20, each is an account of what an earlier revision did, which
+makes it part of the version history. The ruling says the version history is not edited. Reading these passages as
 part of it is Claude's reading, his to reverse.
 
 - Page 1, "Status", "Scope" and "Origin": the account of Revisions 1 to 8, including
   "Revision 8 named Grok as the intended auditor".
-- Page 4, "Improvements Made", change 2 (credited to Gemini): Revision 3's gate,
+- Page 4, "Improvements Made", change 2 (credited to Gemini): Revision 1's gate,
   "Items 2, 3, and 6".
 - Page 8, "What changed in Revision 6": "this document is not ratified", said of the
   time of Revision 6.
 - Page 9, Revision 8's change 1: "Grok Named as the Intended Independent Auditor".
-- Page 12, "The development sequence, once this is ratified": a condition that has since
-  been met, and still true as written.
+- Page 12, "The development sequence, once this is ratified": not history but a condition
+  that has since been met, and still true as written.
+- Page 16, Item 14's pointer to the "configurable-risk-tolerance feature idea", and page
+  20's "the engine currently focuses on one asset". The reviewer would change both. The
+  first already says that it is an idea. The second is part of a Tier 4 rule's own text, and
+  Goal B still tests one pair.
 
 ## What changes at approval, not in this draft
 
 - The status line on page 1 and every page header ("RATIFIED v1.0 (Rev. 8 content)")
   name v1.1.
 - A dated row for v1.1 is added to Version History. Adding a row is how a new version is
-  recorded (page 23, "What ratification means"); no existing row is edited.
+  recorded (page 24, "What ratification means"); no existing row is edited.
 - A v1.1 PDF is built alongside the v1.0 PDF, which stays as the record. How the v1.0 PDF
   was built was not checked: `docs/build/` holds `build_constitution_rev1.py`, which was
   not read.
 - `docs/audit_package/Phase7_Constitution_v1.0_RATIFIED_AUDITCOPY.txt`, the copy in
   audit packages, gets a v1.1 counterpart for Amazon's package.
 
-## Not checked — for the review, and then Viktor
+## The scope freeze
 
-- **The scope freeze.** C1 changes the substance of Item 16, and the C2 sentence adds to
-  Item 7. "The Scope Freeze" (page 13) freezes "the count and substance of the rules"
-  until the audit has run, and page 23 says what "the audit has run" means: every Tier 1
-  invariant has a recorded finding. This session did not check whether that condition is
-  met. The freeze that "Ruling, 5 October 2026 — round 8 triaged …" lifted was the code
-  freeze of "Decision, 4 October 2026 — round 8's package …", not this one (Claude read
-  its point 11).
-- **Every other page.** The four repairs were found by text search for their own
-  subjects. Nothing else in the 23 pages was re-read for staleness.
+Pages 23 and 24 lift the freeze when "every Tier 1 invariant has a recorded finding —
+Compliant, Non-compliant, or Unknown — using the schema above", whether or not the fixes
+have landed. **Claude's reading: it has lifted.** Round 8's report of 4 October records a
+verdict on each of the 21 (its run 2, Part 1). Viktor's narrow acceptance of that report
+bears on opening backtesting, not on this. The reviewer reads it the same way, with two
+reservations: that "using the schema above" asks for every field on every rule, which
+round 8's Compliant rows do not have; and that page 13 also asks for a gap the document does
+not cover. On the first, Claude takes the finding to be the status, the first thing the
+sentence names. On the second, both amendments answer gaps: nothing asked whether a part
+from the original build does anything, or what a label owes a reader before a test exists.
+
+Approving v1.1 is approving that reading; the version row says so.
+
+## Not checked
+
+- **Nobody outside has read these new texts.** The ruling is one review, and Claude's
+  reading is that it covers the corrections it asked for. A second look would be paid, and
+  is Viktor's call.
+- **The rest of the document** was read by the reviewer in full, and by Claude only where a
+  change is made.

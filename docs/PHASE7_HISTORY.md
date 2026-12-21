@@ -231413,3 +231413,84 @@ Lines 8180–8184 of the version at `9ac9475`:
   requested `openai/gpt-6-astra`, and OpenRouter recorded the dated one as served). If
   the checkpoint is no longer served, back to Viktor. Viktor sends.
 ~~~~~
+
+## 21 December 2026 — the lines the rewrite of PHASE7_NEXT.md removed from its version at `d28ca18`
+
+*Moved here on 21 December 2026 by the commit after `d28ca18`, which files GPT-6 Astra's
+review, under "Ruling, 4 November 2026 — HISTORY keeps what each rewrite of PHASE7_NEXT.md
+removes, not the whole file" (DECISIONS). Below the rule, each block is a run of lines of
+the file as it stood at `d28ca18` that the rewrite deleted or replaced, word for word,
+labelled with its line numbers in that version. "This commit", "this session" and "the
+commit that writes this line" in them name `d28ca18`, the commit that wrote that version,
+and its session, which opened at 21:58 on 21 December. The whole version:
+`git show d28ca18:docs/PHASE7_NEXT.md`. Checked by
+`python docs/build/check_history_move.py`.*
+
+---
+
+Lines 3–19 of the version at `d28ca18`:
+
+~~~~~
+*21 December 2026, in the session that opened at 21:58 that day, on Opus 5.6. Written by
+the commit that follows `9ac9475`: **the review request to GPT-6 Astra is built, and not
+sent** (DECISIONS, "Decision, 21 December 2026 — the outside review's request …", Claude's,
+his to reverse). No engine file changes. New: `docs/build/send_outside_review.py`, which
+builds one message from a tagged commit and sends it, and the review's instruction,
+`docs/audit_package/round9_outside_review_instruction.md`. The reviewer gets v1.1's draft
+(with the Item 16 and Item 7 drafts), rev 10, the Part 7 document, the Constitution v1.0,
+the DECISIONS entries those name, the engine's source and the tests they cite: 37 files,
+1.32 MB, about 313,000 prompt tokens by estimate. **The model facts were read again first:**
+OpenAI still serves `openai/gpt-6-astra-20260903`, prompt at most 922,000 tokens, completion
+at most 128,000 (read live on 21 December, about 22:01). Cost at most 19.51 USD. Two stale
+statements in v1.1's draft are corrected. **Rev 10 is not sendable**: 11 ⟦SEND⟧ marks wait
+for things that do not exist yet. **Next, Viktor's: tag the commit and send the review** (the
+commands were given with this commit; his key, his machine). **Then Claude's:** read the
+review, correct the three texts, and bring v1.1 and the drafts to him for approval; then
+Amazon's send, whose own work is listed in "Decision, 21 December 2026 — round 9's
+package …". **`9ac9475`'s landing** was checked at the opening and holds. `code_hash` stays
+~~~~~
+
+Lines 21–24 of the version at `d28ca18`:
+
+~~~~~
+golden snapshots do not move, and the counts are 1216 tests (1208 and eight new): with
+`pandas_ta` 1216 passed, without it 988 passed and 224 skipped, and `run_tests.py`
+1147 / 0 / 0 with 31 not run (Linux sandbox, Python 3.12.3, on the applied tree). **The
+patch-delivery skill** is current with DECISIONS at `52db05e`: eighteen entries added since,
+~~~~~
+
+Lines 26–28 of the version at `d28ca18`:
+
+~~~~~
+of their closing statements). **Before the audit no
+engine patch is left** (DECISIONS, "Ruling, 21 December 2026 — entry 78 …", a read of each
+entry's closing lines), unless Viktor moves entry 76 before it (his, Open items).
+~~~~~
+
+Line 38 of the version at `d28ca18`:
+
+~~~~~
+#324, `7a4007d`, and thirty commits behind: `2fed6cd`, `4160d27`, `b4c5bce`,
+~~~~~
+
+Line 42 of the version at `d28ca18`:
+
+~~~~~
+`37330fa`, `9ac9475` and the commit that writes this line; their regeneration is on Claude's list
+~~~~~
+
+Lines 8161–8162 of the version at `d28ca18`:
+
+~~~~~
+  marks that wait for the send left in. **The review's request is built** by the commit after
+  `9ac9475` (`docs/build/send_outside_review.py`); Viktor tags and sends it.
+~~~~~
+
+Lines 8170–8173 of the version at `d28ca18`:
+
+~~~~~
+  "Found means" sentences (C5 (c)). The model facts were read again on 21 December: the
+  checkpoint is still served by OpenAI. The probe before the send checks it once more, and
+  whether OpenRouter takes the dated name; if another checkpoint answers, back to Viktor.
+  After the review, a ledger entry for it (roster section 7).
+~~~~~

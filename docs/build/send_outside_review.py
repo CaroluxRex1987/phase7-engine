@@ -249,6 +249,13 @@ def probe(api_key: str, post=_post, fetch=None) -> tuple[str, list[dict]]:
                              f"{(CHECKPOINT, PROVIDER_NAME)}. Only the probe was sent. "
                              "Bring it back: no other model is substituted.")
         return name, probes
+    statuses = {p["http_status"] for p in probes}
+    if statuses <= {401, 402}:
+        # 21 December 2026: an expired key was reported as a refused model name.
+        why = ("the API key" if statuses == {401} else "the account's credits"
+               if statuses == {402} else "the API key or the account's credits")
+        raise SystemExit(f"Refusing to send: OpenRouter refused {why}, not the model. "
+                         "Nothing of the project was sent; it can be run again.")
     raise SystemExit("Refusing to send: OpenRouter accepted neither model name. Only the "
                      "probes were sent. Bring it back: no other model is substituted.")
 

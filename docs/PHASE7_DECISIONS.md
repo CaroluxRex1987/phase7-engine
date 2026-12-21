@@ -12345,6 +12345,101 @@ covers patches, not sends.
 **Who does what.** Viktor tags and sends. Claude reads the review, corrects the texts and
 brings v1.1 to him for approval.
 
+## Decision, 21 December 2026 — GPT-6 Astra's review is in: what was checked so far, what it changes in v1.1's draft, and three engine findings
+
+*New in this file on 21 December 2026. Claude's, each point Viktor's to reverse. At 23:29
+he wrote "Suggest wording for items 16 and 7 and proceed": the wording is a suggestion, and
+nothing in the Constitution changes until he approves v1.1. Made and filed in the session
+that opened at 21:58, by the commit after `d28ca18`. No earlier entry is edited.*
+
+**The run.** Sent by Viktor from `d28ca18`, tagged `round9-review-sent-2026-12-21`, 23:11 to
+23:21. Served by `openai/gpt-6-astra-20260903` from OpenAI, by OpenRouter's record;
+`finish_reason` stop; 313,078 prompt tokens, 31,150 back, 15,020 of them reasoning;
+10.163185 USD. The files are in
+`docs/audit_reports/round9-review_gpt-6-astra_2026-12-21/`. `http_error.txt` there is the
+attempt before it, refused for too little credit; the one before that was refused for an
+expired key.
+
+**It went out earlier than ruled.** "Ruling, 20 December 2026 — entry 23's outside reviewer
+is GPT-6 Astra …", point 2, puts the review right before Amazon's send. Viktor asked for the
+request to be built; Claude went on to the send's commands without saying that this was
+weeks early or asking for his yes to the cost, and Viktor asked, while it ran, whether it was
+a test run. Claude's error. What follows from it: engine changes before Amazon's audit can
+make a sentence of rev 10 wrong after the review read it. From here on a paid step waits for
+his yes to that step.
+
+**A newer model was not looked for.** The model facts were read for the pinned checkpoint
+only. OpenAI's GPT-6.2 Astra (17 November) and GPT-6.3 Astra (11 December) are served too, at
+20% less a token; Viktor found them while the review ran. The ruling pins the one that was
+used. For the score check the choice is brought to him first.
+
+**What the review says, in short.** v1.1: both amendments rejected as drafted, the four
+repairs accepted, three of them reworded, and more stale passages named. Rev 10: of R1 to
+R32, 11 hold, R19 cannot be told, 20 do not hold as written, most by leaving out a condition;
+26 other sentences to change. No sentence of rev 10 hints at the held-back defects. The Part 7
+document: H3, H6, H7 and H8 described correctly and still in the code; some framing to change.
+
+**What was checked by Claude, and what was not.** Its Part 1 against the ratified text, and
+four of the five points of its Part 5, below. **Parts 2 and 3 are not checked yet**: no
+sentence of rev 10 or the Part 7 document is changed by this commit, and none is changed on
+the review's word alone.
+
+**v1.1's second draft** (`docs/Phase7_Constitution_v1.1_draft.md`):
+
+1. **Item 16, new wording suggested.** The review is right that C1's text makes a finding of
+   every part not meant to change a decision. The new text asks what each part is for and
+   whether it does that. It departs from C1, point 3, so it needs Viktor's yes to stand.
+2. **Item 7, new wording suggested.** The review is right that the addition contradicts the
+   sentence before it and that "untested" is wrong after a failed test. Claude adds that Goal
+   B's verdict does not grade the share of trades reaching T1, so "supports it" had no
+   meaning there. It departs from C2, point 1, so it needs his yes too.
+3. **The repairs:** the reviewer's rewordings taken in substance; Claude's false statement
+   about Item 18's text corrected.
+4. **Five more stale passages** (Layer 5, who audits, the module count, the candidates'
+   count and page 12's mention), each read in the ratified text first. Beyond C6's four.
+5. **Not taken:** Item 14's pointer and page 20's "one asset".
+6. **The scope freeze:** Claude's reading, that it has lifted, is written out for his
+   approval.
+
+**Three engine findings**, filed as entries 79, 80 and 81 in PHASE7_NEXT.md:
+
+- **79. A failed assembly is recorded as a decision.** `SignalRouter._build_decision_object`
+  catches its own exception and returns an error object; `route_and_execute` hands it to
+  `decision_log.write` instead of `_failed`. Forced in the Linux sandbox on the pinned set, by
+  making `DecisionModel.evaluate` raise: the error went to the decision log and no failure
+  record was written, against "Ruling, 2 December 2026 — entry 24 …". Never seen live: none of
+  the 1,744 records in his twelve live logs, read at about 23:27, holds an error. **Fixed before
+  Amazon's audit** (Claude's to place): R32 says it cannot happen.
+- **80. The EMA fallback is not the same number.** `add_technical_indicators` falls back from
+  `ta.ema` to `ewm(span, adjust=False)`, and its docstring says the two give the same number.
+  They start differently. On 4,000 random series a length, EMA_50 at the last row differed by a
+  median of 1.4% (3% volatility a bar) and 3.1% (6%) at 50 rows, 0.09% and 0.17% at 120, under
+  0.01% at 200, and nothing at 450. It can bear on the daily trend of a young pair, and a
+  fallback that succeeds leaves no trace in the record, so whether it ever ran live is not
+  known. It rides in 79's patch.
+- **81. AGGRESSIVE cannot be reached.** Since entry 9's floor (`7c8c799`) only HIGH volatility
+  trades ("Correction, 20 December 2026 — with entry 9's floor …"); HIGH gives the regime HIGH
+  VOLATILITY RISK, and AGGRESSIVE needs NORMAL or LOW. Read from the code, both halves. That
+  correction did not draw this consequence. **Viktor's:** the tier is his ruling, and so is the
+  floor. Claude's view: leave both until the paper-trading year, and have rev 10 say it.
+
+Its Part 5, point 4, holds and is not filed: amounts under one rounding step (0.01) pass the
+turnover check with the other figure at zero (run in the sandbox); too small to bear on
+anything. Point 2, that no gate checks the whole plan for finite numbers, was not
+settled. Of point 5's three stale comments two were found (`models/risk_model.py:301`,
+`structure/structure.py:328`) and ride in 79's patch.
+
+**What it weakens.** "Before the audit no engine patch is left" no longer holds: 79 is one.
+It moves `code_hash` and restarts the forward measurement's count.
+
+**What it changes now.** Nothing in the engine: `code_hash`, `run_hash` and the golden
+snapshots do not move. `send_outside_review.py` names a refused key or credits as what they
+are. No procedure the patch-delivery skill describes changes.
+
+**Who does what.** Viktor approves or changes Items 16 and 7 and v1.1, and rules 81. Claude
+checks the review's Parts 2 and 3 against the code, corrects rev 10 and the Part 7 document,
+and builds 79's patch.
+
 ## Working practice
 
 - **Deliver as a `.patch`, never a zip.** `git apply --check <file>.patch` first, then

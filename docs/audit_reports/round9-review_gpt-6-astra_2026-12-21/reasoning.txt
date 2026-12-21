@@ -1,0 +1,7 @@
+**Clarifying design rulings**
+
+I'm realizing that the term "rising" in the R6 matches rule code indicates a positive slope but doesn't imply acceleration. I want to ensure I'm clear to avoid any misunderstandings. There seems to be a ruling missing from November 7, and I’m not sure why it’s unaccounted for. It feels like the design might handle missing matches without concern, as long as nothing is stated as “neutral.” I need to select the precise points of contention instead of nitpicking the entire summary.**Clarifying variable changes**
+
+I’ve realized that the previous mention of "one name for one meaning" overlooked some specific updates. Now that the VWMA is removed, it seems like momentum is entirely affected too. I will need to create a list for renaming vw_mean and removing momentum altogether. Additionally, I need to check that the test payload isn't stale and still utilizes components like `._engine_trees` without any untested issues.**Clarifying mathematical concepts**
+
+I'm wrestling with the idea of invariants and whether they're proven or unproven, especially regarding fixtures. It seems that just because a fixture isn't present, it doesn't mean it's automatically unproven—a bit tricky! I think if there are no fixtures that exercise a boundary, we should note that there's a gap in test coverage. It might be worthwhile to consider any static arguments independently. There's a lot to unpack here!

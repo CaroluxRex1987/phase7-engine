@@ -1450,6 +1450,19 @@ def test_the_review_is_pinned_and_goes_only_where_the_probe_was_served_by_the_ch
         sor.probe("k", post(_Reply(status=404), _Reply(status=404)), lambda *a: _SERVED)
 
 
+def test_a_refused_key_is_not_reported_as_a_refused_model():
+    def refused(*statuses):
+        waiting = [_Reply(status=s) for s in statuses]
+        with pytest.raises(SystemExit) as info, contextlib.redirect_stdout(io.StringIO()):
+            sor.probe("k", lambda body, key: waiting.pop(0), lambda *a: _SERVED)
+        return str(info.value)
+
+    assert "refused the API key, not the model" in refused(401, 401)
+    assert "refused the account's credits, not the model" in refused(402, 402)
+    assert "accepted neither model name" in refused(404, 404)
+    assert "accepted neither model name" in refused(401, 404)
+
+
 def test_the_review_is_refused_without_its_one_dated_tag():
     tmp = Path(tempfile.mkdtemp(prefix="phase7_review_"))
 
