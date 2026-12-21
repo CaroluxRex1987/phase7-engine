@@ -1,56 +1,61 @@
 # Next step — read this first
 
-*21 December 2026, in the session that opened at 00:52 that day, on Opus 5.5. Written by
-the commit that follows `9eb9c65`: **entries 78, 77 and 75 in one patch**, Viktor's
-ruling of 01:11 that entry 78 goes as a patch of its own with the other two in it,
-filed (DECISIONS, "Ruling, 21 December 2026 — entry 78 goes as a patch of its own …").
-The panel prints an UNTESTED line under the DECISION line and the SETUP DIRECTION box
-on every run (entry 78); the chart's candle bodies are 0.6 of the candles' spacing
-(entry 77); BTC's indicator warnings name no consequence for the asset (entry 75).
-**`code_hash` moves**: `f8f54b2e6a3407ef5867eb0eb21fac4356bd0eb2beb5d3b412cc1d4a86c94161`
-under Python 3.12.3 in the Linux sandbox and under 3.12.10 on his machine, the
-fingerprints of `core/engine_core.py`, `core/panel_render.py` and `utils/plotting.py`
-moving and no other of the 34 (computed on `9eb9c65`'s tree, which gives `02a1c9e7…`,
-and on the applied tree). His live run of 01:50:44 on 21 December, before the commit,
-records it (read off his disk; the run's archive names 3.12.10); that run is read in
-this commit's message. **The delivery predicted it wrongly:** `b0905cd6…`, computed
-before the UNTESTED line was moved under the SETUP DIRECTION box, and not computed again
-after the move; a second patch, `entry78_fix_v1.patch`, corrects this paragraph, which
-had carried the wrong value. It starts a new version
-for the scheduled task, whose count starts from zero (the rulings of 17 October and
-11 November). `run_hash` and the golden snapshots do not move. **`9eb9c65`'s landing**
-was checked at 00:47 on 21 December and holds (the message that opened this session).
-**Next, Claude's: rev 10 of Amazon's instruction**, which waited for this patch so its
-file:line citations are written once (Viktor's agreement of 00:07 on 21 December). **The
-patch-delivery skill** is current with DECISIONS at `52db05e`: of the sixteen entries
-added since, eleven say in their own text that they change no procedure in it, this
-commit's among them, and the other five are wave 4's decisions on the engine. Counts:
+*21 December 2026, in the session that opened at 02:11 that day, on Opus 5.5. Written by
+the commit that follows `8f28921`: **rev 10 of Amazon's instruction, piece 1 of 3 — the
+frame**, a new file, `docs/audit_package/item16_review_instruction_rev10.md`, docs only.
+Rev 9 (921 lines, written for round 8 on the engine before the redesign) is rewritten for
+round 9: Amazon, Nova 2 Lite, on the redesigned engine. It carries C3's and C4's texts
+(DECISIONS, "Ruling, 20 December 2026 — entry 23, C3 and C4 …"): a defect no rule covers
+counts as a finding in Part 6a with file and line, and every Tier 1 finding states whether
+it can reach a live decision and by which path. Its severity now points to the
+Constitution's own rubric instead of rev 9's sentence, which read "Reserve Critical for a
+defect that produces a wrong or fabricated number the operator would reasonably act on",
+narrower than the rubric's "could reach a live decision" (found this session, comparing
+rev 9 §6 with the v1.0 PDF's finding schema, page 22). It is **not sendable**: 23 marks
+`⟦…⟧` remain, for piece 2 (every requirement cited by DECISIONS title and file:line, C5
+(b)) and for the package's build (counts, the Constitution's audit copy, the output cap).
+Claude's choices in it, each Viktor's to reverse: rev 9's history of earlier rounds is cut
+to what the auditor needs (Section 2's counts and Section 5's disclosures condensed, their
+numbers left to build marks); Part 6 is split into 6a defects, 6b notes on its own reading, 6c opinions; a
+new Section 6a on the 65,535-token output cap ("Decision, 9 November 2026 — Amazon's audit
+goes through OpenRouter …", not checked whether reasoning counts against it). **Found this
+session:** the Part 7 document of the second message holds the held-back defects' "Found
+means" sentences (DECISIONS, "Decision, 4 October 2026 — round 8's second run …"), so
+Amazon needs a new one, at the tip's lines (H7's line has moved since `f6fff24a`); it joins
+rev 10 in GPT-6 Astra's review (Open items). Nothing in the engine changes: `code_hash`
+stays `f8f54b2e6a3407ef5867eb0eb21fac4356bd0eb2beb5d3b412cc1d4a86c94161`, `run_hash` and
+the golden snapshots do not move. **`8f28921`'s landing** was checked by Viktor at 02:05 on
+21 December and holds (the message that opened this session). **The patch-delivery skill**
+is current with DECISIONS at `52db05e`: sixteen entries added since, none changing a
+procedure in it (a text search of the added lines this session; not a full read). Counts, unchanged from `8f28921`:
 1203 tests; without `pandas_ta` 975 passed and 224 skipped, with it 1203 passed, and
 `run_tests.py` 1134 / 0 / 0 with 31 not run (Linux sandbox, Python 3.12.3, an autocrlf
-checkout of `9eb9c65` with this commit's patch applied). **Found in this session,
-filed in entry 76 below:** entry 76's reason for waiting no longer holds, as
-`render_panel`'s body was changed by three commits already on the list of changes;
-entry 76 stays as ruled. **Found on 20 December at 01:07, by Viktor:**
-`entry17_gate5_measurement_v1.md` is in neither `E:\phase7_engine` nor
-`G:\Phase_7_Engine_Random_Files`; Open items. **The tester gets a version on 10 January
-2027, labelled not yet re-audited; the range-trading mode (entry 10) moves after
-Amazon's audit** (DECISIONS, "Ruling, 19 December 2026 — the tester gets a version on
-10 January 2027 …"). On 10 January the release gate stays closed, and the audit is late
-January at the earliest, more likely February (DECISIONS, "Correction, 19 December
-2026 — the 10 January plan …", Claude's estimate, not measured). The redesign is built
-and merged (THE REDESIGN'S BUILD, below), and `master` runs it. `origin/redesign` is
-still on GitHub: deleting it is his call. The Engineering Notes are current through
-Entry #324, `7a4007d`, and twenty-six commits behind: `2fed6cd`, `4160d27`, `b4c5bce`,
+checkout of `8f28921` with this commit's patch applied). **Next, Claude's: rev 10's piece 2, the citations**; then piece 3 (the package
+built, the counts filled, the held-back check) and the Part 7 document; then Astra's
+review, Viktor's approval of the drafts and v1.1, and Amazon's send. **Before the audit no
+engine patch is left** (DECISIONS, "Ruling, 21 December 2026 — entry 78 …", a read of each
+entry's closing lines), unless Viktor moves entry 76 before it (his, Open items).
+**Found on 20 December at 01:07, by Viktor:** `entry17_gate5_measurement_v1.md` is in
+neither `E:\phase7_engine` nor `G:\Phase_7_Engine_Random_Files`; Open items. **The tester
+gets a version on 10 January 2027, labelled not yet re-audited; the range-trading mode
+(entry 10) moves after Amazon's audit** (DECISIONS, "Ruling, 19 December 2026 — the tester
+gets a version on 10 January 2027 …"). On 10 January the release gate stays closed, and the
+audit is late January at the earliest, more likely February (DECISIONS, "Correction,
+19 December 2026 — the 10 January plan …", Claude's estimate, not measured). The redesign is
+built and merged (THE REDESIGN'S BUILD, below), and `master` runs it. `origin/redesign` is
+still on GitHub: deleting it is his call. The Engineering Notes are current through Entry
+#324, `7a4007d`, and twenty-seven commits behind: `2fed6cd`, `4160d27`, `b4c5bce`,
 `96d9abe`, `deddb2e`, `5459a91`, `f834c65`, `85e7fe3`, `66d0a2c`, `fc2d4d1`, `03ec41a`,
 `b8641d5`, `cb4d099`, `9cb82f4`, `52db05e`, `d428b6f`, `c432ea5`, `2824d5b`, `7c8c799`,
-`45c8257`, `d952d85`, `88877af`, `01501c4`, `0ea01e0`, `9eb9c65` and the commit that
-writes this line. **The backup:** `fc2d4d1`'s copies hold every live record through
-18:58:23 UTC on 18 December; a push before about 25 December is not stopped for the
-backup (read from the rule, not run). The lines this commit removed from the version at
-`9eb9c65` are in HISTORY, which points to that whole version in git. Viktor's usage is
-tight this week (his word at 14:21 on 20 December, again at 19:50, and the app's warning
-he showed at 00:00 on 21 December that he runs out on Wednesday before Friday's reset):
-nothing else large. **Next: this commit's landing check; then rev 10.**
+`45c8257`, `d952d85`, `88877af`, `01501c4`, `0ea01e0`, `9eb9c65`, `8f28921` and the commit
+that writes this line; their regeneration is on Claude's list after rev 10. **The backup:**
+`fc2d4d1`'s copies hold every live record through 18:58:23 UTC on 18 December; a push
+before about 25 December is not stopped for the backup (read from the rule, not run). The
+lines this commit removed from the version at `8f28921` are in HISTORY, which points to
+that whole version in git. Viktor's usage is tight this week (his word at 14:21 on
+20 December, again at 19:50, and the app's warning he showed at 00:00 on 21 December that
+he runs out on Wednesday before Friday's reset); at 02:22 he asked for rev 10 and the rest
+before the send to go ahead.
 Viktor's open calls are in Open items.
 This file is the project's current-state entry point: it states only what is true right
 now and what to do next, and is rewritten each session, not appended to. Standing
@@ -8158,8 +8163,13 @@ give, not a decision.
   (C1, C2), v1.1's four repairs (C6) (all six in `docs/Phase7_Constitution_v1.1_draft.md`,
   written 21 December), rev 10 of Amazon's instruction checked sentence by
   sentence against the code (C3, C4, C5), written after entry 78's patch (Viktor's
-  agreement of 00:07 on 21 December), which is the commit after `9eb9c65`: rev 10 is
-  next; then Viktor's approval of the drafts and v1.1,
+  agreement of 00:07 on 21 December), which landed as `8f28921`: rev 10's piece 1, the
+  frame, is the commit after `8f28921`; pieces 2 (citations) and 3 (the package built,
+  counts filled, the held-back check) are next. **Added 21 December:** the Part 7
+  document for Amazon, new, with H3, H6, H7 and H8 and their "Found means" sentences at
+  the tip's lines, goes to the same review (Claude's reading of C5 (a): the auditor
+  receives it, so it is part of the instruction; Viktor's to reverse); then Viktor's
+  approval of the drafts and v1.1,
   which land before Amazon's audit. After Amazon's report: the score check against the
   "Found means" sentences (C5 (c)). Before the review's send, the roster's section 7
   re-checks the model facts (of 12 September); not checked yet: whether OpenRouter still

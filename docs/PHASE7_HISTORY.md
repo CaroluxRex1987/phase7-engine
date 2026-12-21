@@ -231082,3 +231082,86 @@ Line 8141 of the version at `9eb9c65`:
 ~~~~~
   agreement of 00:07 on 21 December); then Viktor's approval of the drafts and v1.1,
 ~~~~~
+
+## 21 December 2026 — the lines the rewrite of PHASE7_NEXT.md removed from its version at `8f28921`
+
+*Moved here on 21 December 2026 by the commit after `8f28921`, which adds rev 10 of
+Amazon's instruction, piece 1 of 3, the frame, docs only, under "Ruling, 4 November
+2026 — HISTORY keeps what each rewrite of PHASE7_NEXT.md removes, not the whole file"
+(DECISIONS). Below the rule, each block is a run of lines of the file as it stood at
+`8f28921` that the rewrite deleted or replaced, word for word, labelled with its line
+numbers in that version. "This commit", "this session" and "the commit that writes this
+line" in them name `8f28921`, the commit that wrote that version, and its session, which
+opened at 00:52 on 21 December. The whole version: `git show 8f28921:docs/PHASE7_NEXT.md`.
+Checked by `python docs/build/check_history_move.py`.*
+
+---
+
+Lines 3–27 of the version at `8f28921`:
+
+~~~~~
+*21 December 2026, in the session that opened at 00:52 that day, on Opus 5.5. Written by
+the commit that follows `9eb9c65`: **entries 78, 77 and 75 in one patch**, Viktor's
+ruling of 01:11 that entry 78 goes as a patch of its own with the other two in it,
+filed (DECISIONS, "Ruling, 21 December 2026 — entry 78 goes as a patch of its own …").
+The panel prints an UNTESTED line under the DECISION line and the SETUP DIRECTION box
+on every run (entry 78); the chart's candle bodies are 0.6 of the candles' spacing
+(entry 77); BTC's indicator warnings name no consequence for the asset (entry 75).
+**`code_hash` moves**: `f8f54b2e6a3407ef5867eb0eb21fac4356bd0eb2beb5d3b412cc1d4a86c94161`
+under Python 3.12.3 in the Linux sandbox and under 3.12.10 on his machine, the
+fingerprints of `core/engine_core.py`, `core/panel_render.py` and `utils/plotting.py`
+moving and no other of the 34 (computed on `9eb9c65`'s tree, which gives `02a1c9e7…`,
+and on the applied tree). His live run of 01:50:44 on 21 December, before the commit,
+records it (read off his disk; the run's archive names 3.12.10); that run is read in
+this commit's message. **The delivery predicted it wrongly:** `b0905cd6…`, computed
+before the UNTESTED line was moved under the SETUP DIRECTION box, and not computed again
+after the move; a second patch, `entry78_fix_v1.patch`, corrects this paragraph, which
+had carried the wrong value. It starts a new version
+for the scheduled task, whose count starts from zero (the rulings of 17 October and
+11 November). `run_hash` and the golden snapshots do not move. **`9eb9c65`'s landing**
+was checked at 00:47 on 21 December and holds (the message that opened this session).
+**Next, Claude's: rev 10 of Amazon's instruction**, which waited for this patch so its
+file:line citations are written once (Viktor's agreement of 00:07 on 21 December). **The
+patch-delivery skill** is current with DECISIONS at `52db05e`: of the sixteen entries
+added since, eleven say in their own text that they change no procedure in it, this
+commit's among them, and the other five are wave 4's decisions on the engine. Counts:
+~~~~~
+
+Lines 30–43 of the version at `8f28921`:
+
+~~~~~
+checkout of `9eb9c65` with this commit's patch applied). **Found in this session,
+filed in entry 76 below:** entry 76's reason for waiting no longer holds, as
+`render_panel`'s body was changed by three commits already on the list of changes;
+entry 76 stays as ruled. **Found on 20 December at 01:07, by Viktor:**
+`entry17_gate5_measurement_v1.md` is in neither `E:\phase7_engine` nor
+`G:\Phase_7_Engine_Random_Files`; Open items. **The tester gets a version on 10 January
+2027, labelled not yet re-audited; the range-trading mode (entry 10) moves after
+Amazon's audit** (DECISIONS, "Ruling, 19 December 2026 — the tester gets a version on
+10 January 2027 …"). On 10 January the release gate stays closed, and the audit is late
+January at the earliest, more likely February (DECISIONS, "Correction, 19 December
+2026 — the 10 January plan …", Claude's estimate, not measured). The redesign is built
+and merged (THE REDESIGN'S BUILD, below), and `master` runs it. `origin/redesign` is
+still on GitHub: deleting it is his call. The Engineering Notes are current through
+Entry #324, `7a4007d`, and twenty-six commits behind: `2fed6cd`, `4160d27`, `b4c5bce`,
+~~~~~
+
+Lines 46–53 of the version at `8f28921`:
+
+~~~~~
+`45c8257`, `d952d85`, `88877af`, `01501c4`, `0ea01e0`, `9eb9c65` and the commit that
+writes this line. **The backup:** `fc2d4d1`'s copies hold every live record through
+18:58:23 UTC on 18 December; a push before about 25 December is not stopped for the
+backup (read from the rule, not run). The lines this commit removed from the version at
+`9eb9c65` are in HISTORY, which points to that whole version in git. Viktor's usage is
+tight this week (his word at 14:21 on 20 December, again at 19:50, and the app's warning
+he showed at 00:00 on 21 December that he runs out on Wednesday before Friday's reset):
+nothing else large. **Next: this commit's landing check; then rev 10.**
+~~~~~
+
+Lines 8161–8162 of the version at `8f28921`:
+
+~~~~~
+  agreement of 00:07 on 21 December), which is the commit after `9eb9c65`: rev 10 is
+  next; then Viktor's approval of the drafts and v1.1,
+~~~~~
