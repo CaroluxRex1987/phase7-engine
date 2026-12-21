@@ -15,6 +15,19 @@ logger = logging.getLogger(__name__)
 # instead of ever printing one long line.
 MAX_LINE_WIDTH = 125
 
+# ENTRY 78, 21 December 2026 (DECISIONS, "Ruling, 21 December 2026 -- entry 78
+# goes as a patch of its own ..."; "Ruling, 20 December 2026 -- entry 23, C2
+# ..."). Printed under the DECISION line and the SETUP DIRECTION box, on every
+# panel, whatever the action: the box names LONG or SHORT on a NO-TRADE too,
+# and it stays directly under the DECISION line, as Viktor asked on
+# 14 September 2026 (tests/test_setup_direction_box.py). The
+# panel said nothing of the kind from the redesign's stage 5, f6fff24, which
+# removed "Expected value (illustrative, not backtested)" with the EV line.
+# Its wording is Claude's, Viktor's to reverse. It stays until Goal B's
+# pre-registered verdict supports the prediction.
+UNTESTED_TEXT = ("a LONG or SHORT is a prediction that price reaches T1 before the stop; "
+                 "no backtest has tested it (Goal B)")
+
 
 def _price_decimals(reference):
     """
@@ -1125,6 +1138,7 @@ def render_panel(decision):
             f"{box_top}"
             f"DECISION      : {colored_action}\n\n"
             f"{direction_box}"
+            f"UNTESTED      : {UNTESTED_TEXT}\n"
             f"{divider}"
             f"Decision Reasoning:\n"
             f"{reasoning_lines}\n"

@@ -230982,3 +230982,103 @@ Lines 8134–8135 of the version at `0ea01e0`:
   (C1, C2), v1.1's four repairs (C6), rev 10 of Amazon's instruction checked sentence by
   sentence against the code (C3, C4, C5); then Viktor's approval of the drafts and v1.1,
 ~~~~~
+
+## 21 December 2026 — the lines the rewrite of PHASE7_NEXT.md removed from its version at `9eb9c65`
+
+*Moved here on 21 December 2026 by the commit after `9eb9c65`, which lands entries 78,
+77 and 75 in one patch (DECISIONS, "Ruling, 21 December 2026 — entry 78 goes as a patch
+of its own …"), under "Ruling, 4 November 2026 — HISTORY keeps what each rewrite of
+PHASE7_NEXT.md removes, not the whole file" (DECISIONS). Below the rule, each block is a
+run of lines of the file as it stood at `9eb9c65` that the rewrite deleted or replaced,
+word for word, labelled with its line numbers in that version. "This commit", "this
+session" and "the commit that writes this line" in them name `9eb9c65`, the commit that
+wrote that version, and its session, which opened at 00:00 on 21 December. The whole
+version: `git show 9eb9c65:docs/PHASE7_NEXT.md`. Checked by
+`python docs/build/check_history_move.py`.*
+
+---
+
+Lines 3–46 of the version at `9eb9c65`:
+
+~~~~~
+*21 December 2026, in the session that opened at 00:00 that day, on Opus 5.5. Written by
+the commit that follows `0ea01e0`, docs only, adding **`docs/Phase7_Constitution_v1.1_draft.md`:
+v1.1's four repairs (C6), written for the first time, beside the Item 16 and Item 7
+drafts (C1, C2) copied word for word from DECISIONS**, for GPT-6 Astra's review
+(DECISIONS, "Ruling, 20 December 2026 — entry 23, C6 and C7 …"). The v1.0 PDF is not
+edited. Claude's readings in the draft, each his to reverse and each named there: both
+"not ratified" passages repaired (pages 13 and 21), not one; page 21's "Already known —
+Prediction V1" paragraph gains one sentence under repair 4; Item 7's removed "why" gets
+a replacement in Claude's wording; the revision accounts on pages 1, 4, 8 and 9 count as
+version history and are left. Not checked, and put to the review: whether the
+Constitution's scope freeze (page 13) has lifted by its own condition, as C1 changes a
+rule's substance. **Rev 10 of Amazon's instruction is written after entry 78's patch**,
+so its file:line citations are written once (Claude's suggestion, Viktor's "I am ok with
+that" at 00:07 on 21 December; his usage this week is tight). No `code_hash`,
+`run_hash`, golden snapshot or test count moves. **`0ea01e0`'s landing** was checked on
+20 December at 23:56 and holds (the message that opened this session). **The
+patch-delivery skill** is current with DECISIONS at `52db05e`: of the fifteen entries
+added since, ten say in their own text that they change no procedure in it and the other
+five are wave 4's decisions on the engine (compared in this session by their headings
+and a search of their text for the skill); this commit adds no entry. Counts, unchanged
+by this commit: 1195 tests; without `pandas_ta` 968 passed and 223 skipped, with it 1195
+passed, and `run_tests.py` 1126 / 0 / 0 with 31 not run (Linux sandbox, Python 3.12.3,
+an autocrlf checkout of `0ea01e0` with this commit's patch applied). **Found on
+20 December at 01:07, by Viktor:** `entry17_gate5_measurement_v1.md` is in neither
+`E:\phase7_engine` nor `G:\Phase_7_Engine_Random_Files`; Open items. **The tester gets a
+version on 10 January 2027, labelled not yet re-audited; the range-trading mode
+(entry 10) moves after Amazon's audit** (DECISIONS, "Ruling, 19 December 2026 — the
+tester gets a version on 10 January 2027 …"). On 10 January the release gate stays
+closed, and the audit is late January at the earliest, more likely February (DECISIONS,
+"Correction, 19 December 2026 — the 10 January plan …", Claude's estimate, not
+measured). The redesign is built and merged (THE REDESIGN'S BUILD, below), and `master`
+runs it. `origin/redesign` is still on GitHub: deleting it is his call. The Engineering
+Notes are current through Entry #324, `7a4007d`, and twenty-five commits behind:
+`2fed6cd`, `4160d27`, `b4c5bce`, `96d9abe`, `deddb2e`, `5459a91`, `f834c65`, `85e7fe3`,
+`66d0a2c`, `fc2d4d1`, `03ec41a`, `b8641d5`, `cb4d099`, `9cb82f4`, `52db05e`, `d428b6f`,
+`c432ea5`, `2824d5b`, `7c8c799`, `45c8257`, `d952d85`, `88877af`, `01501c4`, `0ea01e0`
+and the commit that writes this line. **The backup:** `fc2d4d1`'s copies hold every live
+record through 18:58:23 UTC on 18 December; a push before about 25 December is not
+stopped for the backup (read from the rule, not run). The lines this commit removed from
+the version at `0ea01e0` are in HISTORY, which points to that whole version in git.
+Viktor's usage is tight this week (his word at 14:21 on 20 December, again at 19:50, and
+the app's warning he showed at 00:00 on 21 December that he runs out on Wednesday before
+Friday's reset): nothing else large. **Next: this commit's landing check; then the next
+piece of work by section 10's order of the patch-delivery skill.**
+~~~~~
+
+Lines 7763–7765 of the version at `9eb9c65`:
+
+~~~~~
+  December. A fix moves `code_hash`. Entry 75; not in the sort. Claude's suggestion, his
+  to change: label, Claude, S, with the next change of `core/engine_core.py`'s BTC block
+  made for another reason.
+~~~~~
+
+Line 7779 of the version at `9eb9c65`:
+
+~~~~~
+  the auditor is given.
+~~~~~
+
+Lines 7788–7790 of the version at `9eb9c65`:
+
+~~~~~
+  spacing and moves `code_hash`. Entry 77; not in the sort. Claude's suggestion, his to
+  change: label, Claude, S, with the next change of `utils/plotting.py` made for another
+  reason.
+~~~~~
+
+Lines 7806–7808 of the version at `9eb9c65`:
+
+~~~~~
+  one panel line, its wording Claude's, his to reverse, in the next patch that moves
+  `code_hash` for its own reason (DECISIONS, "Ruling, 20 December 2026 — entry 23, C2
+  …").
+~~~~~
+
+Line 8141 of the version at `9eb9c65`:
+
+~~~~~
+  agreement of 00:07 on 21 December); then Viktor's approval of the drafts and v1.1,
+~~~~~

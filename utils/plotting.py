@@ -9,6 +9,27 @@ from core.panel_render import _price_decimals
 
 logger = logging.getLogger(__name__)
 
+# ENTRY 77, 21 December 2026: a candle's body is this share of the spacing
+# between candles. It was a fixed 0.0008, and on a date axis the unit is a day:
+# 69 seconds on candles four hours apart, narrower than the wick it lay on, so
+# no open or close could be read off the chart. A picture only: no decision
+# reads the chart.
+BODY_WIDTH_SHARE = 0.6
+
+
+def _body_width(index):
+    """Body width in days: BODY_WIDTH_SHARE of the median spacing of `index`.
+
+    With fewer than two candles there is no spacing to take a share of, and the
+    body is drawn as one day's share, the date axis's own unit; no run of the
+    engine draws a chart from one candle.
+    """
+    if len(index) < 2:
+        return BODY_WIDTH_SHARE
+    spacing = np.median(np.diff(mdates.date2num(index)))
+    return BODY_WIDTH_SHARE * float(spacing)
+
+
 def plot_engine_chart(df, entry_data, risk_data, save_path="chart_output.png",
                       live_price=None):
     """
@@ -107,6 +128,7 @@ def plot_engine_chart(df, entry_data, risk_data, save_path="chart_output.png",
 
         up = df[df["close"] >= df["open"]]
         down = df[df["close"] < df["open"]]
+        body_width = _body_width(df.index)
 
         # Candle wicks with error handling
         if not up.empty:
@@ -128,7 +150,7 @@ def plot_engine_chart(df, entry_data, risk_data, save_path="chart_output.png",
                     up.index,
                     up["close"] - up["open"],
                     bottom=up["open"],
-                    width=0.0008,
+                    width=body_width,
                     color="#22c55e"
                 )
             except Exception as e:
@@ -140,7 +162,7 @@ def plot_engine_chart(df, entry_data, risk_data, save_path="chart_output.png",
                     down.index,
                     down["open"] - down["close"],
                     bottom=down["close"],
-                    width=0.0008,
+                    width=body_width,
                     color="#ef4444"
                 )
             except Exception as e:

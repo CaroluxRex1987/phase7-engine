@@ -12152,6 +12152,74 @@ review sends.
 requests, runs roster section 7's check before the review's send, and brings a changed
 model back to him.
 
+## Ruling, 21 December 2026 — entry 78 goes as a patch of its own, with entries 75 and 77 in it; rev 10 of Amazon's instruction follows it
+
+*New in this file on 21 December 2026. Viktor's, at 01:11, by agreeing to Claude's
+suggestion ("I agree"). Made and filed in the session of 21 December that opened at
+00:52, by the commit after `9eb9c65`. It replaces the timing in "Ruling, 20 December
+2026 — entry 23, C2 …", its paragraph on entry 78 ("in the next patch that moves
+`code_hash` for its own reason"); the rest of that entry stands. That entry is not
+edited.*
+
+**Why it was put to him.** Rev 10 of Amazon's instruction is written after entry 78's
+patch (Viktor's agreement of 00:07 on 21 December, PHASE7_NEXT.md). In the session that
+opened at 00:52, Claude went through every entry of the list for after the audit by its
+closing lines: nothing still open before Amazon's audit moves `code_hash` for its own
+reason. Entries 75 and 77 wait for a host themselves; the rest are closed, ruled for
+after the audit, or move no code. That was a read of each entry's closing lines, not a
+full read of every entry. So, as ruled, entry 78 had no host before the audit, and rev
+10 waited behind it with no date.
+
+**What was ruled.**
+
+1. **Entry 78 goes as a patch of its own, now**: one panel line saying that an action is
+   untested, its wording Claude's, Viktor's to reverse.
+2. **Entries 75 and 77 ride in the same patch**, so `code_hash` and the forward
+   measurement's count restart once rather than up to three times. That part was
+   Claude's to place (both were Claude's suggestions, Viktor's to change); it was put to
+   him with the rest and agreed with it.
+3. **Then rev 10.**
+
+**What the patch reads into it** — Claude's readings, each Viktor's to reverse:
+
+- **Entry 78: the panel, every run.** The line stands under the DECISION line and the
+  SETUP DIRECTION box, on every panel, whatever the action: the box names LONG or SHORT
+  on a NO-TRADE too. The box stays directly under the DECISION line, as Viktor asked on
+  14 September 2026; a first build put the line between the two, and
+  `tests/test_setup_direction_box.py` stopped it in the Linux sandbox. Its text: "a LONG or SHORT is a prediction that price reaches T1 before
+  the stop; no backtest has tested it (Goal B)", after the label `UNTESTED`.
+- **Entry 78: where else an action is shown, inventoried and not labelled.** A search of
+  every `.py` file outside `tests/` and `docs/` at `9eb9c65` found two other places:
+  the signal router's process log line ("… -> Action: …", `models/signal_router.py`,
+  once a run) and the simulated order log the simulator writes on every run
+  (`live_trading.py`). Neither is labelled. The decision record, its archive and their
+  backup hold the action as data, not as something shown, and are not labelled either. The ruling on C2 named one panel line, and C2's "every place an action is
+  shown" is a draft, in force only once reviewed and approved; the order log is H3's,
+  held back for Amazon's audit ("Ruling, 18 October 2026 — the four held-back defects
+  …"), and is left as it is. When v1.1 is approved, both come back to this question.
+- **Entry 77: a body is 0.6 of the candles' spacing** (`BODY_WIDTH_SHARE`), read from the
+  frame's own index, so it holds for any spacing. With fewer than two candles there is
+  no spacing and the body is 0.6 of a day, the date axis's unit: no run of the engine
+  draws a chart from one candle, and the branch is said so in its docstring and held by
+  a test.
+- **Entry 75: BTC's warning names the indicator and the reason, and no consequence.**
+  `add_technical_indicators` writes its consequences for the asset's run; what BTC's
+  section went without is recorded by entry 47's reading. The two tests that faked a
+  BTC failure with a plain string now fake it with an `IndicatorFailure`, as the
+  function returns, carrying an asset's consequence the line must leave out.
+
+**What it weakens.** Nothing in force. It accepts a restart of the forward measurement's
+count for a change no decision reads, which the ruling on C2 had avoided by waiting.
+
+**What it changes now.** `core/panel_render.py`, `utils/plotting.py` and
+`core/engine_core.py`; `code_hash` moves with those three files' fingerprints and no
+other of the 34. `run_hash` and the golden snapshots do not move: none of the three is
+a fingerprinted module, and no decision field changes. No procedure the patch-delivery
+skill describes changes.
+
+**Who does what.** Viktor ruled it and runs the commands; Claude built the patch and
+files this entry.
+
 ## Working practice
 
 - **Deliver as a `.patch`, never a zip.** `git apply --check <file>.patch` first, then

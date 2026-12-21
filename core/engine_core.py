@@ -1052,8 +1052,16 @@ class Phase7Engine:
                         # available/unavailable flag. Naming them still beats
                         # silence when the BTC panel looks wrong.
                         df_btc, btc_failures = add_technical_indicators(df_btc)
+                        # ENTRY 75, 21 December 2026: the indicator and its
+                        # reason only. str(f) ends with f.consequence, which
+                        # add_technical_indicators writes for the ASSET's run
+                        # ("the confirmation gate refuses both sides, since no
+                        # trade is taken without an ADX reading"), and BTC's
+                        # frame feeds no gate. What BTC's section went without
+                        # is recorded by entry 47's reading below.
                         for f in btc_failures:
-                            logger.warning(f"BTC context indicator failure: {f}")
+                            logger.warning(
+                                f"BTC context indicator failure: {f.indicator}: {f.reason}")
                         btc_structure_obj = calculate_structure(
                             df_btc, lookback=config.STRUCT_LOOKBACK,
                             volume_profile_bins=config.VOLUME_PROFILE_BINS

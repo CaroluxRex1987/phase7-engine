@@ -50,6 +50,11 @@ REGIME = "structure regime (BTC REGIME not measured)"
 ATR = "ATR (BTC's volatility and BROAD MARKET STRESS not measured)"
 PAIRED = "paired returns (CORRELATION and BTC SENSITIVITY not measured)"
 
+# Entry 75: the kind of consequence add_technical_indicators writes for the
+# asset's run, which BTC's frame does not have.
+ASSET_CONSEQUENCE = ("the confirmation gate refuses both sides, since no trade "
+                     "is taken without an ADX reading")
+
 # As in tests/test_b9_btc_supertrend_is_read_directly.py: exit_watch compares
 # against the previous run's state file, and provenance and lineage carry run
 # times, so none of the three is compared.
@@ -119,6 +124,10 @@ def _route(structure_method=None, drop=None, no_correlation=False):
 
             patch(StructureEngine, structure_method, method)
         if drop:
+            # Imported here: indicators.indicators needs pandas_ta, which
+            # these tests skip without, and an import at the top would stop
+            # the module's collection instead.
+            from indicators.indicators import IndicatorFailure
             real_indicators = ec.add_technical_indicators
 
             def indicators(df):
@@ -126,7 +135,12 @@ def _route(structure_method=None, drop=None, no_correlation=False):
                 if _is_btc(out):
                     assert drop in out.columns, f"BTC's frame has no {drop}"
                     out = out.drop(columns=[drop])
-                    failures = list(failures) + [f"{drop}: simulated failure"]
+                    # Entry 75, 21 December 2026: an IndicatorFailure, as
+                    # add_technical_indicators returns, carrying the asset's
+                    # consequence, which BTC's log line must leave out. It
+                    # was a plain string here until then.
+                    failures = list(failures) + [IndicatorFailure(
+                        drop, "simulated failure", ASSET_CONSEQUENCE)]
                 return out, failures
 
             patch(ec, "add_technical_indicators", indicators)
@@ -309,3 +323,25 @@ def test_a_failure_no_btc_line_reads_is_logged_and_not_named():
         assert decision["btc_context"] == healthy["btc_context"], method
         assert [w for w in warned if w.startswith("BTC context structure failure: ")
                 and f"simulated {method} failure" in w], (method, warned)
+
+
+# ======================================================================
+# 3. Entry 75, 21 December 2026: BTC's warning names no consequence
+# ======================================================================
+
+def test_a_btc_indicator_warning_names_the_failure_and_not_the_assets_consequence():
+    """
+    add_technical_indicators ends each failure with what the ASSET's run loses
+    by it, and the BTC block logged that text for BTC's frame: "... the
+    confirmation gate refuses both sides ..." on a run whose gate had read the
+    asset's ADX and refused nothing for it. The line now names the indicator
+    and the reason only.
+    """
+    _needs_pandas_ta()
+    for column in ("ADX", "RSI", "ATR"):
+        decision, warned = _route(drop=column)
+        lines = [w for w in warned
+                 if w.startswith(f"BTC context indicator failure: {column}")]
+        assert lines == [f"BTC context indicator failure: {column}: simulated failure"], (
+            column, warned)
+        assert not [w for w in warned if ASSET_CONSEQUENCE in w], (column, warned)
