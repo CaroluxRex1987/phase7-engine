@@ -231329,3 +231329,87 @@ Lines 8178–8179 of the version at `37330fa`:
   document for Amazon, new, with H3, H6, H7 and H8 and their "Found means" sentences at
   the tip's lines, goes to the same review (Claude's reading of C5 (a): the auditor
 ~~~~~
+
+## 21 December 2026 — the lines the rewrite of PHASE7_NEXT.md removed from its version at `9ac9475`
+
+*Moved here on 21 December 2026 by the commit after `9ac9475`, which adds the outside
+review's request to GPT-6 Astra, under "Ruling, 4 November 2026 — HISTORY keeps what each
+rewrite of PHASE7_NEXT.md removes, not the whole file" (DECISIONS). Below the rule, each
+block is a run of lines of the file as it stood at `9ac9475` that the rewrite deleted or
+replaced, word for word, labelled with its line numbers in that version. "This commit",
+"this session" and "the commit that writes this line" in them name `9ac9475`, the commit
+that wrote that version, and its session, which opened at 21:01 on 21 December. The whole
+version: `git show 9ac9475:docs/PHASE7_NEXT.md`. Checked by
+`python docs/build/check_history_move.py`.*
+
+---
+
+Lines 3–38 of the version at `9ac9475`:
+
+~~~~~
+*21 December 2026, in the session that opened at 21:01 that day, on Opus 5.6. Written by
+the commit that follows `37330fa`: **rev 10 of Amazon's instruction, piece 3 of 3, and the
+Part 7 document of round 9** (DECISIONS, "Decision, 21 December 2026 — round 9's package
+…", Claude's, his to reverse). No engine file changes. **Rev 10 is written but not
+sendable**: what the package could answer is filled in, and 11 ⟦SEND⟧ marks wait for things
+that do not exist yet (v1.1 or v1.0, the build commit, the endpoint's cap, the ledger's
+date, the send's date); `docs/build/build_audit_package.py` now builds round 9 and refuses
+while a mark is left. `docs/audit_package/part7_material_round9_PART7_ONLY.md` is new, with
+H3, H6, H7 and H8 and their "Found means" sentences word for word.
+`docs/build/check_audit_instruction.py`, new, reads every citation of both documents
+against the files and prints what the instruction counts; it is run again at the build
+commit. **Found this session:** (1) rev 10 named Amazon, in a DECISIONS title it quoted,
+where it says it does not name the auditor; the title is cut short. (2) Three test modules
+told the auditor which models the project sent to and how their reports scored; they are
+left out of the package, and the package says so. (3) With every commit message since
+`e186423` the second request would pass 1,000,000 tokens, by estimate; only the 47 engine
+commits' messages go, of 166, which leaves an estimated 56,000 to 102,000 tokens. **An
+estimate, not a count: Nova's tokenizer has not been found or tried.** (4) Rev 10 left out
+what point 6 of "Ruling, 17 October 2026 — round 8's fix verification accepted …" asks of
+the next full audit: the stop as a question of its own, and seven fixes checked for new
+defects; added. (5) Two comments in the engine say "held-back defect"
+(`models/decision_model.py`, H1; `indicators/trend_readings.py`, H2), so the auditor can
+read that such defects exist; they name none of the four, and are left as they are, Open
+items. **The held-back check holds:** H3, H6, H7 and H8 are present as described at
+`37330fa`, and no line of the first message names one as a problem (a search and a read of
+the lines around each). **`37330fa`'s landing** was checked at the opening and holds.
+`code_hash` stays `f8f54b2e6a3407ef5867eb0eb21fac4356bd0eb2beb5d3b412cc1d4a86c94161`,
+`run_hash` and the golden snapshots do not move, and the counts are 1208 tests (1203 and
+five new): with `pandas_ta` 1208 passed, without it 980 passed and 224 skipped, and
+`run_tests.py` 1139 / 0 / 0 with 31 not run (Linux sandbox, Python 3.12.3, on the applied
+tree). **The patch-delivery skill** is current with DECISIONS at `52db05e`: seventeen
+entries added since, this commit's included, none changing a procedure in it (the first
+sixteen by the last session's text search, not read again). **Next, Claude's:** the request
+to GPT-6 Astra (the Item 16 and Item 7 drafts, v1.1, rev 10 and the Part 7 document), its
+model facts re-checked first; then Viktor's approval of the drafts and v1.1; then the
+send's own work, listed in the same DECISIONS entry. **Before the audit no
+~~~~~
+
+Line 50 of the version at `9ac9475`:
+
+~~~~~
+#324, `7a4007d`, and twenty-nine commits behind: `2fed6cd`, `4160d27`, `b4c5bce`,
+~~~~~
+
+Line 54 of the version at `9ac9475`:
+
+~~~~~
+`37330fa` and the commit that writes this line; their regeneration is on Claude's list after rev 10.
+~~~~~
+
+Lines 8171–8172 of the version at `9ac9475`:
+
+~~~~~
+  frame, is `a4260e6`; piece 2, the citations, is `37330fa`; piece 3 is the commit after
+  it, with the marks that wait for the send left in. **Next: build the request itself.**
+~~~~~
+
+Lines 8180–8184 of the version at `9ac9475`:
+
+~~~~~
+  "Found means" sentences (C5 (c)). Before the review's send, the roster's section 7
+  re-checks the model facts (of 12 September); not checked yet: whether OpenRouter still
+  serves the checkpoint, and whether the send script takes the dated name (round 5
+  requested `openai/gpt-6-astra`, and OpenRouter recorded the dated one as served). If
+  the checkpoint is no longer served, back to Viktor. Viktor sends.
+~~~~~

@@ -1328,3 +1328,180 @@ def test_build_audit_package_refuses_to_rebuild_a_round_that_was_sent():
         assert fresh.ROUND not in (b8.SOURCE_ROUND, b8.ROUND)
     finally:
         shutil.rmtree(tmp, ignore_errors=True)
+
+
+# --- the outside review before Amazon's audit (docs/build/send_outside_review.py) -------
+#
+# PHASE7_DECISIONS.md, "Ruling, 20 December 2026 -- entry 23's outside reviewer is
+# GPT-6 Astra (OpenAI) ..." and "Decision, 21 December 2026 -- the outside review's
+# request ...". Here and not in a module of its own because this module is already
+# left out of the auditor's package; a new one would reach the auditor.
+
+sor = _load("phase7_send_outside_review", "send_outside_review.py")
+
+
+def _working_tree(path):
+    # LF, as git holds it: the working tree on Windows is CRLF.
+    return (Path(REPO_ROOT) / path).read_bytes().replace(b"\r\n", b"\n")
+
+
+def _review_package(read=_working_tree):
+    return sor.build_package(read, sor.tools.engine_files(Path(REPO_ROOT), "HEAD"))
+
+
+def test_the_review_carries_the_three_texts_and_what_they_are_checked_against():
+    files = dict(_review_package())
+    names = list(files)
+    assert names[:5] == [sor.INSTRUCTION, sor.AMENDMENTS, sor.REV10, sor.PART7,
+                         sor.CONSTITUTION]
+    assert "models/decision_model.py" in names and "core/engine_core.py" in names
+    # A test file rev 10 cites, and one it does not.
+    assert "tests/test_one_name_one_meaning.py" in names
+    assert "tests/test_smoke.py" not in names
+    entries = files[names[5]].decode("utf-8")
+    for start in ("## Ruling, 20 December 2026 \u2014 entry 23, C1:",
+                  "## Ruling, 20 December 2026 \u2014 entry 23, C5:",
+                  "## Ruling, 17 November 2026 \u2014 the held-back defects' replacements",
+                  "## Three rulings \u2014 made, 31 August 2026"):
+        assert entries.count("\n" + start) + entries.startswith(start) == 1, start
+    payload = sor.build_payload(list(files.items()))
+    assert payload.count("===== BEGIN FILE: ") == len(files) - 1
+    size = sor.check_size(len(payload.encode("utf-8")))
+    assert size["high_estimate"] < sor.MAX_PROMPT_TOKENS
+
+
+def test_the_review_is_refused_when_a_citation_or_a_title_no_longer_holds():
+    def moved(path):
+        raw = _working_tree(path)
+        return b"\n" + raw if path == "models/risk_model.py" else raw
+
+    def renamed(path):
+        raw = _working_tree(path)
+        return (raw.replace(b"## Ruling, 20 December 2026 \xe2\x80\x94 entry 23, C2",
+                            b"## Ruling, 20 December 2026 \xe2\x80\x94 entry 23, X2")
+                if path == sor.DECISIONS else raw)
+
+    for read, said in ((moved, "models/risk_model.py:36"), (renamed, "entry 23, C2")):
+        with pytest.raises(SystemExit) as info:
+            _review_package(read)
+        assert said in str(info.value) and "Nothing was sent" in str(info.value)
+
+
+def test_a_title_that_fits_two_entries_is_refused():
+    record = "## Ruling, 1 May 2026 \u2014 a b\n\nx\n## Ruling, 1 May 2026 \u2014 a c\n\ny\n"
+    assert sor.cited_entries(['"Ruling, 1 May 2026 \u2014 a\n> c"'], record) == [
+        "## Ruling, 1 May 2026 \u2014 a c\n\ny\n"]
+    with pytest.raises(SystemExit) as info:
+        sor.cited_entries(['"Ruling, 1 May 2026 \u2014 a \u2026"'], record)
+    assert "fits 2 entries" in str(info.value)
+
+
+def test_a_review_too_large_for_the_endpoint_is_refused():
+    with pytest.raises(SystemExit):
+        sor.check_size(int(sor.MAX_PROMPT_TOKENS / sor.HIGH_TOKENS_PER_BYTE) + 10)
+
+
+class _Reply:
+    def __init__(self, events=(), status=200, drop=False):
+        self.status_code, self.text = status, "refused"
+        self.events, self.drop = events, drop
+
+    def iter_lines(self, decode_unicode=True):
+        for event in self.events:
+            yield "data: " + json.dumps(event)
+        if self.drop:
+            raise ConnectionError("dropped")
+        yield "data: [DONE]"
+
+
+def _answer(text, finish="stop"):
+    return [{"id": "gen-1", "choices": [{"delta": {"reasoning": "why "}}]},
+            {"id": "gen-1", "choices": [{"delta": {"content": text}, "finish_reason": finish}]},
+            {"id": "gen-1", "choices": [], "usage": {"prompt_tokens": 7}}]
+
+
+_SERVED = {"model": sor.CHECKPOINT, "provider_name": sor.PROVIDER_NAME}
+
+
+def test_the_review_is_pinned_and_goes_only_where_the_probe_was_served_by_the_checkpoint():
+    bodies = []
+
+    def post(*replies):
+        waiting = list(replies)
+        return lambda body, key: (bodies.append(body), waiting.pop(0))[1]
+
+    name, _ = sor.probe("k", post(_Reply(_answer("408"))), lambda *a: _SERVED)
+    assert name == sor.CHECKPOINT == "openai/gpt-6-astra-20260903"
+    body = bodies[0]
+    assert body["provider"] == {"only": ["openai"], "allow_fallbacks": False,
+                                "require_parameters": True, "data_collection": "deny"}
+    assert body["plugins"] == [{"id": "context-compression", "enabled": False}]
+    assert body["messages"] == [{"role": "user", "content": sor.PROBE_PROMPT}]
+    # The dated name refused: the undated one, on the same condition.
+    name, probes = sor.probe("k", post(_Reply(status=404), _Reply(_answer("408"))),
+                             lambda *a: _SERVED)
+    assert name == "openai/gpt-6-astra" and len(probes) == 2
+    for record in ({**_SERVED, "model": "openai/gpt-6-astra-20261201"},
+                   {**_SERVED, "provider_name": "Azure"}, None):
+        with pytest.raises(SystemExit) as info:
+            sor.probe("k", post(_Reply(_answer("408"))), lambda *a, r=record: r)
+        assert "Only the probe was sent" in str(info.value)
+    with pytest.raises(SystemExit):
+        sor.probe("k", post(_Reply(status=404), _Reply(status=404)), lambda *a: _SERVED)
+
+
+def test_the_review_is_refused_without_its_one_dated_tag():
+    tmp = Path(tempfile.mkdtemp(prefix="phase7_review_"))
+
+    def git(*args):
+        subprocess.run(["git", "-C", str(tmp), "-c", "user.name=t", "-c", "user.email=t@t",
+                        "-c", "commit.gpgsign=false", *args], check=True, capture_output=True)
+    try:
+        git("init")
+        git("commit", "--allow-empty", "-m", "x")
+        with pytest.raises(SystemExit) as info:
+            sor.main(["--send"], repo_root=tmp)
+        assert "no tag round9-review-sent-<date>" in str(info.value)
+        git("tag", "round9-review-sent-2026-12-21")
+        assert sor.find_tag(tmp)[0] == "round9-review-sent-2026-12-21"
+        git("tag", "round9-review-sent-2026-12-22")
+        with pytest.raises(SystemExit):
+            sor.find_tag(tmp)
+    finally:
+        # Git's object files are read-only, which stops rmtree on Windows.
+        shutil.rmtree(tmp, ignore_errors=True)
+
+
+def test_a_review_on_record_is_never_sent_again_whole_or_cut_off():
+    for reply, code in ((_Reply(_answer("review \u2014 done")), 0),
+                        (_Reply(_answer("half", "length")), 1),
+                        (_Reply(_answer("half", None), drop=True), 1)):
+        tmp = Path(tempfile.mkdtemp(prefix="phase7_review_"))
+        try:
+            run_dir = tmp / "docs" / "audit_reports" / (sor.RUN_DIR_PREFIX + "2026-12-21")
+            sor.refuse_a_second_review(tmp)
+            with contextlib.redirect_stdout(io.StringIO()), \
+                    contextlib.redirect_stderr(io.StringIO()):
+                got = sor.send(sor.request_body("x", sor.CHECKPOINT), "k", run_dir,
+                               {"tag": "t"}, lambda b, k, r=reply: r, lambda *a: _SERVED)
+            assert got == code
+            saved = json.loads((run_dir / "run_metadata.json").read_text(encoding="utf-8"))
+            assert saved["model_reported"] == sor.CHECKPOINT and saved["tag"] == "t"
+            text = (run_dir / "report.md").read_text(encoding="utf-8")
+            assert text == reply.events[1]["choices"][0]["delta"]["content"]
+            with pytest.raises(SystemExit) as info:
+                sor.refuse_a_second_review(tmp)
+            assert run_dir.name in str(info.value)
+        finally:
+            shutil.rmtree(tmp, ignore_errors=True)
+
+
+def test_an_http_error_leaves_no_review_on_record():
+    tmp = Path(tempfile.mkdtemp(prefix="phase7_review_"))
+    try:
+        run_dir = tmp / "docs" / "audit_reports" / (sor.RUN_DIR_PREFIX + "2026-12-21")
+        with contextlib.redirect_stderr(io.StringIO()):
+            assert sor.send({}, "k", run_dir, {}, lambda b, k: _Reply(status=502)) == 2
+        sor.refuse_a_second_review(tmp)
+    finally:
+        shutil.rmtree(tmp, ignore_errors=True)

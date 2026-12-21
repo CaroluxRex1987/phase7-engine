@@ -7,9 +7,8 @@ GPT-6 Astra …"). Written on 21 December 2026 by Claude (Opus 5.5).*
 
 *Where the ratified text is quoted, it comes from `pdftotext -layout` of the v1.0 PDF at
 `0ea01e0`. Line breaks are joined, page headers are removed, and the superscript glossary
-note numbers are dropped. Page numbers are the PDF's own. Rev 10 of Amazon's instruction,
-the third part of the same review, is not written yet. It waits for entry 78's patch,
-which moves the code's line numbers that rev 10 cites.*
+note numbers are dropped. Page numbers are the PDF's own. Rev 10 of the auditor's
+instruction and the Part 7 document go to the same review.*
 
 ## What v1.1 changes
 
@@ -62,7 +61,10 @@ stays as it is and gains a third sentence:
 
 What it weakens (from the ruling): this is on purpose. Untested actions may be shown,
 labelled as untested, until the verdict. That is today's practice, now stated. The
-panel's line is entry 78, which is not built yet.
+panel's line, entry 78, landed on 21 December 2026 as `8f28921`
+(`core/panel_render.py`, `UNTESTED_TEXT`). Two other places still show an action without
+it, the process log's line and the simulated order: K6 of the Part 7 document. Under the
+new sentence both would be findings.
 
 ### 3. Repair 1: the starting gate's second check names Item 18 (C6) — page 23
 

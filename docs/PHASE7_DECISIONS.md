@@ -12278,6 +12278,73 @@ snapshots do not move. `docs/build/build_audit_package.py` builds round 9;
 `build_round8_package.py` names its own cut and writes what it wrote before. No procedure
 the patch-delivery skill describes changes.
 
+## Decision, 21 December 2026 — the outside review's request: what GPT-6 Astra is sent, what it is asked, and the model facts read again
+
+*New in this file on 21 December 2026. Claude's, under Viktor's delegation of the audit
+("Delegation, 4 October 2026 …") and his ruling of 20 December on the reviewer, each point
+his to reverse. Made and filed in the session of 21 December that opened at 21:58, by the
+commit after `9ac9475`. Nothing is sent by this entry. No earlier entry is edited.*
+
+**The model facts, read again** (roster section 7; the ruling's point 3). Read live on
+21 December, about 22:01, in the browser on Viktor's machine, from OpenRouter's endpoints
+API for `openai/gpt-6-astra-20260903` and the model's page:
+
+- **The checkpoint is still served, by OpenAI**, on its standard endpoint: context
+  1,050,000 tokens, prompt at most 922,000, completion at most 128,000, status 0, 100%
+  uptime over the last day. The undated name resolves to the same checkpoint today. No
+  retirement date is shown in the part of the page read.
+- **Prices** for a prompt of 272,000 tokens or more, per million: input 20 USD, cache write
+  25, output 75. Below 272,000 they are 10, 12.50 and 50.
+- **Not checked:** whether OpenRouter takes the dated name in a request to this model (it
+  did for Xiaomi's on 17 October). The probe finds out, and falls back to the undated name
+  only if the record says the dated checkpoint answered.
+- **Not known:** Astra's own tokenizer. The prompt is estimated.
+
+**What was decided.**
+
+1. **One script, one message.** `docs/build/send_outside_review.py` builds the request from
+   git at the commit tagged `round9-review-sent-<date>`: the review's instruction
+   (`docs/audit_package/round9_outside_review_instruction.md`); v1.1's draft, rev 10 and the
+   Part 7 document; the Constitution v1.0's audit copy; every DECISIONS entry those four
+   documents name by title, whole; the engine's source; the test files the texts cite. It
+   refuses if a citation or a title no longer holds at that commit.
+2. **The rest of the test suite is left out.** The review checks sentences about the engine.
+   Rev 10's counts, commit numbers and file lists are checked by
+   `check_audit_instruction.py` and by git, and the instruction tells the reviewer so.
+3. **The size, by estimate:** 1.32 MB, about 313,000 prompt tokens at round 5's measured
+   0.237 a byte; at most 396,000 at 0.30, which is what the refusal uses. Cost at most
+   19.51 USD, reached only with a full 128,000-token reply; round 5 cost 12.22.
+4. **High reasoning effort is asked for.** Round 5's record names no reasoning setting and
+   shows 5,696 reasoning tokens; checking every sentence against the code needs more.
+5. **One review.** Once a reply is on record, whole or cut off, the script refuses another:
+   the ruling is two requests in all, and the other is the score check.
+6. **The reviewer is told the scope freeze's facts** and asked whether the two amendments
+   are allowed yet, the question v1.1's draft left open.
+7. **The reviewer may not rewrite the "Found means" sentences.** They are fixed before the
+   send (C5 (c)); it says what is unclear and Viktor chooses.
+8. **The script's tests are in `tests/test_send_audit_round.py`**, which the auditor's
+   package already leaves out. A module of their own would have reached the auditor, or
+   changed rev 10's count of what is left out.
+
+**Changed in v1.1's draft with it:** two statements gone stale, that rev 10 is not written
+and that entry 78 is not built. The second now also says that two places still show an
+action without the untested line (K6 of the Part 7 document), which the new Item 7 sentence
+would make findings.
+
+**What it weakens.** The reviewer cannot check rev 10's statements about the test suite, and
+takes the project's word for the counts.
+
+**What is left for Amazon's send, added to the list of "Decision, 21 December 2026 —
+round 9's package …":** the review's own folder under `docs/audit_reports/` will show in
+`version_control_history.md`, so rev 10's list of those folders (Section 2) names it.
+
+**What it changes now.** Nothing in the engine: `code_hash`, `run_hash` and the golden
+snapshots do not move. No procedure the patch-delivery skill describes changes: the skill
+covers patches, not sends.
+
+**Who does what.** Viktor tags and sends. Claude reads the review, corrects the texts and
+brings v1.1 to him for approval.
+
 ## Working practice
 
 - **Deliver as a `.patch`, never a zip.** `git apply --check <file>.patch` first, then

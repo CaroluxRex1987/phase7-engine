@@ -116,6 +116,13 @@ citation in those two documents against the files and headings they cite, and wi
 `--package <folder>` prints what the instruction counts; both run again at the build commit.
 `send_audit_round.py` is still round 8's until it is repointed for the send.
 
+From 21 December 2026 the outside review before that audit has a send of its own,
+`send_outside_review.py` (PHASE7_DECISIONS.md, "Decision, 21 December 2026 — the outside
+review's request …"): one request to GPT-6 Astra on OpenAI's endpoint, built from git at the
+commit tagged `round9-review-sent-<date>`. Its size is estimated, not counted, and it is
+refused unless a probe is served by the pinned checkpoint. Its tests are in
+`tests/test_send_audit_round.py`.
+
 From 17 October 2026 round 8's fix verification has a send of its own,
 `send_round8_fix_verification.py` (PHASE7_DECISIONS.md, "Decision, 17 October 2026 — the
 fix verification's tooling"): one request to MiMo-V2.6-Pro on Xiaomi's endpoint, built
