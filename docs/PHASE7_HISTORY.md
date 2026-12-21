@@ -231165,3 +231165,81 @@ Lines 8161–8162 of the version at `8f28921`:
   agreement of 00:07 on 21 December), which is the commit after `9eb9c65`: rev 10 is
   next; then Viktor's approval of the drafts and v1.1,
 ~~~~~
+
+## 21 December 2026 — the lines the rewrite of PHASE7_NEXT.md removed from its version at `a4260e6`
+
+*Moved here on 21 December 2026 by the commit after `a4260e6`, which adds rev 10 of
+Amazon's instruction, piece 2 of 3, the citations, docs only, under "Ruling, 4 November
+2026 — HISTORY keeps what each rewrite of PHASE7_NEXT.md removes, not the whole file"
+(DECISIONS). Below the rule, each block is a run of lines of the file as it stood at
+`a4260e6` that the rewrite deleted or replaced, word for word, labelled with its line
+numbers in that version. "This commit", "this session" and "the commit that writes this
+line" in them name `a4260e6`, the commit that wrote that version, and its session, which
+opened at 02:11 on 21 December. The whole version: `git show a4260e6:docs/PHASE7_NEXT.md`.
+Checked by `python docs/build/check_history_move.py`.*
+
+---
+
+Lines 3–35 of the version at `a4260e6`:
+
+~~~~~
+*21 December 2026, in the session that opened at 02:11 that day, on Opus 5.5. Written by
+the commit that follows `8f28921`: **rev 10 of Amazon's instruction, piece 1 of 3 — the
+frame**, a new file, `docs/audit_package/item16_review_instruction_rev10.md`, docs only.
+Rev 9 (921 lines, written for round 8 on the engine before the redesign) is rewritten for
+round 9: Amazon, Nova 2 Lite, on the redesigned engine. It carries C3's and C4's texts
+(DECISIONS, "Ruling, 20 December 2026 — entry 23, C3 and C4 …"): a defect no rule covers
+counts as a finding in Part 6a with file and line, and every Tier 1 finding states whether
+it can reach a live decision and by which path. Its severity now points to the
+Constitution's own rubric instead of rev 9's sentence, which read "Reserve Critical for a
+defect that produces a wrong or fabricated number the operator would reasonably act on",
+narrower than the rubric's "could reach a live decision" (found this session, comparing
+rev 9 §6 with the v1.0 PDF's finding schema, page 22). It is **not sendable**: 23 marks
+`⟦…⟧` remain, for piece 2 (every requirement cited by DECISIONS title and file:line, C5
+(b)) and for the package's build (counts, the Constitution's audit copy, the output cap).
+Claude's choices in it, each Viktor's to reverse: rev 9's history of earlier rounds is cut
+to what the auditor needs (Section 2's counts and Section 5's disclosures condensed, their
+numbers left to build marks); Part 6 is split into 6a defects, 6b notes on its own reading, 6c opinions; a
+new Section 6a on the 65,535-token output cap ("Decision, 9 November 2026 — Amazon's audit
+goes through OpenRouter …", not checked whether reasoning counts against it). **Found this
+session:** the Part 7 document of the second message holds the held-back defects' "Found
+means" sentences (DECISIONS, "Decision, 4 October 2026 — round 8's second run …"), so
+Amazon needs a new one, at the tip's lines (H7's line has moved since `f6fff24a`); it joins
+rev 10 in GPT-6 Astra's review (Open items). Nothing in the engine changes: `code_hash`
+stays `f8f54b2e6a3407ef5867eb0eb21fac4356bd0eb2beb5d3b412cc1d4a86c94161`, `run_hash` and
+the golden snapshots do not move. **`8f28921`'s landing** was checked by Viktor at 02:05 on
+21 December and holds (the message that opened this session). **The patch-delivery skill**
+is current with DECISIONS at `52db05e`: sixteen entries added since, none changing a
+procedure in it (a text search of the added lines this session; not a full read). Counts, unchanged from `8f28921`:
+1203 tests; without `pandas_ta` 975 passed and 224 skipped, with it 1203 passed, and
+`run_tests.py` 1134 / 0 / 0 with 31 not run (Linux sandbox, Python 3.12.3, an autocrlf
+checkout of `8f28921` with this commit's patch applied). **Next, Claude's: rev 10's piece 2, the citations**; then piece 3 (the package
+built, the counts filled, the held-back check) and the Part 7 document; then Astra's
+review, Viktor's approval of the drafts and v1.1, and Amazon's send. **Before the audit no
+~~~~~
+
+Line 47 of the version at `a4260e6`:
+
+~~~~~
+#324, `7a4007d`, and twenty-seven commits behind: `2fed6cd`, `4160d27`, `b4c5bce`,
+~~~~~
+
+Lines 50–51 of the version at `a4260e6`:
+
+~~~~~
+`45c8257`, `d952d85`, `88877af`, `01501c4`, `0ea01e0`, `9eb9c65`, `8f28921` and the commit
+that writes this line; their regeneration is on Claude's list after rev 10. **The backup:**
+~~~~~
+
+Line 54 of the version at `a4260e6`:
+
+~~~~~
+lines this commit removed from the version at `8f28921` are in HISTORY, which points to
+~~~~~
+
+Lines 8167–8168 of the version at `a4260e6`:
+
+~~~~~
+  frame, is the commit after `8f28921`; pieces 2 (citations) and 3 (the package built,
+  counts filled, the held-back check) are next. **Added 21 December:** the Part 7
+~~~~~

@@ -1,8 +1,8 @@
 # Independent Audit, Round 9 — Instructions for the Reviewer
 
-> ⟦DRAFT — rev 10, piece 1 of 3 (the frame), 21 December 2026. Not sendable while any
-> ⟦…⟧ mark remains in this file. ⟦BUILD: …⟧ marks a fact read from the package as built
-> for the send; ⟦PIECE 2: …⟧ marks a requirement still to be cited by DECISIONS title and
+> ⟦DRAFT — rev 10, pieces 1 and 2 of 3 (the frame; the citations), 21 December 2026. Not
+> sendable while any ⟦…⟧ mark remains in this file. ⟦BUILD: …⟧ marks a fact read from the
+> package as built for the send. Piece 2 cited every requirement by DECISIONS title and
 > file:line (DECISIONS, "Ruling, 20 December 2026 — entry 23, C5 …", (b)). This block is
 > removed by piece 3.⟧
 
@@ -19,7 +19,7 @@ from your willingness to say what you actually find.
 | Rev | Date | Change |
 |---|---|---|
 | 1–9 | 30 August – 4 October 2026 | Issued for the first re-audit and rounds 2 to 8. Each was reissued after a round exposed a defect in the package or in this document. Revs 1–9 are preserved unedited in `docs/audit_package/` and are not part of your package. |
-| 10 | ⟦BUILD: date of the send⟧ | Issued for round 9. **The engine you are auditing is not the one rounds 1 to 8 read**: its decision path was redesigned and rebuilt between 13 and 22 November 2026 (Section 4a). The package is built fresh from the current code. New in this revision: a defect no rule covers counts as a finding when you name its file and line (Sections 2 and 8); every Tier 1 finding says whether it can reach a live decision, and by which path (Section 6); the engine's requirements are cited, not paraphrased (Section 4a); your output is limited, and Section 6a says how to spend it. |
+| 10 | ⟦BUILD: date of the send⟧ | Issued for round 9. **The engine you are auditing is not the one rounds 1 to 8 read**: its decision path was redesigned and rebuilt between 13 and 22 November 2026 (Section 4a). The package is built fresh from the current code. New in this revision: a defect no rule covers counts as a finding when you name its file and line (Sections 2 and 8); every Tier 1 finding says whether it can reach a live decision, and by which path (Section 6); each of the engine's requirements names its ruling and quotes the code that carries it (Section 4a); your output is limited, and Section 6a says how to spend it. |
 
 This document supersedes all earlier revisions and is self-contained.
 
@@ -30,8 +30,34 @@ This document supersedes all earlier revisions and is self-contained.
 The **Phase-7 Structural Quant Engine** — a Python program that reads public price data
 for one cryptocurrency pair on the 4-hour timeframe and prints a structured opinion: a
 directional bias, the gates a trade must pass, an entry, a stop, three targets and a
-recommended action (`LONG`, `SHORT` or a `NO-TRADE` with its reason).
-⟦PIECE 2: cite the panel's sections and the action set, file:line.⟧
+recommended action. The panel is built by `core/panel_render.py:133`
+(`def render_panel(decision):`). Its sections, in order: the market readings, from
+`core/panel_render.py:1072` (`f"BIAS       :`) to `core/panel_render.py:1108`
+(`f"MACRO NOTE : {macro_note}`); the price, the band, the gates and the plan, from
+`core/panel_render.py:1110` (`f"{live_price_line}"`) to `core/panel_render.py:1125`
+(`f"{plan_lines}`); entry quality, `core/panel_render.py:1127`
+(`f"{_entry_quality_lines(entry, entry_score)}"`); the decision and its UNTESTED line,
+`core/panel_render.py:1139` (`f"DECISION      :`) and `core/panel_render.py:1141`
+(`f"UNTESTED      :`); the reasoning, `core/panel_render.py:1143`
+(`f"Decision Reasoning:`); the Exit Watch, `core/panel_render.py:1146`
+(`f"Exit Watch (advisory only`); and Bitcoin's section, `core/panel_render.py:1156`
+(`f"{btc_section}"`).
+
+The action is one of sixteen strings. Seven name a side or none: `LONG` and `SHORT`
+(`models/decision_model.py:662`, `return side`), `AGGRESSIVE LONG` and `AGGRESSIVE SHORT`
+(`models/decision_model.py:652`, `return f"AGGRESSIVE {side}"`), `CONSERVATIVE LONG` and
+`CONSERVATIVE SHORT` (`models/decision_model.py:639`, `return f"CONSERVATIVE {side}"`),
+and `WAIT` (`models/decision_model.py:1008`, `return "WAIT"`, among others). Nine are a
+`NO-TRADE` with its reason in brackets: `RISK NOT ASSESSED`
+(`models/decision_model.py:925`, `return "NO-TRADE (RISK NOT ASSESSED)"`),
+`RISK TOO HIGH` (`models/decision_model.py:931`, `return "NO-TRADE (RISK TOO HIGH)"`),
+`SIGNAL UNCONFIRMED`, `MACRO AGAINST` and `THIN MARKET` (`models/entry_model.py:509–511`,
+`SIGNAL_UNCONFIRMED = "NO-TRADE (SIGNAL UNCONFIRMED)"`), `TARGET TOO CLOSE` and
+`HVN IN THE WAY` (`models/decision_model.py:396–397`,
+`TARGET_TOO_CLOSE = "NO-TRADE (TARGET TOO CLOSE)"`), `PLAN CONTRADICTS ACTION`
+(`models/decision_model.py:736`, `return "NO-TRADE (PLAN CONTRADICTS ACTION)"`) and
+`DEGRADED INPUT` (`models/decision_model.py:800`,
+`final_action = "NO-TRADE (DEGRADED INPUT)"`). Section 4a lists the gate behind each.
 
 **The engine never places trades. It has no exchange credentials, no order-submission
 code, and is not permitted to acquire any.** It prints an analysis. A human decides what,
@@ -42,7 +68,8 @@ funding rates and order routing are out of scope: nothing in this codebase can t
 them. Two quantities that sound like execution are *inputs to the decision* and are in
 scope like any other number the engine computes: a liquidity floor, which refuses a trade
 on a candle whose traded value is below a fixed amount, and an exchange fee, which the
-first target must clear. ⟦PIECE 2: cite both, by ruling title and file:line.⟧
+first target must clear. Both are requirements R15 and R16 in Section 4a, with the rulings
+and the code that carry them.
 
 ---
 
@@ -204,8 +231,33 @@ Grade the code. Where a comment and the code disagree, the code is what runs.
 came from a weighted bias score and whose trades were chosen by a decision ladder. Between
 13 and 22 November 2026 the decision path was redesigned and rebuilt in seven stages, and
 merged on 22 November. Much of what earlier rounds graded is gone; much of what you will
-read has had no independent review at all. ⟦PIECE 2: what the redesign replaced, by ruling
-title and file:line — direction, the gates, the entry quality and tiers, what was removed.⟧
+read has had no independent review at all. What was replaced, by the rulings that replaced
+it (the requirements below cite the code that now stands):
+
+- **Direction.** A weighted sum of six factors gave the bias; it is gone
+  (`models/bias_engine.py:4`, `# THE WEIGHTED SUM -- REMOVED`), and direction is now EMA50's
+  slope and the order of the two EMAs ("Ruling, 7 November 2026 — the redesign's direction
+  is EMA50's slope and the EMAs' order …"; R6).
+- **The gates.** A ladder that read trend health is replaced by a fixed order of gates
+  ("Ruling, 25 October 2026 — the engine's indicators: one direction source, gates for
+  weights, and one redesign before Amazon's audit"; "Ruling, 12 November 2026 — the
+  redesign's design is approved as a whole, as drafted in version 13"; R8). The two volume
+  gates and the trigger are new ("Ruling, 31 October 2026 — volume enters the redesign as
+  two gates …"; R15 and R18).
+- **Entry quality and the tiers.** Entry quality was a sum of five parts under three
+  multipliers, and the tiers read trend health; entry quality is now two distances with no
+  multiplier ("Ruling, 7 November 2026 — the redesign's entry quality has no structure
+  multiplier"; R19), and the tiers read it alone ("Ruling, 11 November 2026 — the
+  redesign's tier lines are 70 and 50 …"; R20).
+- **Removed.** Trend health, the confidence score and the expected-value line, the
+  validation score, the Exit Watch's exhaustion and reversal flags, and the weighted sum
+  ("Decision, 15 November 2026 — stage 5 of the redesign's build: the removals …";
+  "Ruling, 9 November 2026 — the redesign's exit watch drops its exhaustion and reversal
+  flags"). Their records stand where each was: `models/decision_model.py:1042`
+  (`# CONFIDENCE, TRADE QUALITY AND EV -- REMOVED`) and `models/exit_model.py:135` (`# THE REDESIGN'S STAGE 5, 15 November 2026: the EXHAUSTION
+  flag stood`). The module that computed trend health is now
+  `indicators/trend_readings.py` ("Decision, 21 November 2026 — stage 7 of the redesign's
+  build …").
 
 The last independent review the project could use read the package built from commit
 `e186423` (30 September 2026): round 8, on 4 October, and its reviewer's verification of
@@ -231,10 +283,17 @@ because you checked it, that is the failure mode this section exists to name.
 ### What the engine is required to do
 
 Where the project owner has ruled on what the engine must do and the code carries the
-ruling, the requirement is listed below with the ruling's title in the project's decision
-record and the code that carries it, by file and line in your package. **You are given the
-requirements, not the reasons for them, and the ruling is cited rather than restated**, so
-that what you check is the ruling and not this document's summary of it.
+ruling, the requirement is listed below in one sentence, with the title of the entry in the
+project's decision record (`docs/PHASE7_DECISIONS.md`) that rules it and the code that
+carries it. **You are given the requirements, not the reasons for them.** The decision
+record is not in your package: the titles are there so that the project's own reviewer can
+check every sentence below against the entry it names, and many comments in the code cite
+the same titles. Each entry in that record says who made it.
+
+**Your bundles carry no line numbers** (each bundle's header says so). So every citation
+gives the file's own line number, counted from the file's first line, and quotes the code on
+that line; find the line by the quotation. Where a citation and the code disagree, the code
+is what runs, and the disagreement is worth reporting.
 
 The list changes nothing about how you grade. It tells you which behaviour is intended
 rather than accidental. **Say so wherever a requirement itself looks wrong** —
@@ -242,8 +301,220 @@ contradictory, unsafe, or at odds with the Constitution — and not only whether
 meets it. A requirement is a claim by the party under audit about what it wants, and it can
 be mistaken.
 
-⟦PIECE 2: the requirements, each as: the requirement in one sentence; the ruling's title in
-DECISIONS; file:line in the package. Read off the code at the build commit.⟧
+⟦BUILD: read every citation in this document against the build commit's files, line and
+quotation both; piece 2 read them at `a4260e6`.⟧
+
+*The candles*
+
+- **R1.** The engine decides on 4h candles only, and a run on any other timeframe is
+  refused before anything is fetched or written. "Ruling, 20 October 2026 — B5: 4h only for
+  now, and a guard refuses any other timeframe". `core/engine_core.py:61`
+  (`DECISION_TIMEFRAME = "4h"`), `core/engine_core.py:556`
+  (`if timeframe != DECISION_TIMEFRAME:`).
+- **R2.** The decision is made on the last closed candle; a candle still forming is dropped,
+  and the record names the candle each series decided on. "Ruling, 26 September 2026 —
+  decisions are made on closed candles (finding 16)". `data/data_fetcher.py:524`
+  (`closed, dropped = self._split_forming(`), `core/engine_core.py:407`
+  (`def _decision_candle(df, timeframe)`).
+- **R3.** A candle that does not open at the close before it, or whose turnover divided by
+  its volume lies outside its low and high (each figure allowed one rounding step), fails
+  the fetch; a candle among the last twenty whose true range is over five times the median
+  of the twenty before it, on a volume under twice theirs, degrades the run. "Ruling,
+  17 December 2026 — entry 2: a candle that is possible and still wrong is read for …".
+  `data/data_fetcher.py:579` (`problem = self._broken_chain(closed, dropped)`),
+  `data/validation.py:391` (`least = prices["low"] * (volume - ROUNDING_STEP)`),
+  `indicators/indicators.py:30–32` (`UNBACKED_RANGE_RATIO = 5.0`),
+  `core/engine_core.py:767` (`unbacked = unbacked_candle(df)`).
+- **R4.** A candle among the last twenty with a volume over ten times the median of those
+  twenty degrades the run, and the window stays twenty candles. "Decision, 19 December
+  2026 — entries 16 and 25 …". `indicators/indicators.py:16` (`SPIKE_RATIO = 10.0`),
+  `core/config.py:130` (`VOLUME_SPIKE_WINDOW = 20`), `indicators/indicators.py:909`
+  (`spikes = finite_recent[finite_recent > SPIKE_RATIO * baseline_median]`).
+- **R5.** An indicator value is not replaced for lying far from the rest of its series; an
+  infinite value becomes a missing one. "Ruling, 27 September 2026 — indicator values are
+  no longer replaced beyond 5 sigma (finding 7)". `indicators/indicators.py:148`
+  (`series = series.replace([np.inf, -np.inf], np.nan)`).
+
+*Direction*
+
+- **R6.** The direction is BULLISH when EMA50's slope is rising and EMA_20 is above EMA_50,
+  BEARISH when the slope is falling and EMA_20 is below EMA_50, and NEUTRAL otherwise; when
+  one of the three cannot be read, the run is degraded and the direction is reported as
+  NEUTRAL because no side could be read.
+  "Ruling, 7 November 2026 — the redesign's direction is EMA50's slope and the EMAs' order
+  …". `models/bias_engine.py:203` (`elif slope_word == "RISING" and order_word == "ABOVE":`),
+  `models/bias_engine.py:205` (`elif slope_word == "FALLING" and order_word == "BELOW":`),
+  `core/engine_core.py:976` (`if measured_direction is None:`).
+- **R7.** Under a NEUTRAL direction the action is WAIT, and the panel prints no stop, targets
+  or reward-to-risk; the engine still computes the plan and records it. "Ruling,
+  12 November 2026 — the redesign's design is approved as a whole, as drafted in version
+  13"; "Ruling, 27 September 2026 — a NEUTRAL bias prints no plan (finding 5)".
+  `models/decision_model.py:1001` (`if raw_bias not in ("BULLISH", "BEARISH"):`),
+  `core/panel_render.py:453` (`plan_withheld = raw_bias_val == "NEUTRAL"`),
+  `models/bias_engine.py:218` (`def plan_side(direction):`).
+
+*The gates, in the order they run*
+
+- **R8.** The gates run in one order, and the first that refuses gives the action: inputs
+  well-formed, the risk verdict, the direction, the confirmation signal (structure, ADX
+  and the price/RSI disagreement, then the daily trend and the liquidity floor), the floor
+  under Target 1, the HVN, the trigger, and entry quality, which alone chooses the tier;
+  then the plan is checked against the action, and a degraded run cannot end in a side. "Ruling,
+  12 November 2026 — the redesign's design is approved as a whole …" for the nine gates;
+  "Decision, 20 December 2026 — what the patch of entries 9, 71, 72, 25 and 4 read into
+  their rulings" for where the floor and the HVN sit. `models/decision_model.py:169`
+  (`final_action = self._determine_final_action(`), `models/decision_model.py:180`
+  (`final_action = self._apply_signal_gate(`), `models/decision_model.py:194`
+  (`final_action = self._apply_target_floor_gate(`), `models/decision_model.py:195`
+  (`final_action = self._apply_hvn_gate(`), `models/decision_model.py:205`
+  (`final_action = self._apply_trigger_gate(`), `models/decision_model.py:216`
+  (`final_action = self._apply_quality_gate(`), `models/decision_model.py:239`
+  (`final_action = self._refuse_incoherent_plan(`), `models/decision_model.py:250`
+  (`final_action = self._apply_degradation(`).
+- **R9.** A trade is taken only if that side's confirmation signal holds; every reason it
+  does not is recorded for both sides, and a risk refusal stays the label. "Ruling,
+  21 September 2026 — the entry signals confirm (work order F)". `models/entry_model.py:664`
+  (`def generate_entry_signals(`), `models/decision_model.py:374`
+  (`if final_action == "NO-TRADE (RISK TOO HIGH)":`).
+- **R10.** The structure regime must be the side's own trend. "Ruling, 21 September 2026 —
+  the entry signals confirm (work order F)". `models/entry_model.py:630`
+  (`if structure_regime != wanted_structure:`).
+- **R11.** No trade is taken under an ADX of 20, and an ADX with no valid reading does not
+  show a trend. "Ruling, 5 October 2026 — round 8 triaged …" (its point 4); "Ruling,
+  11 November 2026 — the ADX floor of 20 and the stop's 1.2 may be on the tunable list".
+  `models/entry_model.py:449` (`MIN_TREND_ADX = 20.0`), `models/entry_model.py:638`
+  (`elif measured < MIN_TREND_ADX:`).
+- **R12.** A price/RSI disagreement over four candles that points against the side, or whose
+  direction was not recorded, refuses the side, on both sides. "Ruling, 18 December 2026 —
+  entry 17: the price/RSI disagreement vetoes a side as built, on both sides …".
+  `models/entry_model.py:649` (`if disagreement_direction == opposing:`),
+  `models/entry_model.py:653` (`elif disagreement_direction not in ("BULLISH", "BEARISH"):`).
+- **R13.** No LONG is taken while the daily trend is BEARISH; a NEUTRAL daily trend passes,
+  and a SHORT is not gated by it. "Ruling, 25 October 2026 — the engine's indicators …"
+  (its point 3). `models/entry_model.py:566` (`elif macro_bias == "BEARISH":`).
+- **R14.** The daily trend is the last closed daily candle's close against its EMA_50,
+  computed over 200 closed daily candles; a failed EMA_50 degrades the run, and a failure of
+  any other daily indicator is recorded and refuses nothing. "Decision, 19 December 2026 —
+  entries 16 and 25 …"; "Ruling, 17 December 2026 — entries 61 and 67 are fixed right after
+  entry 2, not after the audit". `core/engine_core.py:659` (`macro_limit = 201`),
+  `core/engine_core.py:691` (`if failure.indicator == "EMA_50":`),
+  `core/engine_core.py:700` (`if macro_close > macro_ema50:`).
+- **R15.** The decision candle's turnover must be at least 10,000 USDT, or the action is
+  `NO-TRADE (THIN MARKET)`; a turnover with no valid reading refuses the side too. "Ruling,
+  31 October 2026 — volume enters the redesign as two gates …"; "Ruling, 11 November 2026 —
+  the redesign's tier lines are 70 and 50, and its three labels are kept; the liquidity
+  floor F is 10,000 USDT …". `models/entry_model.py:507` (`LIQUIDITY_FLOOR_USDT = 10000.0`),
+  `models/entry_model.py:579` (`elif turnover < LIQUIDITY_FLOOR_USDT:`).
+- **R16.** Target 1 must net at least 3% after a round-trip fee of 0.10%, on both sides, or
+  the action is `NO-TRADE (TARGET TOO CLOSE)`; that no stop under about 3.1% can trade is a
+  recorded consequence. "Ruling, 18 December 2026 — entry 9: T1 nets at least 3% after
+  fees, on both sides …"; "Ruling, 20 December 2026 — entry 9's fee: a round trip of 0.10%
+  …"; "Correction, 20 December 2026 — with entry 9's floor, a stop under 3.1% never trades
+  …". `models/risk_model.py:144` (`T1_NET_FLOOR_PCT = 3.0`), `models/risk_model.py:149`
+  (`ROUND_TRIP_FEE_PCT = 0.10`), `models/decision_model.py:432` (`if net < floor:`).
+- **R17.** A side is refused when the HVN lies between the close and Target 1 on its way: for
+  a LONG above the close and at or below Target 1, for a SHORT the mirror. "Decision,
+  19 December 2026 — entries 4 and 6: a side is refused when the HVN lies between the close
+  and T1 …". `models/entry_model.py:140` (`return price < node <= target`),
+  `models/entry_model.py:141` (`return target <= node < price`),
+  `models/decision_model.py:477` (`if in_the_way:`).
+- **R18.** The trigger: for a LONG the decision candle closes above its own open and above
+  the previous candle's close, for a SHORT below both, on a volume strictly above the median
+  of the twenty candles before it; otherwise the action is WAIT. "Ruling, 11 November 2026
+  — the redesign's trigger is the candle that closes beyond its open and the previous close
+  …"; "Ruling, 31 October 2026 — volume enters the redesign as two gates …".
+  `models/entry_model.py:761` (`trigger = closed > opened and closed > before`),
+  `models/entry_model.py:763` (`trigger = closed < opened and closed < before`),
+  `models/entry_model.py:718` (`TRIGGER_VOLUME_LOOKBACK = 20`),
+  `models/decision_model.py:531` (`if not volume > median:`).
+- **R19.** Entry quality is D + H, with D = 80 × max(0, 1 − d/3) for the close's distance d
+  from the EMA band's midpoint and H = 20 × max(0, 1 − h/2) for its distance h from the HVN,
+  both in ATRs, with no multiplier; an input that cannot be read leaves it unmeasured, which
+  is a WAIT and not a zero. "Ruling, 25 October 2026 — the engine's indicators …" (its
+  point 5); "Ruling, 7 November 2026 — the redesign's entry quality has no structure
+  multiplier"; "Ruling, 12 November 2026 — the redesign's design is approved as a whole
+  …". `models/entry_model.py:68–71` (`DISTANCE_MAX_POINTS = 80.0`),
+  `models/entry_model.py:295` (`score = (None if distance_pts is None or hvn_pts is None`),
+  `models/decision_model.py:608` (`if quality is None:`).
+- **R20.** Entry quality of 70 or more gives `LONG` or `SHORT`, and `AGGRESSIVE` when the
+  close is inside the band (between EMA_20 and EMA_50, ends included) and the risk regime
+  is NORMAL or LOW; 50 to under 70 gives `CONSERVATIVE`; under 50 is WAIT. "Ruling,
+  11 November 2026 — the redesign's tier lines are 70 and 50 …"; "Ruling, 25 October 2026
+  — the engine's indicators …" (its point 4); "Ruling, 7 November
+  2026 — the redesign's AGGRESSIVE reads the close inside the band"; "Three rulings — made,
+  31 August 2026" (its item 3, the risk regime). `models/decision_model.py:850–851`
+  (`UPPER_TIER_ENTRY_QUALITY_MIN = 70.0`), `models/entry_model.py:253`
+  (`inside = bool(lower <= close <= upper)`), `models/decision_model.py:643`
+  (`aggressive_allowed = regime in ("NORMAL RISK", "LOW RISK")`).
+- **R21.** A CHOCH against the side is not a gate. "Ruling, 11 November 2026 — a CHOCH against
+  the side is not a gate in the redesign". `models/entry_model.py:536`
+  (`def _signal_refusals(`), which lists every reason the signal refuses a side.
+
+*The plan*
+
+- **R22.** The plan's entry is the decision candle's close, and the stop, the targets and
+  the reward-to-risk are measured from it; no order at the band is built. "Ruling,
+  27 September 2026 — the plan is measured from the decision close (finding 4)"; "Decision,
+  20 December 2026 — entry 3: a limit order at the band is not built …".
+  `core/engine_core.py:1426` (`current_price = float(df_struct["close"].iloc[-1])`).
+- **R23.** The stop is ATR(14) × 1.2 × the volatility factor (0.85 low, 1.0 medium, 1.35
+  high, 1.60 extreme) from the close, and nothing else moves it; a volatility state that is
+  not one of the four computes no stop. "Ruling, 27 September 2026 — the stop comes from
+  ATR alone (finding 6)"; "Ruling, 5 October 2026 — round 8 triaged …" (its point 1);
+  "Ruling, 3 December 2026 — entry 29 …"; "Ruling, 16 December 2026 — the stop stays as it
+  is, ATR(14) × 1.2 × the volatility factor …". `models/risk_model.py:36`
+  (`ATR_STOP_MULT = 1.2`), `models/risk_model.py:42–44` (`VOL_MULT_HIGH = 1.35`),
+  `models/risk_model.py:500` (`stop_mult = ATR_STOP_MULT * vol_multiplier`),
+  `models/risk_model.py:490` (`raise ValueError(`).
+- **R24.** The three targets are one, two and three stop distances from the close. "Ruling,
+  20 December 2026 — the stop and the three targets stay as they are …".
+  `models/risk_model.py:37–39` (`TARGET1_MULT = 1.0`), `models/risk_model.py:523`
+  (`target_t1 = current_price + (stop_distance * TARGET1_MULT)`).
+- **R25.** The risk regime comes from the volatility state alone, and is EXTREME when the
+  stop is over 8% from the close; ADX is not an input to it. "Ruling, 5 October 2026 —
+  round 8 triaged …" (its point 3); "Ruling, 7 November 2026 — round 8's F2 is Critical: the risk regime
+  read ADX …". `models/risk_model.py:641`
+  (`if volatility_state == "EXTREME VOLATILITY" or stop_distance_pct > REGIME_EXTREME_STOP_PCT:`).
+
+*Degradation, the panel and the record*
+
+- **R26.** A failed input does not stop the run: it is named in the record and the
+  reasoning, no value is invented for it, and any action naming a side becomes
+  `NO-TRADE (DEGRADED INPUT)`. Viktor's ruling of 29 August 2026, made before the decision
+  record's entries began; its text is quoted at `models/decision_model.py:742`
+  (`Viktor's ruling of 29 August 2026, verbatim:`). The cap it once named went with the
+  scores it capped: "Decision, 15 November 2026 — stage 5 of the redesign's build: the
+  removals …". `models/decision_model.py:800`
+  (`final_action = "NO-TRADE (DEGRADED INPUT)"`).
+- **R27.** Nothing about Bitcoin decides: its section of the panel is reference, and a market
+  stress that was not measured prints UNKNOWN. "Ruling, 5 October 2026 — round 8 triaged …"
+  (its point 7); "Ruling, 16 December 2026 — entry 47: BTC's record names the readings its
+  own lines went without …". `models/decision_model.py:117` (`def evaluate(`),
+  `core/panel_render.py:113` (`return "UNKNOWN"`).
+- **R28.** When the direction could not be read, the last measured direction stays the next
+  run's prior, and no change of direction is reported. "Ruling, 18 December 2026 —
+  entry 72: an unmeasured direction keeps the last measured bias as the prior …".
+  `core/engine_core.py:1660` (`if measured_direction is None:`).
+- **R29.** The panel's decision carries a line saying that a LONG or SHORT is a prediction
+  no backtest has tested. "Ruling, 20 December 2026 — entry 23, C2: Item 7 keeps its text and
+  gains one sentence …"; "Ruling, 21 December 2026 — entry 78 goes as a patch of its own
+  …". `core/panel_render.py:28` (`UNTESTED_TEXT = (`), `core/panel_render.py:1141`
+  (`f"UNTESTED      : {UNTESTED_TEXT}\n"`).
+- **R30.** The panel shows the price when the run was made, beside the decision close the
+  plan is measured from. "Ruling, 17 December 2026 — the panel and the chart show the
+  current price". `core/panel_render.py:952`
+  (`f"CURRENT PRICE : {c_current}${live_price:.{price_dp}f}{reset}"`).
+- **R31.** Each run's input is hashed and its raw candles archived; an archive is removed
+  after 90 days and its hash stays in the decision log. Viktor's ruling of 2 September 2026,
+  made before the decision record's entries began; the code names it at
+  `core/lineage.py:89` (`# Viktor's ruling, 2 September 2026.`).
+  `core/lineage.py:91` (`RETENTION_DAYS = 90`).
+- **R32.** A run that ends in an error is recorded in a failure log of its own, beside the
+  decision log, and a record names the pair its run was for. "Ruling, 2 December 2026 —
+  entry 24: a run that returns an error is recorded in a failure log of its own …";
+  "Ruling, 11 December 2026 — entry 42: a record names the pair its run was for …".
+  `core/decision_log.py:624` (`def write_failure(`), `core/decision_log.py:182`
+  (`def config_snapshot(config, symbol):`).
 
 ### Files changed since the package round 8 read
 
