@@ -231243,3 +231243,89 @@ Lines 8167–8168 of the version at `a4260e6`:
   frame, is the commit after `8f28921`; pieces 2 (citations) and 3 (the package built,
   counts filled, the held-back check) are next. **Added 21 December:** the Part 7
 ~~~~~
+
+## 21 December 2026 — the lines the rewrite of PHASE7_NEXT.md removed from its version at `37330fa`
+
+*Moved here on 21 December 2026 by the commit after `37330fa`, which adds rev 10 of
+Amazon's instruction, piece 3 of 3, and round 9's Part 7 document, under "Ruling,
+4 November 2026 — HISTORY keeps what each rewrite of PHASE7_NEXT.md removes, not the whole
+file" (DECISIONS). Below the rule, each block is a run of lines of the file as it stood at
+`37330fa` that the rewrite deleted or replaced, word for word, labelled with its line
+numbers in that version. "This commit", "this session" and "the commit that writes this
+line" in them name `37330fa`, the commit that wrote that version, and its session, which
+opened at 03:06 on 21 December. The whole version: `git show 37330fa:docs/PHASE7_NEXT.md`.
+Checked by `python docs/build/check_history_move.py`.*
+
+---
+
+Lines 3–42 of the version at `37330fa`:
+
+~~~~~
+*21 December 2026, in the session that opened at 03:06 that day, on Opus 5.5. Written by
+the commit that follows `a4260e6`: **rev 10 of Amazon's instruction, piece 2 of 3 — the
+citations** (DECISIONS, "Ruling, 20 December 2026 — entry 23, C5 …", (b)), docs only, one
+file changed: `docs/audit_package/item16_review_instruction_rev10.md`. Its four ⟦PIECE 2⟧
+marks are filled: Section 1 names the panel's sections and the sixteen action strings by
+file:line; Section 4a says what the redesign replaced, by ruling title, and lists the
+engine's requirements as R1 to R32, each one sentence, the DECISIONS title or titles that
+rule it, and file:line with the code on that line quoted. **Found this session:** (1) the
+bundles carry no line numbers (`docs/build/build_audit_package.py:309`, "line numbers are
+not included"), so a bare file:line is of little use to the auditor; every citation now
+quotes its line, and Section 4a says so. (2) Piece 1's sentence that the auditor checks
+"the ruling and not this document's summary of it" was wrong: DECISIONS is not in the
+package; rewritten to say the titles are for the project's own reviewer. (3) Section 1's
+action list (rev 9's wording, kept by piece 1) named LONG, SHORT and NO-TRADE only; it now
+names all sixteen. (4) "Every place an action is shown says it is untested" is the Item 7
+draft, not in force; R29 states only the panel's line, which entry 78 built. (5) Two
+requirements rest on rulings made before DECISIONS' entries began (29 August, degrade; 2
+September, the archive); R26 and R31 say so and quote the code that cites them. **Checked,
+Linux sandbox, an autocrlf checkout of `a4260e6` with this commit's patch applied:** a
+script read all 100 code citations (each quoted text on its cited line) and all 65 quoted
+titles (each the start of a DECISIONS heading); three wrong line numbers it found were
+fixed; its controls (one line number moved, one title's date changed) were each caught;
+one match of the title pattern is a panel string, not a title, read by hand. **Not
+checked:** each requirement was read against the code at its lines and the functions
+around them, not against every cited ruling's full text; that is the outside review's
+check (C5 (a)). One cite was taken out while writing: a comment that names a held-back
+defect, which the instruction should not point the auditor to. 18 ⟦BUILD⟧ marks remain,
+one of them new (read every citation again at the build commit). Nothing in the engine
+changes: `code_hash` stays
+`f8f54b2e6a3407ef5867eb0eb21fac4356bd0eb2beb5d3b412cc1d4a86c94161`, `run_hash` and the
+golden snapshots do not move, and the counts are `8f28921`'s: 1203 tests; without
+`pandas_ta` 975 passed and 224 skipped, with it 1203 passed, and `run_tests.py`
+1134 / 0 / 0 with 31 not run (run again on the applied tree, Python 3.12.3). **`a4260e6`'s
+landing** was checked by Viktor at 03:05 on 21 December and holds (the message that opened
+this session). **The patch-delivery skill** is current with DECISIONS at `52db05e`:
+sixteen entries added since, none changing a procedure in it (a text search of the added
+lines, again this session; not a full read). **Next, Claude's: rev 10's piece 3** (the
+package built, the counts filled, the held-back check, the citations read again) and the
+Part 7 document; then Astra's review, Viktor's approval of the drafts and v1.1, and
+Amazon's send. **Before the audit no
+~~~~~
+
+Line 54 of the version at `37330fa`:
+
+~~~~~
+#324, `7a4007d`, and twenty-eight commits behind: `2fed6cd`, `4160d27`, `b4c5bce`,
+~~~~~
+
+Lines 57–58 of the version at `37330fa`:
+
+~~~~~
+`45c8257`, `d952d85`, `88877af`, `01501c4`, `0ea01e0`, `9eb9c65`, `8f28921`, `a4260e6` and
+the commit that writes this line; their regeneration is on Claude's list after rev 10.
+~~~~~
+
+Lines 8175–8176 of the version at `37330fa`:
+
+~~~~~
+  frame, is `a4260e6`; piece 2, the citations, is the commit after it; piece 3 (the
+  package built, counts filled, the held-back check, the citations read again) is next.
+~~~~~
+
+Lines 8178–8179 of the version at `37330fa`:
+
+~~~~~
+  document for Amazon, new, with H3, H6, H7 and H8 and their "Found means" sentences at
+  the tip's lines, goes to the same review (Claude's reading of C5 (a): the auditor
+~~~~~

@@ -12220,6 +12220,64 @@ skill describes changes.
 **Who does what.** Viktor ruled it and runs the commands; Claude built the patch and
 files this entry.
 
+## Decision, 21 December 2026 — round 9's package: three test modules left out, the engine commits' messages only, the stop asked about by name, and what waits for the send
+
+*New in this file on 21 December 2026. Claude's, under Viktor's delegation of the audit
+("Delegation, 4 October 2026 …"), each point his to reverse. Made and filed in the session
+of 21 December that opened at 21:01, by the commit after `37330fa`, with rev 10's piece 3
+and the Part 7 document. No earlier entry is edited.*
+
+**What was decided.**
+
+1. **Three test modules are left out of the package**, by name, and its test bundle's
+   header, its manifest and rev 10's Section 4 say so: `tests/test_package_token_check.py`,
+   `tests/test_send_audit_round.py` and `tests/test_send_round8_fix_verification.py`. They
+   test scripts under `docs/build`, which are not in the package either, and say which
+   models earlier rounds went to and how their reports scored, the test bugs included. The
+   fix verification of 17 October left its own test out in the same way.
+2. **The second message carries the messages of the engine's commits only**, 47 of the 166
+   after `e186423`. "Ruling, 29 September 2026 — what the auditor sees, and no planted bugs"
+   sent every message since the last baseline, about 110K tokens then. All 166 are 1.23 MB.
+   At the 0.248 to 0.263 tokens a byte that rounds 7 and 8 measured for their packages, the
+   second request, with both replies at the full 65,535, would pass 1,000,000. With the 47 it
+   comes to 898,000 to 944,000.
+3. **Rev 10 asks about the stop by name and lists the seven fixes**, as point 6 of "Ruling,
+   17 October 2026 — round 8's fix verification accepted on the stop's answer; the release
+   gate reopens" requires. Pieces 1 and 2 had missed it.
+4. **The two comments that say "held-back defect" stay** (`models/decision_model.py`, on H1;
+   `indicators/trend_readings.py`, on H2). They name none of the four in force. The Part 7
+   document discloses them.
+5. **What cannot be known before the send stays marked ⟦SEND⟧ in rev 10**, and
+   `build_audit_package.py` refuses to build the round while a mark is left. Piece 3 was
+   to remove the last marks; it could not, since v1.1 waits for the outside review and the
+   build commit for v1.1.
+
+**What it weakens.**
+
+- The auditor does not see three test modules, and must take the project's word for what
+  they are.
+- Part 7 compares plan with execution on 47 messages, not 166: a claim made only in a
+  documents or tests commit is not in front of it.
+- An auditor who reads either comment of point 4 knows that known defects are left in. A
+  pass then shows a little less than it did for rounds 7 and 8.
+- The fit in point 2 is an estimate from other models' tokenizers. "Ruling, 26 September
+  2026 — the pre-send token check is audit preparation, not an engine item" still requires
+  the count with Nova's own; if none can be made without the package reaching Amazon, how
+  the fit is shown is Viktor's ("Decision, 9 November 2026 — Amazon's audit goes through
+  OpenRouter …").
+
+**What is left for the send**, all Claude's to prepare: the outside review and its
+corrections; v1.1's PDF and audit copy, if Viktor approves it; `send_audit_round.py`
+repointed to Nova 2 Lite, with its token count; the endpoint read again (context, completion
+cap, reasoning, whether reasoning counts against the cap); the ledger's date; the 11 marks
+filled; `check_audit_instruction.py` and the held-back check run at the build commit; the
+package built and tagged. Viktor sends.
+
+**What it changes now.** Nothing in the engine: `code_hash`, `run_hash` and the golden
+snapshots do not move. `docs/build/build_audit_package.py` builds round 9;
+`build_round8_package.py` names its own cut and writes what it wrote before. No procedure
+the patch-delivery skill describes changes.
+
 ## Working practice
 
 - **Deliver as a `.patch`, never a zip.** `git apply --check <file>.patch` first, then

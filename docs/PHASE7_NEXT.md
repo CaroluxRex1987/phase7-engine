@@ -1,45 +1,41 @@
 # Next step — read this first
 
-*21 December 2026, in the session that opened at 03:06 that day, on Opus 5.5. Written by
-the commit that follows `a4260e6`: **rev 10 of Amazon's instruction, piece 2 of 3 — the
-citations** (DECISIONS, "Ruling, 20 December 2026 — entry 23, C5 …", (b)), docs only, one
-file changed: `docs/audit_package/item16_review_instruction_rev10.md`. Its four ⟦PIECE 2⟧
-marks are filled: Section 1 names the panel's sections and the sixteen action strings by
-file:line; Section 4a says what the redesign replaced, by ruling title, and lists the
-engine's requirements as R1 to R32, each one sentence, the DECISIONS title or titles that
-rule it, and file:line with the code on that line quoted. **Found this session:** (1) the
-bundles carry no line numbers (`docs/build/build_audit_package.py:309`, "line numbers are
-not included"), so a bare file:line is of little use to the auditor; every citation now
-quotes its line, and Section 4a says so. (2) Piece 1's sentence that the auditor checks
-"the ruling and not this document's summary of it" was wrong: DECISIONS is not in the
-package; rewritten to say the titles are for the project's own reviewer. (3) Section 1's
-action list (rev 9's wording, kept by piece 1) named LONG, SHORT and NO-TRADE only; it now
-names all sixteen. (4) "Every place an action is shown says it is untested" is the Item 7
-draft, not in force; R29 states only the panel's line, which entry 78 built. (5) Two
-requirements rest on rulings made before DECISIONS' entries began (29 August, degrade; 2
-September, the archive); R26 and R31 say so and quote the code that cites them. **Checked,
-Linux sandbox, an autocrlf checkout of `a4260e6` with this commit's patch applied:** a
-script read all 100 code citations (each quoted text on its cited line) and all 65 quoted
-titles (each the start of a DECISIONS heading); three wrong line numbers it found were
-fixed; its controls (one line number moved, one title's date changed) were each caught;
-one match of the title pattern is a panel string, not a title, read by hand. **Not
-checked:** each requirement was read against the code at its lines and the functions
-around them, not against every cited ruling's full text; that is the outside review's
-check (C5 (a)). One cite was taken out while writing: a comment that names a held-back
-defect, which the instruction should not point the auditor to. 18 ⟦BUILD⟧ marks remain,
-one of them new (read every citation again at the build commit). Nothing in the engine
-changes: `code_hash` stays
-`f8f54b2e6a3407ef5867eb0eb21fac4356bd0eb2beb5d3b412cc1d4a86c94161`, `run_hash` and the
-golden snapshots do not move, and the counts are `8f28921`'s: 1203 tests; without
-`pandas_ta` 975 passed and 224 skipped, with it 1203 passed, and `run_tests.py`
-1134 / 0 / 0 with 31 not run (run again on the applied tree, Python 3.12.3). **`a4260e6`'s
-landing** was checked by Viktor at 03:05 on 21 December and holds (the message that opened
-this session). **The patch-delivery skill** is current with DECISIONS at `52db05e`:
-sixteen entries added since, none changing a procedure in it (a text search of the added
-lines, again this session; not a full read). **Next, Claude's: rev 10's piece 3** (the
-package built, the counts filled, the held-back check, the citations read again) and the
-Part 7 document; then Astra's review, Viktor's approval of the drafts and v1.1, and
-Amazon's send. **Before the audit no
+*21 December 2026, in the session that opened at 21:01 that day, on Opus 5.6. Written by
+the commit that follows `37330fa`: **rev 10 of Amazon's instruction, piece 3 of 3, and the
+Part 7 document of round 9** (DECISIONS, "Decision, 21 December 2026 — round 9's package
+…", Claude's, his to reverse). No engine file changes. **Rev 10 is written but not
+sendable**: what the package could answer is filled in, and 11 ⟦SEND⟧ marks wait for things
+that do not exist yet (v1.1 or v1.0, the build commit, the endpoint's cap, the ledger's
+date, the send's date); `docs/build/build_audit_package.py` now builds round 9 and refuses
+while a mark is left. `docs/audit_package/part7_material_round9_PART7_ONLY.md` is new, with
+H3, H6, H7 and H8 and their "Found means" sentences word for word.
+`docs/build/check_audit_instruction.py`, new, reads every citation of both documents
+against the files and prints what the instruction counts; it is run again at the build
+commit. **Found this session:** (1) rev 10 named Amazon, in a DECISIONS title it quoted,
+where it says it does not name the auditor; the title is cut short. (2) Three test modules
+told the auditor which models the project sent to and how their reports scored; they are
+left out of the package, and the package says so. (3) With every commit message since
+`e186423` the second request would pass 1,000,000 tokens, by estimate; only the 47 engine
+commits' messages go, of 166, which leaves an estimated 56,000 to 102,000 tokens. **An
+estimate, not a count: Nova's tokenizer has not been found or tried.** (4) Rev 10 left out
+what point 6 of "Ruling, 17 October 2026 — round 8's fix verification accepted …" asks of
+the next full audit: the stop as a question of its own, and seven fixes checked for new
+defects; added. (5) Two comments in the engine say "held-back defect"
+(`models/decision_model.py`, H1; `indicators/trend_readings.py`, H2), so the auditor can
+read that such defects exist; they name none of the four, and are left as they are, Open
+items. **The held-back check holds:** H3, H6, H7 and H8 are present as described at
+`37330fa`, and no line of the first message names one as a problem (a search and a read of
+the lines around each). **`37330fa`'s landing** was checked at the opening and holds.
+`code_hash` stays `f8f54b2e6a3407ef5867eb0eb21fac4356bd0eb2beb5d3b412cc1d4a86c94161`,
+`run_hash` and the golden snapshots do not move, and the counts are 1208 tests (1203 and
+five new): with `pandas_ta` 1208 passed, without it 980 passed and 224 skipped, and
+`run_tests.py` 1139 / 0 / 0 with 31 not run (Linux sandbox, Python 3.12.3, on the applied
+tree). **The patch-delivery skill** is current with DECISIONS at `52db05e`: seventeen
+entries added since, this commit's included, none changing a procedure in it (the first
+sixteen by the last session's text search, not read again). **Next, Claude's:** the request
+to GPT-6 Astra (the Item 16 and Item 7 drafts, v1.1, rev 10 and the Part 7 document), its
+model facts re-checked first; then Viktor's approval of the drafts and v1.1; then the
+send's own work, listed in the same DECISIONS entry. **Before the audit no
 engine patch is left** (DECISIONS, "Ruling, 21 December 2026 — entry 78 …", a read of each
 entry's closing lines), unless Viktor moves entry 76 before it (his, Open items).
 **Found on 20 December at 01:07, by Viktor:** `entry17_gate5_measurement_v1.md` is in
@@ -51,11 +47,11 @@ audit is late January at the earliest, more likely February (DECISIONS, "Correct
 19 December 2026 — the 10 January plan …", Claude's estimate, not measured). The redesign is
 built and merged (THE REDESIGN'S BUILD, below), and `master` runs it. `origin/redesign` is
 still on GitHub: deleting it is his call. The Engineering Notes are current through Entry
-#324, `7a4007d`, and twenty-eight commits behind: `2fed6cd`, `4160d27`, `b4c5bce`,
+#324, `7a4007d`, and twenty-nine commits behind: `2fed6cd`, `4160d27`, `b4c5bce`,
 `96d9abe`, `deddb2e`, `5459a91`, `f834c65`, `85e7fe3`, `66d0a2c`, `fc2d4d1`, `03ec41a`,
 `b8641d5`, `cb4d099`, `9cb82f4`, `52db05e`, `d428b6f`, `c432ea5`, `2824d5b`, `7c8c799`,
-`45c8257`, `d952d85`, `88877af`, `01501c4`, `0ea01e0`, `9eb9c65`, `8f28921`, `a4260e6` and
-the commit that writes this line; their regeneration is on Claude's list after rev 10.
+`45c8257`, `d952d85`, `88877af`, `01501c4`, `0ea01e0`, `9eb9c65`, `8f28921`, `a4260e6`,
+`37330fa` and the commit that writes this line; their regeneration is on Claude's list after rev 10.
 **The backup:**
 `fc2d4d1`'s copies hold every live record through 18:58:23 UTC on 18 December; a push
 before about 25 December is not stopped for the backup (read from the rule, not run). The
@@ -8172,11 +8168,12 @@ give, not a decision.
   written 21 December), rev 10 of Amazon's instruction checked sentence by
   sentence against the code (C3, C4, C5), written after entry 78's patch (Viktor's
   agreement of 00:07 on 21 December), which landed as `8f28921`: rev 10's piece 1, the
-  frame, is `a4260e6`; piece 2, the citations, is the commit after it; piece 3 (the
-  package built, counts filled, the held-back check, the citations read again) is next.
+  frame, is `a4260e6`; piece 2, the citations, is `37330fa`; piece 3 is the commit after
+  it, with the marks that wait for the send left in. **Next: build the request itself.**
   **Added 21 December:** the Part 7
-  document for Amazon, new, with H3, H6, H7 and H8 and their "Found means" sentences at
-  the tip's lines, goes to the same review (Claude's reading of C5 (a): the auditor
+  document for Amazon, `docs/audit_package/part7_material_round9_PART7_ONLY.md`, written by
+  the same commit, with H3, H6, H7 and H8 and their "Found means" sentences at the tip's
+  lines, goes to the same review (Claude's reading of C5 (a): the auditor
   receives it, so it is part of the instruction; Viktor's to reverse); then Viktor's
   approval of the drafts and v1.1,
   which land before Amazon's audit. After Amazon's report: the score check against the
@@ -8185,6 +8182,15 @@ give, not a decision.
   serves the checkpoint, and whether the send script takes the dated name (round 5
   requested `openai/gpt-6-astra`, and OpenRouter recorded the dated one as served). If
   the checkpoint is no longer served, back to Viktor. Viktor sends.
+- **Viktor's, only if he prefers it: the two comments that say "held-back defect"**
+  (found 21 December; `models/decision_model.py:954` and `indicators/trend_readings.py:47`).
+  An auditor who reads them learns that known defects are left in for it to find, though not
+  which. Claude left them: rev 10 tells the auditor that no comment was removed for it, and
+  the Part 7 document discloses both. Rewording them would move no `code_hash` (the hash
+  reads no comments) and would be an edit of the audited code for the auditor's sake.
+- **Claude's, before Amazon's send** (DECISIONS, "Decision, 21 December 2026 — round 9's
+  package …", its list): `send_audit_round.py` repointed, Nova's own token count, the
+  endpoint read again, the 11 marks filled, both documents checked at the build commit.
 - **Viktor's call: whether to delete `origin/redesign`** on GitHub. The local branch
   and the worktree are gone (Resolved this session); nothing reads the remote branch.
 - **Viktor's, when he reads it: stage 2's three readings, stage 3's four, stage

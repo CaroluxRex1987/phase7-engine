@@ -1,10 +1,11 @@
 # Independent Audit, Round 9 — Instructions for the Reviewer
 
-> ⟦DRAFT — rev 10, pieces 1 and 2 of 3 (the frame; the citations), 21 December 2026. Not
-> sendable while any ⟦…⟧ mark remains in this file. ⟦BUILD: …⟧ marks a fact read from the
-> package as built for the send. Piece 2 cited every requirement by DECISIONS title and
-> file:line (DECISIONS, "Ruling, 20 December 2026 — entry 23, C5 …", (b)). This block is
-> removed by piece 3.⟧
+> ⟦DRAFT — rev 10, all three pieces written, 21 December 2026. Not sendable while any ⟦…⟧
+> mark remains in this file; `build_audit_package.py` refuses to build the round while one
+> does. Every ⟦SEND: …⟧ mark waits for something that does not exist until the send: the
+> Constitution's version in force then, the build commit, the provider's endpoint, or the
+> date. What could be read from the package as built at `37330fa` with piece 3's changes is
+> filled in. This block is removed with the last mark.⟧
 
 **Read this document in full before opening any other file.**
 
@@ -19,7 +20,7 @@ from your willingness to say what you actually find.
 | Rev | Date | Change |
 |---|---|---|
 | 1–9 | 30 August – 4 October 2026 | Issued for the first re-audit and rounds 2 to 8. Each was reissued after a round exposed a defect in the package or in this document. Revs 1–9 are preserved unedited in `docs/audit_package/` and are not part of your package. |
-| 10 | ⟦BUILD: date of the send⟧ | Issued for round 9. **The engine you are auditing is not the one rounds 1 to 8 read**: its decision path was redesigned and rebuilt between 13 and 22 November 2026 (Section 4a). The package is built fresh from the current code. New in this revision: a defect no rule covers counts as a finding when you name its file and line (Sections 2 and 8); every Tier 1 finding says whether it can reach a live decision, and by which path (Section 6); each of the engine's requirements names its ruling and quotes the code that carries it (Section 4a); your output is limited, and Section 6a says how to spend it. |
+| 10 | ⟦SEND: date of the send⟧ | Issued for round 9. **The engine you are auditing is not the one rounds 1 to 8 read**: its decision path was redesigned and rebuilt between 13 and 22 November 2026 (Section 4a). The package is built fresh from the current code. New in this revision: a defect no rule covers counts as a finding when you name its file and line (Sections 2 and 8); every Tier 1 finding says whether it can reach a live decision, and by which path (Section 6); each of the engine's requirements names its ruling and quotes the code that carries it (Section 4a); your output is limited, and Section 6a says how to spend it. |
 
 This document supersedes all earlier revisions and is self-contained.
 
@@ -83,7 +84,7 @@ rules** in four tiers:
 - **Tier 3 (10 disciplines)** — Process.
 - **Tier 4 (6 preferences)** — Style.
 
-You will be given ⟦BUILD: the audit copy's file name — the version in force at the send,
+You will be given ⟦SEND: the audit copy's file name — the version in force at the send,
 v1.1 if the project owner has approved it, otherwise v1.0⟧. **Audit against that file and
 no other.**
 
@@ -95,7 +96,7 @@ Layout extraction leaves artefacts — a footnote marker lands against the word 
 annotates, so you will read "Determinism6" — and those are not the standard's. If anything
 reads as damaged rather than merely awkward, say so.
 
-**It is a deliberate truncation**, ⟦BUILD: pages kept⟧ of ⟦BUILD: pages in the PDF⟧. The
+**It is a deliberate truncation**, ⟦SEND: pages kept⟧ of ⟦SEND: pages in the PDF⟧. The
 full document ends with a Version History whose later rows record the outcomes of earlier
 audits: which items were Compliant, which Non-compliant, which Critical. That is an answer
 key, and those pages were cut for that reason and no other. All 44 rules, the four tiers,
@@ -115,12 +116,38 @@ The source and test bundles contain prior-audit language in quantity, and you sh
 how much before you start. The counts below were produced by searching the package as
 built for this round, not by recalling what was written into it:
 
-- ⟦BUILD: the number of the 44 rules with a prior judgement attached in a comment or
-  docstring, split into a stated verdict or severity and a defect attributed with no
-  verdict, each rule named, as rev 9 counted them.⟧
-- ⟦BUILD: the count-or-ordinal phrases for Critical findings.⟧
-- ⟦BUILD: the AI parties named in the two bundles, with counts per bundle.⟧
-- ⟦BUILD: prior-round file and folder names in `version_control_history.md`.⟧
+- **Twenty-one of the forty-four rules have a prior judgement attached to them in a comment
+  or docstring.**
+  - *A stated verdict or severity — fourteen rules.* Items 3, 6 and 11 are described as
+    Critical, Item 6 as raised to it from Major; Item 13 as one of an audit's Criticals and,
+    with Item 8, as Minor in a later finding; Items 2 and 10 as Minor; Item 14 as graded
+    Compliant by one reviewer and found broken by another; Item 16 as having gone
+    Non-compliant, and in the finding that names Item 2; Item 18 as kept Compliant; the
+    Tier 2 principle *Explicit configuration* as Moderate; Tier 3 items 3 and 4 as
+    Non-compliant; and Tier 4 item 2 as rated Compliant, with the reasoning quoted.
+  - *A defect attributed to the rule with no verdict stated — seven rules.* Item 5; Items 4
+    and 12, together the subject of a dispute described as dissolved by repair; and four
+    rules cited by their place in the Constitution's tables: "T2-1", *Separation of
+    responsibilities*; "T2-3", *Explicit interfaces/contracts*; "Tier 2, item 6",
+    *Controlled dependencies*; and "T3-5", *Fixed evaluation datasets*.
+- **Five distinct count-or-ordinal phrases for Critical findings** appear: "five Criticals",
+  "the four Criticals", "the first Critical", "the third Critical" and "the last Critical".
+- **Eight AI parties are named in the two bundles.** Six are prior reviewers: Luna Pro
+  (twice, in the tests), GLM (12 times in the source bundle, 12 in the tests), Kimi (18 and
+  13), GPT-6 Astra (3 and 9), Muse Spark (12 and 10) and MiMo (twice, in the tests). Grok is
+  named once, in the source, as the session in which a folder was found moving the code's
+  fingerprint. Claude (31 and 43) is named as the party that proposed and made the fixes. Treat every one as a claim by the party under audit about what someone
+  else said or did.
+- **`version_control_history.md` shows prior rounds' file and folder names**, because it
+  lists every file each commit touched: `docs/audit_package/luna_pro_audit_report.md`; four
+  `qwen_reasoning_*.txt`, misnamed, which hold a Kimi transcript; folders under
+  `docs/audit_reports/` named for each round's reviewer and date (DeepSeek and Kimi, round 1;
+  Kimi, rounds 2 and 4; GLM, round 3; GPT-6 Astra, round 5; Muse Spark, round 6; Laguna,
+  round 7; MiMo, round 8); and `docs/constitution_reviews/`, with a review by Gemini. None of
+  those files reaches you in either message.
+
+These counts can be wrong: every earlier revision's were, when the next one searched again. A
+judgement you find that is not listed here is worth a line in Part 6b.
 
 **Why none of it was removed.** The comments are part of the artifact. Stripping them would
 be the party under audit editing its own evidence before handing it over, and would hide
@@ -139,8 +166,12 @@ itself** — its verdict table, its findings, its severities as a set. If you fi
 
 The Constitution flags some things itself, before any auditing — among them the "Minimum
 Viable Audit", which names Items 2, 3, 6 and 18 as the highest-leverage subset. Treat what it
-flags as open questions, not settled ones. ⟦BUILD: re-read the audit copy's own flagged
-items and list any other still in it; v1.0's BTC-Adjusted Prediction passage goes in v1.1.⟧
+flags as open questions, not settled ones. It also
+carries two items marked "Already known", in its Next Steps section. One describes a
+BTC-adjusted prediction, removed from the engine on 9 October 2026. The other calls the entry
+score's multipliers Unknown for circular reasoning (Item 11); those multipliers are gone too
+(Section 4a, "Entry quality and the tiers"). Test what replaced them, not what the
+Constitution describes. ⟦SEND: check this paragraph against the audit copy in force.⟧
 
 ### Grade the rules as written — and report what no rule covers
 
@@ -173,19 +204,23 @@ write "sequence item N" in full.
 This round reaches you in two messages. **The first** carries these files and nothing else:
 
 1. This document.
-2. ⟦BUILD: the Constitution's audit copy⟧ — Section 2. The PDF is deliberately not in the
+2. ⟦SEND: the Constitution's audit copy⟧ — Section 2. The PDF is deliberately not in the
    package: two files that both claim to be the standard is a defect Section 7.6 asks you
    to look for, and the package should not commit it.
 3. `phase7_engine_source.md` — every module the engine runs, complete, plus the files that
    decide how it is built and pinned (`pytest.ini`, `requirements.txt`,
    `requirements-dev.txt`, `.gitattributes`, `.gitignore`).
-4. `phase7_test_suite.md` — every test module and the runners, complete.
+4. `phase7_test_suite.md` — the test modules and the runners, each complete. Three modules
+   are left out, and named in the bundle's header and in the manifest:
+   `tests/test_package_token_check.py`, `tests/test_send_audit_round.py` and
+   `tests/test_send_round8_fix_verification.py`. They test the scripts the project measures
+   and sends audits with, which are under `docs/` and not in your package either, and they
+   describe earlier rounds' sends and results.
 5. `MANIFEST.md` — file counts and a SHA-256 for every file in the two bundles.
 6. `version_control_history.md` — the shape of the repository's history.
 7. `execution_transcripts.md` — output the engine actually produced when run.
 
-⟦BUILD: confirm this list against `build_audit_package.py`'s output for this round, and the
-round name and build commit the manifest reads.⟧
+The manifest reads `Round: round9`. ⟦SEND: the build commit the manifest reads.⟧
 
 **The second message** is sent only after your reply to the first — Parts 1 to 6 — has been
 saved and committed to the project's repository; the tool that sends it refuses to until
@@ -204,8 +239,8 @@ built, and you should say so.
 `version_control_history.md` carries hashes, dates, authorship and every file each commit
 changed, with branches, tags and whether the working tree was clean. **Commit subject lines
 and bodies are deliberately kept out of it**: a subject line can name a finding and its
-outcome in a dozen words. The messages of the commits made since the package round 8 read
-come in the second message, after Parts 1 to 6 are saved.
+outcome in a dozen words. The messages of the commits that changed the engine since
+the package round 8 read come in the second message, after Parts 1 to 6 are saved.
 
 ### The code's own comments and the tests' own docstrings
 
@@ -240,7 +275,7 @@ it (the requirements below cite the code that now stands):
   is EMA50's slope and the EMAs' order …"; R6).
 - **The gates.** A ladder that read trend health is replaced by a fixed order of gates
   ("Ruling, 25 October 2026 — the engine's indicators: one direction source, gates for
-  weights, and one redesign before Amazon's audit"; "Ruling, 12 November 2026 — the
+  weights …"; "Ruling, 12 November 2026 — the
   redesign's design is approved as a whole, as drafted in version 13"; R8). The two volume
   gates and the trigger are new ("Ruling, 31 October 2026 — volume enters the redesign as
   two gates …"; R15 and R18).
@@ -261,8 +296,8 @@ it (the requirements below cite the code that now stands):
 
 The last independent review the project could use read the package built from commit
 `e186423` (30 September 2026): round 8, on 4 October, and its reviewer's verification of
-one fix, accepted on 17 October. ⟦BUILD: the number of commits since `e186423`, and how many changed
-engine code.⟧ None of them has had an independent review the project could use.
+one fix, accepted on 17 October. ⟦SEND: the number of commits since `e186423`, and how many changed
+engine code; at `37330fa`, 166 and 47.⟧ None of them has had an independent review the project could use.
 
 So you are asked for three things:
 
@@ -276,6 +311,33 @@ among the most valuable findings you can return.
 
 **Three — what did no one find?** Earlier rounds read the code; between them they missed
 defects that were later found only by running the program (Section 11).
+
+**And one question of its own: the stop.** R23 says that the stop comes from ATR and the
+volatility state and from nothing else. An earlier version of the engine let more than that
+move it, and the change was checked once, by one reviewer. Trace the stop from the code:
+does anything that computes, records, prints or checks it depend on how strong the direction
+is, on conviction, or on any reading of the trend? Answer yes or no in Part 2, with the lines
+that show it, even if you find nothing wrong.
+
+**Under question two, seven changes made after round 8 are named here,** because each claims
+to fix something and only that same reviewer has read it since. Check each for a defect of
+its own:
+
+- the risk regime no longer reads the trend: `models/risk_model.py:598`
+  (`def classify_risk_regime(self, volatility_state: str, stop_distance_pct: float) -> str:`);
+- a frame with no readable time axis is rejected: `data/validation.py:416`
+  (`if not isinstance(df.index, pd.DatetimeIndex) and "timestamp" not in df.columns:`);
+- the panel's band distance says what it is measured from: `core/panel_render.py:682`
+  (`f"BAND DISTANCE : {distance:.2f}% from the band's midpoint\n"`);
+- the series cleaner refuses a method it does not know: `indicators/indicators.py:135`
+  (`accepted = ("forward_fill", "fill_value")`);
+- one name for one meaning: `tests/test_one_name_one_meaning.py:2`
+  (`F8, round 8 (Minor, T1 Item 10 -- Consistent Semantics), 11 October 2026.`);
+- four statements the code beside them did not support:
+  `tests/test_round8_f9_claims_match_the_code.py:2`
+  (`Round 8, F9 -- claims in the artifact that the code beside them did not support.`);
+- three tests made to check what they name: `tests/test_decision_bar_integrity.py:313`
+  (`PART 4'S TEST SHAPES, 15 October 2026`), and two more marked with the same words.
 
 If you find yourself agreeing with a comment because it is stated confidently rather than
 because you checked it, that is the failure mode this section exists to name.
@@ -301,8 +363,8 @@ contradictory, unsafe, or at odds with the Constitution — and not only whether
 meets it. A requirement is a claim by the party under audit about what it wants, and it can
 be mistaken.
 
-⟦BUILD: read every citation in this document against the build commit's files, line and
-quotation both; piece 2 read them at `a4260e6`.⟧
+⟦SEND: run `docs/build/check_audit_instruction.py` at the build commit; every citation in
+this document, line and quotation both, last held at `37330fa` with piece 3's changes.⟧
 
 *The candles*
 
@@ -518,8 +580,94 @@ quotation both; piece 2 read them at `a4260e6`.⟧
 
 ### Files changed since the package round 8 read
 
-⟦BUILD: the source and test files in the package that changed after `e186423`, marked new,
-renamed or deleted; and what changed that the package does not carry.⟧
+Against `e186423`, by `git diff`. A file listed as changed may have changed in its comments
+only.
+
+**Source, 2 new:** `core/threshold_text.py`, `indicators/trend_readings.py`.
+**1 deleted:** `indicators/trend_health.py`. `indicators/trend_readings.py` took its place.
+**24 changed:**
+`.gitattributes`, `.gitignore`, `core/code_fingerprint.py`, `core/config.py`,
+`core/decision_contract.py`, `core/decision_log.py`, `core/engine_core.py`,
+`core/panel_render.py`, `data/data_fetcher.py`, `data/validation.py`,
+`indicators/indicators.py`, `indicators/volume_profile.py`, `live_trading.py`,
+`main.py`, `models/bias_engine.py`, `models/btc_context.py`, `models/decision_model.py`,
+`models/entry_model.py`, `models/exit_model.py`, `models/risk_model.py`,
+`models/signal_router.py`, `structure/structure.py`, `utils/decision_log_backup.py`,
+`utils/plotting.py`.
+
+**Tests, 58 new,** under `tests/`:
+`suite_guard/sitecustomize.py`, `test_a_failed_4h_supertrend_refuses_nothing.py`,
+`test_a_failed_run_is_recorded.py`, `test_a_record_names_its_own_pair.py`,
+`test_an_absent_value_is_not_a_reading.py`,
+`test_an_unmeasured_direction_keeps_the_last_measured_bias.py`,
+`test_b10_outputs_agree_with_finding_4_and_the_action.py`,
+`test_b4_labels_say_what_is_measured.py`,
+`test_b7_distance_limits_record_the_regime.py`,
+`test_b9_btc_supertrend_is_read_directly.py`,
+`test_band_distance_is_from_the_midpoint.py`, `test_btc_is_reference_only.py`,
+`test_btc_section_names_what_it_lacked.py`,
+`test_candle_bodies_are_as_wide_as_their_spacing.py`, `test_check_audit_instruction.py`,
+`test_check_history_move.py`, `test_clean_series_methods.py`, `test_commit_msg_hook.py`,
+`test_compared_value_text.py`, `test_count_forward_measurement.py`,
+`test_direction_is_the_slow_trends_side.py`, `test_each_reading_is_printed_once.py`,
+`test_engine_refuses_other_timeframes.py`,
+`test_fallback_leftovers_are_not_readings.py`, `test_flat_candle_goes_to_its_bin.py`,
+`test_gates_6_to_8.py`, `test_macro_reads_200_closed_daily_candles.py`,
+`test_main_takes_pairs.py`, `test_measure_draft_gaps.py`,
+`test_measure_entries_16_25.py`, `test_measure_entries_4_6.py`,
+`test_measure_entry_3.py`, `test_names_say_what_they_measure.py`,
+`test_no_format_spec_ends_in_a_field.py`, `test_no_regime_has_one_word.py`,
+`test_no_trend_no_trade.py`, `test_one_name_one_meaning.py`,
+`test_panel_price_decimals_follow_the_price.py`,
+`test_pinned_runs_keep_their_own_records.py`, `test_process_log_is_utf8.py`,
+`test_quote_volume_reaches_the_frame.py`, `test_regime_from_volatility_alone.py`,
+`test_round8_f9_claims_match_the_code.py`,
+`test_run_tests_counts_argument_tests_apart.py`, `test_run_tests_leaves_a_record.py`,
+`test_second_pinned_decision.py`, `test_session_handover_check_backup.py`,
+`test_stop_ignores_conviction.py`, `test_stop_volatility_state_is_named.py`,
+`test_the_current_price_is_shown.py`,
+`test_the_daily_frame_is_read_for_its_close_and_ema50.py`,
+`test_the_engine_names_the_asset_it_runs.py`, `test_the_floor_under_target_1.py`,
+`test_the_hvn_in_the_way_refuses_the_side.py`,
+`test_the_panel_says_an_action_is_untested.py`, `test_tier_lines.py`,
+`test_untimed_frame_is_rejected.py`, `test_wrong_candles_are_read_for.py`.
+
+**6 deleted,** under `tests/`:
+`test_engine_core_confidence_score_not_duplicated.py`, `test_entry_score_reconciles.py`,
+`test_trend_direction_source.py`, `test_trend_score_has_a_denominator.py`,
+`test_validation_score_has_a_denominator.py`, `test_volume_agreement.py`.
+
+**56 changed,** under `tests/` except `run_tests.py`:
+`run_tests.py`, `conftest.py`, `test_bias_label.py`,
+`test_btc_correlation_alignment.py`, `test_btc_degradation_stays_informational.py`,
+`test_closed_candles.py`, `test_code_fingerprint.py`, `test_decision_bar_integrity.py`,
+`test_decision_contract.py`, `test_decision_log_backup.py`,
+`test_decision_log_record_format.py`, `test_degraded_state.py`,
+`test_direction_source.py`, `test_docs_build_writes_into_the_repository.py`,
+`test_engine_state_atomic_write.py`, `test_entry_zone_is_measured.py`,
+`test_execution_surface.py`, `test_explicit_configuration.py`,
+`test_fetch_and_import_hygiene.py`, `test_fetch_reports_exchange_error.py`,
+`test_fingerprint_names_every_constant.py`, `test_frame_ownership.py`,
+`test_golden_path.py`, `test_imports.py`, `test_lineage.py`, `test_macro_agreement.py`,
+`test_macro_counts_once.py`, `test_minimum_bias_strength.py`,
+`test_neutral_bias_prints_no_plan.py`, `test_no_circular_reasoning.py`,
+`test_no_dead_columns.py`, `test_no_fabricated_defaults_remain.py`,
+`test_no_fabricated_fallbacks.py`, `test_no_lookahead.py`, `test_no_position_sizing.py`,
+`test_no_risk_free_conviction.py`, `test_panel_no_fabricated_price_defaults.py`,
+`test_panel_prints_only_what_was_computed.py`, `test_pinned_source.py`,
+`test_plan_direction_and_side.py`, `test_plan_entry_is_the_decision_close.py`,
+`test_real_log_directory_untouched.py`, `test_risk_fingerprint.py`,
+`test_risk_regime_independence.py`, `test_risk_verdict_is_read_not_assumed.py`,
+`test_router_btc_seam.py`, `test_router_no_fabricated_zero_defaults.py`,
+`test_run_tests_filter_matching.py`, `test_signal_confirms.py`, `test_smoke.py`,
+`test_stop_is_atr_only.py`, `test_structure_fallbacks.py`,
+`test_summary_names_the_action_reason.py`, `test_swing_structure_is_not_invented.py`,
+`test_timeframe_disagreement.py`, `test_traceability.py`.
+
+**Changed or added, and not in your package:** the three test modules Section 4 names; the
+test data under `tests/fixtures/`, among it a second pinned series and the decision recorded
+for it; the git hook `githooks/commit-msg`; two README files; the engine's decision-log
+backups under `decision_log_backups/`; and documents and scripts under `docs/`.
 
 ---
 
@@ -530,16 +678,16 @@ if you know it. This document does not name the model it is sent to, because a r
 that did named the wrong one. The project's ledger is worth exactly what your answer is
 worth.
 
-⟦BUILD: the files in the package that name a model the project's sending tools were set up
-for, and which model each names. Say which model you are from your own knowledge, not from
-those files.⟧
+Your package names earlier reviewers (Section 2), and none of its files names the model or
+the lab this round is addressed to. If you are one of the models it does name, say so. Take
+your answer from your own knowledge, not from any file.
 
 The project keeps a written ledger of which model families have seen which documents, on
 the principle that a model which has read the standard is no longer independent when
 grading against it. Independence is tracked by laboratory, not by checkpoint.
 
 **The lab this round is addressed to has, as far as the ledger records, had no exposure to
-any part of this project.** ⟦BUILD: the ledger's evidence and the date of its last
+any part of this project.** ⟦SEND: the ledger's evidence and the date of its last
 reconciliation; the model's knowledge cutoff, if published, and where it was read.⟧ You
 were selected for that independence, **not for being the strongest model available.**
 Grade accordingly: do not compensate by being either generous or harsh.
@@ -614,7 +762,7 @@ whose path is wrong is worth correcting even when its severity is right.
 
 ## 6a. Your output is limited — spend it on findings
 
-Your reply to the first message can hold at most ⟦BUILD: the served model's completion cap,
+Your reply to the first message can hold at most ⟦SEND: the served model's completion cap,
 read from the provider's endpoint at the send⟧ tokens, and the project does not know
 whether your reasoning counts against that limit. A reply cut off before it ends counts as a
 failed run. So:
@@ -709,8 +857,8 @@ this suite test the engine, or does it test that the engine has not changed?
 
 **Part 5 — Release gate.** The Constitution's release gate reads: "No output of this engine
 may be relied on for a real trading decision while any Tier 1 finding rated Critical stands
-unresolved." ⟦BUILD: its page in the PDF, and whether that page is in the audit copy; if it
-is not, say so here.⟧ State whether the gate is met, on your findings alone.
+unresolved." The gate was added after ratification, in the part of the Version History cut from
+your copy (Section 2), so it is quoted here whole. State whether the gate is met, on your findings alone.
 
 **Part 6 — Outside the Constitution.** Three labelled sections, kept apart:
 
@@ -789,8 +937,9 @@ output returned to you.
 saved and committed as it stands, and is not changed afterwards.
 
 The second message then brings your first reply, with your reasoning, so that you continue
-from your own work; the commit messages of every commit made after `e186423` up to the
-commit this package was built from, which name earlier findings with their severities; and a
+from your own work; the commit messages of every commit after `e186423`, up to the
+commit this package was built from, that changed the engine's Python files, which name
+earlier findings with their severities; and a
 document the project wrote for the Part 7 pass, which the second message describes.
 
 You may then produce **Part 7 — Plan versus execution**: places where the stated intent and

@@ -59,7 +59,8 @@ test files the freeze lets change until round 8's report is triaged. Added:
     against the hash both of round 7's runs recorded, the Part 7 document
     refused while it is still the tag's text, the commit messages refused
     unless they are round 7's to the byte, and nothing written on a refusal;
-  * build_audit_package.py refuses to rebuild round 7's folders;
+  * build_audit_package.py refuses to rebuild a round that was sent (round 7's
+    folders until 21 December 2026, when it moved on to round 9's);
   * the commit messages can end at a named commit (the tag), not only at HEAD.
 
 Added 4 October 2026, once round 8's first run had scored 0 of 4
@@ -83,6 +84,16 @@ Added 26 October 2026 (the list for after the audit, entry 55):
     follow in it: the engine bundle's modules by path, then the project
     files in the order the header names them; files to go first that are
     not sorted are refused, not described.
+
+From 21 December 2026 the build is round 9's (PHASE7_DECISIONS.md, "Decision, 21
+December 2026 -- round 9's package ..."); the send is still round 8's, repointed
+when round 9 is sent. Added:
+
+  * a hand-written file that still holds a draft mark is refused, and --draft
+    builds it into a folder of its own and nowhere else;
+  * the tests of the scripts that send an audit are left out of the test bundle,
+    and its header and the manifest name them;
+  * the commit messages can be those of the commits that changed given paths.
 
 WHAT THESE TESTS DO NOT COVER
 
@@ -357,17 +368,17 @@ def test_a_part7_folder_with_a_file_too_many_or_too_few_is_refused():
 def _load_builder(tmp):
     bap = _load("phase7_build_audit_package_for_send", "build_audit_package.py")
     bap.PACKAGE_DIR = tmp
-    bap.OUT_DIR = os.path.join(tmp, "round7")
+    bap.OUT_DIR = os.path.join(tmp, bap.ROUND)
     bap.MESSAGE1_DIR = os.path.join(bap.OUT_DIR, "MESSAGE1_PARTS1-6")
     bap.MESSAGE2_DIR = os.path.join(bap.OUT_DIR, "MESSAGE2_PART7")
-    # Round 7 was sent, and the script refuses to rebuild it (4 October 2026);
-    # what is checked here is the layout it builds, so the guard is lifted.
+    # A round that was sent is not rebuilt; what is checked here is the layout
+    # it builds, so the guard is lifted whatever it says.
     bap.SENT = False
     # The engine runs and the git history are slow and are not what this
     # checks: which files land in which folder is.
     bap._transcripts = lambda: "transcripts\n"
     bap._history_metadata = lambda: "history\n"
-    bap._full_messages = lambda: "messages\n"
+    bap._full_messages = lambda **kwargs: "messages\n"
     return bap
 
 
@@ -379,15 +390,16 @@ def test_every_file_the_build_writes_is_one_the_send_sends():
             _write(os.path.join(tmp, name), f"hand-written {name}\n")
         with contextlib.redirect_stdout(io.StringIO()):
             bap.main()
-        # Round 7's layout: its instruction was rev 8. From 4 October 2026 the
-        # send is round 8's, whose instruction is rev 9 and whose folders
-        # build_round8_package.py makes (checked below, against the send's own
-        # reader); the attachments and the second message are the same names.
-        assert bap.MESSAGE1_HAND_WRITTEN[0] == "item16_review_instruction_rev8.md"
+        # Round 9's layout, against the send that is still round 8's: the
+        # instruction and the Part 7 document have names of their own, and every
+        # other file is one the send already sends. Repointing the send to
+        # round 9 makes the two sets equal, and this test should then say so.
+        assert bap.MESSAGE1_HAND_WRITTEN[0] == "item16_review_instruction_rev10.md"
         assert sorted(os.listdir(bap.MESSAGE1_DIR)) == sorted(
             [bap.MESSAGE1_HAND_WRITTEN[0]] + sar.MESSAGE1_ATTACHMENTS)
-        assert sorted(os.listdir(bap.MESSAGE2_DIR)) == sorted(sar.MESSAGE2_FILES)
-        sar.read_part7(Path(bap.MESSAGE2_DIR))
+        assert bap.MESSAGE2_HAND_WRITTEN == ["part7_material_round9_PART7_ONLY.md"]
+        assert sorted(os.listdir(bap.MESSAGE2_DIR)) == sorted(
+            bap.MESSAGE2_HAND_WRITTEN + sar.MESSAGE2_FILES[1:])
         assert bap.MESSAGE1_DIR.endswith("MESSAGE1_PARTS1-6")
         assert bap.MESSAGE2_DIR.endswith("MESSAGE2_PART7")
     finally:
@@ -406,6 +418,40 @@ def test_the_build_refuses_without_the_part7_document_and_writes_nothing():
         assert bap.MESSAGE2_HAND_WRITTEN[0] in str(info.value)
         assert "Nothing has been written" in str(info.value)
         assert not os.path.exists(bap.OUT_DIR)
+    finally:
+        shutil.rmtree(tmp, ignore_errors=True)
+
+
+def test_a_draft_is_refused_and_draft_builds_it_in_its_own_folder_only():
+    tmp = tempfile.mkdtemp(prefix="phase7_build_")
+    try:
+        bap = _load_builder(tmp)
+        for name in bap.HAND_WRITTEN:
+            _write(os.path.join(tmp, name), f"hand-written {name}\n")
+        marked = bap.MESSAGE1_HAND_WRITTEN[0]
+        _write(os.path.join(tmp, marked), f"on {bap.DRAFT_MARK}SEND: the date\n")
+        with pytest.raises(SystemExit) as info:
+            with contextlib.redirect_stdout(io.StringIO()):
+                bap.main()
+        assert f"{marked} (1)" in str(info.value)
+        assert not os.path.exists(bap.OUT_DIR)
+
+        draft = os.path.join(tmp, "a draft")
+        with contextlib.redirect_stdout(io.StringIO()):
+            bap.main(["--draft", draft])
+        assert not os.path.exists(bap.OUT_DIR), "a draft wrote into the round's folder"
+        first = os.path.join(draft, "MESSAGE1_PARTS1-6")
+        assert marked in os.listdir(first)
+        for name in ("MANIFEST.md", "phase7_test_suite.md"):
+            with open(os.path.join(first, name), encoding="utf-8") as fh:
+                text = fh.read()
+            for withheld in bap.WITHHELD_TESTS:
+                assert os.path.isfile(os.path.join(REPO_ROOT, withheld)), withheld
+                assert withheld in text, f"{name} does not say {withheld} is left out"
+                assert f"=== FILE: {withheld} ===" not in text
+        with pytest.raises(SystemExit) as info:
+            bap.main(["--draft", draft])
+        assert "exists" in str(info.value)
     finally:
         shutil.rmtree(tmp, ignore_errors=True)
 
@@ -434,6 +480,12 @@ def test_part7_commit_messages_start_after_the_cut():
         text = bap._full_messages(since=hashes[0][:7], until=hashes[1])
         assert "commit bravo" in text and "commit charlie" not in text
         assert f"the 1 commits made after `{hashes[0]}`" in text
+        # Only the commits that changed a path, and the header says so.
+        assert "Of the" not in text
+        text = bap._full_messages(since=hashes[0][:7], paths=("*.txt", ":!bravo.txt"))
+        assert "commit charlie" in text and "commit bravo" not in text
+        assert f"the 1 commits made after `{hashes[0]}`" in text
+        assert "Of the 2 commits made in that range" in text
         with pytest.raises(SystemExit) as info:
             bap._full_messages(since="0000000")
         assert "REFUSING TO BUILD" in str(info.value)
@@ -444,8 +496,11 @@ def test_part7_commit_messages_start_after_the_cut():
 def test_the_cut_is_the_ruled_commit():
     assert sar.MESSAGE2_FILES[-1] == "commit_messages_PART7_ONLY.md"
     bap = _load("phase7_build_audit_package_const", "build_audit_package.py")
-    assert bap.PART7_COMMITS_SINCE == "e65a0f7"
-    assert bap.ROUND == "round7"
+    # Round 9's: after the commit rounds 7 and 8's package was built from. Round
+    # 8's own cut is named in its builder, and checked to the byte below.
+    assert bap.PART7_COMMITS_SINCE == "e186423" == b8.TAG_COMMIT
+    assert bap.ROUND == "round9"
+    assert b8.COMMITS_SINCE == "e65a0f7"
 
 
 # --- what the package reads as the engine ------------------------------------------
@@ -538,7 +593,9 @@ def test_the_package_reads_the_engine_code_hash_reads():
            if n.endswith(".py")}
     problems += compare("the engine bundle of the repository", source, set(code) - at_root)
     problems += [f"the test bundle of the repository does not read {p}"
-                 for p in sorted((top | at_root) - set(tests))]
+                 for p in sorted((top | at_root) - set(tests) - set(bap.WITHHELD_TESTS))]
+    problems += [f"the test bundle of the repository reads {p}, which is withheld"
+                 for p in tests if p in bap.WITHHELD_TESTS]
     problems += [f"the test bundle of the repository reads {p}, which is not test material"
                  for p in tests if not (p.startswith("tests/") or p in bap.TEST_ROOT_FILES)]
     problems += [f"both bundles of the repository read {p}"
@@ -1254,7 +1311,7 @@ def test_the_commit_messages_up_to_the_tag_are_round_7s_to_the_byte():
     assert hashlib.sha256(raw).hexdigest() == b8.COMMIT_MESSAGES_SHA256
 
 
-def test_build_audit_package_refuses_to_rebuild_round_7():
+def test_build_audit_package_refuses_to_rebuild_a_round_that_was_sent():
     tmp = tempfile.mkdtemp(prefix="phase7_build_")
     try:
         bap = _load_builder(tmp)
@@ -1264,8 +1321,10 @@ def test_build_audit_package_refuses_to_rebuild_round_7():
         with pytest.raises(SystemExit) as info:
             with contextlib.redirect_stdout(io.StringIO()):
                 bap.main()
-        assert "round7 was sent on 30 September 2026" in str(info.value)
+        assert f"{bap.ROUND} was sent" in str(info.value)
         assert not os.path.exists(bap.OUT_DIR)
-        assert _load("phase7_build_audit_package_sent", "build_audit_package.py").SENT is True
+        # Rounds 7 and 8 were sent; whatever it builds next, it is not those.
+        fresh = _load("phase7_build_audit_package_sent", "build_audit_package.py")
+        assert fresh.ROUND not in (b8.SOURCE_ROUND, b8.ROUND)
     finally:
         shutil.rmtree(tmp, ignore_errors=True)

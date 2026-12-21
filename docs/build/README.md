@@ -108,6 +108,14 @@ files, each checked against the hash round 7's runs recorded, with rev 9 of the
 instruction and the corrected Part 7 document; `build_audit_package.py` now refuses to
 rebuild round 7's folders, which round 8 is built from.
 
+From 21 December 2026 `build_audit_package.py` builds round 9, Amazon's audit
+(PHASE7_DECISIONS.md, "Decision, 21 December 2026 — round 9's package …"). It refuses while
+the instruction or the Part 7 document still holds a draft mark; `--draft <folder>` builds
+into a folder of its own, for reading counts from. `check_audit_instruction.py` reads every
+citation in those two documents against the files and headings they cite, and with
+`--package <folder>` prints what the instruction counts; both run again at the build commit.
+`send_audit_round.py` is still round 8's until it is repointed for the send.
+
 From 17 October 2026 round 8's fix verification has a send of its own,
 `send_round8_fix_verification.py` (PHASE7_DECISIONS.md, "Decision, 17 October 2026 — the
 fix verification's tooling"): one request to MiMo-V2.6-Pro on Xiaomi's endpoint, built

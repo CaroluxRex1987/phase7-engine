@@ -37,6 +37,7 @@ traceability argument Item 6 makes about decisions, applied to the audit
 process itself. Each round gets its own directory.
 """
 
+import argparse
 import hashlib
 import importlib.util
 import os
@@ -95,8 +96,16 @@ REPO = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)
 # manifest -- and so destroy the files round 8 is built from. SENT makes it
 # refuse. A new round that is built afresh sets ROUND to its own directory
 # and SENT to False.
-ROUND = "round7"
-SENT = True
+#
+# round9/ is this build, from 21 December 2026: Amazon's audit, of the engine
+# as redesigned and merged on 22 November (PHASE7_DECISIONS.md, "Ruling, 17
+# October 2026 -- Amazon's audit ..." and "Ruling, 9 November 2026 -- Amazon's
+# audit sends Nova 2 Lite ..."). It is built afresh from the current code, so
+# it writes round9/ and round 7's files are out of its reach. Once round 9 has
+# been sent, SENT goes back to True. send_audit_round.py still sends round 8's
+# folders: it is repointed at the send, with the model's tokenizer and pins.
+ROUND = "round9"
+SENT = False
 PACKAGE_DIR = os.path.join(REPO, "docs", "audit_package")
 OUT_DIR = os.path.join(PACKAGE_DIR, ROUND)
 
@@ -150,9 +159,19 @@ MESSAGE2_DIR = os.path.join(OUT_DIR, "MESSAGE2_PART7")
 # claiming to be the standard, which is the same defect check 7.6 asks the
 # auditor to look for.
 MESSAGE1_HAND_WRITTEN = [
-    "item16_review_instruction_rev8.md",
+    "item16_review_instruction_rev10.md",
+    # v1.1's audit copy takes this place if Viktor approves v1.1 before the
+    # send (PHASE7_DECISIONS.md, "Ruling, 20 December 2026 -- entry 23, C6 and
+    # C7 ..."); until then v1.0 is the Constitution in force.
     "Phase7_Constitution_v1.0_RATIFIED_AUDITCOPY.txt",
 ]
+
+# A hand-written file still holding one of these is a draft: rev 10 marks each
+# fact it is waiting for this way. main() refuses to build a round from one;
+# --draft FOLDER builds it anyway, into a folder of its own outside this
+# round's, which is how a draft's counts are read from a package before the
+# send (21 December 2026).
+DRAFT_MARK = "\u27e6"
 
 # The Part 7 material written by hand (ruling of 29 September, "what the auditor
 # sees"): the bias_score findings, the list for after the audit, and the points
@@ -166,7 +185,8 @@ MESSAGE1_HAND_WRITTEN = [
 # "a document the project wrote for the Part 7 pass" (PHASE7_DECISIONS.md, the
 # ruling of 30 September on what rev 8 says about this round's test).
 MESSAGE2_HAND_WRITTEN = [
-    "part7_material_PART7_ONLY.md",
+    # Rounds 7 and 8's is part7_material_PART7_ONLY.md, kept as it was sent.
+    "part7_material_round9_PART7_ONLY.md",
 ]
 HAND_WRITTEN = MESSAGE1_HAND_WRITTEN + MESSAGE2_HAND_WRITTEN
 
@@ -175,8 +195,18 @@ HAND_WRITTEN = MESSAGE1_HAND_WRITTEN + MESSAGE2_HAND_WRITTEN
 # ec4e5fd, about 110K tokens instead of about 300K). The range excludes it:
 # e65a0f7 is the baseline of docs/audit_change_list.md, the tree the last
 # independent round (the round-6 fix-verification of 14 September) was checked
-# against.
-PART7_COMMITS_SINCE = "e65a0f7"
+# against. That was rounds 7 and 8, and build_round8_package.py names e65a0f7
+# itself. Round 9 starts after e186423, the commit rounds 7 and 8's package was
+# built from and the last one an independent reviewer has read.
+PART7_COMMITS_SINCE = "e186423"
+
+# And only the commits that changed the engine bundle's Python files, those
+# since deleted included (21 December 2026, Claude's, Viktor's to reverse). All
+# the messages since e186423 were 1,231,282 bytes at 37330fa; at the 0.25 to
+# 0.26 tokens a byte rounds 7 and 8's packages measured, the second request
+# would have passed 1,000,000 tokens, the context Nova 2 Lite is served with.
+# The rest are documents, tests and tooling, whose shape the history file shows.
+PART7_COMMIT_PATHS = ("*.py", ":!docs", ":!tests", ":!run_tests.py", ":!test_live.py")
 
 # Part 8 is gone, so this script no longer reads the four qwen_reasoning_*.txt in
 # the repository root. Two things follow and neither is obvious.
@@ -224,6 +254,19 @@ PART7_COMMITS_SINCE = "e65a0f7"
 # reads both, so the engine bundle is code_hash's files less these two.
 TEST_ROOT_FILES = {"run_tests.py", "test_live.py"}
 
+# Left out of the test bundle, by name, and said so in the bundle's header, in
+# the manifest and in the instruction's Section 4 (21 December 2026, Claude's,
+# Viktor's to reverse). These test the scripts that measure and send an audit,
+# which are under docs/ and so not in the package either; and their docstrings
+# say which model each earlier round went to and how its report fared, which
+# is an earlier audit's outcome, the thing this script exists to keep out.
+# send_round8_fix_verification.py left its own test out for the same reason.
+WITHHELD_TESTS = (
+    "tests/test_package_token_check.py",
+    "tests/test_send_audit_round.py",
+    "tests/test_send_round8_fix_verification.py",
+)
+
 # Not source, but the auditor needs them: Tier 3 asks about controlled changes
 # and pinned dependencies, and Item 5 asks about reproducibility. Withholding
 # requirements.txt and then grading "are dependencies pinned" is asking a
@@ -253,8 +296,8 @@ def _walk(kind):
     One bundle's .py files, as paths relative to the repository, sorted.
 
     "tests": TEST_ROOT_FILES, and every .py under tests/ in no directory
-    code_hash skips, tests apart. Otherwise the engine: the files code_hash
-    reads, less TEST_ROOT_FILES.
+    code_hash skips, tests apart, less WITHHELD_TESTS. Otherwise the engine:
+    the files code_hash reads, less TEST_ROOT_FILES.
     """
     fingerprint = _code_fingerprint()
     if kind == "tests":
@@ -266,7 +309,7 @@ def _walk(kind):
                 if name.endswith(".py"):
                     rel = os.path.relpath(os.path.join(root, name), REPO)
                     found.append(rel.replace(os.sep, "/"))
-        return sorted(found)
+        return sorted(p for p in found if p not in WITHHELD_TESTS)
     return [p for p in fingerprint.iter_source_files(REPO) if p not in TEST_ROOT_FILES]
 
 
@@ -401,14 +444,17 @@ def _history_metadata():
     return "\n".join(lines) + "\n"
 
 
-def _full_messages(since=PART7_COMMITS_SINCE, until="HEAD"):
+def _full_messages(since=PART7_COMMITS_SINCE, until="HEAD", paths=()):
     # `until` (4 October 2026): round 8 sends the messages up to the tag its
     # package was built from, not up to the commit it is sent from
     # (build_round8_package.py). With the default, what it writes is unchanged.
     base = _git("rev-parse", "--verify", f"{since}^{{commit}}")
-    count = _git("rev-list", "--count", f"{since}..{until}")
+    # `paths` (21 December 2026): round 9 sends the messages of the commits that
+    # changed the engine only. Without it, what this writes is unchanged.
+    only = ["--", *paths] if paths else []
+    count = _git("rev-list", "--count", f"{since}..{until}", *only)
     log = _git("log", "--format=commit %H%nDate: %ad%n%n%B%n---%n", "--date=iso",
-               f"{since}..{until}")
+               f"{since}..{until}", *only)
     failed = [out for out in (base, count, log) if out.startswith("<git")]
     if failed:
         # Previously a failed git call went into the file as its text. This
@@ -416,6 +462,12 @@ def _full_messages(since=PART7_COMMITS_SINCE, until="HEAD"):
         # are an error string must not look complete.
         sys.exit(f"REFUSING TO BUILD: the commit messages since {since} could not be "
                  f"read: {failed[0]}")
+    which = ""
+    if paths:
+        every = _git("rev-list", "--count", f"{since}..{until}")
+        which = (f"Of the {every} commits made in that range, these are the ones that changed\n"
+                 "the engine's Python files. The others changed documents, tests, tooling or\n"
+                 "data; the metadata-only file in the first message lists every one.\n\n")
     header = (
         "# Commit messages — FOR PART 7 ONLY\n\n"
         "**This file comes in a second message, after Parts 1 through 6 of your report\n"
@@ -425,6 +477,7 @@ def _full_messages(since=PART7_COMMITS_SINCE, until="HEAD"):
         f"They are the messages of the {count} commits made after `{base}`, newest\n"
         "first -- not the whole history, whose shape the metadata-only file in the\n"
         "first message covers.\n\n"
+        f"{which}"
         "They support Part 7: places where the stated intent and the shipped code\n"
         "differ, and any claim here your own reading does not support.\n\n---\n\n"
     )
@@ -584,15 +637,33 @@ def _transcripts():
     return "".join(parts)
 
 
-def main():
+def _arguments(argv):
+    parser = argparse.ArgumentParser(description="Builds the audit package.")
+    parser.add_argument("--draft", metavar="FOLDER",
+                        help="build into FOLDER, which must not exist, from hand-written "
+                             "files that may still hold draft marks; never sent")
+    return parser.parse_args(argv)
+
+
+def main(argv=()):
+    args = _arguments(list(argv))
     # The round directory is made by the first write into it, not here: a
     # build that refuses below says "Nothing has been written", and until
     # 29 September 2026 it had already made an empty round directory.
 
     if SENT:
-        sys.exit(f"REFUSING TO BUILD: {ROUND} was sent on 30 September 2026, and round 8 "
-                 f"is built from its files (build_round8_package.py). Rebuilding "
-                 f"{ROUND}/ would overwrite them. Nothing has been written.")
+        sys.exit(f"REFUSING TO BUILD: {ROUND} was sent, and its files are the record of "
+                 f"what the auditor read. Rebuilding {ROUND}/ would overwrite them. "
+                 f"Nothing has been written.")
+
+    out_dir, message1_dir, message2_dir = OUT_DIR, MESSAGE1_DIR, MESSAGE2_DIR
+    if args.draft:
+        out_dir = os.path.abspath(args.draft)
+        if os.path.exists(out_dir):
+            sys.exit(f"REFUSING TO BUILD: {out_dir} exists. A draft goes to a folder "
+                     f"of its own. Nothing has been written.")
+        message1_dir = os.path.join(out_dir, os.path.basename(MESSAGE1_DIR))
+        message2_dir = os.path.join(out_dir, os.path.basename(MESSAGE2_DIR))
 
     source_files = _walk("source")
     test_files = _walk("tests")
@@ -613,6 +684,16 @@ def main():
     if missing:
         sys.exit(f"REFUSING TO BUILD: these inputs are missing: {missing}. "
                  f"Nothing has been written.")
+    if not args.draft:
+        drafts = []
+        for name in HAND_WRITTEN:
+            with open(os.path.join(PACKAGE_DIR, name), encoding="utf-8") as fh:
+                marks = fh.read().count(DRAFT_MARK)
+            if marks:
+                drafts.append(f"{name} ({marks})")
+        if drafts:
+            sys.exit(f"REFUSING TO BUILD: these still hold draft marks: "
+                     f"{', '.join(drafts)}. Nothing has been written.")
 
     project_present = [p for p in PROJECT_FILES if os.path.exists(os.path.join(REPO, p))]
 
@@ -626,7 +707,10 @@ def main():
     test_text, test_entries = _bundle(
         test_files,
         "Phase-7 Structural Quant Engine — complete test suite",
-        "Every test module and the runner. These were written by the same party that "
+        "Every test module and the runner, less the "
+        f"{len(WITHHELD_TESTS)} that test the scripts the project sends audits with "
+        f"({', '.join(WITHHELD_TESTS)}), which Section 4 of your instructions explains. "
+        "These were written by the same party that "
         "wrote the fixes they check, which is what Section 7.3 of your instructions "
         "asks you to bear in mind.")
 
@@ -639,6 +723,7 @@ def main():
         f"- Round: {ROUND}",
         f"- Source files: {len(source_entries)}",
         f"- Test files: {len(test_entries)}",
+        f"- Test files left out, by name: {', '.join(WITHHELD_TESTS)}",
         "",
         "Every file's SHA-256 is listed below, computed from the exact bytes placed in",
         "the bundle. If a file in the bundle does not hash to the value here, the",
@@ -670,22 +755,22 @@ def main():
         # ever sent. From round 7 it is sent -- in the second request, after
         # Parts 1-6 are committed -- and cut to the commits since
         # PART7_COMMITS_SINCE (ruling of 29 September 2026).
-        "commit_messages_PART7_ONLY.md": _full_messages(),
+        "commit_messages_PART7_ONLY.md": _full_messages(paths=PART7_COMMIT_PATHS),
     }
 
     # Rebuilt from empty each time. A stale file left behind in either folder
     # from a previous build is the same hazard this layout exists to remove,
     # one level down.
-    for directory in (MESSAGE1_DIR, MESSAGE2_DIR):
+    for directory in (message1_dir, message2_dir):
         shutil.rmtree(directory, ignore_errors=True)
         os.makedirs(directory, exist_ok=True)
 
     written = 0
     total_bytes = 0
     for folder, built, hand_written, what in (
-            (MESSAGE1_DIR, message1, MESSAGE1_HAND_WRITTEN,
+            (message1_dir, message1, MESSAGE1_HAND_WRITTEN,
              "the first message: the instruction and Parts 1-6's material"),
-            (MESSAGE2_DIR, message2, MESSAGE2_HAND_WRITTEN,
+            (message2_dir, message2, MESSAGE2_HAND_WRITTEN,
              "the second message, sent only after the reply to the first is committed")):
         print(f"\n{os.path.basename(folder)}/ -- {what}:")
         for name, text in built.items():
@@ -712,7 +797,7 @@ def main():
             total_bytes += size
             print(f"  {name:38} {size:>9,} bytes")
 
-    with open(os.path.join(OUT_DIR, "MANIFEST.md"), "w",
+    with open(os.path.join(out_dir, "MANIFEST.md"), "w",
               encoding="utf-8", newline="\n") as fh:
         fh.write("\n".join(manifest))
 
@@ -722,7 +807,7 @@ def main():
     # at this audit went out carrying a superseded revision of the reviewer
     # instruction, and nothing in its report revealed that. So each round says,
     # in its own directory, what is sent and how.
-    with open(os.path.join(OUT_DIR, "README.md"), "w",
+    with open(os.path.join(out_dir, "README.md"), "w",
               encoding="utf-8", newline="\n") as fh:
         fh.write(
             f"# {ROUND}\n\n"
@@ -750,4 +835,4 @@ def main():
     print(f"HEAD: {head}")
 
 if __name__ == "__main__":
-    main()
+    main(sys.argv[1:])

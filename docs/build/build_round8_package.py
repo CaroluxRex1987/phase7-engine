@@ -102,6 +102,7 @@ REUSED = {
 
 PART7_DOCUMENT = "part7_material_PART7_ONLY.md"
 COMMIT_MESSAGES = "commit_messages_PART7_ONLY.md"
+COMMITS_SINCE = "e65a0f7"
 # What round 7's build wrote for the commits after e65a0f7 up to the tag (90
 # of them), on Viktor's machine on 30 September 2026; the same bytes were
 # regenerated from an autocrlf clone on Linux on 4 October 2026.
@@ -194,7 +195,8 @@ def check_commit_messages():
     """The commit messages after e65a0f7 up to the tag, as round 7's build wrote them."""
     builder = _builder()
     try:
-        text = builder._full_messages(since=builder.PART7_COMMITS_SINCE, until=TAG)
+        # Named here since 21 December 2026: the builder's own cut is round 9's.
+        text = builder._full_messages(since=COMMITS_SINCE, until=TAG)
     except SystemExit as exc:
         return None, [str(exc)]
     raw = text.encode("utf-8")
