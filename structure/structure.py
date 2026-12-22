@@ -325,9 +325,9 @@ class StructureEngine:
         approach of using the high/low extremes of an adaptive lookback
         window, which measured price range, not where volume actually traded.
 
-        Falls back to the old adaptive-lookback method only if the volume
-        profile can't be computed or returns no usable result, so behavior
-        degrades gracefully instead of failing outright.
+        Raises RuntimeError when the profile cannot be computed or gives no
+        usable HVN and LVN. The fallback to the old adaptive-lookback method
+        that stood here was removed on 8 September 2026 (sweep item 5).
         """
         if df is None or df.empty:
             raise RuntimeError(

@@ -190,22 +190,25 @@ def test_the_lineage_survives_into_the_written_record(tmp_path):
     """
     The claim is about the log, not about a dict in memory, so the assertion is
     made on bytes read back off disk.
+
+    Entry 79, 22 December 2026: the log is the failure log. This wrote the
+    error through decision_log.write(), which is where the router sent it.
     """
+    import json
+
     from core import config, decision_log
 
-    record = {"symbol": "AEROUSDT", "timeframe": "4h",
-              "error": "Decision object construction failed: forced",
-              "provenance": {"source": "pinned"},
-              "lineage": {"run_hash": "def456"}}
-
-    written = decision_log.write(record, config, log_dir=str(tmp_path))
+    written = decision_log.write_failure(
+        "AEROUSDT", "4h", "Decision object construction failed: forced",
+        live=False, config=config, log_dir=str(tmp_path),
+        provenance={"source": "pinned"}, lineage={"run_hash": "def456"})
     assert written, "the log was not written, so this test proves nothing"
 
-    # B6, 6 October 2026: the record does not say it was fetched live, so
-    # write() files it in the pinned log under the directory it was given.
-    back = decision_log.read(decision_log.records_dir(str(tmp_path), False), "AEROUSDT")
+    with open(written, encoding="utf-8") as fh:
+        back = [json.loads(line) for line in fh]
     assert len(back) == 1
-    assert back[0]["decision"]["lineage"] == {"run_hash": "def456"}
+    assert back[0]["lineage"] == {"run_hash": "def456"}
+    assert back[0]["provenance"] == {"source": "pinned"}
 
 
 # ============================================================

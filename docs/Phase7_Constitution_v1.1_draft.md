@@ -5,8 +5,9 @@ is unchanged and stays the Constitution until Viktor approves v1.1. The one outs
 by GPT-6 Astra, was made of the first draft (this file at `d28ca18`) on 21 December 2026:
 `docs/audit_reports/round9-review_gpt-6-astra_2026-12-21/report.md`, its Part 1. This second
 draft answers it. What was taken and what was not is in DECISIONS, "Decision, 21 December
-2026 — GPT-6 Astra's review is in …". Written by Claude (Opus 5.6); the wording of Items 16
-and 7 is a suggestion, Viktor's to approve.*
+2026 — GPT-6 Astra's review is in …". Written by Claude (Opus 5.6). **Viktor approved the
+wording of Items 16 and 7, sections 1 and 2 below, on 22 December 2026** (DECISIONS, "Ruling,
+22 December 2026 — Items 16 and 7 of v1.1 …"); the rest waits for his approval of v1.1.*
 
 *Where the ratified text is quoted, it comes from `pdftotext -layout` of the v1.0 PDF at
 `0ea01e0`. Line breaks are joined, page headers are removed, and the superscript glossary
@@ -16,7 +17,8 @@ instruction and the Part 7 document go to the same review.*
 ## What v1.1 changes
 
 Seven changes. Two are amendments to Tier 1. Viktor ruled their first texts on 20 December
-(C1 and C2); the reviewer rejected both as drafted, and the texts below are new. Four are
+(C1 and C2); the reviewer rejected both as drafted; the texts below are new, and he approved
+them on 22 December. Four are
 the repairs of stale text he ruled the same day. The seventh is five more stale passages
 the reviewer found. Each amendment states what it weakens, as the amendment rule requires.
 The count of rules stays 44.
@@ -40,7 +42,7 @@ at its word, that made a finding of every part that is not meant to change one: 
 the hashes, the Bitcoin section. It also let a part pass on a test of a state the whole
 engine cannot reach.
 
-v1.1, suggested:
+v1.1, approved 22 December 2026:
 
 > "Every indicator, model, calculation or layer, whether new or already in the engine, must
 > exist because it solves a demonstrated problem or provides measurable value, not merely
@@ -77,7 +79,7 @@ the share of trades that reach T1 before the stop is reported beside it, not gra
 verdict "supports" the prediction as worded. The third is Claude's find, not the
 reviewer's.
 
-v1.1, suggested:
+v1.1, approved 22 December 2026:
 
 > "The engine must distinguish between describing current market conditions and
 > predicting future price behavior. Any predictive component must be empirically tested

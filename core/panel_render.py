@@ -298,11 +298,11 @@ def render_panel(decision):
         entry_score = safe_float(entry.get('score'), float('nan'))
 
         # C4 BUILD: position size and the standalone EV line were both
-        # dropped from the panel per Viktor's request -- the underlying
-        # numbers (including EV, which still appears inside Decision
-        # Reasoning below) are still computed upstream in
-        # engine_core.py/decision_model.py in case they're useful again
-        # later, just no longer read/shown here as their own line.
+        # dropped from the panel per Viktor's request. This note went on to
+        # say that both were still computed upstream; neither is. Position
+        # sizing went at sequence item 13 (his ruling of 29 August 2026),
+        # and EV, with its sentence in Decision Reasoning, at the redesign's
+        # stage 5 (15 November 2026).
 
     except Exception as e:
         logger.error(f"Failed to extract panel data: {e}")

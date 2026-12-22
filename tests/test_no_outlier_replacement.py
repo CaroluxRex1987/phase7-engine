@@ -305,13 +305,12 @@ def test_the_backup_atr_keeps_the_spike_too():
     from core import config
 
     df = _atr_spike()
-    tr = pd.concat([df["high"] - df["low"],
-                    (df["high"] - df["close"].shift(1)).abs(),
-                    (df["low"] - df["close"].shift(1)).abs()],
-                   axis=1).max(axis=1, skipna=True)
-    expected = tr.ewm(alpha=1.0 / float(config.ATR_LENGTH),
-                      adjust=False).mean()
-    assert _five_sigma_outliers(expected).iloc[-1], "precondition"
+    # Entry 80, 22 December 2026: the expected value is pandas_ta's own. It
+    # was an ewm() written out here as the fallback wrote it, so the test
+    # agreed with the fallback about where the average starts.
+    expected = ind.ta.atr(df["high"], df["low"], df["close"],
+                          length=config.ATR_LENGTH)
+    assert _five_sigma_outliers(expected.dropna()).iloc[-1], "precondition"
 
     restore = _without(ind, ["atr"])
     try:
@@ -320,7 +319,7 @@ def test_the_backup_atr_keeps_the_spike_too():
         restore()
 
     assert "ATR" not in [f.indicator for f in failures], failures
-    assert out["ATR"].iloc[-1] == expected.iloc[-1]
+    assert out["ATR"].iloc[-1] == pytest.approx(expected.iloc[-1], rel=1e-12)
 
 
 def test_a_decision_bar_move_in_a_flat_market_survives_in_every_indicator():
@@ -353,8 +352,9 @@ def test_a_decision_bar_move_in_a_flat_market_survives_in_every_indicator():
         f"{[f.indicator for f in failures_fb]} (finding 7)")
     close = df["close"]
     for length, col in ((20, "EMA_20"), (50, "EMA_50")):
-        expected = close.ewm(span=length, adjust=False).mean().iloc[-1]
-        assert out_fb[col].iloc[-1] == expected, col
+        # pandas_ta's own, restored above (entry 80, 22 December 2026).
+        expected = ind.ta.ema(close, length=length).iloc[-1]
+        assert out_fb[col].iloc[-1] == pytest.approx(expected, rel=1e-12), col
     for col in ("RSI", "ATR"):
         assert out_fb[col].iloc[-1] != out_fb[col].iloc[-2], (
             f"the {col} fallback's decision bar equals the previous bar")

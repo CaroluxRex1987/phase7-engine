@@ -329,6 +329,24 @@ def unbacked_candle(df):
     )
 
 
+def _start_from_mean(series, length):
+    """
+    `series` with its first `length` values replaced by their mean, placed on
+    the last of them, the rows before it NaN.
+
+    ENTRY 80, 22 December 2026. This is where pandas_ta starts ta.ema and
+    ta.atr (pandas_ta 0.4.71b0, `presma` in both), so an ewm() over the result
+    is their number and not one that approaches it. The EMA and ATR fallbacks
+    below ran their ewm() over the series itself, which starts from its first
+    value. The two starts fade together, but not within a short frame.
+    """
+    started = series.astype(float).copy()
+    mean = started.iloc[:length].mean()
+    started.iloc[:length] = np.nan
+    started.iloc[length - 1] = mean
+    return started
+
+
 def add_technical_indicators(df: pd.DataFrame, inplace: bool = False):
     """
     Add the core technical indicators, and report anything that could not be
@@ -374,12 +392,21 @@ def add_technical_indicators(df: pd.DataFrame, inplace: bool = False):
 
     THE EMA FALLBACK IS KEPT, DELIBERATELY
 
-    close.ewm(span=20).mean() is not a fabrication. It is the definition of an
-    EMA, computed with pandas instead of pandas_ta, and it produces the same
-    number. A fallback that recomputes the same quantity by another route is
-    not the defect this item is about — substituting a constant for a
-    measurement is. Recorded so the distinction is deliberate rather than an
-    oversight.
+    It is the same EMA computed with pandas instead of pandas_ta: an ewm() of
+    the same span, started from the mean of the first `length` closes as
+    ta.ema is (_start_from_mean). A fallback that recomputes the same quantity
+    by another route is not the defect this item is about — substituting a
+    constant for a measurement is. Recorded so the distinction is deliberate
+    rather than an oversight.
+
+    ENTRY 80, 22 December 2026: until then it started from the first close,
+    and this section said the two gave the same number. On a frame of 450
+    candles they do. On one of 50 they do not: over 150 random frames a
+    length, at 3% a candle, EMA_50 at the last candle was off by a median of
+    1.5% and at most 7.1% at 50 candles, 0.1% and 0.6% at 120. A pair listed
+    20 days ago has 120 4h candles; one listed 50 days ago has 50 daily ones.
+    The RSI and ATR fallbacks had the same fault, smaller (0.9 points and 0.7%
+    at 50 candles, medians), and start as pandas_ta's do now.
 
     The RSI and ATR fallbacks make the same claim, and until 5 September 2026
     it was not true of them. Both smoothed with a simple moving average where
@@ -388,7 +415,9 @@ def add_technical_indicators(df: pd.DataFrame, inplace: bool = False):
     of ATR apart on this repo's own fixture. Audit Finding 5. Both now use
     Wilder's smoothing; see the notes at each fallback. The distinction this
     section draws is only worth drawing if the equivalence it rests on is
-    checked, so tests/test_no_fabricated_fallbacks.py checks it.
+    checked, so tests/test_no_fabricated_fallbacks.py checks it on the
+    fixture's 450 candles, and
+    tests/test_a_fallback_gives_pandas_tas_number.py on short frames.
 
     RUNS THAT DEGRADE DO NOT HALT
 
@@ -511,7 +540,8 @@ def add_technical_indicators(df: pd.DataFrame, inplace: bool = False):
         except Exception as primary:
             try:
                 fallback_ema = clean_series(
-                    close_prices.ewm(span=length, adjust=False).mean(),
+                    _start_from_mean(close_prices, length)
+                    .ewm(span=length, adjust=False).mean(),
                     method="forward_fill")
                 unusable = unusable_reason(fallback_ema, f"the manual {name}")
                 if unusable:
@@ -567,16 +597,20 @@ def add_technical_indicators(df: pd.DataFrame, inplace: bool = False):
             #
             # Wilder's RMA is an EWM with alpha = 1/length and no adjustment.
             # Same fixture, same bar: this version reads 69.140344 against
-            # pandas_ta's 69.140344. The two seed differently over the first
-            # bars — pandas_ta seeds from an SMA of the first `length` — so
-            # early values still differ; the gap is under 1e-6 by bar 216 of
-            # 450 and under 5.2e-8 across the last 200. The engine reads
-            # .iloc[-1] of a 300-bar frame, so the bar that decides is
-            # identical to about 1e-11.
+            # pandas_ta's 69.140344.
+            #
+            # ENTRY 80, 22 December 2026. This note went on to say that the
+            # two seed differently and that it does not matter on a 300-bar
+            # frame. A young pair's frame is shorter. And it was wrong that
+            # pandas_ta's RSI is seeded from an SMA (0.4.71b0, read): it
+            # averages from the first CHANGE. The first candle has none, and
+            # `where` turned that absence into a change of zero, which the
+            # average then started from. clip() leaves it absent, so the two
+            # start on the same candle.
             delta = df["close"].diff()
             _rsi_alpha = 1.0 / float(config.RSI_LENGTH)
-            gain = delta.where(delta > 0, 0).ewm(alpha=_rsi_alpha, adjust=False).mean()
-            loss = (-delta.where(delta < 0, 0)).ewm(alpha=_rsi_alpha, adjust=False).mean()
+            gain = delta.clip(lower=0).ewm(alpha=_rsi_alpha, adjust=False).mean()
+            loss = (-delta).clip(lower=0).ewm(alpha=_rsi_alpha, adjust=False).mean()
             # RULING, 12 September 2026 (Viktor): fix the RSI fallback.
             # AUDIT (requested-run 5, GPT-6 Astra's round-5 report, 12
             # September). A purely monotonic price run -- a real, if rare,
@@ -822,17 +856,17 @@ def add_technical_indicators(df: pd.DataFrame, inplace: bool = False):
             # instrument, silently, on any run where pandas_ta's ATR failed.
             #
             # With Wilder's smoothing the final bar reads 0.01055373 — equal to
-            # pandas_ta to the printed precision. See the RSI note above for
-            # the seeding difference over the first bars.
+            # pandas_ta to the printed precision.
             #
-            # One mechanical consequence: `rolling(window=n)` left the first
-            # n-1 bars NaN and `ewm(adjust=False)` does not, so on this
-            # fallback path the column now carries values from bar 1. Only
-            # .iloc[-1] is read for the decision; the change is visible to
-            # anything that plots or slices the early frame.
-            atr = clean_series(tr.ewm(alpha=1.0 / float(config.ATR_LENGTH),
-                                      adjust=False).mean(),
-                               method="forward_fill")
+            # ENTRY 80, 22 December 2026: started from the mean of the first
+            # `length` true ranges, as ta.atr is (_start_from_mean). It
+            # started from the first one, which left ATR off by a median of
+            # 0.7% and at most 3.5% on random 50-candle frames. The first
+            # n-1 bars are NaN again, as they are in pandas_ta's.
+            atr = clean_series(
+                _start_from_mean(tr, config.ATR_LENGTH)
+                .ewm(alpha=1.0 / float(config.ATR_LENGTH), adjust=False).mean(),
+                method="forward_fill")
             unusable = unusable_reason(atr, "the manual true range")
             if unusable:
                 raise ValueError(unusable)

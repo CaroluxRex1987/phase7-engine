@@ -1,32 +1,32 @@
 # Next step — read this first
 
-*21 December 2026, in the session that opened at 21:58 that day, on Opus 5.6, its second
-commit. Written by the commit that follows `d28ca18`: **GPT-6 Astra's review is in and
-filed** (DECISIONS, "Decision, 21 December 2026 — GPT-6 Astra's review is in …", Claude's,
-his to reverse; the report is
-`docs/audit_reports/round9-review_gpt-6-astra_2026-12-21/report.md`). 10.16 USD, the pinned
-checkpoint, finished normally. It was sent weeks earlier than ruled, Claude's error, recorded
-there. **v1.1's second draft answers its Part 1**
-(`docs/Phase7_Constitution_v1.1_draft.md`): new wording suggested for Items 16 and 7, the
-repairs reworded, five more stale passages, the scope freeze's reading written out. No engine
-file changes. **Next, Viktor's:** approve or change Items 16 and 7, then v1.1; and entry 81.
-**Next, Claude's, in this order:** (1) entry 79's patch, a failed assembly recorded as a
-decision, with entry 80 and two stale docstrings in it; it moves `code_hash`, and lands
-before the tester's version of 10 January; (2) the review's Part 2 checked against the code
-point by point, and rev 10 corrected: 20 of R1 to R32 and 26 other sentences, **none of them
-checked yet**; (3) its Part 3 and the Part 7 document the same way; (4) a ledger entry for
-the review (roster section 7); then Amazon's send, whose own work is listed in "Decision,
-21 December 2026 — round 9's package …" and "… the outside review's request …". **Rev 10 is
-not sendable.** A paid step waits for Viktor's yes to that step. **`d28ca18`'s landing** was
-checked at 22:56 and holds. `code_hash` stays
-`f8f54b2e6a3407ef5867eb0eb21fac4356bd0eb2beb5d3b412cc1d4a86c94161`, `run_hash` and the
-golden snapshots do not move, and the counts are 1217 tests (1216 and one new): with
-`pandas_ta` 1217 passed, without it 989 passed and 224 skipped, and `run_tests.py`
-1148 / 0 / 0 with 31 not run (Linux sandbox, Python 3.12.3, on the applied tree). **The
-patch-delivery skill** is current with DECISIONS at `52db05e`: nineteen entries added since,
-this commit's included, none changing a procedure in it (the first seventeen by a text search
-of their closing statements). **Entry 76** moves before the audit only if Viktor says so (his,
-Open items).
+*22 December 2026, in the session that opened at 00:37 that day, on Opus 5.6. Written by the
+commit that follows `928fb67`: **entries 79 and 80 are fixed in one patch** (DECISIONS,
+"Decision, 22 December 2026 — entries 79 and 80 in one patch …", Claude's, his to reverse). A
+decision object that fails while it is assembled goes to the failure log and no longer to the
+decision log, and its record keeps the run's provenance and lineage. The EMA, ATR and RSI
+fallbacks give `pandas_ta`'s number on a short frame too; the entry had named the EMA only.
+Three stale texts are corrected. **Items 16 and 7 are approved** as worded in v1.1's second
+draft at `928fb67` (DECISIONS, "Ruling, 22 December 2026 — Items 16 and 7 of v1.1 …");
+v1.1 as a whole is not. **Next, Viktor's:** v1.1 as a whole
+(`docs/Phase7_Constitution_v1.1_draft.md`), and entry 81. **Next, Claude's, in this order:**
+(1) the review's Part 2 checked against the code point by point, and rev 10 corrected: 20 of
+R1 to R32 and 26 other sentences, **none of them checked yet**; this commit moved only rev
+10's line numbers and its list of tests; (2) its Part 3 and the Part 7 document the same way;
+(3) a ledger entry for the review (roster section 7); then Amazon's send, whose own work is
+listed in "Decision, 21 December 2026 — round 9's package …" and "… the outside review's
+request …". **Rev 10 is not sendable.** A paid step waits for Viktor's yes to that step.
+**`928fb67`'s landing** was checked at 00:36 and holds. `code_hash` moves to
+`baafc1a09e8e5a017469228c5ed5f1337fba74681a4e5d2e8fcc97e5f1faf57f` (Python 3.12.3 in the
+Linux sandbox; his machine's is in the commit message), and the scheduled task's count
+restarts. `run_hash` and the golden snapshots do not move. The counts are 1220 tests (1217 and
+three new): with `pandas_ta` 1220 passed, without it 989 passed and 227 skipped, and
+`run_tests.py` 1151 / 0 / 0 with 31 not run (Linux sandbox, on the applied tree). README's
+counts are current again, last so at `66d0a2c`. **The
+patch-delivery skill** is current with DECISIONS at `52db05e`: twenty-one entries added since,
+this commit's two included, none changing a procedure in it (the first seventeen by a text
+search of their closing statements). **Entry 76** moves before the audit only if Viktor says
+so (his, Open items).
 **Found on 20 December at 01:07, by Viktor:** `entry17_gate5_measurement_v1.md` is in
 neither `E:\phase7_engine` nor `G:\Phase_7_Engine_Random_Files`; Open items. **The tester
 gets a version on 10 January 2027, labelled not yet re-audited; the range-trading mode
@@ -36,16 +36,16 @@ audit is late January at the earliest, more likely February (DECISIONS, "Correct
 19 December 2026 — the 10 January plan …", Claude's estimate, not measured). The redesign is
 built and merged (THE REDESIGN'S BUILD, below), and `master` runs it. `origin/redesign` is
 still on GitHub: deleting it is his call. The Engineering Notes are current through Entry
-#324, `7a4007d`, and thirty-one commits behind: `2fed6cd`, `4160d27`, `b4c5bce`,
+#324, `7a4007d`, and thirty-two commits behind: `2fed6cd`, `4160d27`, `b4c5bce`,
 `96d9abe`, `deddb2e`, `5459a91`, `f834c65`, `85e7fe3`, `66d0a2c`, `fc2d4d1`, `03ec41a`,
 `b8641d5`, `cb4d099`, `9cb82f4`, `52db05e`, `d428b6f`, `c432ea5`, `2824d5b`, `7c8c799`,
 `45c8257`, `d952d85`, `88877af`, `01501c4`, `0ea01e0`, `9eb9c65`, `8f28921`, `a4260e6`,
-`37330fa`, `9ac9475`, `d28ca18` and the commit that writes this line; their regeneration is on Claude's list
+`37330fa`, `9ac9475`, `d28ca18`, `928fb67` and the commit that writes this line; their regeneration is on Claude's list
 after rev 10.
 **The backup:**
 `fc2d4d1`'s copies hold every live record through 18:58:23 UTC on 18 December; a push
 before about 25 December is not stopped for the backup (read from the rule, not run). The
-lines this commit removed from the version at `a4260e6` are in HISTORY, which points to
+lines this commit removed from the version at `928fb67` are in HISTORY, which points to
 that whole version in git. Viktor's usage is tight this week (his word at 14:21 on
 20 December, again at 19:50, and the app's warning he showed at 00:00 on 21 December that
 he runs out on Wednesday before Friday's reset); at 02:22 he asked for rev 10 and the rest
@@ -3813,7 +3813,8 @@ only: no engine code, no test, no tooling; it moves no `code_hash`.
 
 ## Where things stand, right now
 
-- **Tip:** the commit that writes this line (a commit cannot name its own hash) —
+- **Tip:** the head block has it. This bullet stops at `85e7fe3`, 17 December, and is not
+  brought further (found 22 December; until then it called that commit the tip). `85e7fe3`:
   POWERUSDT the default pair and the current price on the panel and the chart, Viktor's
   two rulings of 21:18 on 17 December, and `f834c65`'s landing recorded, which moves
   `code_hash`. Before it: `f834c65` (entry 2, candles read for bad data, his ruling of
@@ -7831,13 +7832,17 @@ the work before the audit, entry 1 apart.
   `except`, and `route_and_execute` writes it to the decision log and not, by `_failed`, to
   the failure log. None of 1,744 live records holds one. Entry 79; not in the sort. Claude's:
   fixed before Amazon's audit and the tester's version, with a test that makes
-  `DecisionModel.evaluate` raise. Moves `code_hash`.
+  `DecisionModel.evaluate` raise. Moves `code_hash`. **22 December: fixed** by the commit
+  after `928fb67` (DECISIONS, "Decision, 22 December 2026 — entries 79 and 80 in one patch …";
+  `tests/test_a_failed_run_is_recorded.py`). Closed.
 - **The EMA fallback is not the same number** (the same review, point 3; measured in the
   sandbox the same day). `indicators/indicators.py`, `ewm(span=length, adjust=False)` starts
   from the first close, `ta.ema` from the mean of the first `length`; the docstring says they
   agree. At 50 rows the median difference was 1.4% to 3.1%, at 200 under 0.01%. A fallback
   that succeeds is not recorded. Entry 80; not in the sort. Claude's: in 79's patch, seeded as
-  `ta.ema` is, and the docstring corrected.
+  `ta.ema` is, and the docstring corrected. **22 December: fixed** in that patch, and the ATR
+  and RSI fallbacks with it, which had the same fault, smaller
+  (`tests/test_a_fallback_gives_pandas_tas_number.py`). Closed.
 - **AGGRESSIVE cannot be reached** (the same review, on R16 and R20; read from the code the
   same day). Since `7c8c799` only HIGH volatility trades, and AGGRESSIVE needs the regime
   NORMAL or LOW. The last one in his logs is of 19 November. Entry 81; not in the sort.
@@ -8191,9 +8196,9 @@ give, not a decision.
   "Found means" sentences (C5 (c)). For that check, GPT-6.2 and GPT-6.3 Astra
   exist too, and which model does it is brought to Viktor first. Owed: a ledger entry for the
   review (roster section 7).
-- **Viktor's: Items 16 and 7, and v1.1** (`docs/Phase7_Constitution_v1.1_draft.md`, the
-  second draft). The wording is Claude's suggestion of 21 December and departs from C1's and
-  C2's ruled texts.
+- **Viktor's: v1.1 as a whole** (`docs/Phase7_Constitution_v1.1_draft.md`, the second
+  draft): the four repairs, the five more stale passages and the reading that the scope
+  freeze has lifted. He approved Items 16 and 7 as worded there on 22 December at 00:36.
 - **Viktor's, only if he prefers it: the two comments that say "held-back defect"**
   (found 21 December; `models/decision_model.py:954` and `indicators/trend_readings.py:47`).
   An auditor who reads them learns that known defects are left in for it to find, though not

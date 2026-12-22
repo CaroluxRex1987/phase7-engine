@@ -390,7 +390,7 @@ this document, line and quotation both, last held at `37330fa` with piece 3's ch
 - **R4.** A candle among the last twenty with a volume over ten times the median of those
   twenty degrades the run, and the window stays twenty candles. "Decision, 19 December
   2026 — entries 16 and 25 …". `indicators/indicators.py:16` (`SPIKE_RATIO = 10.0`),
-  `core/config.py:130` (`VOLUME_SPIKE_WINDOW = 20`), `indicators/indicators.py:909`
+  `core/config.py:130` (`VOLUME_SPIKE_WINDOW = 20`), `indicators/indicators.py:943`
   (`spikes = finite_recent[finite_recent > SPIKE_RATIO * baseline_median]`).
 - **R5.** An indicator value is not replaced for lying far from the rest of its series; an
   infinite value becomes a missing one. "Ruling, 27 September 2026 — indicator values are
@@ -575,7 +575,7 @@ this document, line and quotation both, last held at `37330fa` with piece 3's ch
   decision log, and a record names the pair its run was for. "Ruling, 2 December 2026 —
   entry 24: a run that returns an error is recorded in a failure log of its own …";
   "Ruling, 11 December 2026 — entry 42: a record names the pair its run was for …".
-  `core/decision_log.py:624` (`def write_failure(`), `core/decision_log.py:182`
+  `core/decision_log.py:629` (`def write_failure(`), `core/decision_log.py:187`
   (`def config_snapshot(config, symbol):`).
 
 ### Files changed since the package round 8 read
@@ -595,8 +595,9 @@ only.
 `models/signal_router.py`, `structure/structure.py`, `utils/decision_log_backup.py`,
 `utils/plotting.py`.
 
-**Tests, 58 new,** under `tests/`:
+**Tests, 59 new,** under `tests/`:
 `suite_guard/sitecustomize.py`, `test_a_failed_4h_supertrend_refuses_nothing.py`,
+`test_a_fallback_gives_pandas_tas_number.py`,
 `test_a_failed_run_is_recorded.py`, `test_a_record_names_its_own_pair.py`,
 `test_an_absent_value_is_not_a_reading.py`,
 `test_an_unmeasured_direction_keeps_the_last_measured_bias.py`,
@@ -637,7 +638,7 @@ only.
 `test_trend_direction_source.py`, `test_trend_score_has_a_denominator.py`,
 `test_validation_score_has_a_denominator.py`, `test_volume_agreement.py`.
 
-**56 changed,** under `tests/` except `run_tests.py`:
+**57 changed,** under `tests/` except `run_tests.py`:
 `run_tests.py`, `conftest.py`, `test_bias_label.py`,
 `test_btc_correlation_alignment.py`, `test_btc_degradation_stays_informational.py`,
 `test_closed_candles.py`, `test_code_fingerprint.py`, `test_decision_bar_integrity.py`,
@@ -652,7 +653,8 @@ only.
 `test_macro_counts_once.py`, `test_minimum_bias_strength.py`,
 `test_neutral_bias_prints_no_plan.py`, `test_no_circular_reasoning.py`,
 `test_no_dead_columns.py`, `test_no_fabricated_defaults_remain.py`,
-`test_no_fabricated_fallbacks.py`, `test_no_lookahead.py`, `test_no_position_sizing.py`,
+`test_no_fabricated_fallbacks.py`, `test_no_lookahead.py`,
+`test_no_outlier_replacement.py`, `test_no_position_sizing.py`,
 `test_no_risk_free_conviction.py`, `test_panel_no_fabricated_price_defaults.py`,
 `test_panel_prints_only_what_was_computed.py`, `test_pinned_source.py`,
 `test_plan_direction_and_side.py`, `test_plan_entry_is_the_decision_close.py`,

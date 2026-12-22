@@ -131,7 +131,7 @@ refusal.
   (`detailed_bias = raw_bias`), and Bitcoin's, `core/engine_core.py:1159`
   (`btc_detailed_bias = btc_raw_bias`). The two differed until the redesign.
 - **K6. Two places show an action without the UNTESTED line.** R29 covers the panel. The
-  process log's line, `models/signal_router.py:234`
+  process log's line, `models/signal_router.py:244`
   (`logger.info(f"Signal router successfully processed {symbol} [{timeframe}] -> Action:`),
   and the simulated order (H3) name the action and do not say that it is untested.
 

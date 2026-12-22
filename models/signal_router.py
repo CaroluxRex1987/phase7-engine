@@ -221,6 +221,16 @@ class SignalRouter:
                     chart_path=raw_output.get("chart_path")
                 )
 
+                # ENTRY 79, 22 December 2026 (found by GPT-6 Astra's review,
+                # its Part 5, point 1): _build_decision_object catches what
+                # goes wrong inside it and returns an error, and that return
+                # was not looked at here. So it was written to the decision
+                # log, whose every line is a decision, and left no failure
+                # record -- against the ruling on entry 24. It is a run that
+                # returned an error, and goes the way of the others.
+                if "error" in decision:
+                    return self._failed(symbol, timeframe, decision)
+
                 # SEQUENCE ITEM 12 (Item 6): write the log the panel has
                 # claimed since the engine was built, and record whether it
                 # actually happened. The panel prints the line only when there
@@ -259,7 +269,16 @@ class SignalRouter:
         another way -- live_trading.run_once, a direct call -- left none
         (round 8's Part 7 reply, section 1(5)). Each now appends one record
         to the pair's failure log (core/decision_log.py, write_failure),
-        never to its decision log, whose every line is a decision.
+        never to its decision log, whose every line is a decision. A seventh
+        joined them on 22 December 2026 (entry 79): the assembly that fails
+        inside _build_decision_object, which until then went to the decision
+        log.
+
+        That one ran the engine to its end, so its error carries the run's
+        provenance and lineage, and its record keeps both: the run_hash that
+        names its archive, and the hashes of its candles (the 6 September
+        note at the end of _build_decision_object). The other six carry
+        neither, and their records hold what they held.
 
         Live or pinned is the answer of this router's engine
         (Phase7Engine._is_live_run, the question it asks for the run's own
@@ -282,7 +301,9 @@ class SignalRouter:
         except Exception:
             live = False
         written = decision_log.write_failure(
-            symbol, timeframe, error_obj.get("error"), live=live, config=config)
+            symbol, timeframe, error_obj.get("error"), live=live, config=config,
+            provenance=error_obj.get("provenance"),
+            lineage=error_obj.get("lineage"))
         if not written:
             logger.warning("the record of this failed run could not be written")
         return error_obj
@@ -711,6 +732,9 @@ class SignalRouter:
             # it -- that is the difference between a defect and a defect nobody
             # can reconstruct. Both names are already normalised to dicts above
             # the try, so they are defined here however the assembly failed.
+            #
+            # Entry 79, 22 December 2026: the record is the failure log's now,
+            # not the decision log's, and write_failure() keeps both of them.
             return {
                 "symbol": symbol,
                 "timeframe": timeframe,

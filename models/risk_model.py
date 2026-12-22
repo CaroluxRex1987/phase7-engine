@@ -298,7 +298,7 @@ class RiskModel:
     Provides:
         - Volatility-adjusted ATR stop calculation
         - Tiered target generation
-        - Position sizing & leverage adjustment
+        - The check that a stop is on the losing side of the price
         - Risk regime classification & advanced validation
     """
 

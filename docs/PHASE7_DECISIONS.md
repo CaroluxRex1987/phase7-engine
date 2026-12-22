@@ -12440,6 +12440,100 @@ are. No procedure the patch-delivery skill describes changes.
 checks the review's Parts 2 and 3 against the code, corrects rev 10 and the Part 7 document,
 and builds 79's patch.
 
+## Ruling, 22 December 2026 — Items 16 and 7 of v1.1: the second draft's wording is approved in place of C1's and C2's; v1.1 as a whole is not approved yet
+
+*New in this file on 22 December 2026. Viktor's, at 00:36, by agreeing to the wording
+Claude suggested on 21 December: "I say yes to change items 16 and 7". Filed by the commit
+after `928fb67`, in the session that opened at 00:37. The Constitution is not edited by this
+entry: v1.0 stays in force until v1.1 is approved. No earlier entry is edited.*
+
+**What was ruled.**
+
+1. **Item 16 and Item 7 are worded as in sections 1 and 2 of the second draft**, Item 16's
+   reason included: `git show 928fb67:docs/Phase7_Constitution_v1.1_draft.md`, the texts
+   there headed "v1.1, suggested". Item 7's reason is the draft's section 6 (repair 4) and is
+   not part of this ruling.
+2. **They take the place of the texts of 20 December**: point 3 of "Ruling, 20 December
+   2026 — entry 23, C1 …" and point 1 of "Ruling, 20 December 2026 — entry 23, C2 …". The
+   rest of both rulings stands, C1's point 1 with it: whether the engine makes money is Goal
+   B's to answer.
+3. **v1.1 as a whole is not approved.** The four repairs, the five more stale passages and
+   Claude's reading that the scope freeze has lifted are still Viktor's.
+
+**What it weakens.** What the draft says under each item. Against the ruled texts: a part
+that is not meant to affect a decision no longer has to change one, and a record kept as
+data needs no label.
+
+**What it brings back when v1.1 is approved** ("Ruling, 21 December 2026 — entry 78 …" said
+it would): the process log's line and the simulated order name an action and do not say that
+it is untested. And Item 16 would find the AGGRESSIVE tier, entry 81, Viktor's.
+
+**What it changes now.** Nothing in the engine. In the draft, a line that says which texts
+are approved and when; the texts themselves are word for word those at `928fb67`. No
+procedure the patch-delivery skill describes changes.
+
+**Who does what.** Viktor ruled it, and approves v1.1 or does not. Claude files it.
+
+## Decision, 22 December 2026 — entries 79 and 80 in one patch: a failed assembly goes to the failure log with its run's provenance and lineage; the EMA, ATR and RSI fallbacks give pandas_ta's number; three stale texts, not two
+
+*New in this file on 22 December 2026. Claude's, each point Viktor's to reverse; both entries
+were placed before Amazon's audit by "Decision, 21 December 2026 — GPT-6 Astra's review is
+in …". Made and filed in the session that opened at 00:37, by the commit after `928fb67`. No
+earlier entry is edited.*
+
+**Entry 79.** `SignalRouter.route_and_execute` looks at what `_build_decision_object` gives
+back, and an error goes to `_failed` like the other six. It goes to the failure log, the
+process log no longer says "successfully processed", and nothing is written to the decision
+log. **That one record has two keys more than the seven the ruling on entry 24 names**,
+`provenance` and `lineage`. That ruling said that an error object carries no provenance. It
+is true of the other six and not of this one: its engine run finished, wrote its archive and
+hashed its candles, and since 6 September the error has carried both, so that a failed run
+can be traced to its inputs. With the seven keys alone the move would have lost that. The
+other six records hold what they held.
+
+**Entry 80, made wider while building it.** The entry named the EMA fallback. The ATR and RSI
+fallbacks did not give `pandas_ta`'s number on a short frame either. Measured in the Linux
+sandbox on 150 random frames a length, 3% a candle, the difference at the last candle, median
+and largest:
+
+| candles | EMA_20 | EMA_50 | ATR | RSI, points |
+|---|---|---|---|---|
+| 50 | 0.04%, 0.2% | 1.5%, 7.1% | 0.7%, 3.5% | 0.9, 6.4 |
+| 75 | 0.00%, 0.02% | 0.5%, 3.2% | 0.1%, 0.9% | 0.2, 0.8 |
+| 120 | 0.00%, 0.00% | 0.1%, 0.6% | 0.00%, 0.02% | 0.01, 0.04 |
+| 450 | under 0.0001% | under 0.0001% | under 0.0001% | under 0.0001 |
+
+ATR sets the stop and all three targets. The EMA and ATR fallbacks now start from the mean of
+the first `length` values, as `ta.ema` and `ta.atr` do (`_start_from_mean`). The RSI fallback
+starts from the first change: it counted the first candle, which has none, as a change of
+zero. Its comment said that `pandas_ta`'s RSI starts from a simple average; in 0.4.71b0 it
+does not. All four columns now equal `pandas_ta`'s on every candle, to a part in a billion,
+on frames of 50, 75 and 120. Two tests in `tests/test_no_outlier_replacement.py` wrote the
+fallback's own formula out as what to expect, so they agreed with it about the start; they
+now expect `pandas_ta`'s number.
+
+**A fallback that succeeds still leaves no trace in the record.** Not changed: it gives the
+same number now. Whether one ever ran live is still not known.
+
+**Three stale texts, not two.** The entry of 21 December says that two of the review's three
+stale comments were found. The third is there too, at `core/panel_render.py:300`: it said that
+position size and EV are still computed. Claude's error. All three are corrected, each in the
+same number of lines, so no citation of those files moves.
+
+**What it weakens.** One failure record is no longer seven keys, so a reader of the failure
+log cannot take that for granted. Nothing reads it today but the backup, which copies it.
+
+**What it changes now.** No decision, on any run where `pandas_ta` answers. `code_hash` moves,
+with `core/decision_log.py`, `indicators/indicators.py` and `models/signal_router.py` and no
+other of the 34, and the forward measurement's count restarts. `run_hash` and the golden
+snapshots do not move: no fingerprinted constant changes. R32 of rev 10, that a failed run is
+recorded in the failure log, was not true of this run and is now; its wording waits with the
+rest of the review's Part 2. Four citations in rev 10 and the Part 7 document follow the lines
+that moved, and rev 10's list of tests gains one new and one changed. No procedure the
+patch-delivery skill describes changes.
+
+**Who does what.** Claude built it. Viktor runs the commands.
+
 ## Working practice
 
 - **Deliver as a `.patch`, never a zip.** `git apply --check <file>.patch` first, then

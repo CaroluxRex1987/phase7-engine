@@ -103,6 +103,11 @@ phase7_failed_runs_<symbol>.jsonl, placed live or pinned as a decision is. A
 refusal -- a candle not yet final, a timeframe other than 4h -- is a run that
 returned an error and is recorded the same way; its words say which it was.
 
+Entry 79, 22 December 2026: one such run still came here. A decision object
+that failed inside models/signal_router.py's _build_decision_object came back
+as an error the router did not look at, and write() wrote it. It is recorded by
+write_failure() now, with the provenance and lineage it carries.
+
 NOT IN THIS LOG, and that is the ruling's point. Every line here is a
 decision, and every reader of this file relies on it: the forward
 measurement's count, docs/build/measure_draft_gaps.py, the backup in
@@ -621,13 +626,14 @@ def _code_hash():
         return None
 
 
-def write_failure(symbol, timeframe, error, live, config, log_dir=None):
+def write_failure(symbol, timeframe, error, live, config, log_dir=None,
+                  provenance=None, lineage=None):
     """
     Append one record of a run that returned an error. Returns the path
     written, or None.
 
     Entry 24, 2 December 2026 -- see the module docstring. One JSON object a
-    line, with these seven keys and no others:
+    line, with these seven keys, and two more only for a run that has them:
 
         logged_at       when the record was written, UTC
         engine_version  from config, as in a decision record
@@ -642,6 +648,11 @@ def write_failure(symbol, timeframe, error, live, config, log_dir=None):
                         fetch's quotes the exchange's reply (finding 27),
                         which until this record no file kept but the
                         process log
+        provenance      entry 79, 22 December 2026: what a decision record
+        lineage         holds under these names, for a run whose engine
+                        finished and whose decision object could not be
+                        assembled. A run that failed earlier has neither,
+                        and its record does not carry the keys
 
     `live` places the record as write() places a decision (records_dir):
     the log directory itself for a live run, its pinned/ subdirectory for
@@ -673,6 +684,10 @@ def write_failure(symbol, timeframe, error, live, config, log_dir=None):
             "live": live is True,
             "error": str(error),
         }
+        if provenance is not None:
+            record["provenance"] = provenance
+        if lineage is not None:
+            record["lineage"] = lineage
 
         line = json.dumps(_json_safe(record), default=str, allow_nan=False)
         with open(path, "a", encoding="utf-8") as f:

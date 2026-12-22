@@ -231494,3 +231494,94 @@ Lines 8170–8173 of the version at `d28ca18`:
   whether OpenRouter takes the dated name; if another checkpoint answers, back to Viktor.
   After the review, a ledger entry for it (roster section 7).
 ~~~~~
+
+## 22 December 2026 — the lines the rewrite of PHASE7_NEXT.md removed from its version at `928fb67`
+
+*Moved here on 22 December 2026 by the commit after `928fb67`, which fixes entries 79 and 80
+and files Viktor's approval of Items 16 and 7 (DECISIONS, "Decision, 22 December 2026 —
+entries 79 and 80 in one patch …" and "Ruling, 22 December 2026 — Items 16 and 7 of v1.1
+…"), under "Ruling, 4 November 2026 — HISTORY keeps what each rewrite of PHASE7_NEXT.md
+removes, not the whole file" (DECISIONS). Below the rule, each block is a run of lines of
+the file as it stood at `928fb67` that the rewrite deleted or replaced, word for word,
+labelled with its line numbers in that version. "This commit" and "this session" in them
+name `928fb67` and its session, which opened at 21:58 on 21 December. The whole version:
+`git show 928fb67:docs/PHASE7_NEXT.md`. Checked by
+`python docs/build/check_history_move.py`.*
+
+---
+
+Lines 3–29 of the version at `928fb67`:
+
+~~~~~
+*21 December 2026, in the session that opened at 21:58 that day, on Opus 5.6, its second
+commit. Written by the commit that follows `d28ca18`: **GPT-6 Astra's review is in and
+filed** (DECISIONS, "Decision, 21 December 2026 — GPT-6 Astra's review is in …", Claude's,
+his to reverse; the report is
+`docs/audit_reports/round9-review_gpt-6-astra_2026-12-21/report.md`). 10.16 USD, the pinned
+checkpoint, finished normally. It was sent weeks earlier than ruled, Claude's error, recorded
+there. **v1.1's second draft answers its Part 1**
+(`docs/Phase7_Constitution_v1.1_draft.md`): new wording suggested for Items 16 and 7, the
+repairs reworded, five more stale passages, the scope freeze's reading written out. No engine
+file changes. **Next, Viktor's:** approve or change Items 16 and 7, then v1.1; and entry 81.
+**Next, Claude's, in this order:** (1) entry 79's patch, a failed assembly recorded as a
+decision, with entry 80 and two stale docstrings in it; it moves `code_hash`, and lands
+before the tester's version of 10 January; (2) the review's Part 2 checked against the code
+point by point, and rev 10 corrected: 20 of R1 to R32 and 26 other sentences, **none of them
+checked yet**; (3) its Part 3 and the Part 7 document the same way; (4) a ledger entry for
+the review (roster section 7); then Amazon's send, whose own work is listed in "Decision,
+21 December 2026 — round 9's package …" and "… the outside review's request …". **Rev 10 is
+not sendable.** A paid step waits for Viktor's yes to that step. **`d28ca18`'s landing** was
+checked at 22:56 and holds. `code_hash` stays
+`f8f54b2e6a3407ef5867eb0eb21fac4356bd0eb2beb5d3b412cc1d4a86c94161`, `run_hash` and the
+golden snapshots do not move, and the counts are 1217 tests (1216 and one new): with
+`pandas_ta` 1217 passed, without it 989 passed and 224 skipped, and `run_tests.py`
+1148 / 0 / 0 with 31 not run (Linux sandbox, Python 3.12.3, on the applied tree). **The
+patch-delivery skill** is current with DECISIONS at `52db05e`: nineteen entries added since,
+this commit's included, none changing a procedure in it (the first seventeen by a text search
+of their closing statements). **Entry 76** moves before the audit only if Viktor says so (his,
+Open items).
+~~~~~
+
+Line 39 of the version at `928fb67`:
+
+~~~~~
+#324, `7a4007d`, and thirty-one commits behind: `2fed6cd`, `4160d27`, `b4c5bce`,
+~~~~~
+
+Line 43 of the version at `928fb67`:
+
+~~~~~
+`37330fa`, `9ac9475`, `d28ca18` and the commit that writes this line; their regeneration is on Claude's list
+~~~~~
+
+Line 48 of the version at `928fb67`:
+
+~~~~~
+lines this commit removed from the version at `a4260e6` are in HISTORY, which points to
+~~~~~
+
+Line 3816 of the version at `928fb67`:
+
+~~~~~
+- **Tip:** the commit that writes this line (a commit cannot name its own hash) —
+~~~~~
+
+Line 7834 of the version at `928fb67`:
+
+~~~~~
+  `DecisionModel.evaluate` raise. Moves `code_hash`.
+~~~~~
+
+Line 7840 of the version at `928fb67`:
+
+~~~~~
+  `ta.ema` is, and the docstring corrected.
+~~~~~
+
+Lines 8194–8196 of the version at `928fb67`:
+
+~~~~~
+- **Viktor's: Items 16 and 7, and v1.1** (`docs/Phase7_Constitution_v1.1_draft.md`, the
+  second draft). The wording is Claude's suggestion of 21 December and departs from C1's and
+  C2's ruled texts.
+~~~~~

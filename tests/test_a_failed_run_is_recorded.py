@@ -13,17 +13,29 @@ Viktor's ruling of 2 December 2026, by agreeing to Claude's suggestion
 (b): each such run appends one record to phase7_failed_runs_<pair>.jsonl
 beside the decision log, and never to the decision log itself.
 
+ENTRY 79, 22 December 2026, found by GPT-6 Astra's review of the auditor's
+instruction (its Part 5, point 1): a seventh return was left out.
+_build_decision_object catches what goes wrong inside it and returns an error
+object, and the router wrote that object to the decision log as a decision.
+These tests held "is the decision", read from the parse tree as `return
+decision`, which that error object satisfied by its name.
+
 What these tests hold:
 
   - every return in route_and_execute() is the decision or a call to
     _failed(), read from the parse tree, so an error path added later cannot
     return without its record; and _failed() writes the failure log, not the
     decision log;
-  - each of the six error paths, driven through the router with a stand-in
+  - each of the seven error paths, driven through the router with a stand-in
     engine, writes exactly one record, carrying the error it returned, and
     nothing else;
-  - the record has its seven keys and no others, its code_hash is the
-    source's own, and it is strict JSON;
+  - the record has its seven keys and no others, but for the assembly that
+    failed after a finished engine run, whose record also carries that run's
+    provenance and lineage; its code_hash is the source's own, and it is
+    strict JSON;
+  - a decision model that raises, under the real engine on the pinned set,
+    leaves one failure record that names the run's archive, and no decision
+    record (needs pandas_ta);
   - the record is placed by the router's engine's answer to whether the run
     was live: True files it in the log directory itself, anything else -- a
     False, an answer that raises, an engine with no answer -- in pinned/;
@@ -31,7 +43,7 @@ What these tests hold:
     router still returns the error;
   - a run that decides writes no failure record (needs pandas_ta).
 
-Fixture-free, per run_tests.py. Only the last needs pandas_ta.
+Fixture-free, per run_tests.py. Only the two marked so need pandas_ta.
 """
 
 import ast
@@ -147,7 +159,20 @@ def _route(result, symbol=SYMBOL, timeframe="4h", live=True):
     return SignalRouter(engine_core=engine).route_and_execute(symbol, timeframe)
 
 
-# What each of route_and_execute()'s six error returns is given, and the
+PROVENANCE = {"run_hash": "a run's hash", "source": "pinned"}
+LINEAGE = {"input_hashes": {"struct": "a frame's hash"}}
+
+# A finished engine run with every section the router reads by name, and
+# nothing in its trend block, which _build_decision_object reads by name too.
+# So it fails inside that method, in the except entry 79 is about.
+FAILS_IN_ASSEMBLY = {
+    "bias": {}, "trend": {}, "structure": {},
+    "entry": {"long_signal": False, "short_signal": False},
+    "risk": {"risk_valid": True}, "exit": {}, "degradation": [],
+    "provenance": PROVENANCE, "lineage": LINEAGE, "exit_watch": [],
+    "btc_context": None, "macro_note": "a note"}
+
+# What each of route_and_execute()'s seven error returns is given, and the
 # error it must return: (case, engine result, symbol, timeframe, error).
 CASES = [
     ("the symbol is not a non-empty string", {}, "", "4h",
@@ -163,6 +188,8 @@ CASES = [
      {"bias": {}, "trend": {}, "structure": {}, "entry": {},
       "risk": {"risk_valid": True}}, SYMBOL, "4h",
      "Decision object construction failed: 'exit'"),
+    ("the decision object's assembly failed", FAILS_IN_ASSEMBLY, SYMBOL, "4h",
+     "Decision object construction failed: 'price_rsi_disagreement'"),
     ("the engine raised", RuntimeError("the stand-in engine raised"), SYMBOL, "4h",
      "Router execution failed: the stand-in engine raised"),
 ]
@@ -200,9 +227,11 @@ def test_every_return_in_route_and_execute_is_the_decision_or_a_recorded_failure
         "route_and_execute() returns something that is neither the decision "
         f"nor self._failed(...), so it leaves no failure record: {others}")
     # Counted, so the test cannot pass on a function it did not find.
-    assert (len(decisions), len(failures)) == (1, 6), (
+    assert (len(decisions), len(failures)) == (1, 7), (
         f"{len(decisions)} decision return(s) and {len(failures)} failure "
-        "return(s), expected 1 and 6: update CASES above with the new path")
+        "return(s), expected 1 and 7: update CASES above with the new path")
+    assert len(CASES) == len(failures), (
+        f"{len(CASES)} cases for {len(failures)} failure returns")
 
 
 def test_failed_writes_the_failure_log_and_not_the_decision_log():
@@ -215,7 +244,7 @@ def test_failed_writes_the_failure_log_and_not_the_decision_log():
 
 
 # ============================================================
-# Each of the six paths writes one record, carrying its error
+# Each of the seven paths writes one record, carrying its error
 # ============================================================
 
 def test_each_error_path_writes_one_failure_record_and_nothing_else():
@@ -236,7 +265,12 @@ def test_each_error_path_writes_one_failure_record_and_nothing_else():
             f"{case}: expected one failure log and nothing else, found {files}")
         assert len(records) == 1, f"{case}: {len(records)} records, expected 1"
         record = records[0]
-        assert sorted(record) == KEYS, f"{case}: keys {sorted(record)}"
+        ran = result is FAILS_IN_ASSEMBLY
+        expected = sorted(KEYS + ["provenance", "lineage"]) if ran else KEYS
+        assert sorted(record) == expected, f"{case}: keys {sorted(record)}"
+        if ran:
+            assert record["provenance"] == PROVENANCE, record["provenance"]
+            assert record["lineage"] == LINEAGE, record["lineage"]
         assert record["error"] == error, f"{case}: {record['error']!r}"
         assert record["symbol"] == symbol and record["timeframe"] == timeframe, (
             f"{case}: recorded {record['symbol']!r} / {record['timeframe']!r}")
@@ -307,6 +341,55 @@ def test_negative_control_a_record_that_can_be_written_returns_its_path():
         path = decision_log.write_failure(SYMBOL, "4h", "x", True, config)
         expected = os.path.join(box.directory + os.sep, LIVE_FILE)
     assert path == expected, (path, expected)
+
+
+# ============================================================
+# A decision model that raises, under the real engine
+# ============================================================
+
+def test_a_decision_model_that_raises_leaves_a_failure_and_no_decision():
+    """
+    Entry 79 as it was found: DecisionModel.evaluate raises after a full
+    engine run. The record must be a failure's, and must still say which run
+    it was -- the archive that run wrote is named by its run_hash.
+    """
+    if not _engine_available():
+        import pytest
+        pytest.skip("pandas_ta not installed")
+
+    from data.data_fetcher import data_fetcher
+    from models.signal_router import SignalRouter
+    from test_golden_path import SYMBOL as GOLDEN_SYMBOL, TIMEFRAME, UNREACHABLE
+    from test_golden_path import _write_pinned_set
+
+    class _Raises:
+        def evaluate(self, *args, **kwargs):
+            raise RuntimeError("the stand-in model raised")
+
+    original_url = data_fetcher.base_url
+    with _Isolated(pinned=True) as box:
+        try:
+            _write_pinned_set(box.candles)
+            data_fetcher.base_url = UNREACHABLE
+            returned = SignalRouter(decision_model=_Raises()).route(
+                symbol=GOLDEN_SYMBOL, timeframe=TIMEFRAME)
+        finally:
+            data_fetcher.base_url = original_url
+        files = box.files()
+        failures = f"pinned/phase7_failed_runs_{GOLDEN_SYMBOL.lower()}.jsonl"
+        records = box.records(failures) if failures in files else []
+
+    error = "Decision object construction failed: the stand-in model raised"
+    assert returned.get("error") == error, returned.get("error")
+    assert not [f for f in files if "phase7_decision_log_" in f], (
+        f"a run that could not decide was logged as a decision: {files}")
+    assert len(records) == 1 and records[0]["error"] == error, records
+
+    run_hash = records[0]["provenance"]["run_hash"]
+    archives = [f for f in files if "/archive/" in f]
+    assert len(archives) == 1 and run_hash[:16] in archives[0], (
+        f"the record's run_hash {run_hash} does not name the archive {archives}")
+    assert records[0]["lineage"], "the record carries no lineage"
 
 
 # ============================================================
