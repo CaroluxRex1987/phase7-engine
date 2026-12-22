@@ -12586,6 +12586,90 @@ Nothing in the project runs there any more. The tests that hold Windows's cases 
 its Linux version follows this commit. What does not change: patches applied by Viktor, one
 command a box, the `Verified-Tree:` line, both hooks, and the landing check.
 
+## Decision, 22 December 2026 — the outside review's Part 2, R1 to R32, checked against the code: all 21 of its points hold, rev 10's requirements corrected in Claude's words; three engine findings, entries 82 to 84
+
+*New in this file on 22 December 2026. Claude's, each point Viktor's to reverse. The half of
+the review's Part 2 that concerns R1 to R32; its 26 other sentences are not checked yet. Made
+and filed in the session that opened at 06:39, by the commit after `2294c9f`. No earlier
+entry is edited.*
+
+**What was checked, and how.** Every row of the review's table, the eleven it says hold
+included, was read against the code at `2294c9f` and the entries rev 10 cites. What a
+failed reading does (R7, R8, R26) and the three findings were also run, in the Linux sandbox on
+the pinned set, Python 3.12.10; the rest is read, not run.
+**The twenty that "do not hold as written" do not, and R19 could not be told from what the
+reviewer was sent.** So 21 requirements needed work, where the head block said 20. The eleven
+hold and are unchanged.
+
+**The review's replacements are not copied.** Many of them describe what the code does. A
+requirement that repeats the code can never be broken by it, and the auditor would read an
+accident as intended. So:
+
+1. A requirement states what was ruled, with the conditions the ruling or its code left out.
+2. **What the code does where no ruling speaks is marked "Not ruled"**, and rev 10 says what
+   the mark means. Five requirements carry it: R3, R4, R7, R25 and R31.
+3. Every citation is a line and its quotation, checked by `check_audit_instruction.py`: 127
+   in rev 10, where there were 107.
+
+**Where Claude departs from the review, or goes past it.**
+
+- **R7.** It wanted rev 10 to say that only the text panel withholds the plan under NEUTRAL.
+  True, and it is a defect rather than a requirement: entry 82, below. Rev 10 keeps to the
+  panel, as the ruling does.
+- **R8.** Its list of what an unread input does left out two that pass their gate: the daily
+  trend, carried as NEUTRAL, and the RSI, whose absence reads as no disagreement. Both were
+  forced; the degraded run refuses the side at the end. Claude's own first wording said that
+  no unread input passes a gate, and was corrected before this commit.
+- **R18 and R19 are settled.** The trigger volume's "strictly" and twenty candles are in
+  section 5, and the formula of D and H in section 3.1, of the draft's version 13
+  (`docs/redesign_entry53_draft.md` at `dac70c1`), which "Ruling, 12 November 2026 — the
+  redesign's design is approved as a whole …" approves. Read there; both are the code's.
+- **R20 and R16** now say that only HIGH volatility can trade and that AGGRESSIVE cannot be
+  reached, as "Decision, 21 December 2026 — GPT-6 Astra's review is in …" meant to have rev 10
+  say. Entry 81 stays Viktor's.
+- **R25.** The old sentence was wrong on a real case: with EXTREME volatility a stop can lie
+  7.68% to 8% away, under the 8% line, and is refused by the volatility alone.
+- **R26** says what the review did not: a failed reading of the asset's own 4h candles refuses
+  a trade even when no gate reads it (entry 83).
+- **R29.** Rev 10 says that the line is a requirement on the panel and that Item 7 is graded on
+  its own words. It names no other place an action is shown: the simulated order is H3's.
+- **R32.** Not true when the review read it, true since `63493ce`; it now names every error
+  the router returns.
+
+**The held-back defects.** The new text was read against the four "Found means" sentences. One
+wording of R8 counted the decision model's inputs, which could have led a reader to H8. It was
+changed.
+
+**Three engine findings, none on the list before**, filed in PHASE7_NEXT.md:
+
+- **82. The chart draws a plan that the panel withholds.** Under NEUTRAL the panel prints
+  "PLAN : none", and `plot_engine_chart` draws the stop and three targets of the stand-in
+  LONG. Seen in the sandbox with the direction forced to NEUTRAL. "Ruling, 27 September
+  2026 — a NEUTRAL bias prints no plan (finding 5)" searched the panel and the Exit Watch for
+  where a plan is printed, said that nothing else prints it, and did not look at the chart.
+- **83. A reading no gate uses still refuses a trade when it fails.** The swing sequence, the
+  swing level and the volume sentiment, each forced to fail alone on the second pinned
+  decision, turned its CONSERVATIVE LONG into NO-TRADE (DEGRADED INPUT). Entries 67 and 71
+  ended the same thing for the daily frame and for the 4h SuperTrend. Whether it has happened
+  live was not checked.
+- **84. An infinite EMA50 slope becomes 0.0**, which reads as FLAT, so NEUTRAL, with no failure
+  recorded: a number nobody measured, on the one source of direction. Seen by forcing an EMA
+  of zero. It cannot be reached while validation refuses prices at or under zero.
+
+**Placed, Claude's:** one patch for the three, before Amazon's audit and the tester's version of
+10 January, after Part 2's second half. 83 lets a run trade that is refused today, so Viktor is
+asked before it is built. That patch changes R26's sentence on it.
+
+**What it weakens.** Rev 10 grows by about 8,000 characters. The auditor is told more of what
+the project knows, so a report that repeats it shows less. "Before the audit no engine patch is
+left" is untrue again.
+
+**What it changes now.** Nothing in the engine: `code_hash`, `run_hash` and the golden
+snapshots do not move. No procedure the patch-delivery skill describes changes.
+
+**Who does what.** Claude checks the 26 other sentences next, then Part 3. Viktor runs the
+commands.
+
 ## Working practice
 
 - **Deliver as a `.patch`, never a zip.** `git apply --check <file>.patch` first, then

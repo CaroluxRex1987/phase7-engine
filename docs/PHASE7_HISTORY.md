@@ -231719,3 +231719,87 @@ Lines 8502–8510 of the version at `fd1d53f`:
     through is; next run 18:05; last run 14:05, result 0.
     `schtasks /delete /tn "Phase7\forward measurement" /f` removes it.
 ~~~~~
+
+## 22 December 2026 — the lines the rewrite of PHASE7_NEXT.md removed from its version at `2294c9f`
+
+*Moved here on 22 December 2026 by the commit after `2294c9f`, which corrects R1 to R32 of rev 10
+(DECISIONS, "Decision, 22 December 2026 — the outside review's Part 2, R1 to R32 …"), under
+"Ruling, 4 November 2026 — HISTORY keeps what each rewrite of PHASE7_NEXT.md removes, not the
+whole file" (DECISIONS). Below the rule, each block is a run of lines of the file as it stood at
+`2294c9f` that the rewrite deleted or replaced, word for word, labelled with its line numbers in
+that version. "This commit" in them names `2294c9f`, which wrote that version, in the session
+that opened at 04:32 on 22 December. The whole version: `git show 2294c9f:docs/PHASE7_NEXT.md`.
+Checked by `python docs/build/check_history_move.py`.*
+
+---
+
+Lines 3–6 of the version at `2294c9f`:
+
+~~~~~
+*22 December 2026, in the session that opened at 04:32 that day, on Opus 5.6. Written by the
+commit that follows `fd1d53f`: **the project has moved to Ubuntu; Windows is gone from
+Viktor's machine** (DECISIONS, "Decision, 22 December 2026 — the project runs on Ubuntu …").
+**The repository is `/home/msi/phase7_engine`**, a fresh full clone with LF files; the files
+~~~~~
+
+Lines 10–15 of the version at `2294c9f`:
+
+~~~~~
+folders before the move. The logs came back from his USB drive and were compared byte for
+byte. **The forward measurement goes on**: a systemd user timer takes the Windows task's
+place, at the same minutes (`systemd/`), and its first run, at 06:05, gave ten good records on
+the candle after the last Windows run's. Docs, the two timer files and one docstring under
+`docs/build/`: no engine code. **`63493ce`'s and `fd1d53f`'s landings** were checked on
+22 December at 02:01 and hold.
+~~~~~
+
+Lines 17–23 of the version at `2294c9f`:
+
+~~~~~
+are approved, the rest is not), and entry 81. **Next, Claude's, in this order:** (1) the
+patch-delivery skill for Linux; (2) the outside review's Part 2 checked against the code point
+by point, and rev 10 corrected: 20 of R1 to R32 and 26 other sentences, **none of them checked
+yet**; (3) its Part 3 and the Part 7 document the same way; (4) a ledger entry for the review
+(roster section 7); then Amazon's send, whose own work is listed in "Decision, 21 December 2026
+— round 9's package …" and "… the outside review's request …". **Rev 10 is not sendable.** A
+paid step waits for Viktor's yes to that step.
+~~~~~
+
+Lines 29–31 of the version at `2294c9f`:
+
+~~~~~
+machine, on Ubuntu, on 22 December. **The patch-delivery skill** is current with DECISIONS at
+`52db05e` in everything but the platform: its paths and commands are still Windows's until
+(1) is done. **Entry 76** moves before the audit only if Viktor says so (his, Open items).
+~~~~~
+
+Line 41 of the version at `2294c9f`:
+
+~~~~~
+#324, `7a4007d`, and thirty-four commits behind: `2fed6cd`, `4160d27`, `b4c5bce`,
+~~~~~
+
+Line 45 of the version at `2294c9f`:
+
+~~~~~
+`37330fa`, `9ac9475`, `d28ca18`, `928fb67`, `63493ce`, `fd1d53f` and the commit that writes this line; their regeneration is on Claude's list
+~~~~~
+
+Line 50 of the version at `2294c9f`:
+
+~~~~~
+lines this commit removed from the version at `fd1d53f` are in HISTORY, which points to
+~~~~~
+
+Line 7860 of the version at `2294c9f`:
+
+~~~~~
+  have rev 10 say it.
+~~~~~
+
+Lines 8197–8198 of the version at `2294c9f`:
+
+~~~~~
+  (DECISIONS, "Decision, 21 December 2026 — GPT-6 Astra's review is in …"); its Parts 2 and 3
+  are still to be checked.
+~~~~~

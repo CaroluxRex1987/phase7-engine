@@ -1,34 +1,36 @@
 # Next step — read this first
 
-*22 December 2026, in the session that opened at 04:32 that day, on Opus 5.6. Written by the
-commit that follows `fd1d53f`: **the project has moved to Ubuntu; Windows is gone from
-Viktor's machine** (DECISIONS, "Decision, 22 December 2026 — the project runs on Ubuntu …").
-**The repository is `/home/msi/phase7_engine`**, a fresh full clone with LF files; the files
+*22 December 2026, in the session that opened at 06:39 that day, on Opus 5.6. Written by the
+commit that follows `2294c9f`: **R1 to R32 of rev 10 are corrected.** The outside review's
+Part 2 was checked against the code for them: all 21 of its points hold, and each requirement
+is reworded by Claude, not copied (DECISIONS, "Decision, 22 December 2026 — the outside
+review's Part 2, R1 to R32 …"). **Three engine findings came out of it, entries 82 to 84**
+("Found after 22 September", its end). Docs only: no engine code, no test.
+**The project runs on Ubuntu since 22 December** (DECISIONS, "Decision, 22 December 2026 — the
+project runs on Ubuntu …").
+**The repository is `/home/msi/phase7_engine`**, a full clone with LF files; the files
 kept outside it are in `/home/msi/Phase_7_Engine_Random_Files`; **every command uses
 `/home/msi/phase7_venv/bin/python`**, Python 3.12.10 with the pinned requirements. A dated
 record that names `E:\phase7_engine` or `G:\Phase_7_Engine_Random_Files` means those two
-folders before the move. The logs came back from his USB drive and were compared byte for
-byte. **The forward measurement goes on**: a systemd user timer takes the Windows task's
-place, at the same minutes (`systemd/`), and its first run, at 06:05, gave ten good records on
-the candle after the last Windows run's. Docs, the two timer files and one docstring under
-`docs/build/`: no engine code. **`63493ce`'s and `fd1d53f`'s landings** were checked on
-22 December at 02:01 and hold.
+folders before the move. **The forward measurement goes on** by a systemd user timer
+(`systemd/`), first run at 06:05 on 22 December.
+**`2294c9f`'s landing** was checked on 22 December at 06:36 and holds.
 **Next, Viktor's:** v1.1 as a whole (`docs/Phase7_Constitution_v1.1_draft.md`; Items 16 and 7
-are approved, the rest is not), and entry 81. **Next, Claude's, in this order:** (1) the
-patch-delivery skill for Linux; (2) the outside review's Part 2 checked against the code point
-by point, and rev 10 corrected: 20 of R1 to R32 and 26 other sentences, **none of them checked
-yet**; (3) its Part 3 and the Part 7 document the same way; (4) a ledger entry for the review
-(roster section 7); then Amazon's send, whose own work is listed in "Decision, 21 December 2026
-— round 9's package …" and "… the outside review's request …". **Rev 10 is not sendable.** A
-paid step waits for Viktor's yes to that step.
+are approved, the rest is not), entry 81, and a yes or no to entry 83. **Next, Claude's, in
+this order:** (1) the second half of the review's Part 2: its 26 other sentences, the overall
+result and "Reading rev 10 as the auditor would", **none of them checked yet**; (2) entries 82
+to 84 in one patch; (3) its Part 3 and the Part 7 document the same way; (4) a ledger entry for
+the review (roster section 7); then Amazon's send, whose own work is listed in "Decision,
+21 December 2026 — round 9's package …" and "… the outside review's request …". **Rev 10 is not
+sendable.** A paid step waits for Viktor's yes to that step.
 `code_hash` is `baafc1a09e8e5a017469228c5ed5f1337fba74681a4e5d2e8fcc97e5f1faf57f`, set by
 `63493ce` and not moved by this commit; his machine gives it under 3.12.10 on Ubuntu, in the
 live records of 05:11 and 06:05. `run_hash` and the golden snapshots do not move. The counts
 are the 1220 tests of `63493ce`: with `pandas_ta` 1220 passed, without it 989 passed and 227
 skipped, and `run_tests.py` 1151 / 0 / 0 with 31 not run; the first and the last ran on his
-machine, on Ubuntu, on 22 December. **The patch-delivery skill** is current with DECISIONS at
-`52db05e` in everything but the platform: its paths and commands are still Windows's until
-(1) is done. **Entry 76** moves before the audit only if Viktor says so (his, Open items).
+machine, on Ubuntu, on 22 December. **The patch-delivery skill** was rewritten for Ubuntu that
+morning and is current with DECISIONS at `2294c9f`. **Entry 76** moves before the audit only
+if Viktor says so (his, Open items).
 **Found on 20 December at 01:07, by Viktor:** `entry17_gate5_measurement_v1.md` is in
 neither the repository nor the Random Files folder; Open items. **The tester
 gets a version on 10 January 2027, labelled not yet re-audited; the range-trading mode
@@ -38,16 +40,16 @@ audit is late January at the earliest, more likely February (DECISIONS, "Correct
 19 December 2026 — the 10 January plan …", Claude's estimate, not measured). The redesign is
 built and merged (THE REDESIGN'S BUILD, below), and `master` runs it. `origin/redesign` is
 still on GitHub: deleting it is his call. The Engineering Notes are current through Entry
-#324, `7a4007d`, and thirty-four commits behind: `2fed6cd`, `4160d27`, `b4c5bce`,
+#324, `7a4007d`, and thirty-five commits behind: `2fed6cd`, `4160d27`, `b4c5bce`,
 `96d9abe`, `deddb2e`, `5459a91`, `f834c65`, `85e7fe3`, `66d0a2c`, `fc2d4d1`, `03ec41a`,
 `b8641d5`, `cb4d099`, `9cb82f4`, `52db05e`, `d428b6f`, `c432ea5`, `2824d5b`, `7c8c799`,
 `45c8257`, `d952d85`, `88877af`, `01501c4`, `0ea01e0`, `9eb9c65`, `8f28921`, `a4260e6`,
-`37330fa`, `9ac9475`, `d28ca18`, `928fb67`, `63493ce`, `fd1d53f` and the commit that writes this line; their regeneration is on Claude's list
+`37330fa`, `9ac9475`, `d28ca18`, `928fb67`, `63493ce`, `fd1d53f`, `2294c9f` and the commit that writes this line; their regeneration is on Claude's list
 after rev 10.
 **The backup:**
 `fd1d53f`'s copies hold the live records written before 02:00 on 22 December; a push
 before about 29 December is not stopped for the backup (read from the rule, not run). The
-lines this commit removed from the version at `fd1d53f` are in HISTORY, which points to
+lines this commit removed from the version at `2294c9f` are in HISTORY, which points to
 that whole version in git. Viktor's usage is tight this week (his word at 14:21 on
 20 December, again at 19:50, and the app's warning he showed at 00:00 on 21 December that
 he runs out on Wednesday before Friday's reset); at 02:22 he asked for rev 10 and the rest
@@ -7857,7 +7859,27 @@ the work before the audit, entry 1 apart.
   same day). Since `7c8c799` only HIGH volatility trades, and AGGRESSIVE needs the regime
   NORMAL or LOW. The last one in his logs is of 19 November. Entry 81; not in the sort.
   **Viktor's.** Claude's view: leave the tier and the floor until the paper-trading year, and
-  have rev 10 say it.
+  have rev 10 say it. **22 December:** rev 10 says it, in R16 and R20.
+- **The chart draws a plan that the panel withholds** (found 22 December, checking the review
+  on R7; seen in the Linux sandbox the same day). Under a NEUTRAL direction the panel prints
+  "PLAN : none" and `utils/plotting.py`'s `plot_engine_chart` draws the stop and three targets
+  of the stand-in LONG, handed to it by `core/engine_core.py`'s section 10. The ruling of
+  27 September on finding 5 did not look at the chart. Entry 82; not in the sort. Claude's:
+  the chart draws none of the four under NEUTRAL, in one patch with 83 and 84, before Amazon's
+  audit and the tester's version. Moves `code_hash`.
+- **A reading no gate uses still refuses a trade when it fails** (found the same day, on R26;
+  seen in the sandbox on the second pinned decision). `structure/structure.py` adds a failed
+  swing sequence, swing level or volume sentiment to `degraded_inputs`, and the run is NO-TRADE
+  (DEGRADED INPUT), though no gate reads any of the three. The shape entries 67 and 71 removed
+  for the daily frame and the 4h SuperTrend. Whether it has happened live was not checked.
+  Entry 83; not in the sort. **Viktor's yes or no**, since it lets a run trade that is refused
+  today; Claude's suggestion: yes, recorded in the lineage as entry 71's is, in 82's patch, with
+  R26 of rev 10 changed to match.
+- **An infinite EMA50 slope is written as 0.0** (found the same day, on R5; seen in the sandbox
+  by forcing an EMA of zero). `indicators/indicators.py`, the slope block: 0.0 reads as FLAT, so
+  the direction is NEUTRAL and nothing is recorded. It cannot be reached while
+  `validate_ohlcv` refuses prices at or under zero. Entry 84; not in the sort. Claude's: a
+  missing value in its place, in 82's patch.
 
 ## Work order — Claude's, under Viktor's delegation
 
@@ -8194,8 +8216,8 @@ give, not a decision.
   frame, is `a4260e6`; piece 2, the citations, is `37330fa`; piece 3 is `9ac9475`, with the
   marks that wait for the send left in. The request is `d28ca18`
   (`docs/build/send_outside_review.py`). **The review was sent and is in, 21 December**
-  (DECISIONS, "Decision, 21 December 2026 — GPT-6 Astra's review is in …"); its Parts 2 and 3
-  are still to be checked.
+  (DECISIONS, "Decision, 21 December 2026 — GPT-6 Astra's review is in …"); R1 to R32 of its
+  Part 2 are checked and corrected, the rest of Part 2 and Part 3 are still to be checked.
   **Added 21 December:** the Part 7
   document for Amazon, `docs/audit_package/part7_material_round9_PART7_ONLY.md`, written by
   the same commit, with H3, H6, H7 and H8 and their "Found means" sentences at the tip's
