@@ -12670,6 +12670,69 @@ snapshots do not move. No procedure the patch-delivery skill describes changes.
 **Who does what.** Claude checks the 26 other sentences next, then Part 3. Viktor runs the
 commands.
 
+## Decision, 22 December 2026 — the outside review's Part 2, second half: its 26 other sentences hold and rev 10 is corrected; a rule met in part is Non-compliant, as the Constitution's schema has it
+
+*New in this file on 22 December 2026. Claude's, each point Viktor's to reverse. It finishes
+the review's Part 2; Part 3 and the Part 7 document are next. Made and filed in the session
+that opened at 06:39, by the commit after `a40ac14`. No earlier entry is edited.*
+
+**What was checked.** The 26 sentences, the review's overall result on the seven changes and
+the stop, and its section "Reading rev 10 as the auditor would", each read against the code at
+`a40ac14`, the Constitution's audit copy and the entries concerned. Nothing was run for them.
+**All 26 hold.** As in the first half, the replacements are Claude's own wording.
+
+**Where Claude departs from the review, or goes past it.**
+
+- **Sentence 2, the sixteen actions.** It named two kinds that a run cannot end in. There are
+  four labels: both AGGRESSIVE ones, RISK NOT ASSESSED and PLAN CONTRADICTS ACTION. Rev 10
+  names them and asks the auditor to check it.
+- **Sentence 4, execution.** Its replacement names "simulation artifacts" as in scope. That
+  points at H3. Rev 10 says that everything the code computes, prints or writes is in scope,
+  which is as true and names nothing.
+- **Sentence 7, the hashes.** The reviewer had not seen how the manifest is made. Read in
+  `build_audit_package.py`: each file's text as UTF-8 with LF line ends. Rev 10 says so.
+- **Sentence 10.** "None of them has had an independent review" had also become untrue through
+  the review itself, which read much of the source. Rev 10 says that nobody has audited the
+  engine since it was rebuilt, and what the December reading was for.
+- **Sentence 12.** The seven fixes were checked on 17 October only as fixes; the question of new
+  Criticals covered every change, and its answer did not name them ("Ruling, 17 October 2026 —
+  round 8's fix verification accepted …", "A.2's list"). Rev 10 now gives that as the reason.
+- **Sentence 15.** The golden baseline's test, whose body the reviewer was not sent, was read:
+  a missing baseline fails it.
+- **Sentence 25.** Its replacement calls a report with no findings "acceptable". Such a report
+  would not pass the measure the Part 7 document describes, so rev 10 does not promise it: it
+  calls the report honest if it shows what was read.
+- **Section 5** says that the December review found much of the document incomplete or wrong,
+  that Claude corrected it, and that the corrected text has not been back to the reviewer.
+
+**One change of method: three verdicts, not four (sentence 19).** Revs 1 to 9 offered "Partially
+compliant". The Constitution's schema has Compliant, Non-compliant and Unknown. A rule met on some
+paths and broken on others is now Non-compliant, with both named. It is stricter, and it is what
+the standard says. "Ruling, 29 September 2026 — what opens backtesting" asks for Compliant, so
+nothing there moves.
+
+**From the section on reading as the auditor.** C4's "on a normal run" is gone: the path counts on
+any run, a failed input included, as the ruling has it. A defect no rule covers is now named by
+quoting its line, since the bundles carry no line numbers; that is how C3's "file and line" is
+met. Two behaviours it found missing are described: R14, that an unread daily trend refuses a
+SHORT too, and R31, that an unwritten decision log refuses nothing. The one left out is the chart
+under NEUTRAL, which is entry 82. The two comments that say "held-back defect" stay, as decided on
+21 December.
+
+**The held-back defects.** The new text was read against the four "Found means" sentences, and
+searched for their names. It names none of them.
+
+**What it weakens.** Rev 10 is 74.9 kB, 13 kB more than the text the outside review read, and
+the review's own check does not cover the new sentences. Whether it goes back before Amazon's
+send costs money, so it is Viktor's. Claude's view: one more pass, on the changed text alone, when
+everything else for the send is ready, since a wrong sentence in rev 10 costs a round.
+
+**What it changes now.** Nothing in the engine: `code_hash`, `run_hash` and the golden snapshots do
+not move. No procedure the patch-delivery skill describes changes.
+
+**Who does what.** Next is Claude's: entries 82 to 84 in one patch, once Viktor has said yes or no
+to 83; then Part 3 and the Part 7 document.
+
 ## Working practice
 
 - **Deliver as a `.patch`, never a zip.** `git apply --check <file>.patch` first, then

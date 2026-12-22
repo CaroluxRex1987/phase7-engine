@@ -28,15 +28,17 @@ This document supersedes all earlier revisions and is self-contained.
 
 ## 1. What you are auditing
 
-The **Phase-7 Structural Quant Engine** — a Python program that reads public price data
-for one cryptocurrency pair on the 4-hour timeframe and prints a structured opinion: a
-directional bias, the gates a trade must pass, an entry, a stop, three targets and a
-recommended action. The panel is built by `core/panel_render.py:133`
-(`def render_panel(decision):`). Its sections, in order: the market readings, from
-`core/panel_render.py:1072` (`f"BIAS       :`) to `core/panel_render.py:1108`
-(`f"MACRO NOTE : {macro_note}`); the price, the band, the gates and the plan, from
-`core/panel_render.py:1110` (`f"{live_price_line}"`) to `core/panel_render.py:1125`
-(`f"{plan_lines}`); entry quality, `core/panel_render.py:1127`
+The **Phase-7 Structural Quant Engine** — a Python program that reads public price data for
+a cryptocurrency pair against USDT and decides on its 4-hour candles. One run of the engine
+is for one pair; the command line can name several, and `main.py:193`
+(`failed = [symbol for symbol in pairs if not run_pair(symbol)]`) runs them one after
+another. It prints a structured opinion: a directional bias, the gates a trade must pass,
+an entry, a stop, three targets and a recommended action. The panel is built by
+`core/panel_render.py:133` (`def render_panel(decision):`). Its sections, in order: the
+market readings, from `core/panel_render.py:1072` (`f"BIAS       :`) to
+`core/panel_render.py:1108` (`f"MACRO NOTE : {macro_note}`); the price, the band, the gates
+and the plan, from `core/panel_render.py:1110` (`f"{live_price_line}"`) to
+`core/panel_render.py:1125` (`f"{plan_lines}`); entry quality, `core/panel_render.py:1127`
 (`f"{_entry_quality_lines(entry, entry_score)}"`); the decision and its UNTESTED line,
 `core/panel_render.py:1139` (`f"DECISION      :`) and `core/panel_render.py:1141`
 (`f"UNTESTED      :`); the reasoning, `core/panel_render.py:1143`
@@ -44,7 +46,7 @@ recommended action. The panel is built by `core/panel_render.py:133`
 (`f"Exit Watch (advisory only`); and Bitcoin's section, `core/panel_render.py:1156`
 (`f"{btc_section}"`).
 
-The action is one of sixteen strings. Seven name a side or none: `LONG` and `SHORT`
+The code can write sixteen actions. Seven name a side or none: `LONG` and `SHORT`
 (`models/decision_model.py:662`, `return side`), `AGGRESSIVE LONG` and `AGGRESSIVE SHORT`
 (`models/decision_model.py:652`, `return f"AGGRESSIVE {side}"`), `CONSERVATIVE LONG` and
 `CONSERVATIVE SHORT` (`models/decision_model.py:639`, `return f"CONSERVATIVE {side}"`),
@@ -60,24 +62,35 @@ and `WAIT` (`models/decision_model.py:1008`, `return "WAIT"`, among others). Nin
 `DEGRADED INPUT` (`models/decision_model.py:800`,
 `final_action = "NO-TRADE (DEGRADED INPUT)"`). Section 4a lists the gate behind each.
 
-**The engine never places trades. It has no exchange credentials, no order-submission
-code, and is not permitted to acquire any.** It prints an analysis. A human decides what,
-if anything, to do with it.
+**As the engine stands, no run of it can end in four of the sixteen.** The two `AGGRESSIVE`
+ones are R20's subject. `RISK NOT ASSESSED` cannot come out, because the router turns a
+result with no risk verdict away before the decision model sees it
+(`models/signal_router.py:81`, `if read_risk_verdict(raw_output.get("risk")) is None:`).
+`PLAN CONTRADICTS ACTION` cannot, because the plan and the action take their side from one
+direction (`core/engine_core.py:989`, `side = plan_side(raw_bias)`). The last two are kept
+as guards. This is the project's reading of its own code; check it.
 
-So **do not file findings about execution.** Spread, slippage, latency, partial fills,
-funding rates and order routing are out of scope: nothing in this codebase can touch
-them. Two quantities that sound like execution are *inputs to the decision* and are in
-scope like any other number the engine computes: a liquidity floor, which refuses a trade
-on a candle whose traded value is below a fixed amount, and an exchange fee, which the
-first target must clear. Both are requirements R15 and R16 in Section 4a, with the rulings
-and the code that carry them.
+**The engine never places trades.** It reads MEXC's public market data with no credentials
+(`data/data_fetcher.py:427`, `response = requests.get(url, params=params,`), contains no
+code that submits an order, and may not be given a credential that can trade or move funds
+(Items 18 and 19). It prints an analysis. A human decides what, if anything, to do with it.
+
+So **do not file findings about execution on an exchange.** Spread, slippage, latency,
+partial fills, funding rates and order routing are out of scope: this codebase implements
+none of them. **Everything it does compute, print or write is in scope, whatever it is
+about.** Two quantities that sound like execution are *inputs to the decision*: a liquidity
+floor, which refuses a trade on a candle whose traded value is below a fixed amount, and an
+exchange fee, which the first target must clear. Both are requirements, R15 and R16 in
+Section 4a, with the rulings and the code that carry them.
 
 ---
 
 ## 2. What you are auditing it *against*
 
-A ratified document — referred to below as **the Constitution** — containing **44 numbered
-rules** in four tiers:
+A ratified document — referred to below as **the Constitution** — containing **44 rules**
+in four tiers. It numbers only Tier 1's. The others stand by name in one table a tier, and
+where a number is given to one, here or in the code's comments, it is its place in that
+table:
 
 - **Tier 1 (Items 1–21)** — Invariants. Violations are defects.
 - **Tier 2 (7 principles)** — Architecture. Violations are design debt.
@@ -107,8 +120,10 @@ findings — stop and say so.** An earlier attempt was correctly refused for exa
 when the full document was supplied by mistake. You
 will not be penalised for refusing.
 
-*This* document refers to earlier rounds openly, and that is not a leak: knowing that
-findings existed, and how many, tells you nothing about which rules failed.
+*This* document refers to earlier rounds openly. How many findings they made does not say
+which rules failed, but the next subsection does: it lists the rules an earlier judgement
+is attached to in the code you will read, with some of the verdicts. On those you are not
+blind.
 
 ### What the code bundles say about earlier audits
 
@@ -179,7 +194,8 @@ Constitution describes. ⟦SEND: check this paragraph against the audit copy in 
 fail the project against it: that is the most common way an audit like this goes wrong.
 
 **But a defect is a defect whether or not a rule names it.** If you find one that no rule
-covers, report it in Part 6 with its file and line and what is wrong. **A defect reported that way counts as a
+covers, report it in Part 6 with its file, the line, and what is wrong. Your bundles carry
+no line numbers, so name the line by quoting it. **A defect reported that way counts as a
 finding, not an opinion.** (DECISIONS, "Ruling, 20 December 2026 — entry 23, C3 and C4 …",
 point 1.) Keep it apart from your graded verdicts, and keep it apart from your opinions:
 Part 6 has a place for each (Section 8).
@@ -228,11 +244,12 @@ then. It carries your first reply back to you, your reasoning included, and the 
 Part 7 (Section 12). Nothing in the first message depends on the second, and you do not need
 to ask for it.
 
-Items 3 to 7 are **generated by a script**, `docs/build/build_audit_package.py`, which walks
-the repository and computes the manifest from the bytes it wrote. An early round's package
-was assembled by hand and a false claim got into it as a result. Hash any file in a bundle
-and compare it against `MANIFEST.md`; if they disagree, the package was altered after it was
-built, and you should say so.
+Items 3 to 7 are **generated by a script**, `docs/build/build_audit_package.py`, which
+walks the repository and computes the manifest from the text it wrote. An early round's
+package was assembled by hand and a false claim got into it as a result. The manifest
+hashes each file's text as UTF-8 with LF line ends, without the fence and the line breaks
+the bundle puts around it. Hash any file in a bundle and compare; if the two disagree, say
+so, with what you hashed. A mismatch shows that they differ, not how that came about.
 
 ### The version-control history, and what it does not say
 
@@ -269,10 +286,12 @@ merged on 22 November. Much of what earlier rounds graded is gone; much of what 
 read has had no independent review at all. What was replaced, by the rulings that replaced
 it (the requirements below cite the code that now stands):
 
-- **Direction.** A weighted sum of six factors gave the bias; it is gone
-  (`models/bias_engine.py:4`, `# THE WEIGHTED SUM -- REMOVED`), and direction is now EMA50's
+- **Direction.** A weighted sum of six factors gave the bias. Direction is now EMA50's
   slope and the order of the two EMAs ("Ruling, 7 November 2026 — the redesign's direction
-  is EMA50's slope and the EMAs' order …"; R6).
+  is EMA50's slope and the EMAs' order …"; R6): `core/engine_core.py:970`
+  (`measured_direction = direction_from_emas(`) and `core/engine_core.py:986`
+  (`raw_bias = measured_direction`). The record of what stood there is at
+  `models/bias_engine.py:4` (`# THE WEIGHTED SUM -- REMOVED`).
 - **The gates.** A ladder that read trend health is replaced by a fixed order of gates
   ("Ruling, 25 October 2026 — the engine's indicators: one direction source, gates for
   weights …"; "Ruling, 12 November 2026 — the
@@ -282,8 +301,9 @@ it (the requirements below cite the code that now stands):
 - **Entry quality and the tiers.** Entry quality was a sum of five parts under three
   multipliers, and the tiers read trend health; entry quality is now two distances with no
   multiplier ("Ruling, 7 November 2026 — the redesign's entry quality has no structure
-  multiplier"; R19), and the tiers read it alone ("Ruling, 11 November 2026 — the
-  redesign's tier lines are 70 and 50 …"; R20).
+  multiplier"; R19). It sets the tiers' lines ("Ruling, 11 November 2026 — the redesign's
+  tier lines are 70 and 50 …"), and the close's place against the band and the risk regime
+  decide `AGGRESSIVE` above the upper one (R20).
 - **Removed.** Trend health, the confidence score and the expected-value line, the
   validation score, the Exit Watch's exhaustion and reversal flags, and the weighted sum
   ("Decision, 15 November 2026 — stage 5 of the redesign's build: the removals …";
@@ -294,10 +314,13 @@ it (the requirements below cite the code that now stands):
   `indicators/trend_readings.py` ("Decision, 21 November 2026 — stage 7 of the redesign's
   build …").
 
-The last independent review the project could use read the package built from commit
-`e186423` (30 September 2026): round 8, on 4 October, and its reviewer's verification of
-one fix, accepted on 17 October. ⟦SEND: the number of commits since `e186423`, and how many changed
-engine code; at `37330fa`, 166 and 47.⟧ None of them has had an independent review the project could use.
+The last full audit read the package built from commit `e186423` (30 September 2026): round
+8, on 4 October. The project does not rely on its ratings. On 17 October the same reviewer
+checked the fixes made after it, and the project accepted that report on one answer alone,
+the stop's. ⟦SEND: the number of commits since `e186423`, and how many changed engine code;
+at `37330fa`, 166 and 47.⟧ **No one has audited the engine since it was rebuilt.** In
+December a reviewer from another lab read much of its source to check this document against
+it, not to grade the engine (Section 5).
 
 So you are asked for three things:
 
@@ -312,16 +335,20 @@ among the most valuable findings you can return.
 **Three — what did no one find?** Earlier rounds read the code; between them they missed
 defects that were later found only by running the program (Section 11).
 
-**And one question of its own: the stop.** R23 says that the stop comes from ATR and the
-volatility state and from nothing else. An earlier version of the engine let more than that
-move it, and the change was checked once, by one reviewer. Trace the stop from the code:
-does anything that computes, records, prints or checks it depend on how strong the direction
-is, on conviction, or on any reading of the trend? Answer yes or no in Part 2, with the lines
-that show it, even if you find nothing wrong.
+**And one question of its own: the stop.** R23 says that the stop's distance comes from ATR
+and the volatility state and from nothing else. An earlier version of the engine let more
+than that move it, and the change was checked once, by one reviewer. Direction still has
+two proper uses here: it picks the side of the close the plan is drawn on, and a NEUTRAL
+one keeps the plan off the panel (R7). So trace five things apart, naming every input to
+each: the stop's distance, the side it is placed on, the check of it, its record and its
+display. **Does how strong the direction is, or conviction, or any reading of the trend
+change the distance or the risk verdict, beyond that choice of side?** Answer yes or no in
+Part 2, with the lines that show it, even if you find nothing wrong.
 
-**Under question two, seven changes made after round 8 are named here,** because each claims
-to fix something and only that same reviewer has read it since. Check each for a defect of
-its own:
+**Under question two, seven changes made after round 8 are named here.** Each was made to
+fix something. The reviewer who checked them on 17 October was asked whether each fixed it;
+whether it broke something else was asked of all the changes at once, and the answer did
+not name these seven. Check each for a defect of its own:
 
 - the risk regime no longer reads the trend: `models/risk_model.py:598`
   (`def classify_risk_regime(self, volatility_state: str, stop_distance_pct: float) -> str:`);
@@ -331,26 +358,45 @@ its own:
   (`f"BAND DISTANCE : {distance:.2f}% from the band's midpoint\n"`);
 - the series cleaner refuses a method it does not know: `indicators/indicators.py:135`
   (`accepted = ("forward_fill", "fill_value")`);
-- one name for one meaning: `tests/test_one_name_one_meaning.py:2`
-  (`F8, round 8 (Minor, T1 Item 10 -- Consistent Semantics), 11 October 2026.`);
-- four statements the code beside them did not support:
-  `tests/test_round8_f9_claims_match_the_code.py:2`
-  (`Round 8, F9 -- claims in the artifact that the code beside them did not support.`);
-- three tests made to check what they name: `tests/test_decision_bar_integrity.py:313`
-  (`PART 4'S TEST SHAPES, 15 October 2026`), and two more marked with the same words.
+- the structure module's volume-weighted means of five candles' closes no longer carry the
+  name of the engine's twenty-candle VWMA: `structure/structure.py:449`
+  (`vw_mean_recent = np.average(c_recent, weights=v_recent)`). A momentum reading the panel
+  printed on two lines lost one of them in the same change. The redesign has since removed
+  the VWMA and the other line too; the guard on the names is
+  `tests/test_one_name_one_meaning.py:109`
+  (`def test_no_engine_function_assigns_a_vwma_name_at_all_now():`);
+- four statements the code beside them did not support. Two are left since the redesign.
+  The structure regime is a plain function of the frame and no longer claims a memory of
+  earlier runs: `structure/structure.py:154`
+  (`def _detect_regime(self, df: pd.DataFrame) -> str:`). The note of a failed ADX says
+  what it costs: `indicators/indicators.py:744`
+  (`"the confirmation gate refuses both sides, since no trade is "`). The labels of a
+  failed trend health, and a failed volume read reported as neutral, went with the code
+  they described. The tests are in one file,
+  `tests/test_round8_f9_claims_match_the_code.py:219`
+  (`def test_the_adx_failure_note_states_what_is_lost():`) among them;
+- three faults of the test suite. Two tests that only searched the source for a text now
+  run the code: `tests/test_decision_bar_integrity.py:313`
+  (`PART 4'S TEST SHAPES, 15 October 2026`) and `tests/test_decision_bar_integrity.py:626`
+  (`PART 4'S TEST SHAPES, 15 October 2026`). A test that passed when its stored baseline
+  was missing now fails: `tests/test_golden_path.py:545`
+  (`PART 4'S TEST SHAPES, 15 October 2026`). And the runner's docstring no longer states a
+  count it had wrong: `run_tests.py:28` (`PART 4'S TEST SHAPES, 15 October 2026`).
 
 If you find yourself agreeing with a comment because it is stated confidently rather than
 because you checked it, that is the failure mode this section exists to name.
 
 ### What the engine is required to do
 
-Where the project owner has ruled on what the engine must do and the code carries the
-ruling, the requirement is listed below, with the title of the entry in the project's
-decision record (`docs/PHASE7_DECISIONS.md`) that rules it and the code that
-carries it. **You are given the requirements, not the reasons for them.** The decision
-record is not in your package: the titles are there so that the project's own reviewer can
-check every sentence below against the entry it names, and many comments in the code cite
-the same titles. Each entry in that record says who made it.
+Where it has been decided what the engine must do and the code carries the decision, the
+requirement is listed below, with the title of the entry in the project's decision record
+(`docs/PHASE7_DECISIONS.md`) that decides it and the code that carries it. **You are given
+the requirements, not the reasons for them.** Most are the project owner's rulings, many of
+them made by agreeing to a suggestion of Claude's; some are Claude's own decisions, made
+under his delegation and his to reverse. Each entry says which it is. The decision record
+is not in your package: the titles are there so that the project's own reviewer can check
+every sentence below against the entry it names, and many comments in the code cite the
+same titles.
 
 **Your bundles carry no line numbers** (each bundle's header says so). So every citation
 gives the file's own line number, counted from the file's first line, and quotes the code on
@@ -498,12 +544,12 @@ this document, line and quotation both, last held at `2294c9f` with R1 to R32 co
   BULLISH above it, BEARISH below it, NEUTRAL when they are equal. The engine asks for 201
   daily candles, so it reads 200 closed ones where the pair has them and the ones there are
   where it has fewer; under 50 there is no EMA_50. A daily series that cannot be used, or
-  an EMA_50 that cannot be read, degrades the run; a failure of any other daily indicator
-  is recorded and refuses nothing. "Decision, 19 December 2026 — entries 16 and 25 …";
-  "Ruling, 17 December 2026 — entries 61 and 67 are fixed right after entry 2, not after
-  the audit". `core/engine_core.py:659` (`macro_limit = 201`), `core/engine_core.py:691`
-  (`if failure.indicator == "EMA_50":`), `core/engine_core.py:700`
-  (`if macro_close > macro_ema50:`).
+  an EMA_50 that cannot be read, degrades the run, which refuses a SHORT as well as a LONG;
+  a failure of any other daily indicator is recorded and refuses nothing. "Decision, 19
+  December 2026 — entries 16 and 25 …"; "Ruling, 17 December 2026 — entries 61 and 67 are
+  fixed right after entry 2, not after the audit". `core/engine_core.py:659`
+  (`macro_limit = 201`), `core/engine_core.py:691` (`if failure.indicator == "EMA_50":`),
+  `core/engine_core.py:700` (`if macro_close > macro_ema50:`).
 - **R15.** The decision candle's turnover must be at least 10,000 USDT, or the action is
   `NO-TRADE (THIN MARKET)`; a turnover with no valid reading refuses the side too. "Ruling,
   31 October 2026 — volume enters the redesign as two gates …"; "Ruling, 11 November 2026 —
@@ -653,14 +699,17 @@ this document, line and quotation both, last held at `2294c9f` with R1 to R32 co
   `utils/plotting.py:282`
   (`ax.axhline(live_price, color="#22d3ee", linestyle="-", linewidth=1.4,`).
 - **R31.** Each run that completes hashes the candles it read and archives them; a run
-  whose archive could not be written goes on, and its record says that there is none. An
-  archive is kept for 90 days and its hash stays in the decision log. *Not ruled:* the age
-  is the file's own, by its modification time, and an archive past it is removed when a
-  later run of the same kind, live or pinned, looks. Viktor's ruling of 2 September 2026,
-  made before the decision record's entries began; the code names it at
-  `core/lineage.py:89` (`# Viktor's ruling, 2 September 2026.`). `core/lineage.py:91`
-  (`RETENTION_DAYS = 90`), `core/lineage.py:485` (`if os.path.getmtime(path) >= cutoff:`),
-  `core/engine_core.py:2010` (`"archive_path": archive_path,`).
+  whose archive could not be written goes on, and its record says that there is none. Nor
+  does a decision log that could not be written stop or refuse anything; the panel then
+  says that the decision was not logged. An archive is kept for 90 days and its hash stays
+  in the decision log. *Not ruled:* the age is the file's own, by its modification time,
+  and an archive past it is removed when a later run of the same kind, live or pinned,
+  looks. Viktor's ruling of 2 September 2026, made before the decision record's entries
+  began; the code names it at `core/lineage.py:89`
+  (`# Viktor's ruling, 2 September 2026.`). `core/lineage.py:91` (`RETENTION_DAYS = 90`),
+  `core/lineage.py:485` (`if os.path.getmtime(path) >= cutoff:`),
+  `core/engine_core.py:2010` (`"archive_path": archive_path,`), `core/panel_render.py:350`
+  (`logged_to = decision.get("decision_log_path") or ""`).
 - **R32.** Every error the router returns, whether a refusal, a failed fetch or a decision
   that could not be assembled, is recorded in a failure log of its own, beside the decision
   log and never in it; and every record names the pair its run was for. "Ruling, 2 December
@@ -801,14 +850,17 @@ ledger:
 - **Rounds 1 to 8, and several attempts that ended without a report, came before you.**
   Their reviewers were from OpenAI, DeepSeek, Moonshot (Kimi), Zhipu (GLM), Meta, Poolside
   and Xiaomi; models from other labs have reviewed the Constitution or the code outside
-  those rounds. None of their reports, findings or wording reaches you in either message.
-  If you are one of those models, say so; it is not disqualifying, but a reader has to be
-  able to see it.
+  those rounds. None of their reports reaches you in either message. Findings, verdicts and
+  some of their words do: in the comments and docstrings (Section 2), in this document, and
+  in the second message (Section 12). Take them as influence you have been told of, not as
+  evidence. If you are one of those models, say so; it is not disqualifying, but a reader
+  has to be able to see it.
 - **Claude wrote the engine, its fixes, its tests and this document, and chose which lab
   audits it.** A test suite written by the author of the code is not independent evidence
-  that the code is right; Section 7.3 says what to do about that. This document was checked
-  sentence by sentence against the code by a reviewer from another lab before it was sent;
-  that check, too, is a claim, not a guarantee.
+  that the code is right; Section 7.3 says what to do about that. A reviewer from another
+  lab checked this document sentence by sentence against the code in December and found
+  much of it incomplete or wrong. Claude corrected it, in its own words, and the corrected
+  text has not been back to that reviewer. So its accuracy is a claim too.
 
 **So check your own package before you grade anything.** Open the file named as the
 Constitution and confirm it contains the Constitution. Hash a file or two against
@@ -825,9 +877,11 @@ For **each of the 44 rules**, return one of:
 | Verdict | Meaning |
 |---|---|
 | **Compliant** | You found positive evidence the rule is met. |
-| **Non-compliant** | You found specific evidence the rule is broken. |
-| **Partially compliant** | Met in some code paths, broken in others. Name both. |
+| **Non-compliant** | You found specific evidence the rule is broken. Where it is met on some paths and broken on others, this is the verdict; name both. |
 | **Not verifiable** | You could not determine this from what you were given — the Constitution's "Unknown". |
+
+These are the Constitution's three; earlier revisions of this document had a fourth of their
+own, for a rule met in part, which it does not have.
 
 **"Not verifiable" is a real and respectable answer.** An audit that returns 44 confident
 verdicts when six were guesses is less useful than one that returns 38 and says so, because
@@ -835,23 +889,28 @@ the reader cannot tell which six. Rules about process should be gradeable from t
 version-control history; if that evidence is not enough, say Not verifiable and say what was
 missing.
 
-Every **Non-compliant** and **Partially compliant** verdict is recorded with the fields of
-the Constitution's own finding schema (Next Steps, "how a finding gets recorded"):
-Principle, Status, Severity, Evidence, Impact, Required action and Effort. For Evidence,
-give the file path and enough quoted code to find it exactly — the bundles carry no line
-numbers, so quote rather than count — and for Impact a concrete scenario: these inputs, this
-state, this wrong output, not "this could be a problem".
+Every **Non-compliant** verdict is recorded with the nine fields of the Constitution's own
+finding schema (Next Steps, "how a finding gets recorded"): Principle, Status, Severity,
+Evidence, Impact, Required action, Effort, Verification and Re-audit. For Evidence, give
+the file path and enough quoted code to find it exactly — the bundles carry no line
+numbers, so quote rather than count — and for Impact a concrete scenario: these inputs,
+this state, this wrong output, not "this could be a problem". **A Not verifiable verdict
+gets the same fields when the rule, if it were broken, could matter to a decision**: the
+Constitution lets an Unknown be rated Critical.
 
 **Severity follows the Constitution's rubric** (the same table, its Severity row), not a
 summary of it here. Apply it as written.
 
 **Every Tier 1 finding also states, as a field of its own, whether it can reach a live
-decision: yes or no, and by which path** — the chain from the defect to the action, entry,
-stop or targets the engine prints on a normal run, function by function. "No" needs its
-reason too: what stops the defect from getting there. (DECISIONS, "Ruling, 20 December
-2026 — entry 23, C3 and C4 …", point 2.) State it separately from the severity, even where
-the one decides the other: the project checks the two against each other, and a finding
-whose path is wrong is worth correcting even when its severity is right.
+decision: yes or no, and by which path** — the chain, function by function, from the defect
+to the action, entry, stop or targets the engine prints, on any path a live run can take, a
+failed input and a degraded run included. "No" needs its reason too: what stops the defect
+from getting there. If you cannot tell, say that, and what you would need. (DECISIONS,
+"Ruling, 20 December 2026 — entry 23, C3 and C4 …", point 2.) State it separately from the
+severity, even where the one decides the other: the project checks the two against each
+other, and a finding whose path is wrong is worth correcting even when its severity is
+right. The rubric's Critical row names a customer beside a live decision; that belongs to
+the severity.
 
 ---
 
@@ -862,7 +921,8 @@ read from the provider's endpoint at the send⟧ tokens, and the project does no
 whether your reasoning counts against that limit. A reply cut off before it ends counts as a
 failed run. So:
 
-- **Part 1 is one line per rule.** No reasons in the table.
+- **Part 1 is one line per rule.** No reasons in the table; its last column names the place
+  that shows the verdict.
 - **Do not reproduce code at length.** Quote the line or two that locate a finding.
 - **Write the Parts in order, and finish Part 5 before you spend words on Part 6's
   opinions.** If you see you are running short, end Part 6 with a line saying so, and what
@@ -873,11 +933,12 @@ failed run. So:
 
 ## 7. The six checks that matter most
 
-This codebase's characteristic failure has never been broken logic. It is **code that
-asserts things which are not true** — a panel line reporting a file nothing wrote, a fallback
+One failure has come back in this codebase more than any other: **code that asserts things
+which are not true** — a panel line reporting a file nothing wrote, a fallback
 substituting an invented indicator value, a "validation" score that restated the thing it
 claimed to validate, an action label naming a direction its own risk levels contradicted.
-Aim your attention there.
+Aim your attention there first. Ordinary errors of logic and arithmetic have been found too,
+and count the same.
 
 **7.1 — Does any number the engine prints come from a fallback rather than from the
 market?** Trace every `except` block that assigns a value. A calculation that fails and then
@@ -929,23 +990,27 @@ comparing them?** Look for a quantity derived independently in more than one pla
 direction, a threshold, a state, a count — and ask what happens when the two disagree, and
 what in the code would notice. **The same check applies to two sequences assumed to
 correspond**: two price series once fetched separately were paired element by element after
-both timestamp indexes had been discarded, correct only by accident. Wherever two collections
-are zipped, indexed together or assumed to be the same length, ask what guarantees it and
-what the code does when the guarantee fails. Ask of any invariant: **what input would break
-this, and does any fixture in the suite produce that input?** If not, the invariant is
-unproven however many tests appear to cover it.
+both timestamp indexes had been discarded, correct only by accident. Wherever two
+collections are zipped, indexed together or assumed to be the same length, ask what
+guarantees it and what the code does when the guarantee fails. Ask of any invariant: **what
+input would break this, and does any fixture in the suite produce that input?** If not, say
+so: tests that never see that input are no evidence for the invariant, however many appear
+to cover it. An argument from the code may still be; judge that on its own.
 
 ---
 
 ## 8. What to hand back
 
-**Part 1 — Verdict table.** All 44 rules, one line each: rule number, short name, verdict.
+**Part 1 — Verdict table.** All 44 rules, one line each: tier and number (or place in its
+table), short name, verdict, and where the evidence is: a file and function, or the part of
+your report that gives it.
 
-**Part 2 — Findings.** Every Non-compliant and Partially compliant verdict in full, per
-Section 6, the Tier 1 findings with their reach field. Ordered by severity, most severe
-first.
+**Part 2 — Findings.** Every Non-compliant verdict in full, per Section 6, the Tier 1
+findings with their reach field. Ordered by severity, most severe first. The answer on the
+stop (Section 4a) goes here too.
 
-**Part 3 — Not verifiable.** Each one, with a sentence on what you would have needed.
+**Part 3 — Not verifiable.** Each one, with a sentence on what you would have needed, and the
+fields of Section 6 where it could matter to a decision.
 
 **Part 4 — Test suite assessment.** Section 7.3's results, and your overall judgement: does
 this suite test the engine, or does it test that the engine has not changed?
@@ -957,8 +1022,8 @@ your copy (Section 2), so it is quoted here whole. State whether the gate is met
 
 **Part 6 — Outside the Constitution.** Three labelled sections, kept apart:
 
-- **6a — Defects no rule covers.** Each with its file and line, what is wrong, and the
-  scenario in which it matters. **These count as findings** (Section 2).
+- **6a — Defects no rule covers.** Each with its file and the line, quoted, what is wrong,
+  and the scenario in which it matters. **These count as findings** (Section 2).
 - **6b — Notes on your own reading.** For each rule with a prior judgement attached
   (Section 2), whether the comment moved you; claimed fixes you could not confirm; and any
   place where you noticed yourself relying on a comment rather than on the code.
@@ -966,26 +1031,27 @@ your copy (Section 2), so it is quoted here whole. State whether the gate is met
   should exist, a design you would do differently, a disagreement with the Constitution
   itself. Labelled as opinion.
 
-Part 7 comes afterwards, in the second message (Section 12). **Parts 1–6 are the report.**
-If you stop there, the round has succeeded.
+Part 7 comes afterwards, in the second message (Section 12). **Parts 1–6 are the report**,
+complete without it, and Part 7 does not change them.
 
 ---
 
 ## 9. Two instructions about tone
 
-**Do not be agreeable.** You are not being asked to confirm that the work is good. A report
-that finds nothing will be read as an audit that failed, not as code that passed. Earlier
+**Do not be agreeable.** You are not being asked to confirm that the work is good. Earlier
 audits of this project returned seventeen non-compliances; fifteen findings with five rated
 Critical; three more Criticals in round 5, with seven more defects from its follow-up
 checks; three findings in round 6; and ten in round 8, two of them later rated Critical by
 the project. Others were found only by running the program. Since round 8's package the
 engine's decision path has been redesigned and rebuilt (Section 4a), by the same party that
-wrote everything before it. It is implausible that this much new code introduced no defects
-of its own. **The counts are given; the content is not, and you should not ask for it.**
+wrote everything before it. That is history, not a number to match. **The counts are given;
+the content is not all given, and you should not ask for it.**
 
 **Do not manufacture findings to seem rigorous either.** If a rule is genuinely met, say
-Compliant and move on. The failure in both directions is the same: a verdict delivered for
-the sake of the report rather than because the evidence supports it.
+Compliant and move on. A report that finds nothing is an honest one if it shows what was
+read and what was not; it says that you found no defect, not that there is none. The
+failure in both directions is the same: a verdict delivered for the sake of the report
+rather than because the evidence supports it.
 
 If you disagree with the Constitution itself, say so in Part 6c. It is a written standard,
 not scripture, and it has been amended before.
@@ -1009,7 +1075,7 @@ Say so rather than working around it.
 ## 11. You cannot run this code, and that has already cost one audit
 
 You are receiving source, not a runnable environment. One Critical in this project was
-invisible to reading: it appeared only when two data sources pointed in opposite directions,
+missed by every reader: it showed only when two data sources pointed in opposite directions,
 a state that arises regularly in live markets and that no fixture produced. Four review
 passes and a full independent audit read the code and missed it; it surfaced on the first run
 against live data.

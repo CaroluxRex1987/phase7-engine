@@ -1,11 +1,11 @@
 # Next step — read this first
 
 *22 December 2026, in the session that opened at 06:39 that day, on Opus 5.6. Written by the
-commit that follows `2294c9f`: **R1 to R32 of rev 10 are corrected.** The outside review's
-Part 2 was checked against the code for them: all 21 of its points hold, and each requirement
-is reworded by Claude, not copied (DECISIONS, "Decision, 22 December 2026 — the outside
-review's Part 2, R1 to R32 …"). **Three engine findings came out of it, entries 82 to 84**
-("Found after 22 September", its end). Docs only: no engine code, no test.
+commit that follows `a40ac14`: **the outside review's Part 2 is done and rev 10 is corrected
+throughout.** `a40ac14` corrected R1 to R32; this commit corrects the 26 other sentences, all of
+which hold (DECISIONS, "Decision, 22 December 2026 — the outside review's Part 2, R1 to R32 …"
+and "… second half …"). Rev 10 now has the Constitution's three verdicts, not four. Docs only:
+no engine code, no test.
 **The project runs on Ubuntu since 22 December** (DECISIONS, "Decision, 22 December 2026 — the
 project runs on Ubuntu …").
 **The repository is `/home/msi/phase7_engine`**, a full clone with LF files; the files
@@ -14,15 +14,16 @@ kept outside it are in `/home/msi/Phase_7_Engine_Random_Files`; **every command 
 record that names `E:\phase7_engine` or `G:\Phase_7_Engine_Random_Files` means those two
 folders before the move. **The forward measurement goes on** by a systemd user timer
 (`systemd/`), first run at 06:05 on 22 December.
-**`2294c9f`'s landing** was checked on 22 December at 06:36 and holds.
+**`2294c9f`'s and `a40ac14`'s landings** were checked on 22 December at 06:36 and 07:38 and hold.
 **Next, Viktor's:** v1.1 as a whole (`docs/Phase7_Constitution_v1.1_draft.md`; Items 16 and 7
-are approved, the rest is not), entry 81, and a yes or no to entry 83. **Next, Claude's, in
-this order:** (1) the second half of the review's Part 2: its 26 other sentences, the overall
-result and "Reading rev 10 as the auditor would", **none of them checked yet**; (2) entries 82
-to 84 in one patch; (3) its Part 3 and the Part 7 document the same way; (4) a ledger entry for
-the review (roster section 7); then Amazon's send, whose own work is listed in "Decision,
-21 December 2026 — round 9's package …" and "… the outside review's request …". **Rev 10 is not
-sendable.** A paid step waits for Viktor's yes to that step.
+are approved, the rest is not), entry 81, a yes or no to entry 83, and, when the send is near,
+whether the changed text of rev 10 goes back to an outside reviewer (paid). **Next, Claude's, in
+this order:** (1) entries 82 to 84 in one patch ("Found after 22 September", its end), after his
+answer on 83; (2) the review's Part 3 and the Part 7 document, checked the same way; what is
+still known and unfixed then joins its list; (3) a ledger entry for the review (roster section
+7); then Amazon's send, whose own work is listed in "Decision, 21 December 2026 — round 9's
+package …" and "… the outside review's request …". **Rev 10 is
+not sendable.** A paid step waits for Viktor's yes to that step.
 `code_hash` is `baafc1a09e8e5a017469228c5ed5f1337fba74681a4e5d2e8fcc97e5f1faf57f`, set by
 `63493ce` and not moved by this commit; his machine gives it under 3.12.10 on Ubuntu, in the
 live records of 05:11 and 06:05. `run_hash` and the golden snapshots do not move. The counts
@@ -40,16 +41,17 @@ audit is late January at the earliest, more likely February (DECISIONS, "Correct
 19 December 2026 — the 10 January plan …", Claude's estimate, not measured). The redesign is
 built and merged (THE REDESIGN'S BUILD, below), and `master` runs it. `origin/redesign` is
 still on GitHub: deleting it is his call. The Engineering Notes are current through Entry
-#324, `7a4007d`, and thirty-five commits behind: `2fed6cd`, `4160d27`, `b4c5bce`,
+#324, `7a4007d`, and thirty-six commits behind: `2fed6cd`, `4160d27`, `b4c5bce`,
 `96d9abe`, `deddb2e`, `5459a91`, `f834c65`, `85e7fe3`, `66d0a2c`, `fc2d4d1`, `03ec41a`,
 `b8641d5`, `cb4d099`, `9cb82f4`, `52db05e`, `d428b6f`, `c432ea5`, `2824d5b`, `7c8c799`,
 `45c8257`, `d952d85`, `88877af`, `01501c4`, `0ea01e0`, `9eb9c65`, `8f28921`, `a4260e6`,
-`37330fa`, `9ac9475`, `d28ca18`, `928fb67`, `63493ce`, `fd1d53f`, `2294c9f` and the commit that writes this line; their regeneration is on Claude's list
+`37330fa`, `9ac9475`, `d28ca18`, `928fb67`, `63493ce`, `fd1d53f`, `2294c9f`,
+`a40ac14` and the commit that writes this line; their regeneration is on Claude's list
 after rev 10.
 **The backup:**
 `fd1d53f`'s copies hold the live records written before 02:00 on 22 December; a push
 before about 29 December is not stopped for the backup (read from the rule, not run). The
-lines this commit removed from the version at `2294c9f` are in HISTORY, which points to
+lines this commit removed from the version at `a40ac14` are in HISTORY, which points to
 that whole version in git. Viktor's usage is tight this week (his word at 14:21 on
 20 December, again at 19:50, and the app's warning he showed at 00:00 on 21 December that
 he runs out on Wednesday before Friday's reset); at 02:22 he asked for rev 10 and the rest
@@ -8216,8 +8218,8 @@ give, not a decision.
   frame, is `a4260e6`; piece 2, the citations, is `37330fa`; piece 3 is `9ac9475`, with the
   marks that wait for the send left in. The request is `d28ca18`
   (`docs/build/send_outside_review.py`). **The review was sent and is in, 21 December**
-  (DECISIONS, "Decision, 21 December 2026 — GPT-6 Astra's review is in …"); R1 to R32 of its
-  Part 2 are checked and corrected, the rest of Part 2 and Part 3 are still to be checked.
+  (DECISIONS, "Decision, 21 December 2026 — GPT-6 Astra's review is in …"); its Part 2
+  is checked and rev 10 corrected, its Part 3 is still to be checked.
   **Added 21 December:** the Part 7
   document for Amazon, `docs/audit_package/part7_material_round9_PART7_ONLY.md`, written by
   the same commit, with H3, H6, H7 and H8 and their "Found means" sentences at the tip's

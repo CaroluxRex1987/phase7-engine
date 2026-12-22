@@ -231803,3 +231803,69 @@ Lines 8197–8198 of the version at `2294c9f`:
   (DECISIONS, "Decision, 21 December 2026 — GPT-6 Astra's review is in …"); its Parts 2 and 3
   are still to be checked.
 ~~~~~
+
+## 22 December 2026 — the lines the rewrite of PHASE7_NEXT.md removed from its version at `a40ac14`
+
+*Moved here on 22 December 2026 by the commit after `a40ac14`, which corrects rev 10's other
+sentences (DECISIONS, "Decision, 22 December 2026 — the outside review's Part 2, second half …"),
+under "Ruling, 4 November 2026 — HISTORY keeps what each rewrite of PHASE7_NEXT.md removes, not
+the whole file" (DECISIONS). Below the rule, each block is a run of lines of the file as it stood
+at `a40ac14` that the rewrite deleted or replaced, word for word, labelled with its line numbers
+in that version. "This commit" in them names `a40ac14`, which wrote that version, in the same
+session, the one that opened at 06:39 on 22 December. The whole version:
+`git show a40ac14:docs/PHASE7_NEXT.md`. Checked by `python docs/build/check_history_move.py`.*
+
+---
+
+Lines 4–8 of the version at `a40ac14`:
+
+~~~~~
+commit that follows `2294c9f`: **R1 to R32 of rev 10 are corrected.** The outside review's
+Part 2 was checked against the code for them: all 21 of its points hold, and each requirement
+is reworded by Claude, not copied (DECISIONS, "Decision, 22 December 2026 — the outside
+review's Part 2, R1 to R32 …"). **Three engine findings came out of it, entries 82 to 84**
+("Found after 22 September", its end). Docs only: no engine code, no test.
+~~~~~
+
+Line 17 of the version at `a40ac14`:
+
+~~~~~
+**`2294c9f`'s landing** was checked on 22 December at 06:36 and holds.
+~~~~~
+
+Lines 19–25 of the version at `a40ac14`:
+
+~~~~~
+are approved, the rest is not), entry 81, and a yes or no to entry 83. **Next, Claude's, in
+this order:** (1) the second half of the review's Part 2: its 26 other sentences, the overall
+result and "Reading rev 10 as the auditor would", **none of them checked yet**; (2) entries 82
+to 84 in one patch; (3) its Part 3 and the Part 7 document the same way; (4) a ledger entry for
+the review (roster section 7); then Amazon's send, whose own work is listed in "Decision,
+21 December 2026 — round 9's package …" and "… the outside review's request …". **Rev 10 is not
+sendable.** A paid step waits for Viktor's yes to that step.
+~~~~~
+
+Line 43 of the version at `a40ac14`:
+
+~~~~~
+#324, `7a4007d`, and thirty-five commits behind: `2fed6cd`, `4160d27`, `b4c5bce`,
+~~~~~
+
+Line 47 of the version at `a40ac14`:
+
+~~~~~
+`37330fa`, `9ac9475`, `d28ca18`, `928fb67`, `63493ce`, `fd1d53f`, `2294c9f` and the commit that writes this line; their regeneration is on Claude's list
+~~~~~
+
+Line 52 of the version at `a40ac14`:
+
+~~~~~
+lines this commit removed from the version at `2294c9f` are in HISTORY, which points to
+~~~~~
+
+Lines 8219–8220 of the version at `a40ac14`:
+
+~~~~~
+  (DECISIONS, "Decision, 21 December 2026 — GPT-6 Astra's review is in …"); R1 to R32 of its
+  Part 2 are checked and corrected, the rest of Part 2 and Part 3 are still to be checked.
+~~~~~
