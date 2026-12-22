@@ -181,7 +181,7 @@ runs in all. The design below is Claude's under the delegation of
 
 Usage (from the repository root):
 
-    set OPENROUTER_API_KEY=sk-or-...
+    export OPENROUTER_API_KEY=sk-or-...
     python docs/build/build_round8_package.py
     python docs/build/send_audit_round.py --tokenizer-dir <folder>
     python docs/build/send_audit_round.py --tokenizer-dir <folder> --send
@@ -190,7 +190,7 @@ Usage (from the repository root):
 
 The fourth only if the third's endpoint refused the request, and so on down
 the order. The tokenizer folder is MiMo's:
-G:\\Phase_7_Engine_Random_Files\\Docs\\04_Data\\MiMo-V2.6-Pro-MOPD_tokenizer_adea8e2
+/home/msi/Phase_7_Engine_Random_Files/Docs/04_Data/MiMo-V2.6-Pro-MOPD_tokenizer_adea8e2
 """
 
 from __future__ import annotations

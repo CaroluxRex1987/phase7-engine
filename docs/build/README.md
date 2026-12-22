@@ -75,10 +75,10 @@ The tokenizer files are the model maker's, not this project's, so they are kept 
 the repository and passed with `--tokenizer-dir`. The script pins each file by SHA-256
 and refuses a folder whose files differ. For Laguna S 2.1 they were downloaded from
 Poolside's Hugging Face repository at revision `e80da38` into
-`G:\Phase_7_Engine_Random_Files\Docs\04_Data\Laguna-S-2.1_tokenizer_e80da38\` on
+`/home/msi/Phase_7_Engine_Random_Files/Docs/04_Data/Laguna-S-2.1_tokenizer_e80da38/` on
 29 September 2026. For MiMo-V2.6-Pro, round 8's auditor, they were downloaded from
 Xiaomi's repository `XiaomiMiMo/MiMo-V2.6-Pro-MOPD` at revision `adea8e2` into
-`G:\Phase_7_Engine_Random_Files\Docs\04_Data\MiMo-V2.6-Pro-MOPD_tokenizer_adea8e2\` on
+`/home/msi/Phase_7_Engine_Random_Files/Docs/04_Data/MiMo-V2.6-Pro-MOPD_tokenizer_adea8e2/` on
 4 October 2026. From that day `--model` has no default and is named on every run. Its
 own docstring says what it counts and what it cannot know.
 

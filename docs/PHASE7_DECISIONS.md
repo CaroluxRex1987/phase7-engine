@@ -12534,6 +12534,58 @@ patch-delivery skill describes changes.
 
 **Who does what.** Claude built it. Viktor runs the commands.
 
+## Decision, 22 December 2026 — the project runs on Ubuntu: where it lives, its Python, what was restored and how it was compared, and the forward measurement's timer
+
+*New in this file on 22 December 2026. The move is Viktor's: he replaced Windows with Ubuntu
+26.04 on his machine that night. How the project is set up there is Claude's, each point
+Viktor's to reverse. Made and filed in the session that opened at 04:32, by the commit after
+`fd1d53f`. No earlier entry is edited.*
+
+**1. Where it lives.** The repository is `/home/msi/phase7_engine`: a full clone from GitHub
+at `fd1d53f`, 469 commits, `core.hooksPath githooks`, no `core.autocrlf`, so its text files are
+LF. The files kept outside it are in `/home/msi/Phase_7_Engine_Random_Files`. This replaces
+E: and G:. Earlier records keep the paths they were written with.
+
+**2. Its Python.** `/home/msi/phase7_venv`: Python 3.12.10, installed with `uv`, and the two
+pinned requirement files, apart from Ubuntu's own Python. It is exactly 3.12.10 because
+`code_hash` is one value only within one patch release ("Correction, 4 December 2026 …").
+Every command names that interpreter. The one exception is the pre-push hook: it takes the
+`python` or `python3` on the path, which is Ubuntu's; the check it runs needs the standard
+library alone.
+
+**3. What was restored.** From the USB copy Viktor took at 02:12, mounted read-only: `logs/`,
+1,744 files; the 79 files under `docs/audit_package/` that git ignores; and the Random Files,
+63. Each was compared with the copy byte for byte, and none differs. All twelve decision logs
+begin with their committed copy in `decision_log_backups/`. Every tracked file in the copy
+equals the clone's but for line endings. The copy's caches were left out.
+
+**4. The checks on Ubuntu**, on his machine: pytest 1220 passed; `run_tests.py`
+1151 / 0 / 0 with 31 not run; the log files the same, by SHA-256, before and after the two
+suites; `code_hash` `baafc1a0…`, as on Windows. One live run at 05:11, BLESSUSDT, records that
+`code_hash` and its archive records 3.12.10.
+
+**5. The forward measurement goes on**, by the ruling of 17 October and that of 11 November. A
+systemd user timer replaces the Windows task. Its two files are in the repository, `systemd/`;
+the copies that run are in `/home/msi/.config/systemd/user/`. What was kept from the Windows
+task: the ten pairs and their order; minute 05 of 02, 06, 10, 14, 18 and 22 o'clock Swedish
+time, which `docs/build/count_forward_measurement.py` counts by; only while he is logged in;
+not on battery; no run made up later. One line is new: systemd would start a run missed during
+sleep when the PC wakes, so the service refuses to start outside the five minutes the count
+accepts. Its first run, 06:05 on 22 December: ten records, none degraded, on the candle after
+the last Windows run's. **It is the same version, so the count goes on**; the records do not
+name the platform, and this entry is where the change is on record.
+
+**6. What changes in a record.** A record written on Ubuntu ends in LF, where Windows wrote
+CRLF, so a live log now holds both. The backup compares and stores bytes, so a log still begins
+with its copy. No field changes.
+
+**What it weakens.** From here on neither the suites nor a live run is evidence about Windows.
+Nothing in the project runs there any more. The tests that hold Windows's cases on Linux stay.
+
+**Procedures.** The patch-delivery skill's paths, its `del` and its CRLF rules are Windows's;
+its Linux version follows this commit. What does not change: patches applied by Viktor, one
+command a box, the `Verified-Tree:` line, both hooks, and the landing check.
+
 ## Working practice
 
 - **Deliver as a `.patch`, never a zip.** `git apply --check <file>.patch` first, then

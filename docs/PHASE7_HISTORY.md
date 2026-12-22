@@ -231585,3 +231585,137 @@ Lines 8194–8196 of the version at `928fb67`:
   second draft). The wording is Claude's suggestion of 21 December and departs from C1's and
   C2's ruled texts.
 ~~~~~
+
+## 22 December 2026 — the lines the rewrite of PHASE7_NEXT.md removed from its version at `fd1d53f`
+
+*Moved here on 22 December 2026 by the commit after `fd1d53f`, which files the move to Ubuntu
+(DECISIONS, "Decision, 22 December 2026 — the project runs on Ubuntu …"), under "Ruling,
+4 November 2026 — HISTORY keeps what each rewrite of PHASE7_NEXT.md removes, not the whole
+file" (DECISIONS). Below the rule, each block is a run of lines of the file as it stood at
+`fd1d53f` that the rewrite deleted or replaced, word for word, labelled with its line numbers
+in that version. "This commit" and "this session" in them name `63493ce`, which wrote that
+version, and its session, which opened at 00:37 on 22 December; `fd1d53f` is a backup commit
+and did not change the file. The whole version: `git show fd1d53f:docs/PHASE7_NEXT.md`.
+Checked by `python docs/build/check_history_move.py`.*
+
+---
+
+Lines 3–29 of the version at `fd1d53f`:
+
+~~~~~
+*22 December 2026, in the session that opened at 00:37 that day, on Opus 5.6. Written by the
+commit that follows `928fb67`: **entries 79 and 80 are fixed in one patch** (DECISIONS,
+"Decision, 22 December 2026 — entries 79 and 80 in one patch …", Claude's, his to reverse). A
+decision object that fails while it is assembled goes to the failure log and no longer to the
+decision log, and its record keeps the run's provenance and lineage. The EMA, ATR and RSI
+fallbacks give `pandas_ta`'s number on a short frame too; the entry had named the EMA only.
+Three stale texts are corrected. **Items 16 and 7 are approved** as worded in v1.1's second
+draft at `928fb67` (DECISIONS, "Ruling, 22 December 2026 — Items 16 and 7 of v1.1 …");
+v1.1 as a whole is not. **Next, Viktor's:** v1.1 as a whole
+(`docs/Phase7_Constitution_v1.1_draft.md`), and entry 81. **Next, Claude's, in this order:**
+(1) the review's Part 2 checked against the code point by point, and rev 10 corrected: 20 of
+R1 to R32 and 26 other sentences, **none of them checked yet**; this commit moved only rev
+10's line numbers and its list of tests; (2) its Part 3 and the Part 7 document the same way;
+(3) a ledger entry for the review (roster section 7); then Amazon's send, whose own work is
+listed in "Decision, 21 December 2026 — round 9's package …" and "… the outside review's
+request …". **Rev 10 is not sendable.** A paid step waits for Viktor's yes to that step.
+**`928fb67`'s landing** was checked at 00:36 and holds. `code_hash` moves to
+`baafc1a09e8e5a017469228c5ed5f1337fba74681a4e5d2e8fcc97e5f1faf57f` (Python 3.12.3 in the
+Linux sandbox; his machine's is in the commit message), and the scheduled task's count
+restarts. `run_hash` and the golden snapshots do not move. The counts are 1220 tests (1217 and
+three new): with `pandas_ta` 1220 passed, without it 989 passed and 227 skipped, and
+`run_tests.py` 1151 / 0 / 0 with 31 not run (Linux sandbox, on the applied tree). README's
+counts are current again, last so at `66d0a2c`. **The
+patch-delivery skill** is current with DECISIONS at `52db05e`: twenty-one entries added since,
+this commit's two included, none changing a procedure in it (the first seventeen by a text
+search of their closing statements). **Entry 76** moves before the audit only if Viktor says
+so (his, Open items).
+~~~~~
+
+Line 31 of the version at `fd1d53f`:
+
+~~~~~
+neither `E:\phase7_engine` nor `G:\Phase_7_Engine_Random_Files`; Open items. **The tester
+~~~~~
+
+Line 39 of the version at `fd1d53f`:
+
+~~~~~
+#324, `7a4007d`, and thirty-two commits behind: `2fed6cd`, `4160d27`, `b4c5bce`,
+~~~~~
+
+Line 43 of the version at `fd1d53f`:
+
+~~~~~
+`37330fa`, `9ac9475`, `d28ca18`, `928fb67` and the commit that writes this line; their regeneration is on Claude's list
+~~~~~
+
+Lines 46–48 of the version at `fd1d53f`:
+
+~~~~~
+`fc2d4d1`'s copies hold every live record through 18:58:23 UTC on 18 December; a push
+before about 25 December is not stopped for the backup (read from the rule, not run). The
+lines this commit removed from the version at `928fb67` are in HISTORY, which points to
+~~~~~
+
+Line 3790 of the version at `fd1d53f`:
+
+~~~~~
+- **New, 26 September (ninth session) — where the project lives, Viktor's choice.** The
+~~~~~
+
+Lines 4283–4290 of the version at `fd1d53f`:
+
+~~~~~
+- **Where the project lives, from 26 September:** `E:\phase7_engine` on Viktor's machine;
+  the files kept outside the repository in `G:\Phase_7_Engine_Random_Files`. Copied with
+  robocopy, verified — git's own checks on Windows for the tracked files, SHA-256 for the
+  91 ignored data files and the 25 Random Files — and only then the originals renamed.
+  The evidence is in HISTORY, "26 September 2026 (ninth session) — the repository moved
+  to `E:\phase7_engine`". Run the engine and every command from `E:\phase7_engine` (in
+  cmd, changing drive needs `cd /d`). A dated record that names the D: paths means the
+  same folders before the move; dated records are not edited.
+~~~~~
+
+Lines 6056–6057 of the version at `fd1d53f`:
+
+~~~~~
+- Set `git config core.autocrlf true` in the clone and re-check out; a `-c` flag on
+  `git clone` does not persist.
+~~~~~
+
+Lines 6059–6060 of the version at `fd1d53f`:
+
+~~~~~
+- The golden updater writes LF with no final-newline handling of its own; restore CRLF
+  and the original ending by hand before diffing.
+~~~~~
+
+Lines 6081–6083 of the version at `fd1d53f`:
+
+~~~~~
+- **Ninth session:** the repository is at `E:\phase7_engine` on Viktor's machine (moved
+  26 September), so the device bridge needs that folder granted, and every device path
+  in a delivery names E:. `D:\phase7_engine` no longer exists under that name.
+~~~~~
+
+Lines 8485–8486 of the version at `fd1d53f`:
+
+~~~~~
+  AVAXUSDT, SUIUSDT — every four hours, by one Windows scheduled task on Viktor's
+  machine running `pythonw.exe E:\phase7_engine\main.py` with the ten pairs. **Readings
+~~~~~
+
+Lines 8502–8510 of the version at `fd1d53f`:
+
+~~~~~
+  - **The task**, created by Viktor after `0491b84`'s push: `Phase7\forward
+    measurement` in Windows Task Scheduler. His query of it (`schtasks /query /v`),
+    pasted at 14:28 on 17 October: `pythonw.exe` from his Python 3.12 install running
+    `E:\phase7_engine\main.py` with the ten pairs in the ruling's order; one schedule,
+    from 14:05 on 17 October, every 4 hours, no end; interactive only, so it runs while
+    he is logged in; no start on batteries, and a run on battery power stops, so a
+    candle that closes while the machine runs on battery is missed, as one it sleeps
+    through is; next run 18:05; last run 14:05, result 0.
+    `schtasks /delete /tn "Phase7\forward measurement" /f` removes it.
+~~~~~

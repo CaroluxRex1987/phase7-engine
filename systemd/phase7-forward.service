@@ -1,0 +1,15 @@
+# Phase-7 forward measurement on Ubuntu, 22 December 2026. Replaces the Windows
+# scheduled task "Phase7\forward measurement" (DECISIONS, "Ruling, 17 October 2026
+# -- the forward measurement ..."). Same ten pairs, same order, logging only.
+[Unit]
+Description=Phase-7 forward measurement, ten pairs (logging only)
+# On battery the run is skipped, as the Windows task did.
+ConditionACPower=true
+
+[Service]
+Type=oneshot
+# Runs only in the five minutes the count accepts (02:05, 06:05 ... Swedish time).
+# Without this, a run missed while the PC slept would start when it wakes.
+ExecCondition=/bin/sh -c 'h=$$(TZ=Europe/Stockholm date +%%-H); m=$$(TZ=Europe/Stockholm date +%%-M); [ $$((h %% 4)) -eq 2 ] && [ $$m -ge 5 ] && [ $$m -lt 10 ]'
+ExecStart=/home/msi/phase7_venv/bin/python /home/msi/phase7_engine/main.py AEROUSDT ETHUSDT SOLUSDT XRPUSDT BNBUSDT DOGEUSDT ADAUSDT LINKUSDT AVAXUSDT SUIUSDT
+TimeoutStartSec=30min

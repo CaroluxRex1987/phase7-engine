@@ -26,7 +26,8 @@ Claude's decision of the same day, his to reverse.
   live file is gone. The script then writes and stages nothing: consult first;
   `--force` goes on past the refusal.
 - Copies are stored as bytes (`.gitattributes`: `decision_log_backups/*.jsonl
-  -text`), so a copy is its log's CRLF bytes on every platform.
+  -text`), so a copy is its log's own bytes on every platform: CRLF lines where
+  Windows wrote them, LF since the move to Ubuntu on 22 December 2026.
 - A last line still being written is left for the next backup.
 - Runs on pinned data (`logs/pinned/`) are not backed up.
 
@@ -35,10 +36,10 @@ Claude's decision of the same day, his to reverse.
 With nothing else staged, four commands. The script finds its own folder, so
 the console's folder does not matter:
 
-    python E:\phase7_engine\utils\decision_log_backup.py
-    git -C E:\phase7_engine commit -F decision_log_backup_commit_message.txt
-    del E:\phase7_engine\decision_log_backup_commit_message.txt
-    git -C E:\phase7_engine push
+    /home/msi/phase7_venv/bin/python /home/msi/phase7_engine/utils/decision_log_backup.py
+    git -C /home/msi/phase7_engine commit -F decision_log_backup_commit_message.txt
+    rm /home/msi/phase7_engine/decision_log_backup_commit_message.txt
+    git -C /home/msi/phase7_engine push
 
 The script stages each copy by name, checks that git staged the bytes it
 wrote, and writes the commit message with its `Verified-Tree:` line, so the

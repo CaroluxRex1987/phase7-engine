@@ -1,0 +1,13 @@
+# Starts phase7-forward.service at 02:05, 06:05, 10:05, 14:05, 18:05 and 22:05
+# Swedish time. docs/build/count_forward_measurement.py counts only these runs.
+# A run missed while the PC is off is not made up later.
+[Unit]
+Description=Phase-7 forward measurement every four hours
+
+[Timer]
+OnCalendar=*-*-* 02/4:05:00 Europe/Stockholm
+AccuracySec=1s
+Persistent=false
+
+[Install]
+WantedBy=timers.target
