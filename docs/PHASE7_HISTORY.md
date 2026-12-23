@@ -231869,3 +231869,93 @@ Lines 8219–8220 of the version at `a40ac14`:
   (DECISIONS, "Decision, 21 December 2026 — GPT-6 Astra's review is in …"); R1 to R32 of its
   Part 2 are checked and corrected, the rest of Part 2 and Part 3 are still to be checked.
 ~~~~~
+
+## 23 December 2026 — the lines the rewrite of PHASE7_NEXT.md removed from its version at `a7bd2aa`
+
+*Moved here on 23 December 2026 by the commit after `a7bd2aa`, which fixes entries 82 to 84
+(DECISIONS, "Ruling, 23 December 2026 — entry 83 …"), under "Ruling, 4 November 2026 — HISTORY
+keeps what each rewrite of PHASE7_NEXT.md removes, not the whole file" (DECISIONS). Below the
+rule, each block is a run of lines of the file as it stood at `a7bd2aa` that the rewrite deleted
+or replaced, word for word, labelled with its line numbers in that version. "This commit" in them
+names `a7bd2aa`, which wrote that version, in the session that opened at 06:39 on 22 December.
+The whole version: `git show a7bd2aa:docs/PHASE7_NEXT.md`. Checked by
+`python docs/build/check_history_move.py`.*
+
+---
+
+Lines 3–8 of the version at `a7bd2aa`:
+
+~~~~~
+*22 December 2026, in the session that opened at 06:39 that day, on Opus 5.6. Written by the
+commit that follows `a40ac14`: **the outside review's Part 2 is done and rev 10 is corrected
+throughout.** `a40ac14` corrected R1 to R32; this commit corrects the 26 other sentences, all of
+which hold (DECISIONS, "Decision, 22 December 2026 — the outside review's Part 2, R1 to R32 …"
+and "… second half …"). Rev 10 now has the Constitution's three verdicts, not four. Docs only:
+no engine code, no test.
+~~~~~
+
+Line 17 of the version at `a7bd2aa`:
+
+~~~~~
+**`2294c9f`'s and `a40ac14`'s landings** were checked on 22 December at 06:36 and 07:38 and hold.
+~~~~~
+
+Lines 19–33 of the version at `a7bd2aa`:
+
+~~~~~
+are approved, the rest is not), entry 81, a yes or no to entry 83, and, when the send is near,
+whether the changed text of rev 10 goes back to an outside reviewer (paid). **Next, Claude's, in
+this order:** (1) entries 82 to 84 in one patch ("Found after 22 September", its end), after his
+answer on 83; (2) the review's Part 3 and the Part 7 document, checked the same way; what is
+still known and unfixed then joins its list; (3) a ledger entry for the review (roster section
+7); then Amazon's send, whose own work is listed in "Decision, 21 December 2026 — round 9's
+package …" and "… the outside review's request …". **Rev 10 is
+not sendable.** A paid step waits for Viktor's yes to that step.
+`code_hash` is `baafc1a09e8e5a017469228c5ed5f1337fba74681a4e5d2e8fcc97e5f1faf57f`, set by
+`63493ce` and not moved by this commit; his machine gives it under 3.12.10 on Ubuntu, in the
+live records of 05:11 and 06:05. `run_hash` and the golden snapshots do not move. The counts
+are the 1220 tests of `63493ce`: with `pandas_ta` 1220 passed, without it 989 passed and 227
+skipped, and `run_tests.py` 1151 / 0 / 0 with 31 not run; the first and the last ran on his
+machine, on Ubuntu, on 22 December. **The patch-delivery skill** was rewritten for Ubuntu that
+morning and is current with DECISIONS at `2294c9f`. **Entry 76** moves before the audit only
+~~~~~
+
+Line 44 of the version at `a7bd2aa`:
+
+~~~~~
+#324, `7a4007d`, and thirty-six commits behind: `2fed6cd`, `4160d27`, `b4c5bce`,
+~~~~~
+
+Line 49 of the version at `a7bd2aa`:
+
+~~~~~
+`a40ac14` and the commit that writes this line; their regeneration is on Claude's list
+~~~~~
+
+Lines 54–58 of the version at `a7bd2aa`:
+
+~~~~~
+lines this commit removed from the version at `a40ac14` are in HISTORY, which points to
+that whole version in git. Viktor's usage is tight this week (his word at 14:21 on
+20 December, again at 19:50, and the app's warning he showed at 00:00 on 21 December that
+he runs out on Wednesday before Friday's reset); at 02:22 he asked for rev 10 and the rest
+before the send to go ahead.
+~~~~~
+
+Line 7871 of the version at `a7bd2aa`:
+
+~~~~~
+  audit and the tester's version. Moves `code_hash`.
+~~~~~
+
+Line 7879 of the version at `a7bd2aa`:
+
+~~~~~
+  R26 of rev 10 changed to match.
+~~~~~
+
+Line 7884 of the version at `a7bd2aa`:
+
+~~~~~
+  missing value in its place, in 82's patch.
+~~~~~

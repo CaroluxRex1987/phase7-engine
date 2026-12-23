@@ -70,25 +70,30 @@ def _boom(*args, **kwargs):
 # Each handler records, and none of them invents
 # ======================================================================
 
-@pytest.mark.parametrize("method,key", [
-    ("_detect_regime", "structure regime"),
-    ("_detect_sequence", "structure sequence"),
-    ("_detect_hvn_lvn", "volume node"),
-    ("_detect_swing_structure", "swing structure"),
-    ("_volume_sentiment_simple", "volume sentiment"),
+# Entry 83, 23 December 2026: the list each failure goes to. The three that no
+# gate uses go to `unread`, which refuses nothing; until then all five went to
+# `degraded_inputs` (tests/test_a_reading_no_gate_uses_refuses_nothing.py).
+@pytest.mark.parametrize("method,key,where", [
+    ("_detect_regime", "structure regime", "degraded_inputs"),
+    ("_detect_sequence", "structure sequence", "unread"),
+    ("_detect_hvn_lvn", "volume node", "degraded_inputs"),
+    ("_detect_swing_structure", "swing structure", "unread"),
+    ("_volume_sentiment_simple", "volume sentiment", "unread"),
 ])
-def test_every_failed_sub_routine_is_recorded(monkeypatch, method, key):
+def test_every_failed_sub_routine_is_recorded(monkeypatch, method, key, where):
     engine = StructureEngine()
     monkeypatch.setattr(engine, method, _boom)
 
     out = engine.analyze(_frame(), current_price=100.0)
 
-    recorded = out.get("degraded_inputs", [])
+    recorded = out[where]
     assert any(key in entry for entry in recorded), (
-        f"{method} raised and nothing was recorded. degraded_inputs={recorded!r}. "
+        f"{method} raised and nothing was recorded. {where}={recorded!r}. "
         f"An unrecorded failure leaves the run undegraded, and an undegraded "
         f"run authorises a trade."
     )
+    other = "unread" if where == "degraded_inputs" else "degraded_inputs"
+    assert out[other] == [], (method, other, out[other])
 
 
 def test_a_failed_volume_node_is_not_the_current_price():
@@ -148,6 +153,7 @@ def test_a_clean_run_records_no_degradation():
     """
     out = StructureEngine().analyze(_frame(), current_price=100.0)
     assert out.get("degraded_inputs") == [], out.get("degraded_inputs")
+    assert out.get("unread") == [], out.get("unread")
 
 
 def test_an_empty_frame_reports_levels_as_absent_not_as_zero():

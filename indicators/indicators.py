@@ -993,13 +993,23 @@ def add_technical_indicators(df: pd.DataFrame, inplace: bool = False):
             # Optimized slope calculation without function call overhead
             series = df[col]
             prev_values = series.shift(1)
-            slope = ((series - prev_values) / prev_values * 100).replace([np.inf, -np.inf], 0.0)
             # SEQUENCE ITEM 15: was slope.ffill().bfill().fillna(0.0). Zero
             # is not a neutral filler for a slope — it is the specific claim
             # that the moving average is flat, and the direction reads EMA50's
             # sign (stage 7: this said trend_health read these at four places,
             # which stopped being true at stage 5).
-            df[slope_name] = slope.ffill()
+            #
+            # ENTRY 84, 23 December 2026: an infinite slope, which is a
+            # division by a previous average of zero, was still replaced by
+            # that same 0.0, so a run would have read FLAT, decided NEUTRAL
+            # and recorded no failure. It is a missing value now, and the
+            # forward fill that stood on the next line is gone with it: it
+            # would have put the slope of an earlier candle in its place.
+            # direction_from_emas answers None for a missing slope, and
+            # engine_core degrades the run and names the column. Neither can
+            # happen while data/validation.py refuses prices at or below zero.
+            df[slope_name] = ((series - prev_values) / prev_values * 100).replace(
+                [np.inf, -np.inf], np.nan)
 
     # ============================================================
     # FINAL SWEEP

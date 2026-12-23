@@ -458,7 +458,8 @@ class LineageBlock(TypedDict):
     macro_unread: List[str]
     # Entry 71, 20 December 2026: the same for the 4h frame -- its SuperTrend,
     # which Exit Watch alone reads, as the failure's own sentence; empty on a
-    # clean run. Never in `degradation`.
+    # clean run. Never in `degradation`. Entry 83, 23 December 2026: and its
+    # swing sequence, swing level and volume sentiment, which no gate uses.
     struct_unread: List[str]
     direction: Dict[str, Any]
     risk_inputs: Dict[str, Any]

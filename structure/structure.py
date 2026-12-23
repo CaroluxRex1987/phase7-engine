@@ -15,6 +15,8 @@ class StructureAnalysisResult(TypedDict):
     swing_struct: float
     volume_sentiment: str
     degraded_inputs: List[str]
+    # Entry 83, 23 December 2026: the failures of readings no gate uses.
+    unread: List[str]
 
 
 class StructureEngine:
@@ -97,8 +99,20 @@ class StructureEngine:
         NEUTRAL, which is a reading. And every failure is appended to
         degraded_inputs, which engine_core extends onto the run's degradation
         list exactly as it already does for trend_health's.
+
+        ENTRY 83, 23 December 2026 (docs/PHASE7_DECISIONS.md, "Ruling,
+        23 December 2026 -- entry 83 ..."): the last sentence is true of two
+        of the five now, the regime and the volume nodes. The regime is read
+        by the entry signals, and the HVN by entry quality and the HVN gate
+        (the LVN comes from the same calculation). No gate, score, stop or
+        target reads the swing sequence, the swing level or the volume
+        sentiment, so a failure of one of those goes to `unread` instead:
+        engine_core records it in lineage.struct_unread, and it refuses no
+        trade. A new reader of one of the three that decides anything has to
+        move that reading back.
         """
         degraded_inputs = []
+        unread = []
 
         # Improvement 4: Localized Exception Handling for Sub-Routines
         try:
@@ -114,7 +128,7 @@ class StructureEngine:
             sequence = self._detect_sequence(df, lookback=lookback)
         except Exception as exc:
             sequence = "UNKNOWN"
-            degraded_inputs.append(f"structure sequence detection failed: {exc}")
+            unread.append(f"structure sequence detection failed: {exc}")
 
         try:
             hvn, lvn = self._detect_hvn_lvn(df)
@@ -126,7 +140,7 @@ class StructureEngine:
             swing_struct = self._detect_swing_structure(df, current_price, lookback=lookback)
         except Exception as exc:
             swing_struct = float("nan")
-            degraded_inputs.append(f"swing structure detection failed: {exc}")
+            unread.append(f"swing structure detection failed: {exc}")
 
         try:
             volume_sentiment = self._volume_sentiment_simple(df)
@@ -135,7 +149,7 @@ class StructureEngine:
             # sequence item 9 removed for being a fabricated reading rather
             # than an absent one.
             volume_sentiment = "UNKNOWN VOLUME"
-            degraded_inputs.append(f"volume sentiment detection failed: {exc}")
+            unread.append(f"volume sentiment detection failed: {exc}")
 
         return {
             "regime": regime,
@@ -145,6 +159,7 @@ class StructureEngine:
             "swing_struct": swing_struct,
             "volume_sentiment": volume_sentiment,
             "degraded_inputs": degraded_inputs,
+            "unread": unread,
         }
 
     # ============================================================
@@ -531,6 +546,7 @@ def calculate_structure(df: Optional[pd.DataFrame], lookback: int = 8,
             "swing_struct": float("nan"),
             "volume_sentiment": "UNKNOWN VOLUME",
             "degraded_inputs": ["structure analysis received an empty frame"],
+            "unread": [],
             "df": df
         }
 

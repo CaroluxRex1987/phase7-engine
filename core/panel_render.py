@@ -55,6 +55,17 @@ def _price_decimals(reference):
     return max(4, 3 - math.floor(math.log10(ref)))
 
 
+def plan_is_withheld(raw_bias):
+    """
+    True when a run has no plan to show: its direction is NEUTRAL (finding 5,
+    Viktor's ruling of 27 September 2026). render_panel reads it for the PLAN
+    line, and core/engine_core.py for what the chart is given. Entry 82,
+    23 December 2026: the rule was a line of render_panel's, and the chart had
+    none, so it drew the plan that the panel withheld.
+    """
+    return str(raw_bias).upper() == "NEUTRAL"
+
+
 def _wrap_bullets(items, empty_message):
     """
     Turns a list of strings into ' - ...' bulleted panel lines, wrapping
@@ -450,7 +461,7 @@ def render_panel(decision):
         # decision_model both read. Only NEUTRAL withholds the plan: a raw
         # bias the engine never emits (absent, UNKNOWN) prints it as before.
         raw_bias_val = str(bias.get("raw", "UNKNOWN")).upper()
-        plan_withheld = raw_bias_val == "NEUTRAL"
+        plan_withheld = plan_is_withheld(raw_bias_val)
 
         # C3: Exit Watch advisory flags. Passed straight through from
         # signal_router.py / exit_model.py's build_exit_watch() -- see

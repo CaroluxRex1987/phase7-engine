@@ -36,6 +36,7 @@ from core import code_fingerprint
 from models.btc_context import (compute_correlation_beta, classify_correlation,
                                 classify_stress, name_missing_readings)
 from models.decision_model import asset_name
+from core.panel_render import plan_is_withheld
 from utils.plotting import plot_engine_chart
 
 logger = logging.getLogger(__name__)
@@ -665,7 +666,9 @@ class Phase7Engine:
             # lineage, never in `degradation`, as BTC's `degraded_inputs` are.
             macro_unread = []
             # ENTRY 71, 20 December 2026: the same for the 4h frame, filled in
-            # section 2 below -- its SuperTrend, which only Exit Watch reads.
+            # section 2 below -- its SuperTrend, which only Exit Watch reads --
+            # and, since entry 83, in section 3: the structure readings no gate
+            # uses.
             struct_unread = []
 
             if self._validate_dataframe(df_macro, required_base_cols, "macro timeframe data"):
@@ -852,6 +855,21 @@ class Phase7Engine:
                 # handler below, named.
                 degradation.extend(structure_obj["degraded_inputs"])
 
+                # ENTRY 83, 23 December 2026 (DECISIONS, "Ruling, 23 December
+                # 2026 -- entry 83 ..."): a failed swing sequence, swing level
+                # or volume sentiment is not in that list. Nothing that decides
+                # reads any of the three (structure.py's analyze() says who
+                # reads what), so it is recorded beside the SuperTrend's
+                # failure (entry 71), warned of here, and refuses nothing.
+                # Until this patch it made the run NO-TRADE (DEGRADED INPUT);
+                # none of 1,767 records from 6 September to 22 December had
+                # one. Read directly, as the list above is.
+                for unread in structure_obj["unread"]:
+                    logger.warning(
+                        f"Structure reading failed; no gate uses it, so it "
+                        f"refuses nothing: {unread}")
+                    struct_unread.append(unread)
+
             except Exception as e:
                 logger.error(f"Structure analysis failed: {e}")
                 decision_object = {
@@ -934,7 +952,8 @@ class Phase7Engine:
             # -- entry 33 ..."): SuperTrend's direction is read for Exit
             # Watch's flip check and the state the next run compares against,
             # and for nothing else. It is None when the column is absent -- a
-            # failed SuperTrend, named in the degradation list above -- where
+            # failed SuperTrend, named in struct_unread above (in the
+            # degradation list until entry 71, 20 December 2026) -- where
             # it was 0.0: a number standing for "not measured", saved as the
             # next run's prior state. This comment said bias_engine's
             # weighted blend read it, with structure_regime, volume_sentiment
@@ -1074,7 +1093,10 @@ class Phase7Engine:
                         # a line of BTC's section prints, is named in the
                         # record as well, below. A result without the key
                         # makes the section unavailable through the handler.
-                        for f in btc_structure_obj["degraded_inputs"]:
+                        # Entry 83, 23 December 2026: both of its lists, so
+                        # that all five readings are still warned of.
+                        for f in (btc_structure_obj["degraded_inputs"]
+                                  + btc_structure_obj["unread"]):
                             logger.warning(f"BTC context structure failure: {f}")
                         df_btc_struct = btc_structure_obj.get("df", df_btc)
                         # RULING, 12 September 2026 (Viktor). SWEEP ITEM 11 (8
@@ -1680,7 +1702,10 @@ class Phase7Engine:
                         "entry_zone_lower": entry_zone_lower,
                         "entry_zone_upper": entry_zone_upper,
                     },
-                    risk_data={
+                    # ENTRY 82, 23 December 2026: None when the panel prints
+                    # no plan, by the panel's own rule, so the two cannot
+                    # disagree. The plan is still computed and recorded.
+                    risk_data=None if plan_is_withheld(raw_bias) else {
                         "atr_stop": atr_stop,
                         "targets": (t1, t2, t3),
                     },
@@ -1849,8 +1874,9 @@ class Phase7Engine:
                 # went without that nothing reads. Empty on a clean run.
                 "macro_unread": list(macro_unread),
                 # ENTRY 71, 20 December 2026: what the 4h frame went without
-                # that nothing deciding reads -- its SuperTrend. Empty on a
-                # clean run.
+                # that nothing deciding reads -- its SuperTrend and, since
+                # entry 83, its swing sequence, swing level and volume
+                # sentiment. Empty on a clean run.
                 "struct_unread": list(struct_unread),
                 # THE REDESIGN'S STAGE 2, 14 November 2026: what the
                 # direction compared, filled by direction_from_emas as it ran.

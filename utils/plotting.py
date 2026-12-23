@@ -38,8 +38,8 @@ def plot_engine_chart(df, entry_data, risk_data, save_path="chart_output.png",
         - Candles
         - EMA20 / EMA50
         - Entry zone shading
-        - ATR stop
-        - Targets T1 / T2 / T3
+        - ATR stop and targets T1 / T2 / T3, unless risk_data is None, which
+          says that this run has no plan to show
         - The current price, when the run has one (live_price): a solid line
           named in the legend, the price itself at its right end
     
@@ -53,7 +53,8 @@ def plot_engine_chart(df, entry_data, risk_data, save_path="chart_output.png",
             logger.error("Cannot plot chart: DataFrame is None or empty")
             return None
             
-        if not isinstance(entry_data, dict) or not isinstance(risk_data, dict):
+        if not isinstance(entry_data, dict) or not (
+                risk_data is None or isinstance(risk_data, dict)):
             logger.error("Cannot plot chart: entry_data or risk_data is not a dictionary")
             return None
             
@@ -233,38 +234,44 @@ def plot_engine_chart(df, entry_data, risk_data, save_path="chart_output.png",
     except Exception as e:
         logger.error(f"Failed to process entry zone: {e}")
 
-    try:
-        # ============================================================
-        # ATR STOP & TARGETS WITH ERROR HANDLING
-        # ============================================================
+    # ENTRY 82, 23 December 2026: no plan, no lines. engine_core passes None
+    # for a run whose plan the panel withholds (core/panel_render.py,
+    # plan_is_withheld). Until then a NEUTRAL run's chart drew the stop and
+    # targets of the stand-in long under a panel that said "PLAN : none".
+    # Nothing is logged: a withheld plan is not a missing one.
+    if risk_data is not None:
+        try:
+            # ============================================================
+            # ATR STOP & TARGETS WITH ERROR HANDLING
+            # ============================================================
 
-        atr_stop = risk_data.get("atr_stop")
-        targets = risk_data.get("targets", (None, None, None))
+            atr_stop = risk_data.get("atr_stop")
+            targets = risk_data.get("targets", (None, None, None))
         
-        if len(targets) >= 3:
-            t1, t2, t3 = targets[:3]
-        else:
-            t1, t2, t3 = None, None, None
-
-        if atr_stop is not None and np.isfinite(atr_stop):
-            try:
-                ax.axhline(atr_stop, color="red", linestyle="--", linewidth=1.2, label="ATR Stop")
-            except Exception as e:
-                logger.warning(f"Failed to plot ATR stop: {e}")
-        else:
-            logger.warning("ATR stop value invalid, skipping ATR stop plot")
-
-        for target, label, color in [(t1, "T1", "green"), (t2, "T2", "lime"), (t3, "T3", "darkgreen")]:
-            if target is not None and np.isfinite(target):
-                try:
-                    ax.axhline(target, color=color, linestyle="--", linewidth=1.2, label=label)
-                except Exception as e:
-                    logger.warning(f"Failed to plot target {label}: {e}")
+            if len(targets) >= 3:
+                t1, t2, t3 = targets[:3]
             else:
-                logger.warning(f"Target {label} value invalid, skipping")
+                t1, t2, t3 = None, None, None
 
-    except Exception as e:
-        logger.error(f"Failed to process risk levels: {e}")
+            if atr_stop is not None and np.isfinite(atr_stop):
+                try:
+                    ax.axhline(atr_stop, color="red", linestyle="--", linewidth=1.2, label="ATR Stop")
+                except Exception as e:
+                    logger.warning(f"Failed to plot ATR stop: {e}")
+            else:
+                logger.warning("ATR stop value invalid, skipping ATR stop plot")
+
+            for target, label, color in [(t1, "T1", "green"), (t2, "T2", "lime"), (t3, "T3", "darkgreen")]:
+                if target is not None and np.isfinite(target):
+                    try:
+                        ax.axhline(target, color=color, linestyle="--", linewidth=1.2, label=label)
+                    except Exception as e:
+                        logger.warning(f"Failed to plot target {label}: {e}")
+                else:
+                    logger.warning(f"Target {label} value invalid, skipping")
+
+        except Exception as e:
+            logger.error(f"Failed to process risk levels: {e}")
 
     # ============================================================
     # CURRENT PRICE
@@ -305,7 +312,11 @@ def plot_engine_chart(df, entry_data, risk_data, save_path="chart_output.png",
             logger.warning(f"Failed to set grid: {e}")
             
         try:
-            ax.legend(loc="upper left")
+            # Entry 82: a chart without a plan can have nothing named on it
+            # (no EMAs and no current price either), and an empty legend makes
+            # matplotlib warn on the console.
+            if ax.get_legend_handles_labels()[0]:
+                ax.legend(loc="upper left")
         except Exception as e:
             logger.warning(f"Failed to set legend: {e}")
 

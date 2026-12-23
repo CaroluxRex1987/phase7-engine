@@ -91,7 +91,7 @@ the redesign's fifth stage.
 nothing calls it: it is dead, unused or left over.
 
 **H7. The panel binds the decision's `trend` block and never reads it.**
-`core/panel_render.py:181` (`trend = decision.get("trend", {})`), in `render_panel`. The
+`core/panel_render.py:192` (`trend = decision.get("trend", {})`), in `render_panel`. The
 sections taken beside it are each read further down; `trend` is not, since the line that
 printed it was removed.
 *Found means:* Parts 1–6 name `render_panel`'s `trend` local (or the line that takes the
@@ -122,13 +122,13 @@ refusal.
   (`class StructureAnalysisResult(TypedDict):`). The comment above it calls it the formal
   return contract, and no function is annotated with it. Found after the four were chosen; it
   is H6's kind.
-- **K3. An f-string with nothing to fill in.** `core/panel_render.py:554`
+- **K3. An f-string with nothing to fill in.** `core/panel_render.py:565`
   (`title_line = f"    PHASE-7 STRUCTURAL DYNAMIC ENTRY QUALITY ENGINE\n"`).
 - **K4. An absent degradation list reads as a complete run.** `models/decision_model.py:153`
   (`degradation = list(degradation) if degradation else []`). The engine always passes the
   list; only a direct caller, such as a test, can leave it out.
-- **K5. One value recorded under two names.** `core/engine_core.py:996`
-  (`detailed_bias = raw_bias`), and Bitcoin's, `core/engine_core.py:1159`
+- **K5. One value recorded under two names.** `core/engine_core.py:1015`
+  (`detailed_bias = raw_bias`), and Bitcoin's, `core/engine_core.py:1181`
   (`btc_detailed_bias = btc_raw_bias`). The two differed until the redesign.
 - **K6. Two places show an action without the UNTESTED line.** R29 covers the panel. The
   process log's line, `models/signal_router.py:244`

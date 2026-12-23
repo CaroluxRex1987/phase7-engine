@@ -1,11 +1,12 @@
 # Next step — read this first
 
-*22 December 2026, in the session that opened at 06:39 that day, on Opus 5.6. Written by the
-commit that follows `a40ac14`: **the outside review's Part 2 is done and rev 10 is corrected
-throughout.** `a40ac14` corrected R1 to R32; this commit corrects the 26 other sentences, all of
-which hold (DECISIONS, "Decision, 22 December 2026 — the outside review's Part 2, R1 to R32 …"
-and "… second half …"). Rev 10 now has the Constitution's three verdicts, not four. Docs only:
-no engine code, no test.
+*23 December 2026, in the session that opened at 17:37 that day, on Opus 5.6. Written by the
+commit that follows `a7bd2aa`: **entries 82, 83 and 84 are fixed in one patch** (DECISIONS,
+"Ruling, 23 December 2026 — entry 83 …"). The chart draws no stop and no targets when the
+panel prints no plan. A failed swing sequence, swing level or volume sentiment is recorded and
+refuses no trade, by Viktor's yes at 17:39, and Exit Watch says when it could not read the swing
+sequence or the SuperTrend. An infinite EMA50 slope is a missing value and not 0.0. Rev 10's
+R5, R7 and R26 say what the code now does, and its line citations follow.
 **The project runs on Ubuntu since 22 December** (DECISIONS, "Decision, 22 December 2026 — the
 project runs on Ubuntu …").
 **The repository is `/home/msi/phase7_engine`**, a full clone with LF files; the files
@@ -14,23 +15,24 @@ kept outside it are in `/home/msi/Phase_7_Engine_Random_Files`; **every command 
 record that names `E:\phase7_engine` or `G:\Phase_7_Engine_Random_Files` means those two
 folders before the move. **The forward measurement goes on** by a systemd user timer
 (`systemd/`), first run at 06:05 on 22 December.
-**`2294c9f`'s and `a40ac14`'s landings** were checked on 22 December at 06:36 and 07:38 and hold.
+It was paused from 10:01 on 22 December until 23 December, eight runs, and goes on since
+18:05 that day (Open items).
+**`a7bd2aa`'s landing** was checked on 22 December at 08:07 and holds.
 **Next, Viktor's:** v1.1 as a whole (`docs/Phase7_Constitution_v1.1_draft.md`; Items 16 and 7
-are approved, the rest is not), entry 81, a yes or no to entry 83, and, when the send is near,
-whether the changed text of rev 10 goes back to an outside reviewer (paid). **Next, Claude's, in
-this order:** (1) entries 82 to 84 in one patch ("Found after 22 September", its end), after his
-answer on 83; (2) the review's Part 3 and the Part 7 document, checked the same way; what is
-still known and unfixed then joins its list; (3) a ledger entry for the review (roster section
-7); then Amazon's send, whose own work is listed in "Decision, 21 December 2026 — round 9's
-package …" and "… the outside review's request …". **Rev 10 is
-not sendable.** A paid step waits for Viktor's yes to that step.
-`code_hash` is `baafc1a09e8e5a017469228c5ed5f1337fba74681a4e5d2e8fcc97e5f1faf57f`, set by
-`63493ce` and not moved by this commit; his machine gives it under 3.12.10 on Ubuntu, in the
-live records of 05:11 and 06:05. `run_hash` and the golden snapshots do not move. The counts
-are the 1220 tests of `63493ce`: with `pandas_ta` 1220 passed, without it 989 passed and 227
-skipped, and `run_tests.py` 1151 / 0 / 0 with 31 not run; the first and the last ran on his
-machine, on Ubuntu, on 22 December. **The patch-delivery skill** was rewritten for Ubuntu that
-morning and is current with DECISIONS at `2294c9f`. **Entry 76** moves before the audit only
+are approved, the rest is not), entry 81, whether the four-hourly run moves to a rented server
+(Open items), and, when the send is near, whether the changed text of rev 10 goes back to an
+outside reviewer (paid). **Next, Claude's, in this order:** (1) the review's Part 3 and the
+Part 7 document, checked against the code point by point; what is still known and unfixed then
+joins its list; (2) a ledger entry for the review (roster section 7); then Amazon's send, whose
+own work is listed in "Decision, 21 December 2026 — round 9's package …" and "… the outside
+review's request …". **Rev 10 is not sendable.** A paid step waits for Viktor's yes to that step.
+`code_hash` moves to `13a10e43ee9c65a4ddb775f22e03110df174c0bc0e7bde63434cfdb7dcced27b`,
+and the forward measurement's count restarts. `run_hash` and the golden snapshots do not move.
+The counts are 1238 tests (1220 and eighteen new): with `pandas_ta` 1238 passed, without it
+998 passed and 236 skipped, and `run_tests.py` 1169 / 0 / 0 with 31 not run (Linux sandbox,
+Python 3.12.10, on the applied tree; his machine's are in the commit message). **The
+patch-delivery skill** is current with DECISIONS at `2294c9f`: three entries added since, this
+commit's included, none changing a procedure in it. **Entry 76** moves before the audit only
 if Viktor says so (his, Open items).
 **Found on 20 December at 01:07, by Viktor:** `entry17_gate5_measurement_v1.md` is in
 neither the repository nor the Random Files folder; Open items. **The tester
@@ -41,21 +43,19 @@ audit is late January at the earliest, more likely February (DECISIONS, "Correct
 19 December 2026 — the 10 January plan …", Claude's estimate, not measured). The redesign is
 built and merged (THE REDESIGN'S BUILD, below), and `master` runs it. `origin/redesign` is
 still on GitHub: deleting it is his call. The Engineering Notes are current through Entry
-#324, `7a4007d`, and thirty-six commits behind: `2fed6cd`, `4160d27`, `b4c5bce`,
+#324, `7a4007d`, and thirty-seven commits behind: `2fed6cd`, `4160d27`, `b4c5bce`,
 `96d9abe`, `deddb2e`, `5459a91`, `f834c65`, `85e7fe3`, `66d0a2c`, `fc2d4d1`, `03ec41a`,
 `b8641d5`, `cb4d099`, `9cb82f4`, `52db05e`, `d428b6f`, `c432ea5`, `2824d5b`, `7c8c799`,
 `45c8257`, `d952d85`, `88877af`, `01501c4`, `0ea01e0`, `9eb9c65`, `8f28921`, `a4260e6`,
 `37330fa`, `9ac9475`, `d28ca18`, `928fb67`, `63493ce`, `fd1d53f`, `2294c9f`,
-`a40ac14` and the commit that writes this line; their regeneration is on Claude's list
+`a40ac14`, `a7bd2aa` and the commit that writes this line; their regeneration is on Claude's list
 after rev 10.
 **The backup:**
 `fd1d53f`'s copies hold the live records written before 02:00 on 22 December; a push
 before about 29 December is not stopped for the backup (read from the rule, not run). The
-lines this commit removed from the version at `a40ac14` are in HISTORY, which points to
-that whole version in git. Viktor's usage is tight this week (his word at 14:21 on
-20 December, again at 19:50, and the app's warning he showed at 00:00 on 21 December that
-he runs out on Wednesday before Friday's reset); at 02:22 he asked for rev 10 and the rest
-before the send to go ahead.
+lines this commit removed from the version at `a7bd2aa` are in HISTORY, which points to
+that whole version in git. Viktor's usage is tight until its reset on Friday 25 December;
+shown an estimate for this patch on 23 December, he chose to start it at 17:39.
 Viktor's open calls are in Open items.
 This file is the project's current-state entry point: it states only what is true right
 now and what to do next, and is rewritten each session, not appended to. Standing
@@ -3039,6 +3039,11 @@ this line files the ruling and the procedure and records `a3c863e`'s landing. Do
 only: no engine code, no test, no tooling; it moves no `code_hash`.
 
 ## Ruled — in force
+
+- **New, 23 December, 17:39 — Viktor's: a failed reading that no gate uses is recorded and
+  refuses no trade** (DECISIONS, "Ruling, 23 December 2026 — entry 83 …"). It covers the 4h swing
+  sequence, swing level and volume sentiment. A later change that lets one of them decide
+  something has to make its failure refuse again.
 
 - **New, 20 December, 14:21 — Viktor's: BLESSUSDT is the default pair again, for POWERUSDT**
   (DECISIONS, "Ruling, 20 December 2026 — BLESSUSDT is the default pair again, for POWERUSDT; the forward measurement's ten pairs stay").
@@ -7868,7 +7873,9 @@ the work before the audit, entry 1 apart.
   of the stand-in LONG, handed to it by `core/engine_core.py`'s section 10. The ruling of
   27 September on finding 5 did not look at the chart. Entry 82; not in the sort. Claude's:
   the chart draws none of the four under NEUTRAL, in one patch with 83 and 84, before Amazon's
-  audit and the tester's version. Moves `code_hash`.
+  audit and the tester's version. Moves `code_hash`. **23 December: fixed** by the commit after
+  `a7bd2aa` (DECISIONS, "Ruling, 23 December 2026 — entry 83 …", which files the three;
+  `tests/test_a_neutral_chart_draws_no_plan.py`). Closed.
 - **A reading no gate uses still refuses a trade when it fails** (found the same day, on R26;
   seen in the sandbox on the second pinned decision). `structure/structure.py` adds a failed
   swing sequence, swing level or volume sentiment to `degraded_inputs`, and the run is NO-TRADE
@@ -7876,12 +7883,17 @@ the work before the audit, entry 1 apart.
   for the daily frame and the 4h SuperTrend. Whether it has happened live was not checked.
   Entry 83; not in the sort. **Viktor's yes or no**, since it lets a run trade that is refused
   today; Claude's suggestion: yes, recorded in the lineage as entry 71's is, in 82's patch, with
-  R26 of rev 10 changed to match.
+  R26 of rev 10 changed to match. **23 December: Viktor's yes, 17:39, and fixed** in that patch
+  (the same ruling; `tests/test_a_reading_no_gate_uses_refuses_nothing.py`). It had never
+  happened live: none of 1,767 records from 6 September to 22 December. Exit Watch says when it
+  could not check the swing sequence, or the SuperTrend, which entry 71 had left unsaid. Closed.
 - **An infinite EMA50 slope is written as 0.0** (found the same day, on R5; seen in the sandbox
   by forcing an EMA of zero). `indicators/indicators.py`, the slope block: 0.0 reads as FLAT, so
   the direction is NEUTRAL and nothing is recorded. It cannot be reached while
   `validate_ohlcv` refuses prices at or under zero. Entry 84; not in the sort. Claude's: a
-  missing value in its place, in 82's patch.
+  missing value in its place, in 82's patch. **23 December: fixed** in that patch, and the
+  forward fill after it removed, which would have put an earlier slope there
+  (`tests/test_an_infinite_slope_is_not_flat.py`). Closed.
 
 ## Work order — Claude's, under Viktor's delegation
 
@@ -8545,6 +8557,13 @@ give, not a decision.
     daemon-reload` is run. **First run, 06:05 on 22 December:** ten records, 06:05:04 to
     06:05:26, one a pair, none degraded, on the candle that closed at 04:00 UTC; the last
     Windows run, at 02:05, read the candle before it, so the move cost no candle.
+  - **Paused, 22 to 23 December.** Viktor stopped the timer at 10:01 on 22 December because of
+    a poor internet connection, and started it again on 23 December before 18:05 (his word).
+    The eight runs from 10:05 on 22 December to 14:05 on 23 December are missing for that
+    reason. Any other missed run means that the PC was off, asleep or on battery (his word, the
+    same day). **The first run after the pause, 18:05 on 23 December**, read off his disk at
+    18:08: ten records, 18:05:04 to 18:05:29, one a pair, none degraded, on the candle that
+    closed at 16:00 UTC, all under `baafc1a0…`.
   - **The task until then**, created by Viktor after `0491b84`'s push: `Phase7\forward
     measurement` in Windows Task Scheduler, `pythonw.exe` with the same pairs at the same
     minutes, from 14:05 on 17 October to 02:05 on 22 December.
@@ -9099,6 +9118,10 @@ give, not a decision.
   paper account in ten slices and the scoring are not built. It is not an engine change.
   When the year starts, and on which pairs, is Viktor's. Point 6 of the triage — test runs in a log of
   their own — landed before it, at `9e507b1` (B6).
+- **Viktor's, not decided (23 December): whether the four-hourly run moves to a small rented
+  server** before the paper-trading year starts, so that it does not depend on his PC being on,
+  awake and connected. Development would stay on his PC. To be tested first: whether MEXC's API
+  answers from a server. Renting one is a paid step and waits for his yes.
 - **Viktor's, only if he wants it — what B6 left shared between live and pinned runs.**
   The ruling named the decision log, the archive and the Exit Watch state, and those
   are separated. Three things are not, and B6 did not change them: the chart

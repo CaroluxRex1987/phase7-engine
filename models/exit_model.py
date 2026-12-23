@@ -70,6 +70,15 @@ TARGET1_NOTE_PREFIX = "If you're already in this trade"
 # whose direction could not be read. 0, or absent, when that run was the last.
 UNMEASURED_RUNS_KEY = "direction_unmeasured_runs"
 
+# ENTRY 83, 23 December 2026: what Exit Watch prints for a check it could not
+# make. See build_exit_watch's docstring.
+SEQUENCE_NOT_READ = (
+    "The swing sequence could not be read this run, so a break of the last "
+    "swing point against the trend was not checked.")
+SUPERTREND_NOT_READ = (
+    "SuperTrend could not be read this run, so a flip since the last run was "
+    "not checked.")
+
 
 def unmeasured_runs_in(state: Any) -> int:
     """
@@ -104,6 +113,12 @@ def build_exit_watch(
     direction could not be read (core/engine_core.py, direction_from_emas
     answered None). bias.raw is then NEUTRAL because there is no side, not
     because anything was measured, so that run prints no bias change.
+
+    ENTRY 83, 23 December 2026: a check that could not be made because its
+    reading failed is named, in a line of its own. Two readings can fail and
+    leave the run undegraded, and both are read here: the swing sequence
+    (entry 83) and the SuperTrend (entry 71). Without the line the panel says
+    nothing, which reads as "checked, and nothing found".
     """
     flags: List[str] = []
     prior_state = prior_state if isinstance(prior_state, dict) else {}
@@ -189,6 +204,10 @@ def build_exit_watch(
                 f"Structure just flagged {sequence} — price broke the last swing point against the prevailing "
                 f"trend, an early sign of a possible reversal."
             )
+        # ENTRY 83: "UNKNOWN" is what structure/structure.py writes when the
+        # detector raised, and only then; too few swings is "NONE".
+        if sequence == "UNKNOWN":
+            flags.append(SEQUENCE_NOT_READ)
 
         # --- Proximity to a high/low volume node ---
         if current_price > 0 and hvn > 0 and abs(current_price - hvn) / current_price * 100.0 < 1.5:
@@ -209,6 +228,11 @@ def build_exit_watch(
         # and none is compared. Until then the run's absence came as 0.0 and
         # was skipped by its sign, and a None would have been skipped only by
         # the TypeError below.
+        #
+        # ENTRY 83, 23 December 2026: this run's failure is said, whether or
+        # not there is a prior run: the comparison could not be made.
+        if supertrend_direction is None:
+            flags.append(SUPERTREND_NOT_READ)
         prior_supertrend = prior_state.get("supertrend_direction")
         if prior_supertrend is not None and supertrend_direction is not None:
             try:

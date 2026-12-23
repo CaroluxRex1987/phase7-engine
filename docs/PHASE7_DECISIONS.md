@@ -12733,6 +12733,60 @@ not move. No procedure the patch-delivery skill describes changes.
 **Who does what.** Next is Claude's: entries 82 to 84 in one patch, once Viktor has said yes or no
 to 83; then Part 3 and the Part 7 document.
 
+## Ruling, 23 December 2026 — entry 83: a failed reading no gate uses is recorded and refuses no trade; built with entries 82 and 84 in one patch
+
+*New in this file on 23 December 2026. The ruling is Viktor's, "yes" at 17:39 that day to
+Claude's suggestion; everything else here is Claude's, each point his to reverse. Made and
+filed in the session that opened at 17:37, by the commit after `a7bd2aa`. No earlier entry
+is edited.*
+
+**The question put to him.** Should the engine still trade when a reading that no gate uses
+fails to compute, and only record the failure? He was told: which three readings it is about;
+that a failed market structure or volume node still refuses; that it had never happened in
+the 1,767 records in his live logs, 6 September to 22 December; the risk below; and that
+Claude would add a line to Exit Watch.
+
+**Entry 83, what is built.** The swing sequence, the swing level and the volume sentiment are
+read by no gate, score, stop or target. When one of them fails, the run is not degraded: the
+failure is recorded in `lineage.struct_unread`, beside the 4h SuperTrend's (entry 71), and
+warned of in the process log. The panel prints the reading as UNKNOWN or as not located, as
+before. The regime and the volume nodes are read by gates and still degrade the run. The LVN is
+read by no gate, but one calculation gives it and the HVN, so the two fail together.
+**A new reader that decides anything has to move its reading back**: a test reads the parse
+tree of every file in `models/`, and of `core/engine_core.py`, and fails if one of the three
+gains a reader.
+
+**Exit Watch says which check it could not make.** Its flag for a CHOCH against the side reads
+the swing sequence. With the run no longer refused, a failed sequence would have left Exit
+Watch silent, which reads as "checked, and nothing found". It prints one line instead. **The
+SuperTrend's flip had the same gap since entry 71**, found while building this, and gets the
+same line; that is one step past what Viktor was asked.
+
+**Entry 82.** `plan_is_withheld` (`core/panel_render.py`) is the one rule for whether a run
+has a plan to show: not under a NEUTRAL direction, measured or not. The panel asked it in a
+line of its own; now the engine asks it too, and gives the chart None in the plan's place. The
+plan is still computed and recorded, as "Ruling, 27 September 2026 — a NEUTRAL bias prints no
+plan (finding 5)" has it. A chart left with nothing named on it draws no legend: matplotlib
+warned on the console about an empty one, found by the test suite.
+
+**Entry 84.** An infinite EMA50 slope is a missing value, where it was 0.0. The forward fill on
+the next line had to go with it: it would have put an earlier candle's slope in the gap. A
+missing slope gives no direction, and the run is degraded and names the column. It still
+cannot happen while validation refuses prices at or under zero.
+
+**What it weakens.** A crash in one of the three can be a sign of bad candles, and until now it
+stopped the trade by itself. From here only the checks on the candles, and on the readings the
+decision uses, do.
+
+**What it changes now.** No decision on any run where nothing fails: `run_hash` and both golden
+snapshots do not move. `code_hash` moves, with six files, and the forward measurement's count
+restarts. In rev 10, R5, R7 and R26 say what the code now does, and 41 line citations there and
+4 in the Part 7 document follow the lines that moved. No procedure the patch-delivery skill
+describes changes.
+
+**Who does what.** Claude built it. Viktor runs the commands, with one live run before the
+commit.
+
 ## Working practice
 
 - **Deliver as a `.patch`, never a zip.** `git apply --check <file>.patch` first, then
