@@ -13087,6 +13087,106 @@ for the last reply, rev 10, the Part 7 document and the tests. Nothing in the en
 `run_hash` and the golden snapshots do not move. Rev 10 is still not sendable: its marks wait for
 the send.
 
+## Ruling, 24 December 2026 — v1.1 is corrected first, its new texts go to one more outside look, and Viktor rules on v1.1 as a whole after it
+
+*New in this file on 24 December 2026. Viktor's, at about 11:42, by choosing the first of four
+answers Claude put to him, the one it recommended: "Fix, outside look, then rule". Made and filed
+in the session that opened at 11:37 at `1498e36`, by its commit. No earlier entry is edited.*
+
+**What he was told first.** That the freeze needs no ruling, since page 32 of the Constitution
+records that it lifted on 27 August; that page 34 asks for a review by a party that is not Claude
+of every change to a Tier 1 rule, wording included, that GPT-6 Astra had rejected the first texts
+of Items 16 and 7, and that nobody outside had read the texts he approved on 22 December; and that
+Astra was sent 29 of the 38 pages, with two of the pages it did not get still saying that the scope
+is frozen.
+
+**What was ruled.**
+
+1. **The draft is corrected now**, before anyone is asked about it again.
+2. **The new texts go to GPT-6 Astra in one small request.** Claude's estimate given with the
+   question was about 1 USD. It is sent only after a separate yes from Viktor.
+3. **He rules on v1.1 as a whole after that.** Until then v1.0 is the Constitution in force.
+
+The answers not taken: yes with the corrections and no new look; yes as drafted; no, and v1.0 for
+Amazon.
+
+**What it changes in earlier rulings.** "Ruling, 20 December 2026 — entry 23's outside reviewer is
+GPT-6 Astra …" has two requests in all, the review and the score check; this is a third. "Ruling,
+22 December 2026 — Items 16 and 7 of v1.1 …" stands: he approved those two texts, and they go to
+the look unchanged. They come into force with v1.1 and not before.
+
+**What it weakens.** Nothing. It costs a request, and Amazon's send waits for v1.1 as it did.
+
+**Who does what.** Claude corrects the draft and builds the request (the next entry). Viktor says
+yes or no to the send, runs it, and rules on v1.1 when the reply has been read.
+
+## Decision, 24 December 2026 — v1.1's third draft: the freeze lifted on 27 August by v1.0's own record, the passages that still say otherwise are repaired, and the request for the second look is built
+
+*New in this file on 24 December 2026. Claude's, each point Viktor's to reverse, under the ruling
+above. Made and filed in the session that opened at 11:37 at `1498e36`, by its commit. Nothing is
+sent by this entry and nothing was paid. No earlier entry is edited.*
+
+**What was wrong, and how it was found.** Viktor's message asked for his ruling on v1.1, "the freeze
+reading included", and the line for the ruling was still blank. Before putting it to him Claude
+checked the reading against its source, and it did not hold up as written:
+
+- **The freeze.** The second draft argued that it had lifted on round 8's report. That report's
+  table uses "Partially compliant" and "Not verifiable", words page 23's schema does not have. The
+  ground is much better: round 1's Runs A and B, 27 August, give each of the 21 Tier 1 items a
+  finding with every field of the schema (checked by script, 21 of 21), and v1.0's own
+  Version History records the lifting that day (page 32, the AUDITED row).
+- **The missing pages.** v1.0 has 38 pages. The audit copy has the first 29, on purpose: what follows
+  tells an auditor how earlier audits came out. The reviewer was sent those 29, and the first two
+  drafts name no page after 24. So nobody used the AUDITED row or Amendment control on page 34, and
+  nobody saw that pages 33, 35 and 36 contradict them. HISTORY had it right on 2 September ("What
+  the document set says — read end to end, 2 September 2026").
+- **The review.** Amendment control asks for an outside review of "the current text and the proposed
+  change". The second draft read the review of 21 December as covering the texts that replaced the
+  ones it rejected, called that Viktor's call, and did not say that the Constitution has a rule on
+  it. He approved Items 16 and 7 on 22 December without being told of that rule.
+
+All three are Claude's errors. The audit copy's own header does not help: it says "Pages present 29
+of 29" and that nothing was omitted, which is true of the PDF it was made from.
+
+**What was decided.**
+
+1. **The third draft** (`docs/Phase7_Constitution_v1.1_draft.md`). Items 16 and 7 are word for word
+   as approved. The freeze section states the record. A new section 8 repairs what still says that the
+   scope is frozen, or speaks of August as if it were now, on pages 1, 13, 24, 33, 35 and 36; page
+   13's count of the candidates moves there from section 7. The second draft's own sentence on page
+   13 is put in the past tense. Every ratified text the draft quotes was compared with the PDF's by
+   script: 13 of 13 found.
+2. **The whole Constitution as text is in the repository**,
+   `docs/Phase7_Constitution_v1.0_full_text.txt`, all 38 pages, with the PDF's hash in its header. A
+   question about what the Constitution says is answered there, and the audit copy is for the
+   auditor alone.
+3. **v1.1's audit copy will say in its header which pages of the full document it holds** and what
+   the others are, without their contents.
+4. **The request** (`docs/build/send_constitution_look.py`, with
+   `docs/audit_package/constitution_v1.1_look_instruction.md`): the instruction, the draft and the
+   full text, one message, to the checkpoint and provider the review of 21 December was pinned to.
+   No engine code. It is built from one tag, `v1.1-look-sent-<date>`, and refuses a second look once
+   a reply is on record. The reply is capped at 32,000 tokens and asked to be about 3,000 words.
+   By the estimate used on 21 December the prompt is about 42,000 tokens. With a reply of 10,000 to
+   15,000, reasoning included, that is about 1.0 to 1.3 USD, and 2.27 at most. The checkpoint, its
+   endpoint and the prices were read again on 24 December, about 11:50, from OpenRouter's endpoints
+   API in the browser on Viktor's machine: still served by OpenAI, 10 USD a million in, 12.50
+   written to the cache, 50 back, under 272,000 tokens.
+5. **`docs/build/build_constitution_rev1.py` still builds v1.0**: run in the Linux sandbox, its PDF's
+   text equals the filed one's byte for byte. v1.1 gets a script of its own at approval.
+
+**Left as it is, and Viktor's if he wants it:** Item 20's gap, a crash reporter that could carry a
+credential out through the process environment. v1.0 records it on page 35 as waiting for a review
+by a party that is not Claude. v1.1 does not close it; closing it is a third amendment to Tier 1,
+and the look is the cheap moment to have one read, if he wants it before the send. The engine holds
+no credentials, so it costs nothing today.
+
+**What it weakens.** The draft's own account is under each section: the register is no longer called
+frozen, and "No heavier process than that is required" goes, which is stricter.
+
+**What it changes now.** Nothing in the engine: `code_hash`, `run_hash` and the golden snapshots do
+not move. No procedure the patch-delivery skill describes changes.
+
 ## Working practice
 
 - **Deliver as a `.patch`, never a zip.** `git apply --check <file>.patch` first, then

@@ -109,6 +109,14 @@ order. Added:
   * the history names the engine's files and counts the documents; the messages'
     header counts the engine's commits left out before the range.
 
+The same day, the second outside look at v1.1 of the Constitution
+(docs/build/send_constitution_look.py; PHASE7_DECISIONS.md, "Decision, 24 December
+2026 -- v1.1's third draft ..."). Added, at the end of this file:
+
+  * it sends all 38 pages, and the auditor's 29-page copy in their place is refused;
+  * it builds from its one dated tag, not the working tree, and is capped and pinned;
+  * once a reply is on record it is not sent again.
+
 WHAT THESE TESTS DO NOT COVER
 
 Nothing here touches the network: the function that would POST is replaced by a
@@ -1649,4 +1657,93 @@ def test_an_http_error_leaves_no_review_on_record():
             assert sor.send({}, "k", run_dir, {}, lambda b, k: _Reply(status=502)) == 2
         sor.refuse_a_second_review(tmp)
     finally:
+        shutil.rmtree(tmp, ignore_errors=True)
+
+
+# --- the second outside look at v1.1 (docs/build/send_constitution_look.py) -------------
+#
+# PHASE7_DECISIONS.md, "Ruling, 24 December 2026 -- v1.1 is corrected first ..." and
+# "Decision, 24 December 2026 -- v1.1's third draft ...". Here for the reason the
+# outside review's tests are: this module never reaches the auditor.
+
+scl = _load("phase7_send_constitution_look", "send_constitution_look.py")
+
+
+def test_the_look_sends_the_draft_and_all_38_pages_and_refuses_the_auditors_copy():
+    files = scl.build_package(_working_tree)
+    assert [name for name, _ in files] == [scl.INSTRUCTION, scl.DRAFT, scl.FULL_TEXT]
+    text = files[2][1].decode("utf-8")
+    # The text is this PDF's: its header names the committed file's hash.
+    pdf = (Path(REPO_ROOT) / "docs"
+           / "Phase7_Engineering_Constitution_v1.0_RATIFIED.pdf").read_bytes()
+    assert f"Source PDF SHA-256 : {hashlib.sha256(pdf).hexdigest()}" in text
+    # What the review of 21 December was not given (page 32, and page 34).
+    for passage in ("has run; the scope freeze", "Tier 1 and Tier 2 amendments require review"):
+        assert passage in text and passage not in _working_tree(sor.CONSTITUTION).decode("utf-8")
+    with pytest.raises(SystemExit) as info:
+        scl.build_package(lambda p: _working_tree(sor.CONSTITUTION if p == scl.FULL_TEXT else p))
+    assert "does not hold pages 1 to 38" in str(info.value)
+    size = scl.check_size(len(sor.build_payload(files).encode("utf-8")))
+    assert size["high_estimate"] < 100_000 and size["cost_at_most_usd"] < 3
+    with pytest.raises(SystemExit):
+        scl.check_size(int(scl.LOWER_PRICE_BELOW / sor.HIGH_TOKENS_PER_BYTE) + 10)
+
+
+def test_the_look_goes_from_its_one_tag_pinned_and_capped_and_only_once():
+    tmp = Path(tempfile.mkdtemp(prefix="phase7_look_"))
+    sent = []
+
+    def git(*args):
+        subprocess.run(["git", "-C", str(tmp), "-c", "user.name=t", "-c", "user.email=t@t",
+                        "-c", "commit.gpgsign=false", "-c", "core.autocrlf=false", *args],
+                       check=True, capture_output=True)
+
+    def main(*argv):
+        with contextlib.redirect_stdout(io.StringIO()) as out:
+            code = scl.main(list(argv), repo_root=tmp,
+                            probe=lambda key: (sor.CHECKPOINT, [{"probe": key}]),
+                            send=lambda *a: sent.append(a) or 0)
+        return code, out.getvalue()
+
+    key = os.environ.pop("OPENROUTER_API_KEY", None)
+    try:
+        for path in (scl.INSTRUCTION, scl.DRAFT, scl.FULL_TEXT):
+            (tmp / path).parent.mkdir(parents=True, exist_ok=True)
+            (tmp / path).write_bytes(_working_tree(path))
+        git("init")
+        git("add", ".")
+        git("commit", "-m", "x")
+        code, said = main()
+        assert code == 0 and "Dry run. Nothing was sent." in said
+        with pytest.raises(SystemExit) as info:
+            main("--send")
+        assert "no tag v1.1-look-sent-<date>" in str(info.value)
+        git("tag", "v1.1-look-sent-2026-12-24")
+        with pytest.raises(SystemExit) as info:
+            main("--send")
+        assert "OPENROUTER_API_KEY is not set" in str(info.value) and not sent
+        # The working tree moves on; what the tag names is what goes.
+        (tmp / scl.DRAFT).write_bytes(b"changed since\n")
+        os.environ["OPENROUTER_API_KEY"] = "k"
+        assert main("--send")[0] == 0
+        body, used, run_dir, metadata = sent.pop()
+        content = body["messages"][0]["content"]
+        assert "changed since" not in content and "Page 38" in content
+        assert body["model"] == "openai/gpt-6-astra-20260903" and used == "k"
+        assert body["max_tokens"] == 32_000 and body["provider"]["only"] == ["openai"]
+        assert metadata["tag"] == "v1.1-look-sent-2026-12-24"
+        assert run_dir.name.startswith("v1.1-look_gpt-6-astra_")
+        # A reply on record, whole or cut off: never again.
+        run_dir.mkdir(parents=True)
+        (run_dir / "report.md").write_text("half", encoding="utf-8")
+        with pytest.raises(SystemExit) as info:
+            main("--send")
+        assert run_dir.name in str(info.value) and not sent
+        git("tag", "v1.1-look-sent-2026-12-25")
+        with pytest.raises(SystemExit):
+            scl.find_tag(tmp)
+    finally:
+        os.environ.pop("OPENROUTER_API_KEY", None)
+        if key is not None:
+            os.environ["OPENROUTER_API_KEY"] = key
         shutil.rmtree(tmp, ignore_errors=True)

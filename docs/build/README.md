@@ -133,6 +133,12 @@ commit tagged `round9-review-sent-<date>`. Its size is estimated, not counted, a
 refused unless a probe is served by the pinned checkpoint. Its tests are in
 `tests/test_send_audit_round.py`.
 
+`send_constitution_look.py` (PHASE7_DECISIONS.md, "Decision, 24 December 2026 — v1.1's third
+draft …") sends v1.1's draft and the whole Constitution v1.0, as text, to the same reviewer for a
+second look, once. Its text is `docs/Phase7_Constitution_v1.0_full_text.txt`, made with
+`pdftotext -layout`, not the auditor's copy, which stops at page 29. Its tests are in the same
+module.
+
 From 17 October 2026 round 8's fix verification has a send of its own,
 `send_round8_fix_verification.py` (PHASE7_DECISIONS.md, "Decision, 17 October 2026 — the
 fix verification's tooling"): one request to MiMo-V2.6-Pro on Xiaomi's endpoint, built

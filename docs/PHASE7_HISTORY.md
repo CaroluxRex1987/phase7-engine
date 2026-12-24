@@ -232484,3 +232484,95 @@ Lines 8962–8963 of the version at `d13f2ba`:
   only. **Ruled 24 December:** Ergo 1.0 in Nova 2 Lite's place (above). Before the send,
   Claude's: whether reasoning counts against the cap, and the endpoint's data policy.
 ~~~~~
+
+## 24 December 2026 — the lines the rewrite of PHASE7_NEXT.md removed from its version at `1498e36`
+
+*Moved here on 24 December 2026 by the commit after `1498e36`, which corrects v1.1's draft and
+builds the request for its second outside look, under "Ruling, 4 November 2026 — HISTORY keeps what
+each rewrite of PHASE7_NEXT.md removes, not the whole file" (DECISIONS). Below the rule, each block
+is a run of lines of the file as it stood at `1498e36` that the rewrite deleted or replaced, word
+for word, labelled with its line numbers in that version. In the head block, "this commit" and "the
+one that writes this line" name `1498e36`; the blocks further down were written by it or by earlier
+commits, and it names those. The whole version: `git show 1498e36:docs/PHASE7_NEXT.md`. Checked by
+`python docs/build/check_history_move.py`.*
+
+---
+
+Lines 3–8 of the version at `1498e36`:
+
+~~~~~
+*24 December 2026, in the session that opened at 10:55 that day, on Opus 5.6. Written by the
+commit that follows `d13f2ba`: **`send_audit_round.py` sends round 9 to Amazon's Ergo 1.0, and the
+package is cut so that the second request fits** (Claude's; DECISIONS, "Decision, 24 December 2026 —
+round 9's send …"): 853,786 tokens by Ergo's own count, from 931,021, with 20,266 to spare after a
+first reply at its full cap. **The command list applies with `git apply --index`** and has no
+`git add` steps (Viktor, 10:55; DECISIONS, the ruling of that name). No engine file changes.
+~~~~~
+
+Lines 19–26 of the version at `1498e36`:
+
+~~~~~
+**`d13f2ba`'s landing** was checked on 24 December at 10:50 and holds (the message that opened the
+session of 10:55; not repeated).
+**Next, Viktor's:** v1.1 as a whole (`docs/Phase7_Constitution_v1.1_draft.md`; Items 16 and 7
+are approved, the rest is not), entry 81, whether the four-hourly run moves to a rented server
+(Open items), and, when the send is near, whether the changed text of rev 10 goes back to an
+outside reviewer (paid). **Next, Claude's:** the rest of the work before the send, most of which
+waits for v1.1 or for the send itself (Open items, "Claude's, before Amazon's send"). **Rev 10 is
+not sendable.** A paid step waits for Viktor's yes to that step.
+~~~~~
+
+Lines 30–35 of the version at `1498e36`:
+
+~~~~~
+The counts are 1241 tests, as at `d13f2ba`: four were removed and four added. With `pandas_ta`
+1241 passed, without it 1001 passed and 236 skipped, and `run_tests.py` 1172 / 0 / 0 with 31 not
+run (Linux sandbox).
+**The patch-delivery skill** is current with DECISIONS at `d13f2ba`. This commit adds two entries,
+and the one on `git apply --index` is in the skill already. **Entry 76** moves before the audit only
+if Viktor says so (his, Open items).
+~~~~~
+
+Lines 45–46 of the version at `1498e36`:
+
+~~~~~
+#362, `0259ad1` (v1.48), and two commits behind: `d13f2ba` and the one that writes this line. The
+two that regenerated them, `9adadc9` and `cfc1726`, get no entry (Entry #144).
+~~~~~
+
+Line 50 of the version at `1498e36`:
+
+~~~~~
+lines this commit removed from the version at `d13f2ba` are in HISTORY, which points to
+~~~~~
+
+Lines 5829–5830 of the version at `1498e36`:
+
+~~~~~
+- **Engineering Notes:** through Entry #362 (v1.48), which covers `0259ad1`; **two commits are
+  behind, `d13f2ba` and the one that writes this line.** v1.48 is `cfc1726`, which as a regeneration has no
+~~~~~
+
+Lines 8223–8227 of the version at `1498e36`:
+
+~~~~~
+- **Done in the session that opened at 10:55 on 24 December:** round 9's send script, the cut and
+  the count after it, and the ruling on `git apply --index` filed.
+- **`d13f2ba`'s landing:** checked on 24 December at 10:50 and holding, as the message that opened
+  the session says; not repeated. The session read off his disk, before the patch was generated,
+  `HEAD` at `d13f2ba`, `origin/master` the same, and an empty `git status --short`.
+~~~~~
+
+Lines 8280–8282 of the version at `1498e36`:
+
+~~~~~
+- **Viktor's: v1.1 as a whole** (`docs/Phase7_Constitution_v1.1_draft.md`, the second
+  draft): the four repairs, the five more stale passages and the reading that the scope
+  freeze has lifted. He approved Items 16 and 7 as worded there on 22 December at 00:36.
+~~~~~
+
+Line 8291 of the version at `1498e36`:
+
+~~~~~
+  audit copy, once Viktor approves it, in the two scripts' lists as well; at the send, the endpoint
+~~~~~

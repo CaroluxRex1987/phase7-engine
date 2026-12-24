@@ -1,11 +1,15 @@
 # Next step — read this first
 
-*24 December 2026, in the session that opened at 10:55 that day, on Opus 5.6. Written by the
-commit that follows `d13f2ba`: **`send_audit_round.py` sends round 9 to Amazon's Ergo 1.0, and the
-package is cut so that the second request fits** (Claude's; DECISIONS, "Decision, 24 December 2026 —
-round 9's send …"): 853,786 tokens by Ergo's own count, from 931,021, with 20,266 to spare after a
-first reply at its full cap. **The command list applies with `git apply --index`** and has no
-`git add` steps (Viktor, 10:55; DECISIONS, the ruling of that name). No engine file changes.
+*24 December 2026, in the session that opened at 11:37 that day, on Opus 5.6. Written by the
+commit that follows `1498e36`: **v1.1 of the Constitution is corrected before it is ruled on**
+(Viktor, about 11:42; DECISIONS, "Ruling, 24 December 2026 — v1.1 is corrected first …"). The
+Constitution has 38 pages; the outside reviewer was sent 29, and the drafts used none after page 24.
+Page 32 records that the scope freeze lifted on 27 August, and page 34 asks for an outside review of
+every changed rule text, which the new Items 16 and 7 have not had. The third draft puts that
+right, and a small request to GPT-6 Astra is built and **not sent** (DECISIONS, "Decision,
+24 December 2026 — v1.1's third draft …"). **What the Constitution says is read in
+`docs/Phase7_Constitution_v1.0_full_text.txt`**, all 38 pages, not in the audit copy. No engine
+file changes.
 **The project runs on Ubuntu since 22 December** (DECISIONS, "Decision, 22 December 2026 — the
 project runs on Ubuntu …").
 **The repository is `/home/msi/phase7_engine`**, a full clone with LF files; the files
@@ -16,23 +20,24 @@ folders before the move. **The forward measurement goes on** by a systemd user t
 (`systemd/`), first run at 06:05 on 22 December.
 It was paused from 10:01 on 22 December until 23 December, eight runs, and goes on since
 18:05 that day (Open items).
-**`d13f2ba`'s landing** was checked on 24 December at 10:50 and holds (the message that opened the
-session of 10:55; not repeated).
-**Next, Viktor's:** v1.1 as a whole (`docs/Phase7_Constitution_v1.1_draft.md`; Items 16 and 7
-are approved, the rest is not), entry 81, whether the four-hourly run moves to a rented server
-(Open items), and, when the send is near, whether the changed text of rev 10 goes back to an
-outside reviewer (paid). **Next, Claude's:** the rest of the work before the send, most of which
-waits for v1.1 or for the send itself (Open items, "Claude's, before Amazon's send"). **Rev 10 is
-not sendable.** A paid step waits for Viktor's yes to that step.
+**`1498e36`'s landing** was checked on 24 December at 11:37 and holds (the message that opened the
+session of 11:37; not repeated).
+**Next, Viktor's:** a yes or no to sending the second look at v1.1 (about 1.0 to 1.3 USD, 2.27 at
+most; Open items), then v1.1 as a whole when the reply has been read; entry 81; whether the
+four-hourly run moves to a rented server (Open items); and, when the send is near, whether the
+changed text of rev 10 goes back to an outside reviewer (paid). **Next, Claude's:** read the look's reply and bring v1.1 to
+him; the rest of the work before the send waits for v1.1 or for the send itself (Open items,
+"Claude's, before Amazon's send"). **Rev 10 is not sendable.** A paid step waits for Viktor's yes
+to that step.
 `code_hash` stays `13a10e43ee9c65a4ddb775f22e03110df174c0bc0e7bde63434cfdb7dcced27b`; the
 forward measurement's first run on it, 22:05 on 23 December, wrote all ten pairs; the runs of
 02:05 and 06:05 on 24 December are missing, and 10:05 that day wrote all ten (Open items).
-The counts are 1241 tests, as at `d13f2ba`: four were removed and four added. With `pandas_ta`
-1241 passed, without it 1001 passed and 236 skipped, and `run_tests.py` 1172 / 0 / 0 with 31 not
-run (Linux sandbox).
-**The patch-delivery skill** is current with DECISIONS at `d13f2ba`. This commit adds two entries,
-and the one on `git apply --index` is in the skill already. **Entry 76** moves before the audit only
-if Viktor says so (his, Open items).
+The counts are 1243 tests, two more than at `1498e36`. With `pandas_ta` 1243 passed, without it
+1003 passed and 236 skipped, and `run_tests.py` 1174 / 0 / 0 with 31 not run (Linux sandbox).
+**The patch-delivery skill** is current with DECISIONS at `d13f2ba`: four entries added since, two
+by this commit, and none changes a procedure that is not in it already. An edit to it was proposed
+on 24 December (a rehearsal runs in a new `mktemp` folder and never sets git config). **Entry 76**
+moves before the audit only if Viktor says so (his, Open items).
 **Found on 20 December at 01:07, by Viktor:** `entry17_gate5_measurement_v1.md` is in
 neither the repository nor the Random Files folder; Open items. **The tester
 gets a version on 10 January 2027, labelled not yet re-audited; the range-trading mode
@@ -42,12 +47,12 @@ audit is late January at the earliest, more likely February (DECISIONS, "Correct
 19 December 2026 — the 10 January plan …", Claude's estimate, not measured). The redesign is
 built and merged (THE REDESIGN'S BUILD, below), and `master` runs it. `origin/redesign` is
 still on GitHub: deleting it is his call. **The Engineering Notes** are current through Entry
-#362, `0259ad1` (v1.48), and two commits behind: `d13f2ba` and the one that writes this line. The
-two that regenerated them, `9adadc9` and `cfc1726`, get no entry (Entry #144).
+#362, `0259ad1` (v1.48), and three commits behind: `d13f2ba`, `1498e36` and the one that writes this
+line. The two that regenerated them, `9adadc9` and `cfc1726`, get no entry (Entry #144).
 **The backup:**
 `fd1d53f`'s copies hold the live records written before 02:00 on 22 December; a push
 before about 29 December is not stopped for the backup (read from the rule, not run). The
-lines this commit removed from the version at `d13f2ba` are in HISTORY, which points to
+lines this commit removed from the version at `1498e36` are in HISTORY, which points to
 that whole version in git.
 Viktor's open calls are in Open items.
 This file is the project's current-state entry point: it states only what is true right
@@ -3033,6 +3038,16 @@ only: no engine code, no test, no tooling; it moves no `code_hash`.
 
 ## Ruled — in force
 
+- **New, 24 December, about 11:42 — Viktor's, on Claude's suggestion: v1.1 is corrected first, its
+  new texts go to one more outside look, and he rules on v1.1 as a whole after it** (DECISIONS,
+  "Ruling, 24 December 2026 — v1.1 is corrected first …"). The look is GPT-6 Astra's, sent only
+  after a separate yes. v1.0 is in force until he has ruled. Items 16 and 7 keep the wording he
+  approved on 22 December.
+
+- **New, 24 December — Claude's, his to reverse: v1.1's third draft and the look's request**
+  (DECISIONS, "Decision, 24 December 2026 — v1.1's third draft …"). The freeze lifted on 27 August
+  by v1.0's own record (page 32), so it is not a reading to approve.
+
 - **New, 24 December — Claude's, his to reverse before the send: how round 9 is sent** (DECISIONS,
   "Decision, 24 December 2026 — round 9's send …"). The checkpoint `amazon/ergo-1.0-20261201` on
   Amazon Bedrock alone; no reasoning effort, since Ergo has one; the first reply may take 131,072
@@ -5826,8 +5841,8 @@ only: no engine code, no test, no tooling; it moves no `code_hash`.
   then run on Windows at 09:06 on 12 October: both matched (792; 721 / 0 / 32). One test,
   `test_the_commit_messages_up_to_the_tag_are_round_7s_to_the_byte`, runs `git log` up
   to the tag `round7-sent-2026-09-30`: it needs the tag, which a full clone has.
-- **Engineering Notes:** through Entry #362 (v1.48), which covers `0259ad1`; **two commits are
-  behind, `d13f2ba` and the one that writes this line.** v1.48 is `cfc1726`, which as a regeneration has no
+- **Engineering Notes:** through Entry #362 (v1.48), which covers `0259ad1`; **three commits are
+  behind, `d13f2ba`, `1498e36` and the one that writes this line.** v1.48 is `cfc1726`, which as a regeneration has no
   entry. It covers the nineteen commits from `45c8257` to `0259ad1`, one entry each, the
   second of two batches; the backup commit `fd1d53f` has an entry of its own. Each is written
   from its commit's own message, read whole in the session of 08:25 on 24 December; no DECISIONS
@@ -8220,11 +8235,12 @@ Each code commit is its own commit and updates this file for its own landing.
 
 ## Resolved this session
 
-- **Done in the session that opened at 10:55 on 24 December:** round 9's send script, the cut and
-  the count after it, and the ruling on `git apply --index` filed.
-- **`d13f2ba`'s landing:** checked on 24 December at 10:50 and holding, as the message that opened
-  the session says; not repeated. The session read off his disk, before the patch was generated,
-  `HEAD` at `d13f2ba`, `origin/master` the same, and an empty `git status --short`.
+- **Done in the session that opened at 11:37 on 24 December:** v1.1's draft read against the whole
+  Constitution, the question put to Viktor and ruled, the third draft, the full text filed, and the
+  second look's request built. Nothing was sent.
+- **`1498e36`'s landing:** checked on 24 December at 11:37 and holding, as the message that opened
+  the session says; not repeated. The session read off his disk at 11:38 `HEAD` at `1498e36`,
+  `origin/master` the same, and an empty `git status --short`.
 - **By which model:** the session's work and its commit were Claude Opus 5.6's.
 
 ## Open items
@@ -8277,9 +8293,19 @@ give, not a decision.
   exist too, and which model does it is brought to Viktor first; how a borderline sentence is
   read is in the decision of 23 December. The review's ledger entry is in the roster's reissue
   of 23 December, section 3d (below).
-- **Viktor's: v1.1 as a whole** (`docs/Phase7_Constitution_v1.1_draft.md`, the second
-  draft): the four repairs, the five more stale passages and the reading that the scope
-  freeze has lifted. He approved Items 16 and 7 as worded there on 22 December at 00:36.
+- **Viktor's: a yes or no to sending the second look at v1.1** (DECISIONS, "Ruling, 24 December
+  2026 — v1.1 is corrected first …"): `docs/build/send_constitution_look.py`, GPT-6 Astra by its
+  pinned checkpoint, about 1.0 to 1.3 USD and 2.27 at most, at the prices read on 24 December.
+  The dry run sends nothing. Its commands go out after the yes.
+- **Then Claude's: the reply read and answered, and v1.1 brought to him as a whole**
+  (`docs/Phase7_Constitution_v1.1_draft.md`, the third draft): the two amendments, the four repairs,
+  the four more stale passages, and the passages that still say the scope is frozen. **Viktor's
+  then:** v1.1, yes or no. He approved the wording of Items 16 and 7 on 22 December at 00:36.
+- **Viktor's, only if he wants it: Item 20's gap** (page 35 of the Constitution: a crash reporter
+  could carry a credential out through the process environment, which the rule does not name).
+  v1.0 has it waiting since 27 August for a review by a party that is not Claude. If it is to be
+  closed, the second look is the cheap moment to have it read, so he says so before the send.
+  v1.1 leaves it as it is. The engine holds no credentials, so nothing is exposed today.
 - **Viktor's, only if he prefers it: the two comments that say "held-back defect"**
   (found 21 December; `models/decision_model.py:954` and `indicators/trend_readings.py:47`).
   An auditor who reads them learns that known defects are left in for it to find, though not
@@ -8288,7 +8314,8 @@ give, not a decision.
   reads no comments) and would be an edit of the audited code for the auditor's sake.
 - **Claude's, before Amazon's send** (DECISIONS, "Decision, 21 December 2026 — round 9's
   package …", its list). Done on 24 December: the send script and the cut. Left: v1.1's PDF and
-  audit copy, once Viktor approves it, in the two scripts' lists as well; at the send, the endpoint
+  audit copy, once Viktor approves it, in the two scripts' lists as well, the copy's header saying
+  which pages of the whole document it holds; at the send, the endpoint
   read again, the 11 marks filled, both documents and the held-back defects checked at the build
   commit, and the package counted again, which has 20,266 tokens to grow by.
 - **Viktor's, later:** whether Tencent's Hy4 takes the scoped round's place if Amazon fails the
