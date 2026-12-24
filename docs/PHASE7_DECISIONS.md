@@ -12979,11 +12979,121 @@ skill describes changes.
 **Who does what.** Claude repoints the send script and cuts the package next. Viktor reverses this
 any time before the send.
 
+## Ruling, 24 December 2026 — the command list applies a patch with `git apply --index` and has no `git add` steps
+
+*New in this file on 24 December 2026. Viktor's, at 10:55, by agreeing to Claude's suggestion;
+filed by the commit after `d13f2ba`. The suggestion and its test were made in the session before
+the one that files it, and are taken from his message. No earlier entry is edited.*
+
+**What was ruled.** A delivered patch is checked with `git apply --index --check` and applied with
+`git apply --index`, which changes the files and stages exactly the patch's files. The list has no
+`git add` steps. A file outside the patch that must be staged still gets a step of its own, by
+name.
+
+**Why.** A `git add` step was missed on 24 December, at `cfc1726`, and Viktor saw it in
+`git status --short` before the commit. With one step a file cannot be left out. The commit-msg
+hook still compares the staged tree with `Verified-Tree:`.
+
+**What it changes.** The first bullet of "Working practice" below, where a new bullet says so. The
+patch-delivery skill already has it (section 7, steps 1, 2 and 8).
+
+**What it weakens.** `git apply --index` refuses when a file the patch touches differs from the
+index, where a plain apply could have gone through. That is a stop to read, and nothing is changed
+by it.
+
+## Decision, 24 December 2026 — round 9's send: Ergo by its dated checkpoint on Bedrock alone, a cap for each reply, no reasoning effort to choose, and the package cut to fit
+
+*New in this file on 24 December 2026. Claude's, as "Ruling, 24 December 2026 — Amazon's audit
+sends Ergo 1.0 …" leaves it, each point Viktor's to reverse. Made in the session that opened at
+10:55 at `d13f2ba` and filed by its commit. Nothing was sent and nothing was paid. No earlier entry
+is edited.*
+
+**What was read, 24 December.**
+
+- **AWS's two pages on Ergo** (the model card, and the page on coding tools; through a web tool,
+  copies of 21 December). Ergo always reasons, at one fixed effort. The names from low to max are
+  accepted and do not change how much it reasons; none is refused. Reasoning is taken from the
+  output cap. The cap is 131,072. Prompts are not kept and train nothing.
+- **OpenRouter's API**, in the browser on Viktor's machine, about 11:00. Ergo's reasoning is
+  mandatory, and no list of efforts is given. Bedrock's two endpoints read as they did in the
+  morning: 1,048,568 and 131,072, `reasoning` among the parameters and `reasoning_effort` not.
+- **Ergo's chat template**, the pinned file at `6c3135e`, read and rendered. An earlier reply's
+  reasoning comes from `reasoning_content` alone; a message that carries only `reasoning` renders
+  with an empty reasoning block. OpenRouter's guide (a copy of 5 November) calls the two names
+  aliases, and in round 8 the reasoning reached a template with the same rule: the provider's
+  count of that request was 658,197, the check's count with the reasoning in it.
+
+**What was decided.**
+
+1. **The effort: none is named.** The ruling asked for the highest that fits. There is nothing to
+   choose, so the request asks for reasoning as rounds 7 and 8 did.
+2. **The checkpoint is pinned**, `amazon/ergo-1.0-20261201`, and the provider's record must name
+   it. A reply from another is reported and gets no Part 7. One provider and no order after it, so
+   `--provider` is gone.
+3. **The caps.** The first reply, which is the report, may take the whole 131,072: how much Ergo
+   reasons cannot be turned down, and a reply cut off is one of the two runs spent. The second,
+   Part 7, gets what is then left, up to the same cap, and is never sent with under 40,960. 2,048
+   tokens are left alone for whatever Bedrock puts around a request.
+4. **The cut, in two places.** `version_control_history.md` names the engine's files, the tests
+   and the project's files, and counts each commit's documents in one line. The second message
+   carries the messages of the engine's commits from the redesign's first stage on (`6038283`,
+   14 November), 31 of the 49. Rev 10, the Part 7 document and both files' headers say what is cut.
+
+**Why this cut.** The 31 messages are the account of the engine under audit. The 18 left out, 5 to
+20 October, are about one the redesign then rebuilt. Starting at the merge would have saved 26,700
+more and lost the redesign's own stages. The documents' names showed the auditor who had reviewed
+the project before it, round by round.
+
+**The count, exact**, with Ergo's tokenizer, Linux sandbox, a draft built from `d13f2ba`, and again
+with this entry's changes applied:
+
+| | before | after |
+|---|---|---|
+| first message's files | 778,353 | 756,644 |
+| of them, the history | 70,177 | 48,384 |
+| second message's files | 152,668 | 97,142 |
+| together | 931,021 | 853,786 |
+
+The first request fits with 158,517 to spare. The second, after a first reply at its full cap, leaves
+Part 7 its 40,960 with **20,266 to spare**, which is the room for what the package grows by before the
+send. Part 7 gets 63,761, what round 8's took, unless the first reply passes 128,537. The longest
+first reply on record is 80,023.
+
+**If it grows past that**, the send script refuses, and next to go are the file lists of the 298
+commits up to `e186423` (about 9,000 tokens) and all but the first sixteen digits of each hash in
+the manifest (about 7,000).
+
+**What it weakens.**
+
+- Part 7 no longer sees the messages of the fixes of October. Rev 10 still asks about seven of
+  them by code, in Parts 1 to 6, and about the stop by name.
+- The history no longer shows which documents a commit touched, only how many.
+- Part 7 can be given less room than Parts 1 to 6. A Part 7 cut off costs no run, as Claude reads
+  the rules: the ratings and the score rest on Parts 1 to 6.
+- A run costs at most 2.78 USD at the dearer endpoint, and the probe under 0.03.
+
+**Not known until the probe**, which is paid and waits for Viktor's yes: that OpenRouter takes the
+dated name for Ergo (it did for Xiaomi's model and OpenAI's); that the endpoint takes
+`data_collection: deny`; and what comes back of the reasoning. AWS lists a summary, and one user of
+Bedrock's own API got encrypted blocks. The script prints which, keeps what is not plain text, and
+sends back the text there is. Sending an encrypted block back is not built. Rev 10 now says "as far
+as the provider returned it".
+
+**Found on the way.** Rev 10 gave GPT-6 Astra's mentions as 3 and 9; they have been 4 and 11 since
+entry 79's patch. Corrected. The counts are read again at the build commit in any case.
+
+**What it changes now.** The two scripts, `package_token_check.py`, which takes a smaller reserve
+for the last reply, rev 10, the Part 7 document and the tests. Nothing in the engine: `code_hash`,
+`run_hash` and the golden snapshots do not move. Rev 10 is still not sendable: its marks wait for
+the send.
+
 ## Working practice
 
 - **Deliver as a `.patch`, never a zip.** `git apply --check <file>.patch` first, then
   `git apply`. Write the patch and message file into the repo over the device bridge,
   stage them out with explicit paths, then delete them.
+- **Apply with `git apply --index`, and no `git add` steps.** Added 24 December 2026 (the
+  ruling of that date). It takes the place of the plain `git apply` in the bullet above.
 - **When several fixes are landing in the same session, deliver one patch's files at a
   time** — write, apply, commit, delete — rather than placing more than one patch and
   commit-message pair on disk together. `git add -A` sweeps in whatever is still sitting

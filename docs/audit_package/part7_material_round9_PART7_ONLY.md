@@ -2,9 +2,10 @@
 
 *Written for round 9 on 21 December 2026 by Claude, under the project owner's delegation of
 this audit, and corrected on 23 December, after a reader from another lab had compared it with
-the source. Section 12 of your instruction said the second message would describe a document
-the project wrote for the Part 7 pass. This is it. Rounds 7 and 8 had a document of the same
-kind, about the engine before its redesign; only round 8's reviewer was sent one.*
+the source, and on 24 December in Section 5. Section 12 of your instruction said the second
+message would describe a document the project wrote for the Part 7 pass. This is it. Rounds 7
+and 8 had a document of the same kind, about the engine before its redesign; only round 8's
+reviewer was sent one.*
 
 **Every defect in Section 3 was known to the project before your package was sent, and none
 has been fixed. Four of them are what your Parts 1–6 are measured against. Your instruction
@@ -219,9 +220,10 @@ results" meant.
 
 The project's reasons for its rulings, its session records and its decision record are not in
 either message. The commit messages beside this document are those of the commits that changed
-the engine's Python files after `e186423`; the other commits' messages were left out so that
-the second message fits. They name H3, H6, H7 and H8 in places, and many earlier findings with
-their severities.
+the engine's Python files from the redesign's first stage on, `6038283`, 14 November 2026; the
+others' were left out so that the second message fits, those of the fixes made between
+`e186423` and the redesign among them. They name H3, H6, H7 and H8 in places, and many earlier
+findings with their severities.
 
 ---
 

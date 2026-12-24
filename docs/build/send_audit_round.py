@@ -32,8 +32,8 @@ Viktor's delegation of the next audit to Claude (PHASE7_DECISIONS.md,
 no usable report: both runs found 0 of the 4 test bugs. What changed for
 round 8, and nothing else: the model, its tokenizer entry, the prices, the
 instruction (rev 9), the run folders, and the provider -- one of four
-endpoints in a decided order, chosen with --provider, Part 7 going to
-whichever answered the first message (PROVIDERS). The first message is round
+endpoints in a decided order, chosen with a --provider of its own, Part 7 going
+to whichever answered the first message. The first message is round
 7's, file for file, except the instruction; build_round8_package.py makes both
 folders and checks each reused file against the hash round 7's runs recorded.
 Two runs in all, as for round 7.
@@ -43,6 +43,22 @@ Round 8's first run (4 October 2026, Xiaomi's endpoint, reasoning on) found
 (CLOSED_RUNS), so Part 7 cannot go to it by mistake: Part 7 goes only to a
 run whose Parts 1-6 pass (PHASE7_DECISIONS.md, "Decision, 4 October 2026 --
 round 8's first run: 0 of 4, no Part 7 to it, run 2 next").
+
+Repointed for round 9 (Amazon Ergo 1.0, pinned to Amazon Bedrock) on 24 December
+2026 (PHASE7_DECISIONS.md, "Ruling, 24 December 2026 -- Amazon's audit sends Ergo
+1.0 ..." and "Decision, 24 December 2026 -- round 9's send ..."). What changed:
+
+  * the folders, the instruction (rev 10) and the Part 7 document are round 9's,
+    built by build_audit_package.py;
+  * the model is asked for by its dated checkpoint, and the provider's record
+    must name that checkpoint: a reply from any other is reported, and Part 7
+    is not sent after one. The dated name was taken for Xiaomi's model on
+    17 October and for OpenAI's on 21 December; for Ergo it is not yet tried,
+    and the probe is the first request to use it;
+  * one provider and no order after it, as ruled, so --provider is gone;
+  * the two replies have caps of their own (THE TWO REPLIES' CAPS, below);
+  * the kinds of reasoning the provider returned are recorded, with any part
+    of it that is not plain text (THE FIRST REPLY'S REASONING, below).
 
 Six failures in this project's audit history are what this script exists to
 make impossible (until 29 September this line said three and listed four; it
@@ -88,8 +104,19 @@ is audit preparation, not an engine item"): each send is measured first with
 the auditor's own tokenizer (package_token_check.py, pinned by SHA-256) and
 refused before any network call when it does not fit. The first send is
 measured against the whole conversation it starts, with the first reply
-counted at the full reserve, so a run is not paid for whose Part 7 could not
+counted at its full cap, so a run is not paid for whose Part 7 could not
 follow. The second is measured exactly, with the first reply as written.
+
+THE TWO REPLIES' CAPS
+
+The first reply, Parts 1-6, may take all that the endpoint allows
+(MAX_OUTPUT_TOKENS): reasoning counts against the cap on Bedrock, how much Ergo
+reasons cannot be set, and a reply cut off is one of the round's two runs
+spent. The second, Part 7, is given what is then left, up to the same cap, and
+is never sent with less than PART7_MIN_OUTPUT_TOKENS. The first send is refused
+unless that least would still be there after a first reply at its full cap.
+COUNT_SLACK_TOKENS of the context are left alone in both, for whatever Bedrock
+puts around a request that this script cannot count.
 
 TWO COMMANDS, AND A COMMIT BETWEEN THEM
 
@@ -100,10 +127,8 @@ stops. The probe is part of --send, not of the dry run.
 
     --send        sends the first message (the instruction and Parts 1-6's
                   material) and writes the reply as turn1_* under
-                  docs/audit_reports/round8_mimo-v2.6-pro_<date>/ for run 1,
-                  and round8_mimo-v2.6-pro_run<N>_<date>/ for run N after it
-                  (round7_laguna-s-2.1_* until 4 October 2026). --provider
-                  names the endpoint; without it, the first in the order.
+                  docs/audit_reports/round9_ergo-1.0_<date>/ for run 1,
+                  and round9_ergo-1.0_run<N>_<date>/ for run N after it.
                   Refused once the round has had MAX_RUNS runs, when the
                   first message is not the bytes every earlier run sent, and
                   when the reasoning probe shows no reasoning.
@@ -111,13 +136,11 @@ stops. The probe is part of --send, not of the dry run.
                   first reply as written, and the Part 7 material. Refused
                   unless turn1_report.md, turn1_reasoning.txt and
                   turn1_run_metadata.json are committed and unchanged, the
-                  reply finished with finish_reason=stop, the provider
-                  reported was the pinned one, the report is not empty, the
-                  first message rebuilds to the same bytes it was sent as,
-                  and the run is not closed (CLOSED_RUNS) and is this
-                  round's. It goes to the provider that answered the first
-                  message, and takes no --provider. The reply is written as
-                  turn2_*.
+                  reply finished with finish_reason=stop, the provider and
+                  the checkpoint reported were the pinned ones, the report is
+                  not empty, the first message rebuilds to the same bytes it
+                  was sent as, and the run is not closed (CLOSED_RUNS) and is
+                  this round's. The reply is written as turn2_*.
 
 The commit between them is Claude's design under Viktor's delegation of
 21 September (items 3 and 4 of the preparation list); Viktor did not object
@@ -143,7 +166,20 @@ from a field named `reasoning_content`, and ignores one named `reasoning`,
 which is what this script sends, as OpenRouter's API names it. Whether
 OpenRouter or the endpoint renames it on the way is not published. Nothing
 here changes because of it: the two counts are still both made, and the
-provider's count decides afterwards which one reached the model.
+provider's count decides afterwards which one reached the model. It did: the
+count of round 8's one Part 7 request was, to the token, the one with the
+reasoning in it (658,197; round8_mimo-v2.6-pro_run2_2026-10-04).
+
+Ergo's template (at 6c3135e) reads it from `reasoning_content` alone too, read
+from the file on 24 December 2026. OpenRouter's guide calls `reasoning_content`
+an alias of `reasoning`, so the field stays as it was. What is open is what
+Bedrock returns. Its model card lists summarised reasoning, and one user of its
+own API got encrypted blocks with no text to read. So the text this script
+saves and sends back may be a summary, or empty, and an empty one is not sent.
+The probe shows which before the audit goes out: it prints the kinds of
+`reasoning_details` that came back. A part that is not plain text is kept in
+turn1_reasoning_details.jsonl, since it cannot be asked for again; sending it
+back is not built, because nothing seen yet says what form it has.
 
 ROUND 7'S SECOND RUN
 
@@ -182,15 +218,13 @@ runs in all. The design below is Claude's under the delegation of
 Usage (from the repository root):
 
     export OPENROUTER_API_KEY=sk-or-...
-    python docs/build/build_round8_package.py
+    python docs/build/build_audit_package.py
     python docs/build/send_audit_round.py --tokenizer-dir <folder>
     python docs/build/send_audit_round.py --tokenizer-dir <folder> --send
-    python docs/build/send_audit_round.py --tokenizer-dir <folder> --send --provider gmicloud
     python docs/build/send_audit_round.py --tokenizer-dir <folder> --send-part7
 
-The fourth only if the third's endpoint refused the request, and so on down
-the order. The tokenizer folder is MiMo's:
-/home/msi/Phase_7_Engine_Random_Files/Docs/04_Data/MiMo-V2.6-Pro-MOPD_tokenizer_adea8e2
+The tokenizer folder is Ergo's:
+/home/msi/Phase_7_Engine_Random_Files/Docs/04_Data/Ergo-1.0_tokenizer_6c3135e
 """
 
 from __future__ import annotations
@@ -209,79 +243,59 @@ from pathlib import Path
 API_URL = "https://openrouter.ai/api/v1/chat/completions"
 GENERATION_URL = "https://openrouter.ai/api/v1/generation"
 
-ROUND = "round8"
-MODEL = "xiaomi/mimo-v2.6-pro"
-# The pin and the order after it (PHASE7_DECISIONS.md, "Decision, 4 October
-# 2026 -- round 8: Xiaomi MiMo-V2.6-Pro, the full package in one session",
-# "The pin"): Xiaomi's own endpoint, and if it refuses the request, GMICloud,
-# then DeepInfra, then Novita -- the same model served by others. Each pair is
-# (OpenRouter's provider slug, the provider name its generation record
-# reports). The order is run by hand, one provider per send, with
-# --provider: OpenRouter's own fallback would choose for itself mid-request,
-# and which endpoint answered would then be found out afterwards instead of
-# chosen. A send names its provider in `only`, with fallbacks off, as round 7's
-# did; Part 7 goes to the provider that answered the first message, whatever
-# the order says (verify_first_reply).
-PROVIDERS = (
-    ("xiaomi", "Xiaomi"),
-    ("gmicloud", "GMICloud"),
-    ("deepinfra", "DeepInfra"),
-    ("novita", "Novita"),
-)
-PROVIDER_SLUG = PROVIDERS[0][0]
-PROVIDER_NAMES = dict(PROVIDERS)
+ROUND = "round9"
+# The dated checkpoint, not the undated name: the undated one goes to whatever
+# OpenRouter resolves it to on the day (`amazon/ergo-1.0`, resolved to this on
+# 24 December 2026, its models API).
+MODEL = "amazon/ergo-1.0-20261201"
+# The provider: OpenRouter's slug, and the name its generation record reports.
+# One, with no order after it (PHASE7_DECISIONS.md, "Ruling, 24 December 2026 --
+# Amazon's audit sends Ergo 1.0 ..."): of the twelve endpoints that serve Ergo
+# only Bedrock's two are Amazon's own, and the slug covers both.
+PROVIDER_SLUG = "amazon-bedrock"
+PROVIDER_NAME = "Amazon Bedrock"
 # The entry in package_token_check.MODELS that is this model: its tokenizer,
 # its chat template, its context and its maximum output.
-TOKEN_CHECK_MODEL = "mimo-v2.6-pro"
+TOKEN_CHECK_MODEL = "ergo-1.0"
 
-# Read by Claude on 4 October 2026 from OpenRouter's endpoints API for
-# xiaomi/mimo-v2.6-pro (fetched with a web tool that summarises the page, not
-# by this script; permaslug xiaomi/mimo-v2.6-pro-20260921). Four endpoints:
-#   Xiaomi     xiaomi/fp8     context 1,048,576  output 131,072
-#   GMICloud   gmicloud/bf16  context 1,050,000  output 945,000
-#   DeepInfra  deepinfra/fp8  context 1,048,576  output 943,718
-#   Novita     novita/fp8     context 1,048,576  output 131,072
-# All four list `reasoning` and `include_reasoning` among their supported
-# parameters. Which checkpoint each serves -- the -RL release or its -MOPD
-# upgrade -- is not published. The send's own pre-flight read of the endpoints
-# is item 5 of round 8's preparation list, not done by this script.
+# Read by Claude on 24 December 2026, about 11:00, from OpenRouter's endpoints
+# API for amazon/ergo-1.0, in the browser on Viktor's machine:
+#   amazon-bedrock/global  context 1,048,568  output 131,072  $1.00 / $3.00
+#   amazon-bedrock/us      context 1,048,568  output 131,072  $1.10 / $3.30
+# Both list `reasoning`, `include_reasoning` and `max_tokens` among their
+# parameters, and neither lists `reasoning_effort`. To be read again at the send.
 #
-# data_collection stays "deny". Xiaomi's data policy for paid use was not
-# read. If OpenRouter classes an endpoint as one that may train, the send is
-# refused with a 404 (see send()), and the next provider in the order is the
-# answer -- not dropping "deny" (the same decision, "The pin").
+# data_collection stays "deny". AWS's model card says that prompts to Ergo on
+# Bedrock are not kept and train nothing; whether OpenRouter classes the endpoint
+# so is what the probe shows. A refusal is a 404 (see send()), and the answer to
+# one is not to drop "deny".
 #
-# MAX_OUTPUT_TOKENS is the smallest output ceiling of the four, so it is the
-# whole ceiling on Xiaomi's and Novita's endpoints, and it is the token check's
-# reserve for every reply. Reasoning counts against it on most providers
-# (OpenRouter's reasoning-tokens guide), so it bounds a reply's thinking and
-# its answer together; that is not confirmed for any of the four. Round 7's
-# run 2 (30 September, Laguna S 2.1, reasoning on) wrote 4,415 completion
-# tokens, 2,166 of them reasoning. If a reply's reasoning and answer together
-# exceed the reserve, the second request is still measured exactly before it
-# is sent (check_part7_send) and refused if it does not fit.
+# THE CAPS (the docstring). Reasoning counts against the output cap: AWS's page
+# says so of max_completion_tokens. Before it, the longest first reply on record
+# was 80,023 tokens, 68,464 of them reasoning (MiMo-V2.6-Pro, round 8's run 2),
+# and the one Part 7 reply 63,761.
 MAX_OUTPUT_TOKENS = 131_072
-# Kimi K3, round 4, 5 September 2026: 41,861 completion tokens, finish_reason
-# stop (docs/audit_reports/round4_kimi-k3_2026-09-05/run_metadata.json).
-# Until 29 September this said 36,085 (Kimi K3's run of 2 September), which
-# round 4 had already exceeded; the assertion held either way.
-LARGEST_PRIOR_RESPONSE = 41_861
+PART7_MIN_OUTPUT_TOKENS = 40_960
+# In rounds 7 and 8 the provider counted at most one token more than the check.
+COUNT_SLACK_TOKENS = 2_048
+# MiMo-V2.6-Pro, round 8's run 2, 4 October 2026, finish_reason stop. Until
+# 24 December this named Kimi K3's 41,861 of round 4.
+LARGEST_PRIOR_RESPONSE = 80_023
 
-# USD per token, from the same endpoints query: the highest of the four, so
-# the estimate holds whichever answers ($0.435 in on Xiaomi, GMICloud and
-# Novita, $0.43 on DeepInfra; $0.87 out on all four; "discount": 0 on all).
-PRICE_IN = 0.435 / 1_000_000
-PRICE_OUT = 0.87 / 1_000_000
+# USD per token: the dearer of the two endpoints, so that the estimate holds
+# whichever answers.
+PRICE_IN = 1.10 / 1_000_000
+PRICE_OUT = 3.30 / 1_000_000
 
 # The first message: the instruction first, then the files it goes with. The
 # set is asserted exactly: an extra or missing file aborts the run, because
 # several rounds' directories carry the same filenames.
 #
-# rev9 is round 8's instruction (round 8's preparation list, item 4 -- not yet
-# written when this was repointed; build_round8_package.py refuses until it
-# exists). Revs 1-8 stay in docs/audit_package/ unedited, per the document's
-# own preservation rule. Rev 8 is what round 7's two runs were sent.
-INSTRUCTION_FILE = "item16_review_instruction_rev9.md"
+# rev10 is round 9's instruction. Revs 1-9 stay in docs/audit_package/ unedited,
+# per the document's own preservation rule. If v1.1 of the Constitution is
+# approved before the send, its audit copy takes v1.0's place here and in
+# build_audit_package.py; tests/test_send_audit_round.py holds the two lists equal.
+INSTRUCTION_FILE = "item16_review_instruction_rev10.md"
 MESSAGE1_ATTACHMENTS = [
     "Phase7_Constitution_v1.0_RATIFIED_AUDITCOPY.txt",
     "phase7_engine_source.md",
@@ -293,12 +307,12 @@ MESSAGE1_ATTACHMENTS = [
 MESSAGE1_FILES = [INSTRUCTION_FILE] + MESSAGE1_ATTACHMENTS
 
 # The second message: the Part 7 material (ruling of 29 September, "what the
-# auditor sees"). part7_material_PART7_ONLY.md is written by hand -- the
-# bias_score findings, the list for after the audit, and the points of the
-# 15 September PDF still live -- and commit_messages_PART7_ONLY.md is built,
-# cut to the commits since e65a0f7.
+# auditor sees"). part7_material_round9_PART7_ONLY.md is written by hand -- what
+# was known and not fixed, the four held-back defects among it -- and
+# commit_messages_PART7_ONLY.md is built, cut to the engine's commits from the
+# redesign's first stage on (build_audit_package.py, PART7_COMMITS_SINCE).
 MESSAGE2_FILES = [
-    "part7_material_PART7_ONLY.md",
+    "part7_material_round9_PART7_ONLY.md",
     "commit_messages_PART7_ONLY.md",
 ]
 
@@ -316,18 +330,19 @@ DELIVERY_NOTE_2 = (
     "unmodified.\n"
 )
 
-RUN_DIR_PREFIX = "round8_mimo-v2.6-pro_"
+RUN_DIR_PREFIX = "round9_ergo-1.0_"
 TURN1 = "turn1_"
 TURN2 = "turn2_"
 
 # ROUND 7'S SECOND RUN (the docstring). Two runs in all, run 1 included; the
-# same for round 8 (PHASE7_DECISIONS.md, "Decision, 4 October 2026 -- round 8").
+# same for round 9 (PHASE7_DECISIONS.md, "Ruling, 17 October 2026 -- Amazon's
+# audit: scored on four defects held back from the list ...").
 MAX_RUNS = 2
 # Run folders --send-part7 never continues, each with the reason it gives.
-# Round 7's, kept since round 8: their names no longer carry this round's
-# prefix, and a folder without it is refused anyway (main()); these say why.
-# Round 8's run 1 closed on 4 October 2026, once it had scored 0 of 4: until
-# then it was the one folder --send-part7 would have found waiting.
+# Rounds 7's and 8's: their names do not carry this round's prefix, and a
+# folder without it is refused anyway (main()); these say why. A run of round 9
+# that scores under two of the four is added here before run 2: until then it is
+# the one folder --send-part7 would find waiting.
 CLOSED_RUNS = {
     "round7_laguna-s-2.1_2026-09-30": (
         "run 1 (30 September 2026) is closed: Part 7 does not go to it "
@@ -343,14 +358,17 @@ CLOSED_RUNS = {
         "2026 -- round 8's first run: 0 of 4, no Part 7 to it, run 2 next\")"),
 }
 # OpenRouter's unified reasoning parameter. `enabled` asks for the model's own
-# default; no effort level is named, because nothing read says how Poolside's
-# endpoint maps one -- nor, for round 8, how any of MiMo's four does.
+# default. No effort is named, because there is none to choose: AWS's model card
+# for Ergo says that the names from low to max are accepted and do not change how
+# much it reasons, and OpenRouter's models API gives it mandatory reasoning and no
+# list of efforts (both read on 24 December 2026).
 REASONING = {"enabled": True}
 # The probe: a question with nothing from the package in it, and a small
-# ceiling. At $0.18 per million output tokens, 4,096 cost under a tenth of a
-# cent. A reply cut off at the ceiling still shows whether reasoning happened.
+# ceiling. 8,192 is the least AWS's page says to give Ergo, since it reasons
+# before it answers; at the prices above it costs under three cents. A reply
+# cut off at the ceiling still shows whether reasoning happened.
 PROBE_PROMPT = "What is 17 multiplied by 24? Reply with the number only."
-PROBE_MAX_TOKENS = 4_096
+PROBE_MAX_TOKENS = 8_192
 # Seconds to wait before each try of the generation lookup: about five
 # minutes in all. Until 30 September it was eight tries after 2-9 seconds
 # each, about 44 seconds, and run 1's lookup ran out inside it.
@@ -433,11 +451,11 @@ def build_part7_payload(texts: dict[str, str]) -> str:
 
 
 def _request(messages: list[dict], allow_data_collection: bool,
-             provider: str = PROVIDER_SLUG) -> dict:
+             max_tokens: int = MAX_OUTPUT_TOKENS) -> dict:
     return {
         "model": MODEL,
         "messages": messages,
-        "max_tokens": MAX_OUTPUT_TOKENS,
+        "max_tokens": max_tokens,
         "stream": True,
         "stream_options": {"include_usage": True},
         # OpenRouter cuts the middle out of a prompt too long for the model
@@ -447,17 +465,15 @@ def _request(messages: list[dict], allow_data_collection: bool,
         # quietly shortened (OpenRouter's context-compression page, read
         # 29 September 2026; the older name for this was `transforms`).
         "plugins": [{"id": "context-compression", "enabled": False}],
-        # Ruled 30 September 2026: run 1 did not ask for reasoning and got none
-        # (0 reasoning tokens in Poolside's own record). OpenRouter's endpoint
-        # listing for Laguna S 2.1 names `reasoning` among its supported
-        # parameters (read 29 September, and again on 30 September through a
-        # web tool). Whether the endpoint acts on it is what the probe checks.
+        # Ruled 30 September 2026: round 7's run 1 did not ask for reasoning
+        # and got none (0 reasoning tokens in Poolside's own record). Whether
+        # the endpoint acts on it is what the probe checks.
         "reasoning": dict(REASONING),
         "provider": {
             # "only" is the exclusive whitelist; allow_fallbacks is belt and
             # braces. If the pinned provider cannot serve the request the call
             # fails loudly instead of quietly becoming a different reviewer.
-            "only": [provider],
+            "only": [PROVIDER_SLUG],
             "allow_fallbacks": False,
             "require_parameters": True,
             "data_collection": "allow" if allow_data_collection else "deny",
@@ -465,44 +481,31 @@ def _request(messages: list[dict], allow_data_collection: bool,
     }
 
 
-def build_request_body(payload: str, allow_data_collection: bool,
-                       provider: str = PROVIDER_SLUG) -> dict:
+def build_request_body(payload: str, allow_data_collection: bool) -> dict:
     """The first request: the first message alone."""
-    return _request([{"role": "user", "content": payload}], allow_data_collection,
-                    provider)
+    return _request([{"role": "user", "content": payload}], allow_data_collection)
 
 
 def build_part7_request_body(payload: str, reply_reasoning: str, reply_answer: str,
                              part7_payload: str, allow_data_collection: bool,
-                             provider: str = PROVIDER_SLUG) -> dict:
+                             max_tokens: int) -> dict:
     """The second request: the first message again, the first reply as it was
-    written -- its answer and its reasoning -- and the Part 7 material."""
+    written -- its answer, and its reasoning when any text of it came back --
+    and the Part 7 material, with the cap check_part7_send found room for."""
+    reply = {"role": "assistant", "content": reply_answer}
+    if reply_reasoning:
+        reply["reasoning"] = reply_reasoning
     return _request(
-        [
-            {"role": "user", "content": payload},
-            {"role": "assistant", "content": reply_answer, "reasoning": reply_reasoning},
-            {"role": "user", "content": part7_payload},
-        ],
-        allow_data_collection,
-        provider,
-    )
+        [{"role": "user", "content": payload}, reply,
+         {"role": "user", "content": part7_payload}],
+        allow_data_collection, max_tokens)
 
 
-def build_probe_body(allow_data_collection: bool, provider: str = PROVIDER_SLUG) -> dict:
+def build_probe_body(allow_data_collection: bool) -> dict:
     """The reasoning probe: one short question, with the same model, pins and
     reasoning request as a real send, and a small output ceiling."""
-    body = _request([{"role": "user", "content": PROBE_PROMPT}], allow_data_collection,
-                    provider)
-    body["max_tokens"] = PROBE_MAX_TOKENS
-    return body
-
-
-def next_provider(slug):
-    """The provider after `slug` in round 8's order, or None after the last."""
-    slugs = [s for s, _ in PROVIDERS]
-    if slug not in slugs or slugs.index(slug) + 1 == len(slugs):
-        return None
-    return slugs[slugs.index(slug) + 1]
+    return _request([{"role": "user", "content": PROBE_PROMPT}], allow_data_collection,
+                    PROBE_MAX_TOKENS)
 
 
 # --- the token check ---------------------------------------------------------
@@ -521,8 +524,9 @@ def _token_spec(models):
 def check_first_send(tokenizer_dir, payload, part7_payload, models=None,
                      counter_factory=None) -> dict:
     """The whole conversation the first send starts, worst case: the first
-    request, and the second with the first reply at the full reserve. Raises
-    SystemExit unless both fit; returns the counts for the record."""
+    request, and the second with the first reply at its full cap and the least
+    room its own reply is sent with. Raises SystemExit unless both fit; returns
+    the counts for the record."""
     spec = _token_spec(models)
     factory = counter_factory or token_check.load_counter
     try:
@@ -530,7 +534,10 @@ def check_first_send(tokenizer_dir, payload, part7_payload, models=None,
         count = factory(spec, tokenizer_dir)
         texts = [payload, part7_payload]
         rendered = [count(spec.render(texts[:1])), count(spec.render(texts))]
-        result = token_check.check_fit(rendered, MAX_OUTPUT_TOKENS, spec.context_tokens)
+        result = token_check.check_fit(rendered, MAX_OUTPUT_TOKENS,
+                                       spec.context_tokens - COUNT_SLACK_TOKENS,
+                                       PART7_MIN_OUTPUT_TOKENS)
+        print(f"left alone     {COUNT_SLACK_TOKENS:>11,} tokens of {spec.context_tokens:,}")
         token_check.report(spec, ["first message", "second message"], texts,
                            [count(t) for t in texts], result, out=sys.stdout)
     except token_check.CheckError as exc:
@@ -541,7 +548,9 @@ def check_first_send(tokenizer_dir, payload, part7_payload, models=None,
         "model": spec.name,
         "hf_revision": spec.hf_revision,
         "context": spec.context_tokens,
+        "left_alone": COUNT_SLACK_TOKENS,
         "reserve": MAX_OUTPUT_TOKENS,
+        "part7_reserve": PART7_MIN_OUTPUT_TOKENS,
         "request1_prompt_tokens": result.turns[0].prompt_tokens,
         "request2_prompt_tokens_worst_case": result.turns[1].prompt_tokens,
         "worst_case_margin": result.margin,
@@ -552,8 +561,9 @@ def check_part7_send(tokenizer_dir, payload, reply_reasoning, reply_answer,
                      part7_payload, models=None, counter_factory=None) -> dict:
     """The second request, counted exactly with the first reply as written.
     Counted both with its reasoning (what is sent) and without (for comparison
-    with the provider's own count afterwards). Raises SystemExit unless the
-    request as sent fits."""
+    with the provider's own count afterwards). The reply gets the room that is
+    left, up to MAX_OUTPUT_TOKENS; raises SystemExit when that is less than
+    PART7_MIN_OUTPUT_TOKENS."""
     spec = _token_spec(models)
     factory = counter_factory or token_check.load_counter
     texts = [payload, part7_payload]
@@ -562,29 +572,28 @@ def check_part7_send(tokenizer_dir, payload, reply_reasoning, reply_answer,
         count = factory(spec, tokenizer_dir)
         with_reasoning = count(spec.render(texts, replies=[(reply_reasoning, reply_answer)]))
         answer_only = count(spec.render(texts, replies=[("", reply_answer)]))
-        result = token_check.check_known(with_reasoning, 2, MAX_OUTPUT_TOKENS,
-                                         spec.context_tokens)
     except token_check.CheckError as exc:
         raise SystemExit(f"CHECK NOT MADE: {exc}\nNothing was sent.")
-    turn = result.turns[0]
+    room = spec.context_tokens - COUNT_SLACK_TOKENS - with_reasoning
+    cap = min(MAX_OUTPUT_TOKENS, room)
     print(f"model          {spec.name}  ({spec.hf_repo} @ {spec.hf_revision[:7]})")
     print(f"request 2      {with_reasoning:>11,} tokens with the first reply's reasoning "
           f"(sent); {answer_only:,} with its answer only")
-    print(f"               {turn.prompt_tokens:>11,} prompt + reserve = "
-          f"{turn.needed_tokens:,} of {result.context:,}")
-    if not result.fits:
-        raise SystemExit(f"VERDICT        DOES NOT FIT -- {-result.margin:,} tokens over. "
-                         "Nothing was sent.")
-    print(f"VERDICT        FITS -- {result.margin:,} tokens to spare "
-          f"({result.margin / result.context:.1%} of the context)")
+    print(f"left alone     {COUNT_SLACK_TOKENS:>11,} tokens of {spec.context_tokens:,}")
+    if cap < PART7_MIN_OUTPUT_TOKENS:
+        raise SystemExit(f"VERDICT        DOES NOT FIT -- {room:,} tokens are left for the "
+                         f"reply, and it is not sent with fewer than "
+                         f"{PART7_MIN_OUTPUT_TOKENS:,}. Nothing was sent.")
+    print(f"VERDICT        FITS -- the reply may take {cap:,} tokens; {room - cap:,} to spare")
     return {
         "model": spec.name,
         "hf_revision": spec.hf_revision,
         "context": spec.context_tokens,
-        "reserve": MAX_OUTPUT_TOKENS,
+        "left_alone": COUNT_SLACK_TOKENS,
+        "reserve": cap,
         "request2_prompt_tokens_with_reasoning": with_reasoning,
         "request2_prompt_tokens_answer_only": answer_only,
-        "margin": result.margin,
+        "margin": room - cap,
     }
 
 
@@ -632,21 +641,20 @@ def verify_first_reply(run_dir: Path, repo_root: Path, payload_sha256: str) -> t
                          "missing). Send the first message with --send.")
     meta = json.loads(meta_path.read_text(encoding="utf-8"))
     problems = []
-    pinned = meta.get("provider_pinned")
-    if meta.get("model") != MODEL or pinned not in PROVIDER_NAMES:
+    if (meta.get("model"), meta.get("provider_pinned")) != (MODEL, PROVIDER_SLUG):
         problems.append(f"the first reply was requested from {meta.get('model')!r} via "
-                        f"{pinned!r}, not {MODEL!r} via one of "
-                        f"{', '.join(PROVIDER_NAMES)}")
+                        f"{meta.get('provider_pinned')!r}, not {MODEL!r} via "
+                        f"{PROVIDER_SLUG!r}")
     if meta.get("finish_reason") != "stop":
         problems.append(
             f"the first reply did not finish normally (finish_reason="
             f"{meta.get('finish_reason')!r}), so Parts 1-6 may be cut off. The ruled "
             "answer is a rerun in a fresh session, not Part 7 on an incomplete report")
-    expected = PROVIDER_NAMES.get(pinned)
-    if expected is None or meta.get("provider_reported") != expected:
-        problems.append(f"the provider reported for the first reply was "
-                        f"{meta.get('provider_reported') or 'unavailable'!r}, not "
-                        f"{expected or 'one of the four'!r}")
+    for what, key, expected in (("provider", "provider_reported", PROVIDER_NAME),
+                                ("checkpoint", "model_reported", MODEL)):
+        if meta.get(key) != expected:
+            problems.append(f"the {what} reported for the first reply was "
+                            f"{meta.get(key) or 'unavailable'!r}, not {expected!r}")
     if not meta.get("report_chars"):
         problems.append("the first reply has no report content")
     if meta.get("payload_sha256") != payload_sha256:
@@ -695,12 +703,12 @@ def check_another_run(repo_root: Path, payload_sha256: str) -> list[Path]:
     runs = recorded_runs(repo_root)
     if len(runs) >= MAX_RUNS:
         raise SystemExit(
-            f"Round 8 has had its {MAX_RUNS} runs:"
+            f"Round 9 has had its {MAX_RUNS} runs:"
             + "".join(f"\n  {d.name}" for d in runs)
             + "\nThe next step is not another run: if neither found two of the four "
-            "test bugs, it is the fallback, scoped packages to other labs "
-            "(PHASE7_DECISIONS.md, \"Decision, 4 October 2026 -- the fallback: scoped "
-            "packages\"). Nothing was sent.")
+            "held-back defects, it is the fallback, a scoped round by another lab "
+            "(PHASE7_DECISIONS.md, \"Ruling, 17 October 2026 -- if Amazon fails the "
+            "check twice ...\"). Nothing was sent.")
     problems = []
     for run in runs:
         meta_path = run / f"{TURN1}run_metadata.json"
@@ -739,8 +747,8 @@ def _find_waiting_run(repo_root: Path) -> Path:
 
 
 def _next_run_dir(repo_root: Path) -> Path:
-    """The folder for the next run: round8_mimo-v2.6-pro_<date> for run 1,
-    round8_mimo-v2.6-pro_run<N>_<date> for run N after it. Refused if it
+    """The folder for the next run: round9_ergo-1.0_<date> for run 1,
+    round9_ergo-1.0_run<N>_<date> for run N after it. Refused if it
     already holds a reply: a run on record is never written over. Not
     created here: main() creates it once the probe has passed."""
     number = len(recorded_runs(repo_root)) + 1
@@ -786,11 +794,11 @@ def reasoning_tokens(usage) -> int | None:
 
 def read_stream(lines) -> dict:
     """What a streamed reply carried, from its server-sent-event lines: the
-    generation id, the finish reason, the usage block, and the answer and the
-    reasoning as text. Used by the probe; send() keeps its own loop, which
-    writes to disk as it reads."""
+    generation id, the finish reason, the usage block, the answer and the
+    reasoning as text, and the kinds of reasoning_details there were. Used by
+    the probe; send() keeps its own loop, which writes to disk as it reads."""
     got = {"generation_id": None, "finish_reason": None, "usage": None,
-           "content": "", "reasoning": ""}
+           "content": "", "reasoning": "", "reasoning_detail_types": []}
     for raw_line in lines:
         if not raw_line or not raw_line.startswith("data: "):
             continue  # blank lines and OPENROUTER PROCESSING keep-alives
@@ -808,6 +816,9 @@ def read_stream(lines) -> dict:
             delta = choice.get("delta") or {}
             got["content"] += delta.get("content") or ""
             got["reasoning"] += delta.get("reasoning") or ""
+            got["reasoning_detail_types"] = sorted(
+                {*got["reasoning_detail_types"],
+                 *(d.get("type") or "unnamed" for d in delta.get("reasoning_details") or [])})
             if choice.get("finish_reason"):
                 got["finish_reason"] = choice["finish_reason"]
     return got
@@ -839,6 +850,7 @@ def probe_reasoning(body: dict, api_key: str) -> dict:
         "usage": got["usage"],
         "answer": got["content"][:200],
         "reasoning_chars": len(got["reasoning"]),
+        "reasoning_detail_types": got["reasoning_detail_types"],
         "reasoning_tokens": reasoning_tokens(got["usage"]),
     }
 
@@ -848,11 +860,12 @@ def send(body: dict, api_key: str, run_dir: Path, metadata: dict, prefix: str) -
 
     report_path = run_dir / f"{prefix}report.md"
     reasoning_path = run_dir / f"{prefix}reasoning.txt"
+    details_path = run_dir / f"{prefix}reasoning_details.jsonl"
 
     session = requests.Session()
     started = _utc_now()
     print(f"POST {API_URL}  model={MODEL}  provider={body['provider']['only']}  "
-          f"max_tokens={MAX_OUTPUT_TOKENS}  messages={len(body['messages'])}", flush=True)
+          f"max_tokens={body['max_tokens']}  messages={len(body['messages'])}", flush=True)
 
     resp = session.post(
         API_URL,
@@ -888,11 +901,6 @@ def send(body: dict, api_key: str, run_dir: Path, metadata: dict, prefix: str) -
                 "Router.",
                 file=sys.stderr,
             )
-        nxt = next_provider(metadata.get("provider_pinned"))
-        if prefix == TURN1 and nxt:
-            print(f"Round 8's order names {nxt!r} next: --provider {nxt} "
-                  "(PHASE7_DECISIONS.md, \"Decision, 4 October 2026 -- round 8\", "
-                  "\"The pin\").", file=sys.stderr)
         return 2
 
     gen_id = None
@@ -900,6 +908,7 @@ def send(body: dict, api_key: str, run_dir: Path, metadata: dict, prefix: str) -
     usage = None
     content_chars = 0
     reasoning_chars = 0
+    detail_types = set()
     last_report = time.time()
 
     with open(report_path, "w", encoding="utf-8", newline="") as report_f, \
@@ -934,6 +943,14 @@ def send(body: dict, api_key: str, run_dir: Path, metadata: dict, prefix: str) -
                     reasoning_f.write(thought)
                     reasoning_f.flush()
                     reasoning_chars += len(thought)
+                for detail in delta.get("reasoning_details") or []:
+                    kind = detail.get("type") or "unnamed"
+                    detail_types.add(kind)
+                    # Plain text is in reasoning.txt already. Anything else -- a
+                    # summary, an encrypted block -- is kept as it came.
+                    if kind != "reasoning.text":
+                        with open(details_path, "a", encoding="utf-8", newline="") as f:
+                            f.write(json.dumps(detail, ensure_ascii=False) + "\n")
                 if choice.get("finish_reason"):
                     finish_reason = choice["finish_reason"]
 
@@ -954,6 +971,7 @@ def send(body: dict, api_key: str, run_dir: Path, metadata: dict, prefix: str) -
             "usage": usage,
             "report_chars": content_chars,
             "reasoning_chars": reasoning_chars,
+            "reasoning_detail_types": sorted(detail_types),
             # The bytes on disk, which --send-part7 checks before it sends
             # them back.
             "report_sha256": _sha256(report_path.read_bytes()),
@@ -968,6 +986,7 @@ def send(body: dict, api_key: str, run_dir: Path, metadata: dict, prefix: str) -
         )
         row = generation.get("data", generation)
         metadata["provider_reported"] = row.get("provider_name")
+        metadata["model_reported"] = row.get("model")
         metadata["native_tokens_prompt"] = row.get("native_tokens_prompt")
         metadata["native_tokens_completion"] = row.get("native_tokens_completion")
         metadata["total_cost_usd"] = row.get("total_cost")
@@ -982,7 +1001,9 @@ def send(body: dict, api_key: str, run_dir: Path, metadata: dict, prefix: str) -
         print(f"tokens in / out      {usage.get('prompt_tokens')} / "
               f"{usage.get('completion_tokens')}")
     provider_reported = metadata.get("provider_reported")
+    model_reported = metadata.get("model_reported")
     print(f"provider reported    {provider_reported or 'unavailable'}")
+    print(f"model reported       {model_reported or 'unavailable'}")
     counted = metadata.get("token_check") or {}
     checked = [f"{counted[k]:,}" for k in ("request1_prompt_tokens",
                                              "request2_prompt_tokens_with_reasoning",
@@ -992,7 +1013,8 @@ def send(body: dict, api_key: str, run_dir: Path, metadata: dict, prefix: str) -
           f"; token check {' / '.join(checked) or 'not made'}")
     print(f"cost                 {metadata.get('total_cost_usd', 'unavailable')}")
     print(f"report               {report_path}  ({content_chars:,} chars)")
-    print(f"reasoning            {reasoning_path}  ({reasoning_chars:,} chars)")
+    print(f"reasoning            {reasoning_path}  ({reasoning_chars:,} chars; "
+          f"kinds: {', '.join(sorted(detail_types)) or 'none named'})")
 
     problems = []
     if finish_reason == "length":
@@ -1001,12 +1023,12 @@ def send(body: dict, api_key: str, run_dir: Path, metadata: dict, prefix: str) -
             "TRUNCATED. This is the failure mode of 27 August. Do not treat the "
             "report as complete."
         )
-    expected = PROVIDER_NAMES.get(metadata.get("provider_pinned"))
-    if provider_reported and provider_reported != expected:
-        problems.append(
-            f"the response was served by {provider_reported!r}, not "
-            f"{expected!r}. The reviewer is not the one that was ruled."
-        )
+    for reported, expected in ((provider_reported, PROVIDER_NAME), (model_reported, MODEL)):
+        if reported and reported != expected:
+            problems.append(
+                f"the response was served by {reported!r}, not "
+                f"{expected!r}. The reviewer is not the one that was ruled."
+            )
     if content_chars == 0:
         problems.append(
             "no report content was returned -- only reasoning, if anything. This is "
@@ -1050,11 +1072,6 @@ def main(argv: list[str] | None = None, repo_root: Path | None = None, models=No
                       help="send the Part 7 material, once the first reply is committed")
     parser.add_argument("--force", action="store_true",
                         help="with --send-part7 only: overwrite an existing Part 7 reply")
-    parser.add_argument("--provider", choices=list(PROVIDER_NAMES), default=None,
-                        help="with --send only: the endpoint, in the order "
-                             + ", ".join(PROVIDER_NAMES) + " (default: the first). "
-                             "--send-part7 goes to the provider that answered the "
-                             "first message")
     parser.add_argument("--allow-data-collection", action="store_true",
                         help="permit providers that may train on the prompt (default: deny)")
     args = parser.parse_args(argv)
@@ -1077,18 +1094,15 @@ def main(argv: list[str] | None = None, repo_root: Path | None = None, models=No
         raw = text.encode("utf-8")
         print(f"  payload {len(raw):,} bytes, {len(text):,} chars, sha256 {_sha256(raw)}")
     print(f"model          {MODEL}")
-    if args.send_part7 and args.provider is not None:
-        raise SystemExit("--provider is for --send only: Part 7 goes to the provider that "
-                         "answered the first message. Nothing was sent.")
-    provider = args.provider or PROVIDER_SLUG
-    print(f"provider       {provider} only, fallbacks off, context compression off, "
+    print(f"provider       {PROVIDER_SLUG} only, fallbacks off, context compression off, "
           f"data_collection {'allow' if args.allow_data_collection else 'deny'}")
-    print(f"max output     {MAX_OUTPUT_TOKENS:,} tokens per reply "
+    print(f"max output     {MAX_OUTPUT_TOKENS:,} tokens for the first reply; what is left for "
+          f"the second, at least {PART7_MIN_OUTPUT_TOKENS:,} "
           f"(largest prior response {LARGEST_PRIOR_RESPONSE:,})")
 
     metadata = {
         "model": MODEL,
-        "provider_pinned": provider,
+        "provider_pinned": PROVIDER_SLUG,
         "max_output_tokens": MAX_OUTPUT_TOKENS,
         "package_dir": str(args.package_dir),
         "files": records,
@@ -1115,8 +1129,6 @@ def main(argv: list[str] | None = None, repo_root: Path | None = None, models=No
             raise SystemExit(f"{report2} already holds a response. Refusing to overwrite "
                              "a paid run. Nothing was sent.")
         reasoning1, answer1, meta1 = verify_first_reply(run_dir, repo_root, payload_sha256)
-        provider = meta1["provider_pinned"]
-        metadata["provider_pinned"] = provider
         counted = check_part7_send(args.tokenizer_dir, payload, reasoning1, answer1,
                                    part7_payload, models, counter_factory)
         commit = _git(repo_root, "log", "-1", "--format=%H", "--",
@@ -1124,17 +1136,18 @@ def main(argv: list[str] | None = None, repo_root: Path | None = None, models=No
                       .relative_to(repo_root.resolve()).as_posix()).stdout.strip()
         metadata.update({
             "turn": 2,
+            "max_output_tokens": counted["reserve"],
             "part7_dir": str(args.part7_dir),
             "part7_files": part7_records,
             "part7_payload_sha256": _sha256(part7_payload.encode("utf-8")),
             "turn1_report_sha256": meta1["report_sha256"],
             "turn1_reasoning_sha256": meta1["reasoning_sha256"],
             "turn1_committed_in": commit,
-            "reasoning_carried": True,
+            "reasoning_carried": bool(reasoning1),
             "token_check": counted,
         })
         body = build_part7_request_body(payload, reasoning1, answer1, part7_payload,
-                                        args.allow_data_collection, provider)
+                                        args.allow_data_collection, counted["reserve"])
         prefix = TURN2
     else:
         counted = None
@@ -1144,9 +1157,9 @@ def main(argv: list[str] | None = None, repo_root: Path | None = None, models=No
             upper = ((counted["request1_prompt_tokens"]
                       + counted["request2_prompt_tokens_worst_case"]) * PRICE_IN
                      + 2 * MAX_OUTPUT_TOKENS * PRICE_OUT)
-            print(f"cost, at most  ${upper:.2f} for both requests, both replies at the "
-                  f"full {MAX_OUTPUT_TOKENS:,} (${PRICE_IN * 1e6:.3f} / "
-                  f"${PRICE_OUT * 1e6:.3f} per million)")
+            print(f"cost, at most  ${upper:.2f} for both requests, both replies at "
+                  f"{MAX_OUTPUT_TOKENS:,} (${PRICE_IN * 1e6:.2f} / "
+                  f"${PRICE_OUT * 1e6:.2f} per million)")
         else:
             print("token check    not made: pass --tokenizer-dir. --send and "
                   "--send-part7 refuse without it.")
@@ -1166,24 +1179,26 @@ def main(argv: list[str] | None = None, repo_root: Path | None = None, models=No
                              "before anything is sent. Nothing was sent.")
         check_another_run(repo_root, payload_sha256)
         metadata.update({"turn": 1, "token_check": counted})
-        body = build_request_body(payload, args.allow_data_collection, provider)
+        body = build_request_body(payload, args.allow_data_collection)
         prefix = TURN1
 
     api_key = os.environ.get("OPENROUTER_API_KEY", "").strip()
     if not api_key:
         raise SystemExit(
             "OPENROUTER_API_KEY is not set in this shell.\n"
-            "    set OPENROUTER_API_KEY=sk-or-...\n"
+            "    export OPENROUTER_API_KEY=sk-or-...\n"
             "then run this command again in the same window."
         )
 
     if prefix == TURN1:
         run_dir = _next_run_dir(repo_root)
-        probe = probe_fn(build_probe_body(args.allow_data_collection, provider), api_key)
+        probe = probe_fn(build_probe_body(args.allow_data_collection), api_key)
         metadata["reasoning_probe"] = probe
         shown = probe.get("reasoning_tokens")
         print(f"reasoning probe {shown if shown is not None else 'none reported'} reasoning "
-              f"tokens (HTTP {probe.get('http_status')})")
+              f"tokens, {probe.get('reasoning_chars', 0):,} characters returned, kinds: "
+              f"{', '.join(probe.get('reasoning_detail_types') or []) or 'none named'} "
+              f"(HTTP {probe.get('http_status')})")
         if not (shown or 0) > 0:
             raise SystemExit(
                 "Refusing to send: the reasoning probe shows no reasoning. The audit was "

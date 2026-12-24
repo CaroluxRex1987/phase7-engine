@@ -118,6 +118,19 @@ def test_a_second_turn_that_overflows_fails_the_whole_check():
     assert not result.fits
 
 
+def test_the_last_reply_can_have_a_smaller_reserve_of_its_own():
+    # 510 -> reserve 100 -> 610; 710 + 100 for the first reply -> 810, + 40 = 850.
+    result = ptc.check_fit([510, 710], reserve=100, context=850, last_reserve=40)
+    assert [(t.prompt_tokens, t.needed_tokens) for t in result.turns] == [(510, 610), (810, 850)]
+    assert result.fits and result.margin == 0
+    assert not ptc.check_fit([510, 710], reserve=100, context=849, last_reserve=40).fits
+    # The first reply's room is not the smaller one.
+    assert not ptc.check_fit([800, 710], reserve=100, context=850, last_reserve=40).fits
+    for bad in (0, 101):
+        with pytest.raises(ptc.CheckError):
+            ptc.check_fit([510, 710], reserve=100, context=850, last_reserve=bad)
+
+
 def test_no_message_and_no_reserve_are_refused_rather_than_passed():
     with pytest.raises(ptc.CheckError):
         ptc.check_fit([], reserve=100, context=1_000)

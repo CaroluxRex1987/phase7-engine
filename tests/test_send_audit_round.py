@@ -86,14 +86,28 @@ Added 26 October 2026 (the list for after the audit, entry 55):
     not sorted are refused, not described.
 
 From 21 December 2026 the build is round 9's (PHASE7_DECISIONS.md, "Decision, 21
-December 2026 -- round 9's package ..."); the send is still round 8's, repointed
-when round 9 is sent. Added:
+December 2026 -- round 9's package ..."). Added:
 
   * a hand-written file that still holds a draft mark is refused, and --draft
     builds it into a folder of its own and nowhere else;
   * the tests of the scripts that send an audit are left out of the test bundle,
     and its header and the manifest name them;
   * the commit messages can be those of the commits that changed given paths.
+
+From 24 December 2026 the send is round 9's too (PHASE7_DECISIONS.md, "Decision, 24
+December 2026 -- round 9's send ..."): Amazon Ergo 1.0 by its dated checkpoint, on
+Amazon Bedrock alone. The tests of round 8's order of four providers went with the
+order. Added:
+
+  * the build and the send name the same round, folders and files;
+  * the second reply is given the room that is left, up to the cap, and never less
+    than its least; the first send is refused unless that least would be there after
+    a first reply at its full cap;
+  * a reply that another checkpoint wrote gets no Part 7;
+  * the kinds of reasoning that came back are read from the stream, what is not plain
+    text is kept, and an empty reasoning text is not sent back;
+  * the history names the engine's files and counts the documents; the messages'
+    header counts the engine's commits left out before the range.
 
 WHAT THESE TESTS DO NOT COVER
 
@@ -248,7 +262,8 @@ class _Repo:
             "provider_pinned": sar.PROVIDER_SLUG,
             "payload_sha256": self.payload_sha256(),
             "finish_reason": "stop",
-            "provider_reported": sar.PROVIDER_NAMES[sar.PROVIDER_SLUG],
+            "provider_reported": sar.PROVIDER_NAME,
+            "model_reported": sar.MODEL,
             "report_chars": len(answer),
             "report_sha256": hashlib.sha256(answer.encode("utf-8")).hexdigest(),
             "reasoning_sha256": hashlib.sha256(reasoning.encode("utf-8")).hexdigest(),
@@ -319,29 +334,37 @@ def test_the_second_request_carries_the_first_message_the_reply_and_part7():
     payload = sar.build_payload(_texts(sar.MESSAGE1_FILES, "one"))
     part7 = sar.build_part7_payload(_texts(sar.MESSAGE2_FILES, "seven"))
     body = sar.build_part7_request_body(payload, "my reasoning", "my answer", part7,
-                                        allow_data_collection=False)
+                                        allow_data_collection=False, max_tokens=50_000)
     first = sar.build_request_body(payload, allow_data_collection=False)
     assert body["messages"][0] == first["messages"][0]
     assert body["messages"][1] == {"role": "assistant", "content": "my answer",
                                    "reasoning": "my reasoning"}
     assert body["messages"][2] == {"role": "user", "content": part7}
     assert len(body["messages"]) == 3
+    assert (first["max_tokens"], body["max_tokens"]) == (sar.MAX_OUTPUT_TOKENS, 50_000)
     positions = [part7.index(f"BEGIN FILE: {name} =====") for name in sar.MESSAGE2_FILES]
     assert positions == sorted(positions)
+    # No text of the reasoning came back: the field is left out, not sent empty.
+    body = sar.build_part7_request_body(payload, "", "my answer", part7,
+                                        allow_data_collection=False, max_tokens=50_000)
+    assert body["messages"][1] == {"role": "assistant", "content": "my answer"}
 
 
 def test_both_requests_pin_the_provider_and_turn_compression_off():
     payload = sar.build_payload(_texts(sar.MESSAGE1_FILES, "one"))
     part7 = sar.build_part7_payload(_texts(sar.MESSAGE2_FILES, "seven"))
     for body in (sar.build_request_body(payload, False),
-                 sar.build_part7_request_body(payload, "r", "a", part7, False)):
-        assert body["model"] == "xiaomi/mimo-v2.6-pro"
-        assert body["provider"]["only"] == ["xiaomi"]
+                 sar.build_part7_request_body(payload, "r", "a", part7, False,
+                                              sar.MAX_OUTPUT_TOKENS)):
+        assert body["model"] == "amazon/ergo-1.0-20261201"
+        assert body["provider"]["only"] == ["amazon-bedrock"]
         assert body["provider"]["allow_fallbacks"] is False
         assert body["provider"]["data_collection"] == "deny"
         assert body["plugins"] == [{"id": "context-compression", "enabled": False}]
         assert body["max_tokens"] == sar.MAX_OUTPUT_TOKENS
     assert sar.MAX_OUTPUT_TOKENS > sar.LARGEST_PRIOR_RESPONSE
+    assert 0 < sar.PART7_MIN_OUTPUT_TOKENS < sar.MAX_OUTPUT_TOKENS
+    assert sar.TOKEN_CHECK_MODEL == "ergo-1.0" and sar.PROVIDER_NAME == "Amazon Bedrock"
     assert sar.MAX_OUTPUT_TOKENS <= ptc.MODELS[sar.TOKEN_CHECK_MODEL].max_output_tokens
 
 
@@ -388,20 +411,26 @@ def test_every_file_the_build_writes_is_one_the_send_sends():
         bap = _load_builder(tmp)
         for name in bap.HAND_WRITTEN:
             _write(os.path.join(tmp, name), f"hand-written {name}\n")
+        asked = []
+        bap._full_messages = lambda **kwargs: asked.append(kwargs) or "messages\n"
         with contextlib.redirect_stdout(io.StringIO()):
             bap.main()
-        # Round 9's layout, against the send that is still round 8's: the
-        # instruction and the Part 7 document have names of their own, and every
-        # other file is one the send already sends. Repointing the send to
-        # round 9 makes the two sets equal, and this test should then say so.
-        assert bap.MESSAGE1_HAND_WRITTEN[0] == "item16_review_instruction_rev10.md"
-        assert sorted(os.listdir(bap.MESSAGE1_DIR)) == sorted(
-            [bap.MESSAGE1_HAND_WRITTEN[0]] + sar.MESSAGE1_ATTACHMENTS)
+        # The engine's commits only, and the ones left out before them counted.
+        assert asked == [{"paths": bap.PART7_COMMIT_PATHS, "audited": bap.PART7_LAST_AUDITED}]
+        # Both are round 9's since 24 December 2026, so the sets are equal.
+        assert bap.ROUND == sar.ROUND == "round9"
+        assert sar.INSTRUCTION_FILE == "item16_review_instruction_rev10.md"
+        assert sar.INSTRUCTION_FILE in bap.MESSAGE1_HAND_WRITTEN
+        assert sorted(os.listdir(bap.MESSAGE1_DIR)) == sorted(sar.MESSAGE1_FILES)
         assert bap.MESSAGE2_HAND_WRITTEN == ["part7_material_round9_PART7_ONLY.md"]
-        assert sorted(os.listdir(bap.MESSAGE2_DIR)) == sorted(
-            bap.MESSAGE2_HAND_WRITTEN + sar.MESSAGE2_FILES[1:])
+        assert sorted(os.listdir(bap.MESSAGE2_DIR)) == sorted(sar.MESSAGE2_FILES)
         assert bap.MESSAGE1_DIR.endswith("MESSAGE1_PARTS1-6")
         assert bap.MESSAGE2_DIR.endswith("MESSAGE2_PART7")
+        # And the send reads the folders the build writes, with nothing named.
+        root = Path(tmp) / "repo"
+        shutil.copytree(bap.OUT_DIR, root / "docs" / "audit_package" / bap.ROUND)
+        with contextlib.redirect_stdout(io.StringIO()):
+            assert sar.main([], repo_root=root) == 0
     finally:
         shutil.rmtree(tmp, ignore_errors=True)
 
@@ -486,6 +515,15 @@ def test_part7_commit_messages_start_after_the_cut():
         assert "commit charlie" in text and "commit bravo" not in text
         assert f"the 1 commits made after `{hashes[0]}`" in text
         assert "Of the 2 commits made in that range" in text
+        assert "Left out" not in text
+        # And what is left out before the range is counted, by the same paths.
+        text = bap._full_messages(since=hashes[1], paths=("*.txt",), audited=hashes[0][:7])
+        assert "commit charlie" in text and "commit bravo" not in text
+        assert "the messages of the 1 commits that" in text
+        assert f"after `{hashes[0][:7]}`" in text
+        text = bap._full_messages(since=hashes[1], paths=("*.txt", ":!bravo.txt"),
+                                  audited=hashes[0][:7])
+        assert "the messages of the 0 commits that" in text
         with pytest.raises(SystemExit) as info:
             bap._full_messages(since="0000000")
         assert "REFUSING TO BUILD" in str(info.value)
@@ -496,11 +534,53 @@ def test_part7_commit_messages_start_after_the_cut():
 def test_the_cut_is_the_ruled_commit():
     assert sar.MESSAGE2_FILES[-1] == "commit_messages_PART7_ONLY.md"
     bap = _load("phase7_build_audit_package_const", "build_audit_package.py")
-    # Round 9's: after the commit rounds 7 and 8's package was built from. Round
-    # 8's own cut is named in its builder, and checked to the byte below.
-    assert bap.PART7_COMMITS_SINCE == "e186423" == b8.TAG_COMMIT
+    # Round 9's: from the redesign's first stage on, and what is left out counted
+    # from the commit rounds 7 and 8's package was built from. Round 8's own cut
+    # is named in its builder, and checked to the byte below.
+    assert bap.PART7_LAST_AUDITED == "e186423" == b8.TAG_COMMIT
+    assert bap.PART7_COMMITS_SINCE == "696af24"
+    first = _git(REPO_ROOT, "rev-list", "--reverse", "--topo-order",
+                 f"{bap.PART7_COMMITS_SINCE}..HEAD", "--", *bap.PART7_COMMIT_PATHS).split()[0]
+    assert first.startswith("6038283")
+    assert _git(REPO_ROOT, "log", "-1", "--format=%s", first).startswith("Redesign stage 1,")
     assert bap.ROUND == "round9"
     assert b8.COMMITS_SINCE == "e65a0f7"
+
+
+def test_the_history_names_the_engines_files_and_counts_the_documents():
+    base = tempfile.mkdtemp(prefix="phase7_history_")
+    try:
+        _git(base, "init", "-q")
+        _git(base, "config", "user.email", "test@example.com")
+        _git(base, "config", "user.name", "test")
+        _git(base, "config", "commit.gpgsign", "false")
+        named = ["core/a.py", "main.py", "requirements.txt", "tests/fixtures/b.json",
+                 "githooks/pre-push"]
+        counted = ["docs/round7_somebody.md", "docs/build/tool.py", "qwen_1.txt", "README.md",
+                   "decision_log_backups/x.jsonl", "Claude outputs/old.py"]
+        for path in named + counted:
+            _write(os.path.join(base, path), "one\ntwo\nthree\n")
+        with open(os.path.join(base, "docs", "x.pdf"), "wb") as fh:
+            fh.write(b"\x00\x01\x00")
+        _git(base, "add", "-A")
+        _git(base, "commit", "-q", "-m", "SUBJECT one")
+        _git(base, "mv", "core/a.py", "core/z.py")
+        _git(base, "mv", "docs/round7_somebody.md", "docs/round7_moved.md")
+        _git(base, "mv", "qwen_1.txt", "docs/qwen_1.txt")
+        _git(base, "commit", "-q", "-m", "SUBJECT two")
+        bap = _load("phase7_build_audit_package_history", "build_audit_package.py")
+        bap.REPO = base
+        text = bap._history_metadata()
+        for path in named:
+            assert f"- `{path}` +3 / -0\n" in text, path
+        assert "SUBJECT" not in text
+        for name in ("somebody", "round7", "qwen", "README", "x.jsonl", "old.py", "tool.py"):
+            assert name not in text, name
+        assert "- documents and records, 7: +18 / -0\n" in text
+        assert "- `core/{a.py => z.py}` +0 / -0\n- documents and records, 2: +0 / -0\n" in text
+        assert text.count("\n### ") == 2
+    finally:
+        shutil.rmtree(base, ignore_errors=True)
 
 
 # --- what the package reads as the engine ------------------------------------------
@@ -687,11 +767,15 @@ def test_send_refuses_without_the_tokenizer_folder_and_sends_nothing():
 def test_send_refuses_when_the_whole_conversation_does_not_fit():
     repo = _Repo()
     try:
-        # Room for the first request and its reply, and for the second
-        # request's own words, but not for the first reply held at the full
-        # reserve inside the second request as well.
-        context = 2 * sar.MAX_OUTPUT_TOKENS + 20
-        text = repo.refused(["--tokenizer-dir", str(repo.tok), "--send"], context=context)
+        argv = ["--tokenizer-dir", str(repo.tok), "--send"]
+        _, spy = repo.main(argv)
+        counted = spy.calls[0]["metadata"]["token_check"]
+        # Exactly enough: the second request with the first reply at its full
+        # cap, the least its own reply is sent with, and what is left alone.
+        enough = (counted["request2_prompt_tokens_worst_case"]
+                  + sar.PART7_MIN_OUTPUT_TOKENS + sar.COUNT_SLACK_TOKENS)
+        assert repo.main(argv, context=enough)[0] == 0
+        text = repo.refused(argv, context=enough - 1)
         assert "does not fit" in text
     finally:
         repo.close()
@@ -726,8 +810,9 @@ def test_send_sends_the_first_message_alone_once_it_is_measured():
         assert (counted["request2_prompt_tokens_worst_case"]
                 > counted["request1_prompt_tokens"] + sar.MAX_OUTPUT_TOKENS)
         assert call["metadata"]["payload_sha256"] == repo.payload_sha256()
-        assert call["run_dir"].name.startswith("round8_mimo-v2.6-pro_")
-        assert call["metadata"]["provider_pinned"] == "xiaomi"
+        assert call["run_dir"].name.startswith("round9_ergo-1.0_2")
+        assert call["metadata"]["provider_pinned"] == "amazon-bedrock"
+        assert call["body"]["max_tokens"] == sar.MAX_OUTPUT_TOKENS
         assert call["metadata"]["reasoning_probe"]["reasoning_tokens"] == 7
         assert call["metadata"]["reasoning_requested"] == {"enabled": True}
     finally:
@@ -742,10 +827,11 @@ def test_every_request_and_the_probe_ask_for_reasoning():
     part7 = sar.build_part7_payload(_texts(sar.MESSAGE2_FILES, "seven"))
     probe = sar.build_probe_body(allow_data_collection=False)
     for body in (sar.build_request_body(payload, False),
-                 sar.build_part7_request_body(payload, "r", "a", part7, False), probe):
+                 sar.build_part7_request_body(payload, "r", "a", part7, False, 50_000),
+                 probe):
         assert body["reasoning"] == {"enabled": True}
-        assert body["model"] == "xiaomi/mimo-v2.6-pro"
-        assert body["provider"]["only"] == ["xiaomi"]
+        assert body["model"] == "amazon/ergo-1.0-20261201"
+        assert body["provider"]["only"] == ["amazon-bedrock"]
         assert body["provider"]["allow_fallbacks"] is False
         assert body["provider"]["data_collection"] == "deny"
     # The probe carries one short question and nothing from the package.
@@ -774,12 +860,25 @@ def test_the_probe_reads_reasoning_tokens_from_the_stream():
     assert got["finish_reason"] == "stop"
     assert got["content"] == "408"
     assert got["reasoning"] == "17 times 24 is 408."
+    assert got["reasoning_detail_types"] == []
     assert sar.reasoning_tokens(got["usage"]) == 37
     # Run 1's usage block, as its turn1_run_metadata.json recorded it: none.
     assert sar.reasoning_tokens({"completion_tokens_details": {"reasoning_tokens": 0}}) == 0
     # A usage block that reports nothing about reasoning, and none at all.
     assert sar.reasoning_tokens({"completion_tokens": 5}) is None
     assert sar.reasoning_tokens(None) is None
+    # A provider that returns no text of its reasoning, only a protected block:
+    # what the probe shows before the audit goes out.
+    got = sar.read_stream(_sse(
+        {"id": "gen-2", "choices": [{"delta": {"reasoning_details": [
+            {"type": "reasoning.encrypted", "data": "AAAA"}]}}]},
+        {"id": "gen-2", "choices": [{"delta": {"reasoning_details": [
+            {"type": "reasoning.summary", "summary": "Multiplied."}, {"data": "?"}]}}]},
+        {"id": "gen-2", "choices": [{"delta": {"content": "408"}, "finish_reason": "stop"}]},
+    ))
+    assert got["reasoning"] == ""
+    assert got["reasoning_detail_types"] == ["reasoning.encrypted", "reasoning.summary",
+                                             "unnamed"]
 
 
 def test_send_is_refused_when_the_probe_shows_no_reasoning():
@@ -818,8 +917,8 @@ def test_a_round_has_two_runs_at_most_and_a_run_is_any_reply_on_record():
         repo.recorded_run(f"{sar.RUN_DIR_PREFIX}run2_2026-10-03", metadata=False)
         assert len(sar.recorded_runs(repo.root)) == 2
         text = repo.refused(argv)
-        assert "Round 8 has had its 2 runs" in text
-        assert "the fallback, scoped packages" in text
+        assert "Round 9 has had its 2 runs" in text
+        assert "the fallback, a scoped round" in text
     finally:
         repo.close()
 
@@ -919,18 +1018,21 @@ def test_round_8s_closed_run_is_its_first_run_as_committed():
     assert meta["provider_reported"] == "Xiaomi"
     assert meta["reasoning_probe"]["reasoning_tokens"] > 0
     assert meta["usage"]["completion_tokens_details"]["reasoning_tokens"] > 0
-    assert [d.name for d in sar.recorded_runs(Path(REPO_ROOT))][:1] == [R8_RUN1]
 
 
-def test_round_7s_runs_are_on_record_and_are_not_round_8s():
-    # Until 4 October 2026 this asserted that round 7 had had its two runs and
-    # that a third was refused. Round 7 has ended; its runs stay on record, and
-    # none of them counts against round 8's two.
+def test_earlier_rounds_runs_are_on_record_and_are_not_round_9s():
+    # Rounds 7 and 8 have ended. Their runs stay on record, and none of them, nor
+    # the outside review, whose folder's name begins with round9 too, counts
+    # against round 9's two.
     root = Path(REPO_ROOT)
     base = root / "docs" / "audit_reports"
     assert sorted(d.name for d in base.glob("round7_*") if d.is_dir()) == [RUN1, RUN2]
-    assert not [d for d in sar.recorded_runs(root) if d.name in (RUN1, RUN2)]
-    assert sar.RUN_DIR_PREFIX == "round8_mimo-v2.6-pro_" and sar.ROUND == "round8"
+    assert sorted(d.name for d in base.glob("round8_*") if d.is_dir()) == [
+        R8_RUN1, "round8_mimo-v2.6-pro_run2_2026-10-04"]
+    assert [d.name for d in base.glob("round9-review_*")] == [
+        "round9-review_gpt-6-astra_2026-12-21"]
+    assert sar.RUN_DIR_PREFIX == "round9_ergo-1.0_" and sar.ROUND == "round9"
+    assert all(d.name.startswith(sar.RUN_DIR_PREFIX) for d in sar.recorded_runs(root))
 
 
 class _Session:
@@ -990,6 +1092,8 @@ def test_part7_is_sent_with_the_first_reply_as_written():
         meta = call["metadata"]
         assert meta["turn1_committed_in"] == commit
         assert meta["reasoning_carried"] is True
+        assert (call["body"]["max_tokens"] == meta["max_output_tokens"]
+                == sar.MAX_OUTPUT_TOKENS)
         counted = meta["token_check"]
         # "I read it.\nAll of it." is six words: the reasoning is in the count.
         assert (counted["request2_prompt_tokens_with_reasoning"]
@@ -1079,82 +1183,99 @@ def test_part7_is_refused_when_the_second_request_does_not_fit():
     repo = _Repo()
     try:
         _part7_ready(repo)
-        # Measured exactly now: the second request's words plus one reserve.
-        text = repo.refused(["--tokenizer-dir", str(repo.tok), "--send-part7"],
-                            context=sar.MAX_OUTPUT_TOKENS + 10)
+        # Measured exactly now, and the reply is given what is left: the whole
+        # cap, then a token less, then its least, and below that it is refused.
+        argv = ["--tokenizer-dir", str(repo.tok), "--send-part7"]
+        _, spy = repo.main(argv)
+        words = spy.calls[0]["metadata"]["token_check"]["request2_prompt_tokens_with_reasoning"]
+        for cap in (sar.MAX_OUTPUT_TOKENS, sar.MAX_OUTPUT_TOKENS - 1,
+                    sar.PART7_MIN_OUTPUT_TOKENS):
+            _, spy = repo.main(argv, context=words + sar.COUNT_SLACK_TOKENS + cap)
+            assert spy.calls[0]["body"]["max_tokens"] == cap
+            assert spy.calls[0]["metadata"]["max_output_tokens"] == cap
+        text = repo.refused(argv, context=words + sar.COUNT_SLACK_TOKENS
+                            + sar.PART7_MIN_OUTPUT_TOKENS - 1)
         assert "DOES NOT FIT" in text
     finally:
         repo.close()
 
 
-# --- round 8: the provider order, ruled 4 October 2026 ------------------------------
+# --- round 9: one checkpoint, one provider, decided 24 December 2026 ----------------
 
 
-def test_the_provider_order_is_the_decided_one_and_nothing_else():
-    assert sar.PROVIDERS == (("xiaomi", "Xiaomi"), ("gmicloud", "GMICloud"),
-                             ("deepinfra", "DeepInfra"), ("novita", "Novita"))
-    assert sar.PROVIDER_SLUG == "xiaomi"
-    assert [sar.next_provider(p) for p, _ in sar.PROVIDERS] == [
-        "gmicloud", "deepinfra", "novita", None]
-    assert sar.next_provider("poolside") is None
-    assert sar.TOKEN_CHECK_MODEL == "mimo-v2.6-pro"
-    assert sar.MAX_OUTPUT_TOKENS == ptc.MODELS["mimo-v2.6-pro"].max_output_tokens
-    assert sar.INSTRUCTION_FILE == "item16_review_instruction_rev9.md"
-
-
-def test_send_pins_the_provider_it_is_given_in_the_probe_and_the_send():
+def test_part7_is_refused_when_the_first_reply_was_not_the_pinned_ones():
     repo = _Repo()
     try:
-        probe = _Probe()
-        code, spy = repo.main(["--tokenizer-dir", str(repo.tok), "--send",
-                               "--provider", "gmicloud"], probe=probe)
-        assert code == 0
-        [call] = spy.calls
-        assert call["body"]["provider"]["only"] == ["gmicloud"]
-        assert call["body"]["provider"]["allow_fallbacks"] is False
-        assert call["metadata"]["provider_pinned"] == "gmicloud"
-        assert probe.calls == [sar.build_probe_body(False, "gmicloud")]
-        # A provider outside the four is refused by the command line itself.
+        argv = ["--tokenizer-dir", str(repo.tok), "--send-part7"]
+        # Asked of the pinned checkpoint and answered by a later one, or by one
+        # the provider's record does not name.
+        for reported in ("amazon/ergo-1.0-20270115", None):
+            repo.first_reply(model_reported=reported)
+            repo.commit(f"a reply from {reported}")
+            text = repo.refused(argv)
+            assert f"the checkpoint reported for the first reply was " in text
+            assert repr(reported or "unavailable") in text
+        # Asked of something else to begin with.
+        repo.first_reply(provider_pinned="morph", provider_reported="Morph")
+        repo.commit("a reply from another provider")
+        assert "via 'morph', not 'amazon/ergo-1.0-20261201' via" in repo.refused(argv)
+        repo.first_reply(model="amazon/ergo-1.0")
+        repo.commit("a reply asked for by the undated name")
+        assert "was requested from 'amazon/ergo-1.0' via" in repo.refused(argv)
+        # There is no other endpoint to name.
         with pytest.raises(SystemExit):
             with contextlib.redirect_stderr(io.StringIO()):
                 repo.main(["--tokenizer-dir", str(repo.tok), "--send",
-                           "--provider", "poolside"])
+                           "--provider", "amazon-bedrock"])
     finally:
         repo.close()
 
 
-def test_part7_goes_to_the_provider_that_answered_the_first_message():
-    repo = _Repo()
-    try:
-        repo.first_reply(provider_pinned="deepinfra", provider_reported="DeepInfra")
-        repo.commit("the first reply, from DeepInfra")
-        argv = ["--tokenizer-dir", str(repo.tok), "--send-part7"]
-        code, spy = repo.main(argv)
-        assert code == 0
-        [call] = spy.calls
-        assert call["body"]["provider"]["only"] == ["deepinfra"]
-        assert call["metadata"]["provider_pinned"] == "deepinfra"
-        text = repo.refused(argv + ["--provider", "xiaomi"])
-        assert "--provider is for --send only" in text
-    finally:
-        repo.close()
+def test_the_send_keeps_what_reasoning_came_back_and_names_a_wrong_checkpoint():
+    # send() itself, with a stand-in for the connection: it had only ever been
+    # checked by a real send.
+    events = _sse(
+        {"id": "gen-3", "choices": [{"delta": {"reasoning": "Read it.", "reasoning_details": [
+            {"type": "reasoning.text", "text": "Read it."}]}}]},
+        {"id": "gen-3", "choices": [{"delta": {"reasoning_details": [
+            {"type": "reasoning.encrypted", "data": "\u00e5AAA"}]}}]},
+        {"id": "gen-3", "choices": [{"delta": {"content": "Part 1."}, "finish_reason": "stop"}]},
+        {"id": "gen-3", "choices": [], "usage": {"prompt_tokens": 9, "completion_tokens": 5}})
+    posted = []
 
+    class _Http:
+        def post(self, url, headers, json, stream, timeout):
+            posted.append(json)
+            return type("Resp", (), {"status_code": 200, "encoding": None, "text": "",
+                                     "iter_lines": lambda _s, decode_unicode: iter(events)})()
 
-def test_part7_is_refused_when_the_provider_reported_is_not_the_one_pinned():
-    repo = _Repo()
-    try:
-        # Pinned to GMICloud, answered as Xiaomi: one of the four, but not the
-        # one asked for.
-        repo.first_reply(provider_pinned="gmicloud", provider_reported="Xiaomi")
-        repo.commit("a mismatched reply")
-        text = repo.refused(["--tokenizer-dir", str(repo.tok), "--send-part7"])
-        assert "'Xiaomi', not 'GMICloud'" in text
-        repo.first_reply(provider_pinned="poolside", provider_reported="Poolside")
-        repo.commit("a reply pinned outside the order")
-        text = repo.refused(["--tokenizer-dir", str(repo.tok), "--send-part7"])
-        assert "via one of xiaomi, gmicloud, deepinfra, novita" in text
-    finally:
-        repo.close()
+    for served, code in ((sar.MODEL, 0), ("amazon/ergo-1.0-20270115", 1)):
+        run_dir = Path(tempfile.mkdtemp(prefix="phase7_send_"))
+        saved = sar._fetch_generation
+        import requests
+        saved_session = requests.Session
+        sar._fetch_generation = lambda *args: {"data": {
+            "provider_name": "Amazon Bedrock", "model": served}}
+        requests.Session = _Http
+        err = io.StringIO()
+        try:
+            with contextlib.redirect_stdout(io.StringIO()), contextlib.redirect_stderr(err):
+                got = sar.send(sar.build_request_body("p", False), "k", run_dir,
+                               {"provider_pinned": sar.PROVIDER_SLUG}, "turn1_")
+            assert got == code
+            assert ("20270115" in err.getvalue()) is (code == 1)
+            meta = json.loads((run_dir / "turn1_run_metadata.json").read_text("utf-8"))
+            assert meta["model_reported"] == served
+            assert meta["reasoning_detail_types"] == ["reasoning.encrypted", "reasoning.text"]
+            assert (run_dir / "turn1_reasoning.txt").read_text("utf-8") == "Read it."
+            kept = (run_dir / "turn1_reasoning_details.jsonl").read_text("utf-8")
+            assert [json.loads(line) for line in kept.splitlines()] == [
+                {"type": "reasoning.encrypted", "data": "\u00e5AAA"}]
+        finally:
+            sar._fetch_generation = saved
+            requests.Session = saved_session
+            shutil.rmtree(run_dir, ignore_errors=True)
+    assert [body["max_tokens"] for body in posted] == [sar.MAX_OUTPUT_TOKENS] * 2
 
 
 def test_part7_is_refused_for_a_folder_that_is_not_this_rounds():
@@ -1164,7 +1285,7 @@ def test_part7_is_refused_for_a_folder_that_is_not_this_rounds():
         _part7_ready(repo)
         text = repo.refused(["--tokenizer-dir", str(repo.tok), "--send-part7",
                              "--out-dir", str(repo.run_dir)])
-        assert "is not a round8 run folder" in text
+        assert "is not a round9 run folder" in text
     finally:
         repo.close()
 
@@ -1224,19 +1345,30 @@ class _Round8:
         shutil.rmtree(self.base, ignore_errors=True)
 
 
+def _round8_sent():
+    """The file names round 8's two requests carried, from its run 2 as committed.
+    Until 24 December 2026 these were send_audit_round.py's own lists."""
+    path = os.path.join(REPO_ROOT, "docs", "audit_reports",
+                        "round8_mimo-v2.6-pro_run2_2026-10-04", "turn2_run_metadata.json")
+    with open(path, encoding="utf-8") as fh:
+        meta = json.load(fh)
+    return ([record["name"] for record in meta["files"]],
+            [record["name"] for record in meta["part7_files"]])
+
+
 def test_round8_is_round_7s_first_message_with_only_the_instruction_replaced():
     r8 = _Round8()
     try:
         r8.build()
         m1 = Path(b8.OUT_DIR) / b8.MESSAGE1
         m2 = Path(b8.OUT_DIR) / b8.MESSAGE2
-        assert sorted(os.listdir(m1)) == sorted(sar.MESSAGE1_FILES)
-        assert sorted(os.listdir(m2)) == sorted(sar.MESSAGE2_FILES)
-        records, texts = sar.read_package(m1)
-        sar.read_part7(m2)
+        first, second = _round8_sent()
+        assert sorted(os.listdir(m1)) == sorted(first)
+        assert sorted(os.listdir(m2)) == sorted(second)
+        records, texts = sar._read_set(m1, first, "round 8's first message")
         for name in b8.REUSED:
             assert (m1 / name).read_bytes() == (Path(b8.SOURCE_DIR) / b8.MESSAGE1 / name).read_bytes()
-        assert texts[sar.INSTRUCTION_FILE] == "rev 9\r\n"
+        assert texts[b8.INSTRUCTION] == "rev 9\r\n"
         assert (m2 / b8.PART7_DOCUMENT).read_bytes() == b"corrected\r\n"
         assert (m2 / b8.COMMIT_MESSAGES).read_bytes() == b"the commit messages\n"
         manifest = (Path(b8.OUT_DIR) / "MANIFEST.md").read_text(encoding="utf-8")
@@ -1297,10 +1429,10 @@ def test_round8_reuses_exactly_what_both_of_round_7s_runs_recorded():
     for run, files in b8.recorded_files().items():
         assert {n: d for n, d in files.items() if n != b8.SOURCE_INSTRUCTION} == b8.REUSED, run
         assert b8.SOURCE_INSTRUCTION in files
-    assert list(b8.REUSED) == sar.MESSAGE1_ATTACHMENTS
-    assert b8.INSTRUCTION == sar.INSTRUCTION_FILE
-    assert [b8.PART7_DOCUMENT, b8.COMMIT_MESSAGES] == sar.MESSAGE2_FILES
-    assert b8.ROUND == sar.ROUND
+    first, second = _round8_sent()
+    assert [b8.INSTRUCTION, *b8.REUSED] == first
+    assert [b8.PART7_DOCUMENT, b8.COMMIT_MESSAGES] == second
+    assert b8.ROUND == "round8"
 
 
 def test_the_commit_messages_up_to_the_tag_are_round_7s_to_the_byte():

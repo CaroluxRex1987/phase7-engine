@@ -54,6 +54,9 @@ Earlier replies are rendered empty and counted separately, at the full output
 reserve each, because a reply's length cannot be known before it is written and
 a reasoning model spends part of it thinking. That makes the check the worst
 case, not a forecast. With one message it is: template + message + reserve.
+The reply to the last message may be given a smaller reserve of its own
+(`last_reserve`, 24 December 2026): round 9's second request is sent with the
+room that is left, and this is the least it is sent with.
 
 Once a reply has been written it is no longer a guess. send_audit_round.py's
 second request -- the Part 7 material, sent after the reply to the first is
@@ -307,6 +310,8 @@ class FitResult:
     reserve: int
     context: int
     turns: tuple
+    # The reserve of the last reply, when it is not `reserve`.
+    last_reserve: int = None
 
     @property
     def needed(self):
@@ -370,22 +375,27 @@ def load_counter(spec, directory):
     return count
 
 
-def check_fit(rendered_tokens, reserve, context):
+def check_fit(rendered_tokens, reserve, context, last_reserve=None):
     """Pure arithmetic. `rendered_tokens[k-1]` is turn k's request as rendered,
     earlier replies empty. Each earlier reply is then counted at the full
     reserve, and the turn fits when that plus room for its own reply is within
-    the context."""
+    the context. The last turn's own reply is given `last_reserve` when one is
+    named; every reply before it is still counted at the full reserve."""
     rendered_tokens = tuple(rendered_tokens)
     if not rendered_tokens:
         raise CheckError("no message to check")
     if reserve <= 0:
         raise CheckError(f"the output reserve must be positive, got {reserve}")
+    if last_reserve is not None and not 0 < last_reserve <= reserve:
+        raise CheckError(f"the last reply's reserve must be positive and at most "
+                         f"{reserve}, got {last_reserve}")
     turns = []
     for k, rendered in enumerate(rendered_tokens, 1):
         prompt = rendered + (k - 1) * reserve
-        needed = prompt + reserve
+        own = reserve if last_reserve is None or k < len(rendered_tokens) else last_reserve
+        needed = prompt + own
         turns.append(Turn(k, prompt, needed, needed <= context))
-    return FitResult(reserve, context, tuple(turns))
+    return FitResult(reserve, context, tuple(turns), last_reserve)
 
 
 def check_known(prompt_tokens, turn, reserve, context):
@@ -417,6 +427,8 @@ def report(spec, paths, texts, message_tokens, result, out=sys.stdout):
     w(f"model          {spec.name}  ({spec.hf_repo} @ {spec.hf_revision[:7]})\n")
     w(f"context        {result.context:>11,} tokens\n")
     w(f"reserve        {result.reserve:>11,} tokens for each reply\n")
+    if result.last_reserve is not None:
+        w(f"               {result.last_reserve:>11,} tokens for the last one\n")
     for i, (path, text, tokens) in enumerate(zip(paths, texts, message_tokens), 1):
         ratio = len(text) / tokens if tokens else 0.0
         w(f"message {i:<6} {tokens:>11,} tokens  {len(text):>11,} chars  "
@@ -434,12 +446,12 @@ def report(spec, paths, texts, message_tokens, result, out=sys.stdout):
 
 
 def run(spec, tokenizer_dir, message_paths, reserve, counter_factory=load_counter,
-        out=sys.stdout):
+        out=sys.stdout, last_reserve=None):
     verify_tokenizer_dir(spec, tokenizer_dir)
     count = counter_factory(spec, tokenizer_dir)
     texts = [_read_text(p) for p in message_paths]
     rendered = [count(spec.render(texts[:k])) for k in range(1, len(texts) + 1)]
-    result = check_fit(rendered, reserve, spec.context_tokens)
+    result = check_fit(rendered, reserve, spec.context_tokens, last_reserve)
     report(spec, message_paths, texts, [count(t) for t in texts], result, out=out)
     return result
 
@@ -457,12 +469,16 @@ def main(argv=None, models=None, counter_factory=load_counter, out=sys.stdout):
     parser.add_argument("--reserve", type=int, default=None,
                         help="tokens kept free for each reply (default: the "
                              "model's maximum output)")
+    parser.add_argument("--last-reserve", type=int, default=None,
+                        help="tokens kept free for the reply to the last message, when "
+                             "fewer than for the others (default: the same)")
     args = parser.parse_args(argv)
     spec = models[args.model]
     reserve = spec.max_output_tokens if args.reserve is None else args.reserve
     try:
         result = run(spec, args.tokenizer_dir, args.message, reserve,
-                     counter_factory=counter_factory, out=out)
+                     counter_factory=counter_factory, out=out,
+                     last_reserve=args.last_reserve)
     except CheckError as exc:
         out.write(f"CHECK NOT MADE: {exc}\n")
         return 2

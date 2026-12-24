@@ -90,7 +90,7 @@ forgotten: `--send` and `--send-part7` refuse without `--tokenizer-dir`, and ref
 any network call when the request does not fit. The send is two requests (PHASE7_DECISIONS.md,
 "Ruling, 29 September 2026 — what the auditor sees, and no planted bugs"): `--send` sends the
 first message, built by `build_audit_package.py` into `MESSAGE1_PARTS1-6/`, after measuring
-the whole conversation with the first reply at the full reserve; `--send-part7` sends the
+the whole conversation with the first reply at its full cap; `--send-part7` sends the
 Part 7 material from `MESSAGE2_PART7/` only once the first reply is committed, and measures
 that request exactly, with the first reply as written. A dry run (neither flag) prints both
 counts, the most the two requests can cost, and the runs on record. The send script's
@@ -117,7 +117,14 @@ the instruction or the Part 7 document still holds a draft mark; `--draft <folde
 into a folder of its own, for reading counts from. `check_audit_instruction.py` reads every
 citation in those two documents against the files and headings they cite, and with
 `--package <folder>` prints what the instruction counts; both run again at the build commit.
-`send_audit_round.py` is still round 8's until it is repointed for the send.
+
+From 24 December 2026 `send_audit_round.py` sends round 9 (PHASE7_DECISIONS.md, "Decision,
+24 December 2026 — round 9's send …"): Amazon Ergo 1.0, asked for by its dated checkpoint, on
+Amazon Bedrock alone, so `--provider` is gone. The first reply may take the endpoint's whole
+output cap; the second gets the room that is left, up to the same cap and never under 40,960
+tokens. `--last-reserve` gives `package_token_check.py` the same smaller reserve for the last
+reply. The package is cut to fit: `version_control_history.md` counts the documents each commit
+touched instead of naming them, and the commit messages start at the redesign's first stage.
 
 From 21 December 2026 the outside review before that audit has a send of its own,
 `send_outside_review.py` (PHASE7_DECISIONS.md, "Decision, 21 December 2026 — the outside

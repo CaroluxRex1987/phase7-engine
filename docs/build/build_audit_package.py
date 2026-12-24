@@ -102,8 +102,8 @@ REPO = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)
 # October 2026 -- Amazon's audit ..." and "Ruling, 24 December 2026 -- Amazon's
 # audit sends Ergo 1.0 ..."). It is built afresh from the current code, so
 # it writes round9/ and round 7's files are out of its reach. Once round 9 has
-# been sent, SENT goes back to True. send_audit_round.py still sends round 8's
-# folders: it is repointed at the send, with the model's tokenizer and pins.
+# been sent, SENT goes back to True. send_audit_round.py sends round 9's folders
+# since 24 December 2026.
 ROUND = "round9"
 SENT = False
 PACKAGE_DIR = os.path.join(REPO, "docs", "audit_package")
@@ -196,20 +196,21 @@ HAND_WRITTEN = MESSAGE1_HAND_WRITTEN + MESSAGE2_HAND_WRITTEN
 # e65a0f7 is the baseline of docs/audit_change_list.md, the tree the last
 # independent round (the round-6 fix-verification of 14 September) was checked
 # against. That was rounds 7 and 8, and build_round8_package.py names e65a0f7
-# itself. Round 9 starts after e186423, the commit rounds 7 and 8's package was
-# built from and the last one an independent reviewer has read.
-PART7_COMMITS_SINCE = "e186423"
+# itself.
+#
+# Round 9 starts after 696af24, so with 6038283, 14 November 2026, the first
+# stage of the redesign (PHASE7_DECISIONS.md, "Decision, 24 December 2026 --
+# round 9's send ...", Claude's, Viktor's to reverse). Until that day it started
+# after e186423, the commit rounds 7 and 8's package was built from; by Ergo's
+# own tokenizer the messages from there were too many beside the first message
+# and its reply. What is left out is the fixes of 5 to 20 October, to an engine
+# the redesign then rebuilt, and the file's header says so and counts them.
+PART7_COMMITS_SINCE = "696af24"
+PART7_LAST_AUDITED = "e186423"
 
 # And only the commits that changed the engine bundle's Python files, those
-# since deleted included (21 December 2026, Claude's, Viktor's to reverse). All
-# the messages since e186423 were 1,231,282 bytes at 37330fa; at the 0.25 to
-# 0.26 tokens a byte rounds 7 and 8's packages measured, the second request
-# would have passed 1,000,000 tokens, the context Nova 2 Lite is served with.
-# The auditor is Ergo 1.0 since 24 December 2026, and by its own tokenizer these
-# 49 are still too many beside two full replies: a further cut is owed before the
-# send (PHASE7_DECISIONS.md, "Ruling, 24 December 2026 -- Amazon's audit sends
-# Ergo 1.0 ...").
-# The rest are documents, tests and tooling, whose shape the history file shows.
+# since deleted included (21 December 2026, Claude's, Viktor's to reverse). The
+# rest are documents, tests and tooling, whose shape the history file shows.
 PART7_COMMIT_PATHS = ("*.py", ":!docs", ":!tests", ":!run_tests.py", ":!test_live.py")
 
 # Part 8 is gone, so this script no longer reads the four qwen_reasoning_*.txt in
@@ -277,6 +278,13 @@ WITHHELD_TESTS = (
 # question while hiding the answer.
 PROJECT_FILES = ["pytest.ini", "requirements.txt", "requirements-dev.txt",
                  ".gitattributes", ".gitignore"]
+
+# What version_control_history.md counts instead of naming (24 December 2026,
+# the same decision): every file in these folders, and every file at the
+# repository's root that is neither Python nor one of PROJECT_FILES. They are
+# documents, records, backups and the documents' own scripts, three tenths of
+# that file by Ergo's tokenizer, and many are named for an earlier round's reviewer.
+HISTORY_COUNTED_DIRS = ("docs", "decision_log_backups", "Claude outputs")
 
 MARKER = "=== FILE: {path} ==="
 
@@ -372,6 +380,40 @@ def _git(*args):
         return f"<git unavailable: {exc}>"
 
 
+def _history_names(path):
+    """Whether the history names this file, or only counts it. `path` is as git's
+    numstat gives it: a rename reads `old => new`, or `a/{old => new}/b`, and is
+    named when either side would be."""
+    if " => " in path:
+        inside = re.fullmatch(r"(.*)\{(.*) => (.*)\}(.*)", path)
+        if inside:
+            before, old, new, after = inside.groups()
+            sides = [(before + side + after).replace("//", "/") for side in (old, new)]
+        else:
+            sides = path.split(" => ")
+        return any(_history_names(side) for side in sides)
+    top, in_a_folder, _ = path.partition("/")
+    if in_a_folder:
+        return top not in HISTORY_COUNTED_DIRS
+    return path.endswith(".py") or path in PROJECT_FILES
+
+
+def _history_entry(rows):
+    """One commit's lines: each named file, then the others counted in one."""
+    lines, counted, added, removed = [], 0, 0, 0
+    for plus, minus, path in rows:
+        if _history_names(path):
+            lines.append(f"- `{path}` +{plus} / -{minus}")
+            continue
+        counted += 1
+        # numstat gives a dash for a binary file, which has no lines to count.
+        added += int(plus) if plus.isdigit() else 0
+        removed += int(minus) if minus.isdigit() else 0
+    if counted:
+        lines.append(f"- documents and records, {counted}: +{added} / -{removed}")
+    return lines
+
+
 def _history_metadata():
     """
     The SHAPE of the version-control history, with the reasoning removed.
@@ -423,7 +465,13 @@ def _history_metadata():
         "## Commits, newest first",
         "",
         "Each entry: short hash, ISO date, author, then the files changed with",
-        "insertions and deletions.",
+        "insertions and deletions. The code, the tests and the files that build, pin,",
+        "guard or schedule the engine are named one by one. Documents, records,",
+        "backups and the scripts that make and send the documents are counted together",
+        "in the entry's last line: every file under",
+        f"{', '.join(f'`{d}/`' for d in HISTORY_COUNTED_DIRS)}, and every file at the",
+        "repository's root that is neither Python nor in the source bundle. A binary",
+        "file counts as a file and adds no lines.",
         "",
     ]
     raw = _git("log", "--format=%x00%h%x00%ad%x00%an", "--date=iso", "--numstat")
@@ -431,35 +479,34 @@ def _history_metadata():
         lines.append(raw)
         return "\n".join(lines) + "\n"
 
-    current = None
+    commits = []
     for line in raw.splitlines():
         if line.startswith("\x00"):
             _, short, date, author = line.split("\x00", 3)
-            current = short
-            lines.append("")
-            lines.append(f"### `{short}` — {date} — {author}")
-        elif line.strip() and current:
-            cols = line.split("\t")
-            if len(cols) == 3:
-                added, removed, path = cols
-                lines.append(f"- `{path}` +{added} / -{removed}")
-        elif not line.strip() and current:
-            lines.append("")
+            commits.append((short, date, author, []))
+        elif commits and line.count("\t") == 2:
+            commits[-1][3].append(line.split("\t"))
+    for short, date, author, rows in commits:
+        lines += ["", f"### `{short}` — {date} — {author}", "", *_history_entry(rows)]
     return "\n".join(lines) + "\n"
 
 
-def _full_messages(since=PART7_COMMITS_SINCE, until="HEAD", paths=()):
+def _full_messages(since=PART7_COMMITS_SINCE, until="HEAD", paths=(), audited=None):
     # `until` (4 October 2026): round 8 sends the messages up to the tag its
     # package was built from, not up to the commit it is sent from
     # (build_round8_package.py). With the default, what it writes is unchanged.
     base = _git("rev-parse", "--verify", f"{since}^{{commit}}")
     # `paths` (21 December 2026): round 9 sends the messages of the commits that
     # changed the engine only. Without it, what this writes is unchanged.
+    # `audited` (24 December 2026): the last commit an auditor was sent, when the
+    # messages start later than it. The header then counts what is left out.
     only = ["--", *paths] if paths else []
     count = _git("rev-list", "--count", f"{since}..{until}", *only)
     log = _git("log", "--format=commit %H%nDate: %ad%n%n%B%n---%n", "--date=iso",
                f"{since}..{until}", *only)
-    failed = [out for out in (base, count, log) if out.startswith("<git")]
+    skipped = (_git("rev-list", "--count", f"{audited}..{since}", *only)
+               if audited else "")
+    failed = [out for out in (base, count, log, skipped) if out.startswith("<git")]
     if failed:
         # Previously a failed git call went into the file as its text. This
         # file is what Part 7 is graded on; a package whose commit messages
@@ -472,6 +519,10 @@ def _full_messages(since=PART7_COMMITS_SINCE, until="HEAD", paths=()):
         which = (f"Of the {every} commits made in that range, these are the ones that changed\n"
                  "the engine's Python files. The others changed documents, tests, tooling or\n"
                  "data; the metadata-only file in the first message lists every one.\n\n")
+    if audited:
+        which += (f"Left out, so that this message fits: the messages of the {skipped} commits that\n"
+                  f"changed those files after `{audited}`, which the last full audit's package was\n"
+                  "built from, and before this range.\n\n")
     header = (
         "# Commit messages — FOR PART 7 ONLY\n\n"
         "**This file comes in a second message, after Parts 1 through 6 of your report\n"
@@ -759,7 +810,8 @@ def main(argv=()):
         # ever sent. From round 7 it is sent -- in the second request, after
         # Parts 1-6 are committed -- and cut to the commits since
         # PART7_COMMITS_SINCE (ruling of 29 September 2026).
-        "commit_messages_PART7_ONLY.md": _full_messages(paths=PART7_COMMIT_PATHS),
+        "commit_messages_PART7_ONLY.md": _full_messages(paths=PART7_COMMIT_PATHS,
+                                                        audited=PART7_LAST_AUDITED),
     }
 
     # Rebuilt from empty each time. A stale file left behind in either folder

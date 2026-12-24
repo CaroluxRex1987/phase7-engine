@@ -232367,3 +232367,120 @@ Lines 9011–9014 of the version at `cfc1726`:
   ruling of 9 November, and the roster is not reissued for it). **Scoped rounds only:** Upstage, NVIDIA, Cohere,
   AI21. Mistral is spent (HISTORY, 2 September; reaffirmed 29 September). Viktor stated
 ~~~~~
+
+## 24 December 2026 — the lines the rewrite of PHASE7_NEXT.md removed from its version at `d13f2ba`
+
+*Moved here on 24 December 2026 by the commit after `d13f2ba`, which points round 9's send at Ergo
+1.0 and cuts the package, under "Ruling, 4 November 2026 — HISTORY keeps what each rewrite of
+PHASE7_NEXT.md removes, not the whole file" (DECISIONS). Below the rule, each block is a run of
+lines of the file as it stood at `d13f2ba` that the rewrite deleted or replaced, word for word,
+labelled with its line numbers in that version. In the head block, "this commit" and "the one that
+writes this line" name `d13f2ba`; the blocks further down were written by it or by earlier commits,
+and it names those. The whole version: `git show d13f2ba:docs/PHASE7_NEXT.md`. Checked by
+`python docs/build/check_history_move.py`.*
+
+---
+
+Lines 3–7 of the version at `d13f2ba`:
+
+~~~~~
+*24 December 2026, in the session that opened at 08:25 that day, on Opus 5.6. Written by the
+commit that follows `cfc1726`: **Amazon's audit sends Ergo 1.0, not Nova 2 Lite** (Viktor, 10:18;
+DECISIONS, "Ruling, 24 December 2026 — Amazon's audit sends Ergo 1.0 …"), and the token check
+carries Ergo's tokenizer. The package is counted for the first time with the auditor's own: 930,760
+tokens, too many beside two full replies, so part of it is cut before the send. No engine file changes.
+~~~~~
+
+Line 18 of the version at `d13f2ba`:
+
+~~~~~
+**`cfc1726`'s landing** was checked on 24 December at 09:57 and holds, off his disk and from GitHub.
+~~~~~
+
+Lines 22–25 of the version at `d13f2ba`:
+
+~~~~~
+outside reviewer (paid). **Next, Claude's:** `send_audit_round.py` pointed at Ergo, in one patch with
+the cut that makes the second request fit (the ruling above, "Left open", has the counts); then the
+rest of the work before the send, listed in "Decision, 21 December 2026 — round 9's
+package …" and "… the outside review's request …". **Rev 10 is not sendable.** A paid step waits for Viktor's yes to that step.
+~~~~~
+
+Lines 29–32 of the version at `d13f2ba`:
+
+~~~~~
+The counts are 1241 tests: with `pandas_ta` 1241 passed, without it 1001 passed
+and 236 skipped, and `run_tests.py` 1172 / 0 / 0 with 31 not run (Linux sandbox). **The patch-delivery skill** is
+current with DECISIONS at `2294c9f`: five entries added since, the last by this commit, none
+changing a procedure in it. **Entry 76** moves before the audit only
+~~~~~
+
+Lines 43–44 of the version at `d13f2ba`:
+
+~~~~~
+#362, `0259ad1` (v1.48), and one commit behind: the one that writes this line. The two that
+regenerated them, `9adadc9` and `cfc1726`, get no entry (Entry #144).
+~~~~~
+
+Line 48 of the version at `d13f2ba`:
+
+~~~~~
+lines this commit removed from the version at `cfc1726` are in HISTORY, which points to
+~~~~~
+
+Lines 3208–3209 of the version at `d13f2ba`:
+
+~~~~~
+  Claude's before the send: whether reasoning counts against the cap, and the endpoint's data
+  policy. The count is made with Ergo's own tokenizer.
+~~~~~
+
+Lines 5817–5818 of the version at `d13f2ba`:
+
+~~~~~
+- **Engineering Notes:** through Entry #362 (v1.48), which covers `0259ad1`; **one commit is
+  behind, the one that writes this line.** v1.48 is `cfc1726`, which as a regeneration has no
+~~~~~
+
+Line 5913 of the version at `d13f2ba`:
+
+~~~~~
+  next auditor since the commit that writes this line.
+~~~~~
+
+Lines 8211–8221 of the version at `d13f2ba`:
+
+~~~~~
+- **Done in the session that opened at 08:25 on 24 December:** the Engineering Notes' second
+  batch, v1.48 (`cfc1726`); then the start of the work before Amazon's send, which became Viktor's
+  ruling on Ergo 1.0, the token check's entry for it, the first exact count of the package, and
+  the roster's reissue outside the repository.
+- **`cfc1726`'s landing:** checked on 24 December at 09:57 and holding. Off his disk: the tree is
+  its `Verified-Tree:`, the message the one delivered byte for byte, the index the same as a
+  clone's, `git status --short` empty, no delivery file left, both test records later than the
+  apply (`run_tests.py` 1169 / 0 / 0, 31 not run). From GitHub: the tip, and the history check
+  with `--base` gives its recorded line. One step was missed and caught before the commit: the
+  `git add` of this file, seen by Viktor in `git status --short`.
+- **By which model:** the session's work and its commits were Claude Opus 5.6's.
+~~~~~
+
+Lines 8283–8285 of the version at `d13f2ba`:
+
+~~~~~
+  package …", its list): `send_audit_round.py` pointed at Ergo, the package cut until the second
+  request fits by Ergo's own count, the endpoint read again, the 11 marks filled, both documents
+  checked at the build commit.
+~~~~~
+
+Line 8606 of the version at `d13f2ba`:
+
+~~~~~
+    pair, none degraded, on the candle that closed at 08:00 UTC, all under `13a10e43…`.
+~~~~~
+
+Lines 8962–8963 of the version at `d13f2ba`:
+
+~~~~~
+  only. **Ruled 24 December:** Ergo 1.0 in Nova 2 Lite's place (above). Before the send,
+  Claude's: whether reasoning counts against the cap, and the endpoint's data policy.
+~~~~~
