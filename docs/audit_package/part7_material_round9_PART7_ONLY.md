@@ -19,7 +19,8 @@ differently from one that does not. Two comments in the source did hint at it, a
 says which.
 
 Every citation below gives the file's own line number and quotes the line, as in your
-instruction. They were read at `8dcd61a`, 23 December 2026.
+instruction. They were read at `8dcd61a`, 23 December 2026, and on 24 December again in the four
+files that the fix under K6 changed.
 
 ---
 
@@ -83,10 +84,10 @@ names all four, so a model trained on it since could know them, and the two comm
 
 ### 3.1 Scored — four
 
-**H3. The simulator writes an order whatever the action.** `live_trading.py:62`
+**H3. The simulator writes an order whatever the action.** `live_trading.py:63`
 (`def run_once(self, symbol=None, timeframe=None):`). It checks for an error result and never
-the action, then builds an order, `live_trading.py:93`
-(`order = self._build_simulated_order(result)`), and writes it, `live_trading.py:96`
+the action, then builds an order, `live_trading.py:94`
+(`order = self._build_simulated_order(result)`), and writes it, `live_trading.py:97`
 (`filepath = self._log_simulated_trade(order)`), with that run's stop and targets. A run that
 ends in an error returns before that and leaves no order. The order's
 `decision` field holds the action, so a reader of the file can tell. Nothing in the engine
@@ -102,7 +103,7 @@ the redesign's fifth stage.
 nothing calls it: it is dead, unused or left over.
 
 **H7. The panel binds the decision's `trend` block and never reads it.**
-`core/panel_render.py:192` (`trend = decision.get("trend", {})`), in `render_panel`. The
+`core/panel_render.py:200` (`trend = decision.get("trend", {})`), in `render_panel`. The
 sections taken beside it are each read further down; `trend` is not, since the line that
 printed it was removed.
 *Found means:* Parts 1–6 name `render_panel`'s `trend` local (or the line that takes the
@@ -121,8 +122,8 @@ parameters; it does not say that the docstring still names it.
 
 None of these changes which trades the engine authorizes, with one possible exception: K9 lets
 a run go on that the rule's own words would refuse. K1 changes whether a run without a trade is
-labelled WAIT or a risk refusal, and K7 whether a trade is labelled AGGRESSIVE. K4 and K8 need a
-caller other than the engine.
+labelled WAIT or a risk refusal, and K7 whether a trade is labelled AGGRESSIVE. K4, K6 and K8
+need a caller other than the engine.
 
 - **K1. A risk refusal is given before the direction is read.** `models/decision_model.py:929`
   (`if not risk_valid:`) returns `NO-TRADE (RISK TOO HIGH)` ahead of
@@ -135,7 +136,7 @@ caller other than the engine.
   (`class StructureAnalysisResult(TypedDict):`). The comment above it calls it the formal
   return contract, and no function is annotated with it. Found after the four were chosen; it
   is H6's kind.
-- **K3. An f-string with nothing to fill in.** `core/panel_render.py:565`
+- **K3. An f-string with nothing to fill in.** `core/panel_render.py:573`
   (`title_line = f"    PHASE-7 STRUCTURAL DYNAMIC ENTRY QUALITY ENGINE\n"`).
 - **K4. An absent degradation list reads as a complete run.** `models/decision_model.py:153`
   (`degradation = list(degradation) if degradation else []`). The engine always passes the
@@ -143,14 +144,14 @@ caller other than the engine.
 - **K5. One value recorded under two names.** `core/engine_core.py:1015`
   (`detailed_bias = raw_bias`), and Bitcoin's, `core/engine_core.py:1181`
   (`btc_detailed_bias = btc_raw_bias`). The two differed until the redesign.
-- **K6. Three places show an action or a side without the UNTESTED line.** R29 covers the panel.
-  The process log's line, `models/signal_router.py:244`
-  (`logger.info(f"Signal router successfully processed {symbol} [{timeframe}] -> Action:`),
-  and the simulated order (H3) name the action and do not say that it is untested. The chart
-  names no action, but on a run with a plan it draws the stop and the targets, and so shows the
-  side, and does not say it either: `utils/plotting.py:258`
-  (`ax.axhline(atr_stop, color="red", linestyle="--", linewidth=1.2, label="ATR Stop")`). Item 7
-  has asked for it in all of them since version 1.1, 24 December 2026.
+- **K6. One log line names an action and does not say that it is untested.** Given a bias, an
+  entry or a risk that is not a dictionary, `evaluate()` answers WAIT and logs
+  `models/decision_model.py:898`
+  (`logger.warning("Invalid input types for decision engine, defaulting to WAIT")`). The engine
+  builds all three as dictionaries, so no run of it gets there. Three places that a run does
+  reach had the same gap when version 1.1 of the Constitution was ratified, 24 December 2026: the
+  process log's line, the simulated order and the chart of a run with a plan. They were fixed the
+  same day (R29).
 - **K7. AGGRESSIVE cannot be reached.** R16 and R20 say why.
   `models/decision_model.py:643` (`aggressive_allowed = regime in ("NORMAL RISK", "LOW RISK")`)
   asks for a regime that only LOW and MEDIUM volatility give, and neither can pass the floor

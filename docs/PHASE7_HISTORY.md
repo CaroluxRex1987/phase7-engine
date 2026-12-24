@@ -232730,3 +232730,114 @@ Lines 8641–8643 of the version at `8068bc8`:
     was due when this was written, before 14:05. The two BLESSUSDT records of 10:39 and 10:53 that
     day are runs by hand, not the task's.
 ~~~~~
+
+## 24 December 2026 — the lines the rewrite of PHASE7_NEXT.md removed from its version at `dbce477`
+
+*Moved here on 24 December 2026 by the commit after `dbce477`, which fixes K6 (the process log's
+line, the simulated order and the chart say that the prediction is untested), under "Ruling,
+4 November 2026 — HISTORY keeps what each rewrite of PHASE7_NEXT.md removes, not the whole file"
+(DECISIONS). Below the rule, each block is a run of lines of the file as it stood at `dbce477` that
+the rewrite deleted or replaced, word for word, labelled with its line numbers in that version. In
+the head block, "this commit" and "the one that writes this line" name `dbce477`; the blocks further
+down were written by it or by earlier commits, and it names those. The whole version: `git show dbce477:docs/PHASE7_NEXT.md`. Checked by `python docs/build/check_history_move.py`.*
+
+---
+
+Lines 3–11 of the version at `dbce477`:
+
+~~~~~
+*24 December 2026, in the session that opened at 15:23 that day, on Opus 5.6. Written by the
+commit that follows `8068bc8`: **version 1.1 of the Constitution is ratified and in force**
+(Viktor, 15:22; DECISIONS, "Ruling, 24 December 2026 — v1.1 of the Constitution is ratified …"),
+with GPT-6 Astra's wording for Items 7 and 16. Its second look is filed and answered point by point
+(DECISIONS, "Decision, 24 December 2026 — v1.1 is built …"). **What the Constitution says is read in
+`docs/Phase7_Constitution_v1.1_full_text.txt`**, not in the audit copy. No engine file changes.
+**The engine does not meet two duties v1.1 brings:** three places show an action or a side without
+its test status (Item 7, K6), and no document says what each part is for and what shows it (Item 16).
+Both are Claude's to put right before Amazon's send (Open items).
+~~~~~
+
+Lines 22–25 of the version at `dbce477`:
+
+~~~~~
+**`8068bc8`'s landing** was checked on 24 December at 12:41 and holds (the message that opened the
+session of 15:23; not repeated).
+**Next, Claude's:** K6's patch, which moves `code_hash`; then Item 16's list of the engine's parts;
+the rest waits for the send itself (Open items, "Claude's, before Amazon's send"). **Next,
+~~~~~
+
+Lines 29–34 of the version at `dbce477`:
+
+~~~~~
+`code_hash` stays `13a10e43ee9c65a4ddb775f22e03110df174c0bc0e7bde63434cfdb7dcced27b`; the
+forward measurement's first run on it, 22:05 on 23 December, wrote all ten pairs; the runs of
+02:05, 06:05 and 14:05 on 24 December are missing, and 10:05 that day wrote all ten (Open items).
+The counts are 1248 tests, five more than at `8068bc8`. With `pandas_ta` 1248 passed, without it
+1008 passed and 236 skipped, and `run_tests.py` 1179 / 0 / 0 with 31 not run (Linux sandbox).
+**The patch-delivery skill** is current with DECISIONS at `d13f2ba`: six entries added since, two
+~~~~~
+
+Lines 47–48 of the version at `dbce477`:
+
+~~~~~
+#362, `0259ad1` (v1.48), and four commits behind: `d13f2ba`, `1498e36`, `8068bc8` and the one that
+writes this line. The two that regenerated them, `9adadc9` and `cfc1726`, get no entry (Entry #144).
+~~~~~
+
+Line 52 of the version at `dbce477`:
+
+~~~~~
+lines this commit removed from the version at `8068bc8` are in HISTORY, which points to
+~~~~~
+
+Line 3046 of the version at `dbce477`:
+
+~~~~~
+  send, in the next patch. Item 16's list is written before the send. The send scripts ask for the
+~~~~~
+
+Lines 5842–5843 of the version at `dbce477`:
+
+~~~~~
+- **Engineering Notes:** through Entry #362 (v1.48), which covers `0259ad1`; **four commits are
+  behind, `d13f2ba`, `1498e36`, `8068bc8` and the one that writes this line.** v1.48 is `cfc1726`, which as a regeneration has no
+~~~~~
+
+Lines 8236–8243 of the version at `dbce477`:
+
+~~~~~
+- **Done in the session that opened at 15:23 on 24 December:** the second look and Viktor's ruling
+  filed, each of its points answered, v1.1 built with its text and the auditor's copy, that copy put
+  in the audit package and the package counted, five of rev 10's marks filled, K6 decided, and the
+  send scripts made to ask for the key. Nothing was sent.
+- **`8068bc8`'s landing:** checked on 24 December at 12:41 and holding, as the message that opened
+  the session says; not repeated. The session read off his disk at 15:24 `HEAD` at `8068bc8`,
+  `origin/master` the same, and one line in `git status --short`, the look's folder, which this
+  commit brings in.
+~~~~~
+
+Lines 8294–8301 of the version at `dbce477`:
+
+~~~~~
+- **Claude's, the next patch: K6** (DECISIONS, "Decision, 24 December 2026 — v1.1 is built …"). The
+  process log's line (`models/signal_router.py:244`), the simulated order (`live_trading.py`) and the
+  chart of a run with a plan (`utils/plotting.py`) say that the prediction is untested, in the words
+  the panel uses. It moves `code_hash` and restarts the forward measurement's count. With it: the
+  comment over `UNTESTED_TEXT` in `core/panel_render.py`, which says that the line goes when Goal B's
+  verdict "supports" the prediction, where Item 7 now asks for the result either way; R29 of rev 10;
+  K6 and the lines cited from those files in the Part 7 document. H3 stays, and no comment names it.
+- **Claude's, before Amazon's send: Item 16's list** (the same decision): each part of the engine,
+~~~~~
+
+Lines 8318–8319 of the version at `dbce477`:
+
+~~~~~
+  package …", its list). Done on 24 December: the send script, the cut, and v1.1's PDF and audit
+  copy, in the two scripts' lists as well. Left: the two items above; at the send, the endpoint
+~~~~~
+
+Line 8321 of the version at `dbce477`:
+
+~~~~~
+  commit, and the package counted again, which has about 10,290 tokens to grow by. If that is too few,
+~~~~~

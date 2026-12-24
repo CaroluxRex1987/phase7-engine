@@ -5,6 +5,7 @@ import json
 from models.signal_router import SignalRouter
 from models.risk_model import read_risk_verdict
 from core import config
+from core.panel_render import UNTESTED_TEXT
 
 
 class LiveTradingSimulator:
@@ -137,6 +138,9 @@ class LiveTradingSimulator:
             "symbol": result.get("symbol", "UNKNOWN"),
             "timeframe": result.get("timeframe", "UNKNOWN"),
             "decision": exit_data.get("action", "UNKNOWN"),
+            # The order names an action, so it carries the test status, in the
+            # panel's words (Item 7 of the Constitution, version 1.1).
+            "untested": UNTESTED_TEXT,
             # 15 OCTOBER 2026, B10 (DECISIONS, "Ruling, 15 October 2026 --
             # B10: two outputs agree with finding 4 and the action"). This
             # key was "entry_zone". Finding 4 (27 September) ruled that the

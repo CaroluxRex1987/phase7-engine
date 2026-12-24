@@ -34,16 +34,16 @@ is for one pair; the command line can name several, and `main.py:193`
 (`failed = [symbol for symbol in pairs if not run_pair(symbol)]`) runs them one after
 another. It prints a structured opinion: a directional bias, the gates a trade must pass,
 an entry, a stop, three targets and a recommended action. The panel is built by
-`core/panel_render.py:144` (`def render_panel(decision):`). Its sections, in order: the
-market readings, from `core/panel_render.py:1083` (`f"BIAS       :`) to
-`core/panel_render.py:1119` (`f"MACRO NOTE : {macro_note}`); the price, the band, the gates
-and the plan, from `core/panel_render.py:1121` (`f"{live_price_line}"`) to
-`core/panel_render.py:1136` (`f"{plan_lines}`); entry quality, `core/panel_render.py:1138`
+`core/panel_render.py:152` (`def render_panel(decision):`). Its sections, in order: the
+market readings, from `core/panel_render.py:1091` (`f"BIAS       :`) to
+`core/panel_render.py:1127` (`f"MACRO NOTE : {macro_note}`); the price, the band, the gates
+and the plan, from `core/panel_render.py:1129` (`f"{live_price_line}"`) to
+`core/panel_render.py:1144` (`f"{plan_lines}`); entry quality, `core/panel_render.py:1146`
 (`f"{_entry_quality_lines(entry, entry_score)}"`); the decision and its UNTESTED line,
-`core/panel_render.py:1150` (`f"DECISION      :`) and `core/panel_render.py:1152`
-(`f"UNTESTED      :`); the reasoning, `core/panel_render.py:1154`
-(`f"Decision Reasoning:`); the Exit Watch, `core/panel_render.py:1157`
-(`f"Exit Watch (advisory only`); and Bitcoin's section, `core/panel_render.py:1167`
+`core/panel_render.py:1158` (`f"DECISION      :`) and `core/panel_render.py:1160`
+(`f"UNTESTED      :`); the reasoning, `core/panel_render.py:1162`
+(`f"Decision Reasoning:`); the Exit Watch, `core/panel_render.py:1165`
+(`f"Exit Watch (advisory only`); and Bitcoin's section, `core/panel_render.py:1175`
 (`f"{btc_section}"`).
 
 The code can write sixteen actions. Seven name a side or none: `LONG` and `SHORT`
@@ -362,7 +362,7 @@ not name these seven. Check each for a defect of its own:
   (`def classify_risk_regime(self, volatility_state: str, stop_distance_pct: float) -> str:`);
 - a frame with no readable time axis is rejected: `data/validation.py:416`
   (`if not isinstance(df.index, pd.DatetimeIndex) and "timestamp" not in df.columns:`);
-- the panel's band distance says what it is measured from: `core/panel_render.py:693`
+- the panel's band distance says what it is measured from: `core/panel_render.py:701`
   (`f"BAND DISTANCE : {distance:.2f}% from the band's midpoint\n"`);
 - the series cleaner refuses a method it does not know: `indicators/indicators.py:135`
   (`accepted = ("forward_fill", "fill_value")`);
@@ -422,7 +422,7 @@ meets it. A requirement is a claim by the party under audit about what it wants,
 be mistaken.
 
 ⟦SEND: run `docs/build/check_audit_instruction.py` at the build commit; every citation in
-this document, line and quotation both, last held at `2294c9f` with R1 to R32 corrected.⟧
+this document, line and quotation both, last held with the patch after `dbce477` applied.⟧
 
 *The candles*
 
@@ -500,7 +500,7 @@ this document, line and quotation both, last held at `2294c9f` with R1 to R32 co
   bias prints no plan (finding 5)"; "Ruling, 23 December 2026 — entry 83: a failed reading
   no gate uses …", for the chart. `models/decision_model.py:929` (`if not risk_valid:`),
   `models/decision_model.py:1001` (`if raw_bias not in ("BULLISH", "BEARISH"):`),
-  `core/panel_render.py:464` (`plan_withheld = plan_is_withheld(raw_bias_val)`),
+  `core/panel_render.py:472` (`plan_withheld = plan_is_withheld(raw_bias_val)`),
   `core/engine_core.py:1708` (`risk_data=None if plan_is_withheld(raw_bias) else {`),
   `models/bias_engine.py:218` (`def plan_side(direction):`).
 
@@ -690,7 +690,7 @@ this document, line and quotation both, last held at `2294c9f` with R1 to R32 co
   and nothing else. A run on BTCUSDT itself has no such section: there Bitcoin is the
   asset. "Ruling, 5 October 2026 — round 8 triaged …" (its point 7); "Ruling, 16 December
   2026 — entry 47: BTC's record names the readings its own lines went without …".
-  `models/decision_model.py:117` (`def evaluate(`), `core/panel_render.py:124`
+  `models/decision_model.py:117` (`def evaluate(`), `core/panel_render.py:132`
   (`return "UNKNOWN"`), `models/btc_context.py:224`
   (`def name_missing_readings(regime: str, volatility: str,`), `core/engine_core.py:1064`
   (`if symbol.upper() != "BTCUSDT":`).
@@ -701,19 +701,24 @@ this document, line and quotation both, last held at `2294c9f` with R1 to R32 co
   bias as the prior …". `core/engine_core.py:1682` (`if measured_direction is None:`),
   `models/exit_model.py:268` (`since = ("the last measured run"`).
 - **R29.** The panel carries a line saying that a LONG or SHORT is a prediction no backtest
-  has tested. It is on every panel that shows a decision, whatever the action. This is a
-  requirement on the panel; Item 7 of the Constitution asks for more than this, and is
-  graded on its own words. "Ruling, 20 December 2026 — entry 23, C2: Item 7 keeps its text and gains one
-  sentence …"; "Ruling, 21 December 2026 — entry 78 goes as a patch of its own …".
-  `core/panel_render.py:28` (`UNTESTED_TEXT = (`), `core/panel_render.py:1152`
-  (`f"UNTESTED      : {UNTESTED_TEXT}\n"`).
+  has tested. It is on every panel that shows a decision, whatever the action. The process
+  log's line that names the action, the simulated order and the chart of a run with a plan
+  say it in the same words. Item 7 of the Constitution is graded on its own words, not on
+  these. "Ruling, 20 December 2026 — entry 23, C2: Item 7 keeps its text and gains one
+  sentence …"; "Ruling, 21 December 2026 — entry 78 goes as a patch of its own …"; for the
+  other three places, "Decision, 24 December 2026 — v1.1 is built …".
+  `core/panel_render.py:36` (`UNTESTED_TEXT = (`), `core/panel_render.py:1160`
+  (`f"UNTESTED      : {UNTESTED_TEXT}\n"`), `models/signal_router.py:246`
+  (`logger.info(f"Signal router successfully processed`), `live_trading.py:143`
+  (`"untested": UNTESTED_TEXT,`), `utils/plotting.py:253`
+  (`ax.set_xlabel(f"UNTESTED: {UNTESTED_TEXT}", fontsize=12)`).
 - **R30.** The panel shows, first in its price block, the price when the run fetched its 4h
   candles, marked as information only, above the decision close the plan is measured from;
   the chart draws a labelled line at it. A pinned file and a reply with no forming candle
   have no such price, and the panel then says which of the two it was. "Ruling, 17 December
-  2026 — the panel and the chart show the current price". `core/panel_render.py:963`
+  2026 — the panel and the chart show the current price". `core/panel_render.py:971`
   (`f"CURRENT PRICE : {c_current}${live_price:.{price_dp}f}{reset}"`),
-  `utils/plotting.py:289`
+  `utils/plotting.py:296`
   (`ax.axhline(live_price, color="#22d3ee", linestyle="-", linewidth=1.4,`).
 - **R31.** Each run that completes hashes the candles it read and archives them; a run
   whose archive could not be written goes on, and its record says that there is none. Nor
@@ -725,7 +730,7 @@ this document, line and quotation both, last held at `2294c9f` with R1 to R32 co
   began; the code names it at `core/lineage.py:89`
   (`# Viktor's ruling, 2 September 2026.`). `core/lineage.py:91` (`RETENTION_DAYS = 90`),
   `core/lineage.py:485` (`if os.path.getmtime(path) >= cutoff:`),
-  `core/engine_core.py:2036` (`"archive_path": archive_path,`), `core/panel_render.py:361`
+  `core/engine_core.py:2036` (`"archive_path": archive_path,`), `core/panel_render.py:369`
   (`logged_to = decision.get("decision_log_path") or ""`).
 - **R32.** Every error the router returns, whether a refusal, a failed fetch or a decision
   that could not be assembled, is recorded in a failure log of its own, beside the decision

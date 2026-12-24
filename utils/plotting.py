@@ -5,7 +5,7 @@ import os
 import numpy as np
 
 from core import config
-from core.panel_render import _price_decimals
+from core.panel_render import UNTESTED_TEXT, _price_decimals
 
 logger = logging.getLogger(__name__)
 
@@ -39,7 +39,8 @@ def plot_engine_chart(df, entry_data, risk_data, save_path="chart_output.png",
         - EMA20 / EMA50
         - Entry zone shading
         - ATR stop and targets T1 / T2 / T3, unless risk_data is None, which
-          says that this run has no plan to show
+          says that this run has no plan to show; and, under a chart that has
+          them, that the prediction they show is untested
         - The current price, when the run has one (live_price): a solid line
           named in the legend, the price itself at its right end
     
@@ -244,6 +245,12 @@ def plot_engine_chart(df, entry_data, risk_data, save_path="chart_output.png",
             # ============================================================
             # ATR STOP & TARGETS WITH ERROR HANDLING
             # ============================================================
+
+            # The stop and the targets show which side the plan is on, so a
+            # chart that draws them carries the test status, in the panel's
+            # words (Item 7 of the Constitution, version 1.1). First in this
+            # block: if it cannot be written, none of the four is drawn.
+            ax.set_xlabel(f"UNTESTED: {UNTESTED_TEXT}", fontsize=12)
 
             atr_stop = risk_data.get("atr_stop")
             targets = risk_data.get("targets", (None, None, None))

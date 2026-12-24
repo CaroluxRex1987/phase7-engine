@@ -1,5 +1,6 @@
 """
-Entry 78 -- the panel says that an action is untested.
+Entry 78 -- the panel says that an action is untested; and so do the process
+log's line, the simulated order and the chart of a run with a plan.
 
 Found on 20 December 2026, putting entry 23's C2 (DECISIONS, "Ruling,
 20 December 2026 -- entry 23, C2 ..."): the panel printed nothing saying that a
@@ -20,14 +21,40 @@ WHAT THESE TESTS HOLD
    reaches T1 before the stop, and it is untested.
 3. It fits the panel's width.
 
-Negative control, run in the Linux sandbox when this was written and not kept
-as a test: with the line taken out of render_panel, point 1 fails on every case.
+Version 1.1 of the Constitution, 24 December 2026, asks the same of every panel,
+chart, message or file that shows a person an action or a trade side (Item 7).
+Three places did not say it (DECISIONS, "Decision, 24 December 2026 -- v1.1 is
+built ..."):
+4. The router's line in the process log, which names the action.
+5. The simulated order, which names it too, and the file it is written to.
+6. The chart of a run with a plan: its stop and targets show the side. A chart
+   without a plan shows none and says nothing. A chart that cannot say it draws
+   no stop and no target.
+Each uses the panel's own words, UNTESTED_TEXT.
+
+Negative controls, run in the Linux sandbox when each part was written and not
+kept as tests: with the line taken out of render_panel, point 1 fails on every
+case; with the words taken out of one of the three places, that place's test
+fails; with the chart's words written after the stop and targets, the last test
+fails.
 
 All fixture-free, so run_tests.py runs them too.
 """
 
 import contextlib
 import io
+import json
+import logging
+import os
+import shutil
+import sys
+import tempfile
+
+import pytest
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+if HERE not in sys.path:
+    sys.path.insert(0, HERE)
 
 from core.panel_render import MAX_LINE_WIDTH, UNTESTED_TEXT, render_panel
 
@@ -88,3 +115,112 @@ def test_the_line_says_what_c2_says():
 
 def test_the_line_fits_the_panel():
     assert len(LINE) <= MAX_LINE_WIDTH, len(LINE)
+
+
+# --- 4. the process log ------------------------------------------------------
+
+def _router_lines(run):
+    """What `run` returned, and the lines the router logged that name an action."""
+    from models import signal_router
+
+    lines = []
+
+    class _Collect(logging.Handler):
+        def emit(self, record):
+            lines.append(record.getMessage())
+
+    handler, level = _Collect(level=logging.INFO), signal_router.logger.level
+    signal_router.logger.addHandler(handler)
+    signal_router.logger.setLevel(logging.INFO)
+    try:
+        with contextlib.redirect_stdout(io.StringIO()):
+            result = run()
+    finally:
+        signal_router.logger.setLevel(level)
+        signal_router.logger.removeHandler(handler)
+    return result, [line for line in lines if "Action:" in line]
+
+
+def test_the_process_logs_line_says_it_beside_the_action():
+    pytest.importorskip("pandas_ta")
+    import test_a_neutral_chart_draws_no_plan as entry82
+
+    for override, action in ((None, "CONSERVATIVE LONG"),
+                             ({"EMA50_Slope": -0.1}, "WAIT")):
+        (decision, _), lines = _router_lines(lambda: entry82._run(override))
+        assert decision["exit"]["action"] == action, decision["exit"]
+        assert len(lines) == 1, lines
+        assert lines[0].endswith(
+            f"-> Action: {action}; UNTESTED: {UNTESTED_TEXT}"), lines[0]
+
+
+# --- 5. the simulated order --------------------------------------------------
+
+def test_the_simulated_order_says_it_and_so_does_its_file():
+    pytest.importorskip("pandas_ta")
+    from live_trading import LiveTradingSimulator
+
+    work = tempfile.mkdtemp(prefix="phase7_untested_")
+    try:
+        simulator = LiveTradingSimulator(log_dir=work)
+        for action, raw in (("LONG", "BULLISH"), ("SHORT", "BEARISH")):
+            order = simulator._build_simulated_order(_decision(action, raw))
+            assert order["decision"] == action, order
+            assert order["untested"] == UNTESTED_TEXT, order
+            with open(simulator._log_simulated_trade(order), encoding="utf-8") as fh:
+                assert json.load(fh)["untested"] == UNTESTED_TEXT, action
+    finally:
+        shutil.rmtree(work, ignore_errors=True)
+
+
+# --- 6. the chart ------------------------------------------------------------
+
+PLAN_LINES = {"ATR Stop", "T1", "T2", "T3"}
+
+
+def _chart(risk_data):
+    """What the chart says under its dates, its plan's lines, what it logged."""
+    import test_the_current_price_is_shown as current_price
+    import utils.plotting as plotting
+
+    original = plotting.plot_engine_chart
+
+    def with_this_plan(**kwargs):
+        kwargs["risk_data"] = risk_data
+        return original(**kwargs)
+
+    plotting.plot_engine_chart = with_this_plan
+    try:
+        ax, problems = current_price._axes(live_price=0.12719)
+    finally:
+        plotting.plot_engine_chart = original
+    return (ax.get_xlabel(),
+            {line.get_label() for line in ax.get_lines()} & PLAN_LINES, problems)
+
+
+PLAN = {"atr_stop": 0.0764, "targets": (0.1769, 0.2272, 0.2775)}
+
+
+def test_the_chart_says_it_when_it_draws_a_plan_and_only_then():
+    said, drawn, problems = _chart(PLAN)
+    assert said == f"UNTESTED: {UNTESTED_TEXT}", said
+    assert drawn == PLAN_LINES and problems == [], (drawn, problems)
+    said, drawn, problems = _chart(None)
+    assert (said, drawn, problems) == ("", set(), []), (said, drawn, problems)
+
+
+def test_a_chart_that_cannot_say_it_draws_no_plan():
+    from matplotlib.axes import Axes
+
+    original = Axes.set_xlabel
+
+    def refuses(self, *args, **kwargs):
+        raise RuntimeError("forced by the test")
+
+    Axes.set_xlabel = refuses
+    try:
+        said, drawn, problems = _chart(PLAN)
+    finally:
+        Axes.set_xlabel = original
+    assert (said, drawn) == ("", set()), (said, drawn)
+    assert problems == ["Failed to process risk levels: forced by the test"], problems

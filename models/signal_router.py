@@ -7,7 +7,7 @@ import logging
 import math
 
 from core import config, decision_log
-from core.panel_render import render_panel
+from core.panel_render import UNTESTED_TEXT, render_panel
 from models.decision_model import DecisionModel
 # GLM F-7, extended -- 6 September 2026. See models/risk_model.py.
 from models.risk_model import read_risk_verdict
@@ -241,7 +241,10 @@ class SignalRouter:
                 if not logged_to:
                     logger.warning("decision log could not be written for this run")
 
-                logger.info(f"Signal router successfully processed {symbol} [{timeframe}] -> Action: {decision.get('exit', {}).get('action', 'UNKNOWN')}")
+                # This line names the action, so it carries the test status, in
+                # the panel's words (Item 7 of the Constitution, version 1.1).
+                logger.info(f"Signal router successfully processed {symbol} [{timeframe}] -> Action: {decision.get('exit', {}).get('action', 'UNKNOWN')}; "
+                            f"UNTESTED: {UNTESTED_TEXT}")
                 render_panel(decision)
                 return decision
 

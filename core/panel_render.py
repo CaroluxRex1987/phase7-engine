@@ -23,8 +23,16 @@ MAX_LINE_WIDTH = 125
 # 14 September 2026 (tests/test_setup_direction_box.py). The
 # panel said nothing of the kind from the redesign's stage 5, f6fff24, which
 # removed "Expected value (illustrative, not backtested)" with the EV line.
-# Its wording is Claude's, Viktor's to reverse. It stays until Goal B's
-# pre-registered verdict supports the prediction.
+# Its wording is Claude's, Viktor's to reverse.
+#
+# 24 December 2026, version 1.1 of the Constitution: Item 7 asks for the test
+# status wherever an action or a trade side is shown to a person. So the same
+# words are in the process log's line (models/signal_router.py), in the
+# simulated order (live_trading.py) and on the chart of a run with a plan
+# (utils/plotting.py). They stay until a Goal B result is recorded that applies
+# to the engine as it then is. From then on the result is shown in their place,
+# whether or not it supports the prediction: how often T1 was reached before the
+# stop, Goal B's comparative verdict, and the engine version that was tested.
 UNTESTED_TEXT = ("a LONG or SHORT is a prediction that price reaches T1 before the stop; "
                  "no backtest has tested it (Goal B)")
 

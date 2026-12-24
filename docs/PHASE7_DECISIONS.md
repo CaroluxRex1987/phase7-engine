@@ -13302,6 +13302,50 @@ most. On 24 December the steps that read and exported it went wrong.
 not move. Rev 10 has 6 marks left for the send, of 11, and its note at the top. No procedure the
 patch-delivery skill describes changes.
 
+## Decision, 24 December 2026 — K6 is fixed: the process log's line, the simulated order and the chart of a run with a plan say that the prediction is untested, in the panel's words
+
+*New in this file on 24 December 2026. Claude's, each point Viktor's to reverse before Amazon's
+send. Made and filed in the session that opened at 16:21 at `dbce477`, by its commit. It carries
+out the part on K6 of "Decision, 24 December 2026 — v1.1 is built …". No earlier entry is edited.*
+
+**What was decided.**
+
+1. **One text.** All three take the panel's `UNTESTED_TEXT`, so the four cannot come to say
+   different things, and a Goal B result is put in one place when there is one.
+2. **The process log** says it on the same line, after the action, on every run and whatever the
+   action, as the panel does. Nothing in the repository reads that line's end:
+   `docs/build/count_forward_measurement.py` reads the lines that start a run, end it or give its
+   error.
+3. **The simulated order** has a key of its own, `untested`, after `decision`.
+4. **The chart** says it under the dates, and only when it is given a plan. It is written before the
+   stop and the targets, in the same block, so a chart that cannot say it draws none of them. A
+   second line in the title was tried and looked as good, but the title is written after the lines
+   are drawn, and a failure there would have left them without it.
+5. **The comment over `UNTESTED_TEXT`** said that the line goes when Goal B's verdict supports the
+   prediction. It now says what Item 7 asks: the result is shown in its place either way.
+6. **H3 is not touched**, and no comment, test or docstring names it. The order's test uses a LONG
+   and a SHORT.
+
+**Found on the way: a fourth place.** `models/decision_model.py:898` logs "Invalid input types for
+decision engine, defaulting to WAIT", which names an action and does not say that it is untested.
+The inventory of 21 December and the decision of today both missed it. It is left: the engine builds
+the three inputs as dictionaries, so no run gets there. K6 of the Part 7 document now says this, in
+the place of the three. Changing it is one line, if Viktor wants it.
+
+**Read as outside Item 7:** the report of `docs/build/count_forward_measurement.py`, which counts
+the LONG and SHORT records of a period. It is the project's tool and not the engine's output, and it
+says "Actions, not trades".
+
+**What it weakens.** R29 of rev 10 now names the simulated order and cites a line of
+`live_trading.py`. That brings the auditor to the file H3 is in. It says nothing of H3, and leaving
+the order out of R29 would have been a requirement told in part.
+
+**What it changes now.** `code_hash` moves, by three files: `live_trading.py`,
+`models/signal_router.py` and `utils/plotting.py`; in `core/panel_render.py` only a comment changes.
+The forward measurement's count restarts. `run_hash` and the golden snapshots do not move, and no
+decision does. The auditor's package grows by about 2,700 tokens and has about 7,600 to spare
+(Ergo's tokenizer, a draft built with this commit applied, Linux sandbox). No procedure the patch-delivery skill describes changes.
+
 ## Working practice
 
 - **Deliver as a `.patch`, never a zip.** `git apply --check <file>.patch` first, then
