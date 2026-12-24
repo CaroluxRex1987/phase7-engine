@@ -232061,3 +232061,102 @@ Line 8986 of the version at `8dcd61a`:
 ~~~~~
 - **The model roster and the independence ledger are one document**, reissued on
 ~~~~~
+
+## 24 December 2026 — the lines the rewrite of PHASE7_NEXT.md removed from its version at `0259ad1`
+
+*Moved here on 24 December 2026 by the commit after `0259ad1`, which adds the Engineering Notes'
+first batch of two, v1.47, under "Ruling, 4 November 2026 — HISTORY keeps what each rewrite of
+PHASE7_NEXT.md removes, not the whole file" (DECISIONS). Below the rule, each block is a run of
+lines of the file as it stood at `0259ad1` that the rewrite deleted or replaced, word for word,
+labelled with its line numbers in that version. In the head block, "this commit" names `0259ad1`;
+the blocks further down were written by earlier commits, and it names those. The whole version:
+`git show 0259ad1:docs/PHASE7_NEXT.md`. Checked by `python docs/build/check_history_move.py`.*
+
+---
+
+Lines 3–9 of the version at `0259ad1`:
+
+~~~~~
+*23 December 2026, in the session that opened at 19:27 that day, on Opus 5.6. Written by the
+commit that follows `8dcd61a`: **the outside review's Part 3 and the Part 7 document are checked
+against the code** (DECISIONS, "Decision, 23 December 2026 — the outside review's Part 3 …"), so
+the whole review is. The four held-back defects are in the code as described. The document's
+framing is corrected, and five known things join its list, K7 to K11. How a borderline sentence
+is scored is fixed before the send. The ledger has its entry for the review. No engine file, test
+or tool changes.
+~~~~~
+
+Line 20 of the version at `0259ad1`:
+
+~~~~~
+**`8dcd61a`'s landing** was checked on 23 December at 19:16 and holds.
+~~~~~
+
+Line 24 of the version at `0259ad1`:
+
+~~~~~
+outside reviewer (paid). **Next, Claude's, in this order:** (1) the Engineering Notes (below);
+~~~~~
+
+Line 28 of the version at `0259ad1`:
+
+~~~~~
+forward measurement's first run on it, 22:05 on 23 December, wrote all ten pairs (Open items).
+~~~~~
+
+Line 31 of the version at `0259ad1`:
+
+~~~~~
+current with DECISIONS at `2294c9f`: four entries added since, this commit's included, none
+~~~~~
+
+Lines 42–49 of the version at `0259ad1`:
+
+~~~~~
+still on GitHub: deleting it is his call. The Engineering Notes are current through Entry
+#324, `7a4007d`, and thirty-eight commits behind: `2fed6cd`, `4160d27`, `b4c5bce`,
+`96d9abe`, `deddb2e`, `5459a91`, `f834c65`, `85e7fe3`, `66d0a2c`, `fc2d4d1`, `03ec41a`,
+`b8641d5`, `cb4d099`, `9cb82f4`, `52db05e`, `d428b6f`, `c432ea5`, `2824d5b`, `7c8c799`,
+`45c8257`, `d952d85`, `88877af`, `01501c4`, `0ea01e0`, `9eb9c65`, `8f28921`, `a4260e6`,
+`37330fa`, `9ac9475`, `d28ca18`, `928fb67`, `63493ce`, `fd1d53f`, `2294c9f`,
+`a40ac14`, `a7bd2aa`, `8dcd61a` and the commit that writes this line; their regeneration is next
+on Claude's list.
+~~~~~
+
+Lines 53–54 of the version at `0259ad1`:
+
+~~~~~
+lines this commit removed from the version at `8dcd61a` are in HISTORY, which points to
+that whole version in git. Viktor's usage is tight until its reset on Friday 25 December.
+~~~~~
+
+Lines 5818–5821 of the version at `0259ad1`:
+
+~~~~~
+- **Engineering Notes:** through Entry #324 (v1.46), which covers `7a4007d`; **eleven
+  commits are behind: `2fed6cd`, `4160d27`, `b4c5bce`, `96d9abe`, `deddb2e`, `5459a91`,
+  `f834c65`, `85e7fe3`, `66d0a2c`, `fc2d4d1` and the commit that writes this line;** the
+  two backup commits, `4160d27` and `fc2d4d1`, get an entry of their own as `7a78db5` did. v1.46 is `65c3626`, which as
+~~~~~
+
+Lines 5899–5900 of the version at `0259ad1`:
+
+~~~~~
+  Its sentence on the default pair, out of date from `85e7fe3`, is current again since
+  the commit that writes this line: it gives BLESSUSDT.
+~~~~~
+
+Lines 8198–8207 of the version at `0259ad1`:
+
+~~~~~
+- **Done this session: entry 23's outside reviewer is filed** (DECISIONS, "Ruling,
+  20 December 2026 — entry 23's outside reviewer is GPT-6 Astra …"), ruled in chat at
+  23:15 by Viktor's agreeing to Claude's suggestion. Closes Claude's Open item to propose
+  the reviewer. Docs only.
+- **`01501c4`'s landing:** checked on 20 December at 22:47 and holding, as the message
+  that opened this session says; not repeated. This session read off his disk, before
+  the patch was generated, the three files this commit's patch modifies, byte for byte
+  an autocrlf checkout of `01501c4`, and found no `.patch` or commit message file in the
+  root.
+- **By which model:** this session's work and its commit were Claude Opus 5.5's.
+~~~~~

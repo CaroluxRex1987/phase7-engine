@@ -1,12 +1,11 @@
 # Next step — read this first
 
-*23 December 2026, in the session that opened at 19:27 that day, on Opus 5.6. Written by the
-commit that follows `8dcd61a`: **the outside review's Part 3 and the Part 7 document are checked
-against the code** (DECISIONS, "Decision, 23 December 2026 — the outside review's Part 3 …"), so
-the whole review is. The four held-back defects are in the code as described. The document's
-framing is corrected, and five known things join its list, K7 to K11. How a borderline sentence
-is scored is fixed before the send. The ledger has its entry for the review. No engine file, test
-or tool changes.
+*24 December 2026, in the session that opened at 07:35 that day, on Opus 5.6. Written by the
+commit that follows `0259ad1`: **the Engineering Notes' first batch of two**, v1.47, Entries #325
+to #343, the nineteen commits from `2fed6cd` to `7c8c799`. Claude sized the
+work and suggested two batches, one session each, the first after his usage reset; Viktor
+answered that the reset was done, which Claude took as his yes. No engine file, test or tool
+changes, and nothing is ruled.
 **The project runs on Ubuntu since 22 December** (DECISIONS, "Decision, 22 December 2026 — the
 project runs on Ubuntu …").
 **The repository is `/home/msi/phase7_engine`**, a full clone with LF files; the files
@@ -17,18 +16,20 @@ folders before the move. **The forward measurement goes on** by a systemd user t
 (`systemd/`), first run at 06:05 on 22 December.
 It was paused from 10:01 on 22 December until 23 December, eight runs, and goes on since
 18:05 that day (Open items).
-**`8dcd61a`'s landing** was checked on 23 December at 19:16 and holds.
+**`0259ad1`'s landing** was checked on 24 December at 07:14 and holds (the message that opened
+the session of 07:35; not repeated).
 **Next, Viktor's:** v1.1 as a whole (`docs/Phase7_Constitution_v1.1_draft.md`; Items 16 and 7
 are approved, the rest is not), entry 81, whether the four-hourly run moves to a rented server
 (Open items), and, when the send is near, whether the changed text of rev 10 goes back to an
-outside reviewer (paid). **Next, Claude's, in this order:** (1) the Engineering Notes (below);
+outside reviewer (paid). **Next, Claude's, in this order:** (1) the Engineering Notes' second batch (below);
 (2) Amazon's send, whose own work is listed in "Decision, 21 December 2026 — round 9's
 package …" and "… the outside review's request …". **Rev 10 is not sendable.** A paid step waits for Viktor's yes to that step.
 `code_hash` stays `13a10e43ee9c65a4ddb775f22e03110df174c0bc0e7bde63434cfdb7dcced27b`; the
-forward measurement's first run on it, 22:05 on 23 December, wrote all ten pairs (Open items).
+forward measurement's first run on it, 22:05 on 23 December, wrote all ten pairs; the runs of
+02:05 and 06:05 on 24 December are missing (Open items).
 The counts are the 1238 tests of `8dcd61a`: with `pandas_ta` 1238 passed, without it 998 passed
 and 236 skipped, and `run_tests.py` 1169 / 0 / 0 with 31 not run. **The patch-delivery skill** is
-current with DECISIONS at `2294c9f`: four entries added since, this commit's included, none
+current with DECISIONS at `2294c9f`: four entries added since, the last by `0259ad1`, none
 changing a procedure in it. **Entry 76** moves before the audit only
 if Viktor says so (his, Open items).
 **Found on 20 December at 01:07, by Viktor:** `entry17_gate5_measurement_v1.md` is in
@@ -39,19 +40,18 @@ gets a version on 10 January 2027 …"). On 10 January the release gate stays cl
 audit is late January at the earliest, more likely February (DECISIONS, "Correction,
 19 December 2026 — the 10 January plan …", Claude's estimate, not measured). The redesign is
 built and merged (THE REDESIGN'S BUILD, below), and `master` runs it. `origin/redesign` is
-still on GitHub: deleting it is his call. The Engineering Notes are current through Entry
-#324, `7a4007d`, and thirty-eight commits behind: `2fed6cd`, `4160d27`, `b4c5bce`,
-`96d9abe`, `deddb2e`, `5459a91`, `f834c65`, `85e7fe3`, `66d0a2c`, `fc2d4d1`, `03ec41a`,
-`b8641d5`, `cb4d099`, `9cb82f4`, `52db05e`, `d428b6f`, `c432ea5`, `2824d5b`, `7c8c799`,
-`45c8257`, `d952d85`, `88877af`, `01501c4`, `0ea01e0`, `9eb9c65`, `8f28921`, `a4260e6`,
-`37330fa`, `9ac9475`, `d28ca18`, `928fb67`, `63493ce`, `fd1d53f`, `2294c9f`,
-`a40ac14`, `a7bd2aa`, `8dcd61a` and the commit that writes this line; their regeneration is next
-on Claude's list.
+still on GitHub: deleting it is his call. **The Engineering Notes** are current through Entry
+#343, `7c8c799`, and nineteen commits behind: `45c8257`, `d952d85`, `88877af`, `01501c4`,
+`0ea01e0`, `9eb9c65`, `8f28921`, `a4260e6`, `37330fa`, `9ac9475`, `d28ca18`, `928fb67`,
+`63493ce`, `fd1d53f`, `2294c9f`, `a40ac14`, `a7bd2aa`, `8dcd61a` and `0259ad1`. The commit that
+writes this line is a regeneration and gets no entry. **The second batch is those nineteen,
+Entries #344 to #362, v1.48, in a session of its own**, best pushed before about 29 December
+(the backup, next). A commit made before it adds one more.
 **The backup:**
 `fd1d53f`'s copies hold the live records written before 02:00 on 22 December; a push
 before about 29 December is not stopped for the backup (read from the rule, not run). The
-lines this commit removed from the version at `8dcd61a` are in HISTORY, which points to
-that whole version in git. Viktor's usage is tight until its reset on Friday 25 December.
+lines this commit removed from the version at `0259ad1` are in HISTORY, which points to
+that whole version in git.
 Viktor's open calls are in Open items.
 This file is the project's current-state entry point: it states only what is true right
 now and what to do next, and is rewritten each session, not appended to. Standing
@@ -5815,10 +5815,15 @@ only: no engine code, no test, no tooling; it moves no `code_hash`.
   then run on Windows at 09:06 on 12 October: both matched (792; 721 / 0 / 32). One test,
   `test_the_commit_messages_up_to_the_tag_are_round_7s_to_the_byte`, runs `git log` up
   to the tag `round7-sent-2026-09-30`: it needs the tag, which a full clone has.
-- **Engineering Notes:** through Entry #324 (v1.46), which covers `7a4007d`; **eleven
-  commits are behind: `2fed6cd`, `4160d27`, `b4c5bce`, `96d9abe`, `deddb2e`, `5459a91`,
-  `f834c65`, `85e7fe3`, `66d0a2c`, `fc2d4d1` and the commit that writes this line;** the
-  two backup commits, `4160d27` and `fc2d4d1`, get an entry of their own as `7a78db5` did. v1.46 is `65c3626`, which as
+- **Engineering Notes:** through Entry #343 (v1.47), which covers `7c8c799`; **nineteen
+  commits are behind, `45c8257` to `0259ad1`, named in the head block.** v1.47 covers the
+  nineteen commits from `2fed6cd` to `7c8c799`, one entry each, the first of two batches; the
+  two backup commits, `4160d27` and `fc2d4d1`, have an entry of their own as `7a78db5` did.
+  Each is written from its commit's own message, read whole in the session of 07:35 on
+  24 December; no DECISIONS entry was read, and none is re-checked against the code or the
+  running engine. `code_hash` was computed on every one of the nineteen trees under Python
+  3.12.10 (Linux sandbox), and every value is its commit's message's.
+  **v1.46** is `65c3626`, which as
   the regeneration has no entry (a commit that regenerates the Notes cannot cover itself, Entry #144); every
   later commit adds one until the next regeneration. It covers the ten commits from
   `cfa7b88` to `7a4007d`, one entry each: `cfa7b88`, entry 20, `1e8810a`, entry 24,
@@ -5896,8 +5901,9 @@ only: no engine code, no test, no tooling; it moves no `code_hash`.
   One page of the new entries was rendered and looked at; the others were read as
   extracted text only.
 - **Portfolio Document and AI-Attribution Statement:** both current with their scripts.
-  Its sentence on the default pair, out of date from `85e7fe3`, is current again since
-  the commit that writes this line: it gives BLESSUSDT.
+  The Portfolio Document's sentence on the default pair, out of date from `85e7fe3`, is
+  current again since `45c8257`: it gives BLESSUSDT. Whether the rest of its text still
+  matches the engine after waves 3 and 4 is not checked (24 December).
   The Attribution Statement's script and PDF last changed at `923afaf` (this bullet
   said they "change in the commit that writes this line" from `fef9b4a` to `5acbf80`;
   corrected on 26 November); its script rebuilt unchanged first gave the committed PDF's extracted text exactly
@@ -8195,16 +8201,12 @@ Each code commit is its own commit and updates this file for its own landing.
 
 ## Resolved this session
 
-- **Done this session: entry 23's outside reviewer is filed** (DECISIONS, "Ruling,
-  20 December 2026 — entry 23's outside reviewer is GPT-6 Astra …"), ruled in chat at
-  23:15 by Viktor's agreeing to Claude's suggestion. Closes Claude's Open item to propose
-  the reviewer. Docs only.
-- **`01501c4`'s landing:** checked on 20 December at 22:47 and holding, as the message
-  that opened this session says; not repeated. This session read off his disk, before
-  the patch was generated, the three files this commit's patch modifies, byte for byte
-  an autocrlf checkout of `01501c4`, and found no `.patch` or commit message file in the
-  root.
-- **By which model:** this session's work and its commit were Claude Opus 5.5's.
+- **Done in the session that opened at 07:35 on 24 December:** the Engineering Notes' first
+  batch, v1.47, sized before it was started and split in two at Claude's suggestion. Docs only.
+- **`0259ad1`'s landing:** checked on 24 December at 07:14 and holding, as the message that
+  opened the session says; not repeated. The session read off his disk, before the patch was
+  generated, `HEAD` at `0259ad1`, an empty `git status --short` and the same index as a clone's.
+- **By which model:** the session's work and its commit were Claude Opus 5.6's.
 
 ## Open items
 
@@ -8581,6 +8583,9 @@ give, not a decision.
   - **The first scheduled run on `13a10e43…`, 22:05 on 23 December**, read off his disk at
     22:08: ten records, 22:05:04 to 22:05:27, one a pair, none degraded, on the candle that
     closed at 20:00 UTC. That version's count starts there.
+  - **Missing, 24 December:** the runs of 02:05 and 06:05. Read off his disk at 07:41 that day:
+    the newest scheduled record and the process log's last line are those of 22:05 on
+    23 December. By his word above, the PC was off, asleep or on battery.
   - **The task until then**, created by Viktor after `0491b84`'s push: `Phase7\forward
     measurement` in Windows Task Scheduler, `pythonw.exe` with the same pairs at the same
     minutes, from 14:05 on 17 October to 02:05 on 22 December.
