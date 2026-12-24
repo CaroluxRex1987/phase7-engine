@@ -232160,3 +232160,78 @@ Lines 8198–8207 of the version at `0259ad1`:
   root.
 - **By which model:** this session's work and its commit were Claude Opus 5.5's.
 ~~~~~
+
+## 24 December 2026 — the lines the rewrite of PHASE7_NEXT.md removed from its version at `9adadc9`
+
+*Moved here on 24 December 2026 by the commit after `9adadc9`, which adds the Engineering Notes'
+second batch of two, v1.48, under "Ruling, 4 November 2026 — HISTORY keeps what each rewrite of
+PHASE7_NEXT.md removes, not the whole file" (DECISIONS). Below the rule, each block is a run of
+lines of the file as it stood at `9adadc9` that the rewrite deleted or replaced, word for word,
+labelled with its line numbers in that version. "The commit that writes this line" in them names
+`9adadc9`, and so does "this commit". The whole version: `git show 9adadc9:docs/PHASE7_NEXT.md`.
+Checked by `python docs/build/check_history_move.py`.*
+
+---
+
+Lines 3–8 of the version at `9adadc9`:
+
+~~~~~
+*24 December 2026, in the session that opened at 07:35 that day, on Opus 5.6. Written by the
+commit that follows `0259ad1`: **the Engineering Notes' first batch of two**, v1.47, Entries #325
+to #343, the nineteen commits from `2fed6cd` to `7c8c799`. Claude sized the
+work and suggested two batches, one session each, the first after his usage reset; Viktor
+answered that the reset was done, which Claude took as his yes. No engine file, test or tool
+changes, and nothing is ruled.
+~~~~~
+
+Lines 19–20 of the version at `9adadc9`:
+
+~~~~~
+**`0259ad1`'s landing** was checked on 24 December at 07:14 and holds (the message that opened
+the session of 07:35; not repeated).
+~~~~~
+
+Lines 24–25 of the version at `9adadc9`:
+
+~~~~~
+outside reviewer (paid). **Next, Claude's, in this order:** (1) the Engineering Notes' second batch (below);
+(2) Amazon's send, whose own work is listed in "Decision, 21 December 2026 — round 9's
+~~~~~
+
+Lines 44–49 of the version at `9adadc9`:
+
+~~~~~
+#343, `7c8c799`, and nineteen commits behind: `45c8257`, `d952d85`, `88877af`, `01501c4`,
+`0ea01e0`, `9eb9c65`, `8f28921`, `a4260e6`, `37330fa`, `9ac9475`, `d28ca18`, `928fb67`,
+`63493ce`, `fd1d53f`, `2294c9f`, `a40ac14`, `a7bd2aa`, `8dcd61a` and `0259ad1`. The commit that
+writes this line is a regeneration and gets no entry. **The second batch is those nineteen,
+Entries #344 to #362, v1.48, in a session of its own**, best pushed before about 29 December
+(the backup, next). A commit made before it adds one more.
+~~~~~
+
+Line 53 of the version at `9adadc9`:
+
+~~~~~
+lines this commit removed from the version at `0259ad1` are in HISTORY, which points to
+~~~~~
+
+Lines 5818–5819 of the version at `9adadc9`:
+
+~~~~~
+- **Engineering Notes:** through Entry #343 (v1.47), which covers `7c8c799`; **nineteen
+  commits are behind, `45c8257` to `0259ad1`, named in the head block.** v1.47 covers the
+~~~~~
+
+Lines 8204–8206 of the version at `9adadc9`:
+
+~~~~~
+- **Done in the session that opened at 07:35 on 24 December:** the Engineering Notes' first
+  batch, v1.47, sized before it was started and split in two at Claude's suggestion. Docs only.
+- **`0259ad1`'s landing:** checked on 24 December at 07:14 and holding, as the message that
+~~~~~
+
+Line 8208 of the version at `9adadc9`:
+
+~~~~~
+  generated, `HEAD` at `0259ad1`, an empty `git status --short` and the same index as a clone's.
+~~~~~

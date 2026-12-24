@@ -1,11 +1,9 @@
 # Next step — read this first
 
-*24 December 2026, in the session that opened at 07:35 that day, on Opus 5.6. Written by the
-commit that follows `0259ad1`: **the Engineering Notes' first batch of two**, v1.47, Entries #325
-to #343, the nineteen commits from `2fed6cd` to `7c8c799`. Claude sized the
-work and suggested two batches, one session each, the first after his usage reset; Viktor
-answered that the reset was done, which Claude took as his yes. No engine file, test or tool
-changes, and nothing is ruled.
+*24 December 2026, in the session that opened at 08:25 that day, on Opus 5.6. Written by the
+commit that follows `9adadc9`: **the Engineering Notes' second batch of two**, v1.48, Entries #344
+to #362, the nineteen commits from `45c8257` to `0259ad1`. The Notes are current. No engine file,
+test or tool changes, and nothing is ruled.
 **The project runs on Ubuntu since 22 December** (DECISIONS, "Decision, 22 December 2026 — the
 project runs on Ubuntu …").
 **The repository is `/home/msi/phase7_engine`**, a full clone with LF files; the files
@@ -16,13 +14,12 @@ folders before the move. **The forward measurement goes on** by a systemd user t
 (`systemd/`), first run at 06:05 on 22 December.
 It was paused from 10:01 on 22 December until 23 December, eight runs, and goes on since
 18:05 that day (Open items).
-**`0259ad1`'s landing** was checked on 24 December at 07:14 and holds (the message that opened
-the session of 07:35; not repeated).
+**`9adadc9`'s landing** was checked on 24 December at 08:25 and holds (the message that opened
+the session of 08:25; not repeated).
 **Next, Viktor's:** v1.1 as a whole (`docs/Phase7_Constitution_v1.1_draft.md`; Items 16 and 7
 are approved, the rest is not), entry 81, whether the four-hourly run moves to a rented server
 (Open items), and, when the send is near, whether the changed text of rev 10 goes back to an
-outside reviewer (paid). **Next, Claude's, in this order:** (1) the Engineering Notes' second batch (below);
-(2) Amazon's send, whose own work is listed in "Decision, 21 December 2026 — round 9's
+outside reviewer (paid). **Next, Claude's:** the work before Amazon's send, listed in "Decision, 21 December 2026 — round 9's
 package …" and "… the outside review's request …". **Rev 10 is not sendable.** A paid step waits for Viktor's yes to that step.
 `code_hash` stays `13a10e43ee9c65a4ddb775f22e03110df174c0bc0e7bde63434cfdb7dcced27b`; the
 forward measurement's first run on it, 22:05 on 23 December, wrote all ten pairs; the runs of
@@ -41,16 +38,12 @@ audit is late January at the earliest, more likely February (DECISIONS, "Correct
 19 December 2026 — the 10 January plan …", Claude's estimate, not measured). The redesign is
 built and merged (THE REDESIGN'S BUILD, below), and `master` runs it. `origin/redesign` is
 still on GitHub: deleting it is his call. **The Engineering Notes** are current through Entry
-#343, `7c8c799`, and nineteen commits behind: `45c8257`, `d952d85`, `88877af`, `01501c4`,
-`0ea01e0`, `9eb9c65`, `8f28921`, `a4260e6`, `37330fa`, `9ac9475`, `d28ca18`, `928fb67`,
-`63493ce`, `fd1d53f`, `2294c9f`, `a40ac14`, `a7bd2aa`, `8dcd61a` and `0259ad1`. The commit that
-writes this line is a regeneration and gets no entry. **The second batch is those nineteen,
-Entries #344 to #362, v1.48, in a session of its own**, best pushed before about 29 December
-(the backup, next). A commit made before it adds one more.
+#362, `0259ad1` (v1.48). The two commits that regenerated them, `9adadc9` and the one that
+writes this line, get no entry (Entry #144); the next commit is the first one behind.
 **The backup:**
 `fd1d53f`'s copies hold the live records written before 02:00 on 22 December; a push
 before about 29 December is not stopped for the backup (read from the rule, not run). The
-lines this commit removed from the version at `0259ad1` are in HISTORY, which points to
+lines this commit removed from the version at `9adadc9` are in HISTORY, which points to
 that whole version in git.
 Viktor's open calls are in Open items.
 This file is the project's current-state entry point: it states only what is true right
@@ -5815,8 +5808,14 @@ only: no engine code, no test, no tooling; it moves no `code_hash`.
   then run on Windows at 09:06 on 12 October: both matched (792; 721 / 0 / 32). One test,
   `test_the_commit_messages_up_to_the_tag_are_round_7s_to_the_byte`, runs `git log` up
   to the tag `round7-sent-2026-09-30`: it needs the tag, which a full clone has.
-- **Engineering Notes:** through Entry #343 (v1.47), which covers `7c8c799`; **nineteen
-  commits are behind, `45c8257` to `0259ad1`, named in the head block.** v1.47 covers the
+- **Engineering Notes:** through Entry #362 (v1.48), which covers `0259ad1`; **no commit is
+  behind.** v1.48 covers the nineteen commits from `45c8257` to `0259ad1`, one entry each, the
+  second of two batches; the backup commit `fd1d53f` has an entry of its own. Each is written
+  from its commit's own message, read whole in the session of 08:25 on 24 December; no DECISIONS
+  entry was read for them, and none is re-checked against the code or the running engine.
+  `code_hash` was computed on every one of the nineteen trees under Python 3.12.10 (Linux
+  sandbox), and every value is its commit's message's; four moves, and neither golden fixture
+  changed in the range. **v1.47** is `9adadc9`, which as a regeneration has no entry. It covers the
   nineteen commits from `2fed6cd` to `7c8c799`, one entry each, the first of two batches; the
   two backup commits, `4160d27` and `fc2d4d1`, have an entry of their own as `7a78db5` did.
   Each is written from its commit's own message, read whole in the session of 07:35 on
@@ -8201,11 +8200,11 @@ Each code commit is its own commit and updates this file for its own landing.
 
 ## Resolved this session
 
-- **Done in the session that opened at 07:35 on 24 December:** the Engineering Notes' first
-  batch, v1.47, sized before it was started and split in two at Claude's suggestion. Docs only.
-- **`0259ad1`'s landing:** checked on 24 December at 07:14 and holding, as the message that
+- **Done in the session that opened at 08:25 on 24 December:** the Engineering Notes' second
+  batch, v1.48, as sized and agreed before `9adadc9`. Docs only.
+- **`9adadc9`'s landing:** checked on 24 December at 08:25 and holding, as the message that
   opened the session says; not repeated. The session read off his disk, before the patch was
-  generated, `HEAD` at `0259ad1`, an empty `git status --short` and the same index as a clone's.
+  generated, `HEAD` at `9adadc9`, an empty `git status --short` and the same index as a clone's.
 - **By which model:** the session's work and its commit were Claude Opus 5.6's.
 
 ## Open items
