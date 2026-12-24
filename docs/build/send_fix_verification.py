@@ -45,9 +45,10 @@ package a fresh full audit would cost.
 
 Usage (from the repository root):
 
-    set OPENROUTER_API_KEY=sk-or-...
     python docs/build/send_fix_verification.py
     python docs/build/send_fix_verification.py --send
+
+The send asks for the OpenRouter key itself and does not show it (_openrouter_key.py).
 """
 
 from __future__ import annotations
@@ -55,8 +56,8 @@ from __future__ import annotations
 import argparse
 import datetime as _dt
 import hashlib
+import importlib.util
 import json
-import os
 import sys
 import time
 from pathlib import Path
@@ -145,6 +146,17 @@ For each of the five, answer: Fixed / Not fixed / Partially fixed, with one
 line citing the specific code that supports the verdict. Then, separately
 and only if you have one: anything else you noticed, unprompted.
 """
+
+
+def _load_ask_key():
+    path = Path(__file__).with_name("_openrouter_key.py")
+    spec = importlib.util.spec_from_file_location("phase7_fix_verify_key", path)
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module.ask_key
+
+
+ask_key = _load_ask_key()
 
 
 def _utc_now() -> _dt.datetime:
@@ -430,13 +442,7 @@ def main(argv: list[str] | None = None) -> int:
         print("\nDry run. Nothing was sent. Re-run with --send to make the call.")
         return 0
 
-    api_key = os.environ.get("OPENROUTER_API_KEY", "").strip()
-    if not api_key:
-        raise SystemExit(
-            "OPENROUTER_API_KEY is not set in this shell.\n"
-            "    set OPENROUTER_API_KEY=sk-or-...\n"
-            "then run this command again in the same window."
-        )
+    api_key = ask_key()
 
     run_dir = args.out_dir or _open_run_dir(repo_root, args.force)
     run_dir.mkdir(parents=True, exist_ok=True)

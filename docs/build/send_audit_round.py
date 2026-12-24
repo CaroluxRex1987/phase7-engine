@@ -217,11 +217,13 @@ runs in all. The design below is Claude's under the delegation of
 
 Usage (from the repository root):
 
-    export OPENROUTER_API_KEY=sk-or-...
     python docs/build/build_audit_package.py
     python docs/build/send_audit_round.py --tokenizer-dir <folder>
     python docs/build/send_audit_round.py --tokenizer-dir <folder> --send
     python docs/build/send_audit_round.py --tokenizer-dir <folder> --send-part7
+
+Both sends ask for the OpenRouter key themselves, once every check that costs nothing
+has passed, and do not show it (_openrouter_key.py).
 
 The tokenizer folder is Ergo's:
 /home/msi/Phase_7_Engine_Random_Files/Docs/04_Data/Ergo-1.0_tokenizer_6c3135e
@@ -234,7 +236,6 @@ import datetime as _dt
 import hashlib
 import importlib.util
 import json
-import os
 import subprocess
 import sys
 import time
@@ -292,12 +293,12 @@ PRICE_OUT = 3.30 / 1_000_000
 # several rounds' directories carry the same filenames.
 #
 # rev10 is round 9's instruction. Revs 1-9 stay in docs/audit_package/ unedited,
-# per the document's own preservation rule. If v1.1 of the Constitution is
-# approved before the send, its audit copy takes v1.0's place here and in
-# build_audit_package.py; tests/test_send_audit_round.py holds the two lists equal.
+# per the document's own preservation rule. The Constitution is v1.1, ratified on
+# 24 December 2026, in the auditor's copy; tests/test_send_audit_round.py holds this
+# list and build_audit_package.py's equal.
 INSTRUCTION_FILE = "item16_review_instruction_rev10.md"
 MESSAGE1_ATTACHMENTS = [
-    "Phase7_Constitution_v1.0_RATIFIED_AUDITCOPY.txt",
+    "Phase7_Constitution_v1.1_RATIFIED_AUDITCOPY.txt",
     "phase7_engine_source.md",
     "phase7_test_suite.md",
     "MANIFEST.md",
@@ -375,15 +376,16 @@ PROBE_MAX_TOKENS = 8_192
 GENERATION_LOOKUP_WAITS = (5,) * 6 + (15,) * 6 + (30,) * 6
 
 
-def _load_token_check():
-    path = Path(__file__).with_name("package_token_check.py")
-    spec = importlib.util.spec_from_file_location("phase7_send_token_check", path)
+def _load(name: str):
+    path = Path(__file__).with_name(name + ".py")
+    spec = importlib.util.spec_from_file_location("phase7_send_" + name.strip("_"), path)
     module = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(module)
     return module
 
 
-token_check = _load_token_check()
+token_check = _load("package_token_check")
+ask_key = _load("_openrouter_key").ask_key
 
 
 def _utc_now() -> _dt.datetime:
@@ -1048,7 +1050,7 @@ def send(body: dict, api_key: str, run_dir: Path, metadata: dict, prefix: str) -
 
 
 def main(argv: list[str] | None = None, repo_root: Path | None = None, models=None,
-         counter_factory=None, send_fn=None, probe_fn=None) -> int:
+         counter_factory=None, send_fn=None, probe_fn=None, key_fn=None) -> int:
     repo_root = repo_root or Path(__file__).resolve().parents[2]
     round_dir = repo_root / "docs" / "audit_package" / ROUND
     send_fn = send_fn or send
@@ -1182,16 +1184,10 @@ def main(argv: list[str] | None = None, repo_root: Path | None = None, models=No
         body = build_request_body(payload, args.allow_data_collection)
         prefix = TURN1
 
-    api_key = os.environ.get("OPENROUTER_API_KEY", "").strip()
-    if not api_key:
-        raise SystemExit(
-            "OPENROUTER_API_KEY is not set in this shell.\n"
-            "    export OPENROUTER_API_KEY=sk-or-...\n"
-            "then run this command again in the same window."
-        )
-
     if prefix == TURN1:
         run_dir = _next_run_dir(repo_root)
+    api_key = (key_fn or ask_key)()
+    if prefix == TURN1:
         probe = probe_fn(build_probe_body(args.allow_data_collection), api_key)
         metadata["reasoning_probe"] = probe
         shown = probe.get("reasoning_tokens")

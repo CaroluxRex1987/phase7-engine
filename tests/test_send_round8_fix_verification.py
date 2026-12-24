@@ -440,17 +440,10 @@ class _Repo:
     def main(self, argv, context=10_000_000, spy=None, probe=None):
         spy = spy if spy is not None else _Spy()
         probe = probe if probe is not None else _Probe()
-        saved = os.environ.get("OPENROUTER_API_KEY")
-        os.environ["OPENROUTER_API_KEY"] = "sk-or-test"
-        try:
-            with self.patched(), contextlib.redirect_stdout(io.StringIO()):
-                code = svr.main(argv, repo_root=self.root, models=_models(self.tok, context),
-                                counter_factory=_words, send_fn=spy, probe_fn=probe)
-        finally:
-            if saved is None:
-                os.environ.pop("OPENROUTER_API_KEY", None)
-            else:
-                os.environ["OPENROUTER_API_KEY"] = saved
+        with self.patched(), contextlib.redirect_stdout(io.StringIO()):
+            code = svr.main(argv, repo_root=self.root, models=_models(self.tok, context),
+                            counter_factory=_words, send_fn=spy, probe_fn=probe,
+                            key_fn=lambda: "sk-or-test")
         return code, spy, probe
 
     def refused(self, argv, probe=None, probes=0, context=10_000_000):

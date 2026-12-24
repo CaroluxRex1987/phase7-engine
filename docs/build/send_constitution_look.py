@@ -36,15 +36,15 @@ Usage (from the repository root):
 
     python docs/build/send_constitution_look.py
     git tag v1.1-look-sent-<date>
-    export OPENROUTER_API_KEY=sk-or-...
     python docs/build/send_constitution_look.py --send
+
+The send asks for the OpenRouter key itself and does not show it (_openrouter_key.py).
 """
 
 from __future__ import annotations
 
 import argparse
 import importlib.util
-import os
 import re
 import sys
 from pathlib import Path
@@ -117,7 +117,8 @@ def refuse_a_second_look(repo: Path) -> None:
                          "another is a decision first. Nothing was sent.")
 
 
-def main(argv=None, repo_root: Path | None = None, probe=None, send=None) -> int:
+def main(argv=None, repo_root: Path | None = None, probe=None, send=None,
+         key_fn=None) -> int:
     repo = repo_root or Path(__file__).resolve().parents[2]
     parser = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
     parser.add_argument("--send", action="store_true",
@@ -146,9 +147,7 @@ def main(argv=None, repo_root: Path | None = None, probe=None, send=None) -> int
         print("\nDry run. Nothing was sent.")
         return 0
 
-    api_key = os.environ.get("OPENROUTER_API_KEY", "").strip()
-    if not api_key:
-        raise SystemExit("OPENROUTER_API_KEY is not set in this shell. Nothing was sent.")
+    api_key = (key_fn or tools.ask_key)()
     model, probes = (probe or review.probe)(api_key)
     run_dir = (repo / "docs" / "audit_reports"
                / (RUN_DIR_PREFIX + tools._utc_now().strftime("%Y-%m-%d")))

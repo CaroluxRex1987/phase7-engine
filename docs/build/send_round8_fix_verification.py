@@ -84,8 +84,9 @@ Usage (from the repository root):
 
     python docs/build/send_round8_fix_verification.py --tokenizer-dir <folder>
     git tag round8-verify-sent-<date>
-    set OPENROUTER_API_KEY=sk-or-...
     python docs/build/send_round8_fix_verification.py --tokenizer-dir <folder> --send
+
+The send asks for the OpenRouter key itself and does not show it (_openrouter_key.py).
 
 The tokenizer folder is MiMo's, as for round 8:
 G:\\Phase_7_Engine_Random_Files\\Docs\\04_Data\\MiMo-V2.6-Pro-MOPD_tokenizer_adea8e2
@@ -98,7 +99,6 @@ import datetime as _dt
 import hashlib
 import importlib.util
 import json
-import os
 import re
 import subprocess
 import sys
@@ -186,15 +186,16 @@ _DIFF_ARGS = ("diff", "--no-color", "--no-ext-diff", "--no-textconv", "--no-rena
               "--src-prefix=a/", "--dst-prefix=b/")
 
 
-def _load_token_check():
-    path = Path(__file__).with_name("package_token_check.py")
-    spec = importlib.util.spec_from_file_location("phase7_verify_token_check", path)
+def _load(name: str):
+    path = Path(__file__).with_name(name + ".py")
+    spec = importlib.util.spec_from_file_location("phase7_verify_" + name.strip("_"), path)
     module = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(module)
     return module
 
 
-token_check = _load_token_check()
+token_check = _load("package_token_check")
+ask_key = _load("_openrouter_key").ask_key
 
 
 def _utc_now() -> _dt.datetime:
@@ -724,7 +725,7 @@ def send(body: dict, api_key: str, run_dir: Path, metadata: dict, post=None,
 
 
 def main(argv=None, repo_root: Path | None = None, models=None, counter_factory=None,
-         send_fn=None, probe_fn=None) -> int:
+         send_fn=None, probe_fn=None, key_fn=None) -> int:
     repo = repo_root or Path(__file__).resolve().parents[2]
     send_fn = send_fn or send
     probe_fn = probe_fn or probe
@@ -785,11 +786,7 @@ def main(argv=None, repo_root: Path | None = None, models=None, counter_factory=
     check_runs(repo, payload_sha256, args.second_run)
     run_dir = next_run_dir(repo)
 
-    api_key = os.environ.get("OPENROUTER_API_KEY", "").strip()
-    if not api_key:
-        raise SystemExit("OPENROUTER_API_KEY is not set in this shell.\n"
-                         "    set OPENROUTER_API_KEY=sk-or-...\n"
-                         "then run this command again in the same window.")
+    api_key = (key_fn or ask_key)()
     model, probes, served = probe_and_choose(api_key, probe_fn, args.allow_data_collection,
                                              args.different_checkpoint)
     metadata = {

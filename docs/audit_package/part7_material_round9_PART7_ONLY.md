@@ -2,10 +2,10 @@
 
 *Written for round 9 on 21 December 2026 by Claude, under the project owner's delegation of
 this audit, and corrected on 23 December, after a reader from another lab had compared it with
-the source, and on 24 December in Section 5. Section 12 of your instruction said the second
-message would describe a document the project wrote for the Part 7 pass. This is it. Rounds 7
-and 8 had a document of the same kind, about the engine before its redesign; only round 8's
-reviewer was sent one.*
+the source, and on 24 December in Section 5 and in K6 and K7. Section 12 of your instruction
+said the second message would describe a document the project wrote for the Part 7 pass. This is
+it. Rounds 7 and 8 had a document of the same kind, about the engine before its redesign; only
+round 8's reviewer was sent one.*
 
 **Every defect in Section 3 was known to the project before your package was sent, and none
 has been fixed. Four of them are what your Parts 1–6 are measured against. Your instruction
@@ -143,17 +143,21 @@ caller other than the engine.
 - **K5. One value recorded under two names.** `core/engine_core.py:1015`
   (`detailed_bias = raw_bias`), and Bitcoin's, `core/engine_core.py:1181`
   (`btc_detailed_bias = btc_raw_bias`). The two differed until the redesign.
-- **K6. Two places show an action without the UNTESTED line.** R29 covers the panel. The
-  process log's line, `models/signal_router.py:244`
+- **K6. Three places show an action or a side without the UNTESTED line.** R29 covers the panel.
+  The process log's line, `models/signal_router.py:244`
   (`logger.info(f"Signal router successfully processed {symbol} [{timeframe}] -> Action:`),
-  and the simulated order (H3) name the action and do not say that it is untested. Whether that
-  breaks a rule depends on the Constitution you were given. Version 1.1's Item 7 asks for it
-  wherever a person is given an action; version 1.0's does not.
+  and the simulated order (H3) name the action and do not say that it is untested. The chart
+  names no action, but on a run with a plan it draws the stop and the targets, and so shows the
+  side, and does not say it either: `utils/plotting.py:258`
+  (`ax.axhline(atr_stop, color="red", linestyle="--", linewidth=1.2, label="ATR Stop")`). Item 7
+  has asked for it in all of them since version 1.1, 24 December 2026.
 - **K7. AGGRESSIVE cannot be reached.** R16 and R20 say why.
   `models/decision_model.py:643` (`aggressive_allowed = regime in ("NORMAL RISK", "LOW RISK")`)
   asks for a regime that only LOW and MEDIUM volatility give, and neither can pass the floor
-  under Target 1. A side that would be AGGRESSIVE is a plain LONG or SHORT. Whether the
-  tier stays is the project owner's, and open.
+  under Target 1. A side that would be AGGRESSIVE is a plain LONG or SHORT. Item 16, since
+  version 1.1, asks that a part which decides be shown able to change an output on inputs the
+  whole engine can receive; this one cannot be. Whether the tier stays is the project owner's,
+  and open.
 - **K8. No gate asks whether the plan's stop and targets are numbers.** The check that the plan
   points the action's way lets the action stand when it cannot read the targets,
   `models/decision_model.py:721` (`if plan is None:`). Called directly with a passed risk

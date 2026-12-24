@@ -1,5 +1,11 @@
 # The Phase-7 Engineering Constitution — v1.1, third draft, for a second outside look
 
+***Ratified on 24 December 2026, and superseded by the document itself:**
+`docs/Phase7_Engineering_Constitution_v1.1_RATIFIED.pdf`, its text in
+`docs/Phase7_Constitution_v1.1_full_text.txt`. Below this paragraph is the draft as the reviewer was
+sent it, at `8068bc8`. Where its wording and the PDF's differ, the PDF has the reviewer's
+(DECISIONS, "Decision, 24 December 2026 — v1.1 is built …").*
+
 *A draft, not in force. v1.0, `docs/Phase7_Engineering_Constitution_v1.0_RATIFIED.pdf`,
 is unchanged and stays the Constitution until Viktor approves v1.1. The first draft (this file
 at `d28ca18`) was reviewed by GPT-6 Astra on 21 December 2026:

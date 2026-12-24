@@ -13187,6 +13187,121 @@ frozen, and "No heavier process than that is required" goes, which is stricter.
 **What it changes now.** Nothing in the engine: `code_hash`, `run_hash` and the golden snapshots do
 not move. No procedure the patch-delivery skill describes changes.
 
+## Ruling, 24 December 2026 — v1.1 of the Constitution is ratified, with GPT-6 Astra's wording for Items 7 and 16 used word for word
+
+*New in this file on 24 December 2026. Viktor's, at 15:22, by agreeing to Claude's suggestion. Made
+in the session that read the second look's reply; filed by the commit after `8068bc8`, in the
+session that opened at 15:23 with his message, which states the ruling: "v1.1 is ratified". No
+earlier entry is edited.*
+
+**What was ruled.** Claude suggested "yes to all of v1.1, with Astra's wording for Items 7 and 16
+used word for word". Viktor answered "I agree to your suggestion". So:
+
+1. **Version 1.1 is the Constitution in force**, all eight sections of the draft at `8068bc8`, in
+   the wording the review of that day gives where it gives one.
+2. **Items 7 and 16 are the reviewer's text**, their reasons included. They replace the texts he
+   approved on 22 December ("Ruling, 22 December 2026 — Items 16 and 7 of v1.1 …"). The count of
+   rules stays 44.
+3. **No third look.** Amendment control asks that a party other than Claude reviews a change to
+   Tier 1. Here that party wrote the words and accepted them.
+
+**What it weakens.** One thing, on purpose: Item 7 lets the engine's own LONG or SHORT be shown
+before it has been tested, if its test status is shown with it. Everything else is unchanged or
+stricter. The five rows v1.1 adds to its Version History say it change by change.
+
+**What it brings into force at once.** Two duties the engine does not meet, both in the next entry:
+three places show an action or a side without its test status (Item 7), and the project has no list
+that says what each part is for and what shows that it does it (Item 16).
+
+**What it changes in earlier rulings.** "Ruling, 24 December 2026 — v1.1 is corrected first …" is
+carried out. "Ruling, 20 December 2026 — entry 23, C6 and C7 …" is done with v1.1.
+
+## Decision, 24 December 2026 — v1.1 is built: the second look answered point by point; the auditor's copy is the whole document less five passages; K6 is fixed before Amazon's send, in a patch of its own; the send scripts ask for the key
+
+*New in this file on 24 December 2026. Claude's, each point Viktor's to reverse before Amazon's
+send. Made and filed in the session that opened at 15:23 at `8068bc8`, by its commit. Nothing was
+sent and nothing was paid by it. No earlier entry is edited.*
+
+**The look.** Sent by Viktor from `8068bc8`, tagged `v1.1-look-sent-2026-12-24`, 15:13 to 15:18.
+Served by `openai/gpt-6-astra-20260903` from OpenAI, by OpenRouter's record; `finish_reason` stop;
+33,173 tokens in, 14,084 back; 1.118855 USD. The files are in
+`docs/audit_reports/v1.1-look_gpt-6-astra_2026-12-24/`, as his disk had them.
+
+**Its points, and the answer to each.** Page numbers are version 1.0's.
+
+| Its point | Answer |
+|---|---|
+| 1, Item 16: classing by description, no reachable starting state, a reason that puts value off to later; the change note has to say that the rule is wider and stricter, and that a useful part can fail | Taken, its two passages word for word. The first took the place of the sentences from "A part meant to affect a decision" to "the engine's documents say which"; the second the last sentence of the reason. The reason's sentence before that, on a part that never changes anything, stays: the review does not name it. The row "v1.1, Item 16" has the note |
+| 1, that AGGRESSIVE cannot be reached is a claim it could not check | Checked against the code on 21 December (entry 81). The Constitution does not mention it |
+| 2, Item 7: six openings in the text; Goal B has to be named | Taken, its four paragraphs word for word after the two ratified sentences. The row "v1.1, Item 7" names Goal B's entry in this file at `8068bc8` and says what it defines; the entry is the same, byte for byte, as when it was last changed, at `a2ca918` |
+| 2, whether Goal B supports the wording | It does, read in this file: a fill at the open of the candle after the decision candle; T1 first is a win, the stop first a loss, both in one candle the stop; the share reaching T1 before the stop reported beside the verdict |
+| 3, repair 1 accepted; the note should say that Item 18's second check is made explicit, not gained | Taken, in the row of its own that page 32 asked for |
+| 4, ratification: name version 1.0's date and the finished stages | Taken, word for word |
+| 5, auditor selection: "no rule changes" is too strong; "auditor or auditors" | Taken, the note word for word |
+| 6, accepted if the feature described is the one removed | It is: `models/btc_context.py` named the "BTC-Adjusted AERO Prediction" at `83a9425`, and `6469a67`, 9 October, removed it. Read in git |
+| 7, "Closed" can read as a finding resolved; two texts are wider than said | Taken, word for word, the note too |
+| 8, page 13's last sentences and page 35's lost "Critical" | Taken, word for word. Page 13 also says, in Claude's words, that the rules hold still while the engine is judged against them, which the review asks to keep apart from the freeze |
+| The draft's own descriptions: "one sentence" is four; page 35 is not about the freeze; page 34 does not ask for a review of every text | Right, all three. The draft is a record and is not reworded; the Version History's rows do not repeat them |
+| Missed 1 and 2: glossary notes 17 and 3, page 1's date | Taken, note 17 word for word |
+| Missed 3: pages 23 and 24 | The freeze condition and steps 1 and 2 are marked as done. Claude's words |
+| Missed 4 and 5: page 2's count, page 3's contents | Taken. Claude's words |
+| Missed 6: page 35, Revision 3, not 7 | Corrected. Pages 6 and 26 say Revision 3. The AUDITED row says 7 and is not edited |
+| Missed 7: page 25, "independent validation" | Now "convergence, not validation", its words; the rest of the sentence is Claude's |
+| Missed 8: the auditor's copy | Rebuilt, below |
+| Pages 14 and 20–21, "the next major build" | Read against this file. Not shown false, and not shown true: backtesting and the range-trading mode are both to come after Amazon's audit, and no ruling says which is first. Page 14 is the reason of a Tier 1 item, so its wording cannot be changed without an outside look. Both sentences stay, for the next amendment. "When backtesting work does begin" is true: no code of it exists |
+| Page 20, "one asset" | Taken, word for word. The engine runs any pair, and ten are scheduled |
+| Item 14's pointer, page 12's "once this is ratified", the accounts of the revisions | Left, as the review says |
+| Page 35, Item 20's gap; that the engine holds no credentials needs confirming | The gap stays open, Viktor's. `tests/test_execution_surface.py` searches the code for a credential on every run of the suite and finds none |
+
+The words marked as Claude's, and the Version History's rows, have been read by no one outside.
+None of them is in a Tier 1 or Tier 2 rule or its reason.
+
+**The auditor's copy.** v1.0's was cut at page 29. v1.1's is the whole document, less the words that
+say how the audit of August came out: one passage in the AUDITED row and four around the release
+gate. A numbered note stands where each was. The passages are marked in
+`docs/build/build_constitution_v1_1.py`, which builds the document and the copy from one text, and a
+test compares the two word for word. The gate's rules, Amendment control, the glossary and the rest
+of the Version History reach the auditor.
+
+- *What this weakens.* An auditor now reads that an audit ran on 27 August, by which model, and that
+  the release gate was added after it. Rev 10 already said as much. It does not read which items
+  failed or how many.
+- *What it costs.* 9,344 tokens more than v1.0's copy.
+
+**The package, counted again** with Ergo's tokenizer, Linux sandbox, a draft built with this commit
+applied: 766,742 tokens in the first message and 97,395 in the second. **10,293 are left to
+spare**, where 20,266 were before; the build's time and hash move that by a few. Nothing more is cut:
+the next cuts, about 16,000 tokens, are named in "Decision, 24 December 2026 — round 9's send …".
+
+**K6 is fixed before Amazon's send, in a patch of its own, the next one.** Item 7 has asked since
+today for the test status wherever an action or a side is presented to a person. Three places do
+not give it: the process log's line, the simulated order, and the chart, which draws the stop and
+the targets of a run with a plan and so shows the side. The chart is Claude's reading; the search
+of 21 December looked for a named action only. An auditor would find a known breach of a Tier 1
+rule whose fix is one line in each place, and leaving that for it would test nothing.
+
+- *Why not in this patch.* It moves `code_hash` and restarts the forward measurement's count. This
+  patch moves neither, which can be checked; one change at a time.
+- *Why now and not later.* The count began at 22:05 on 23 December, so restarting it costs little.
+- *H3 stays.* The order is still written whatever the action. The label does not touch that, and no
+  comment will name it.
+- Until then the engine is in breach of Item 7 in those three places, and K6 of the Part 7 document
+  says so.
+
+**Item 16 needs a list the project does not have.** It asks that each part's purpose is stated, and
+that the engine's documents say whether a recorded run or a test shows that a deciding part can
+change an outcome. The gates have their tests, but no document says which test shows which part.
+Claude writes it before Amazon's send, for the auditor's package. The room left above has to hold it.
+
+**The key.** Every send script takes it from `docs/build/_openrouter_key.py`, which asks for it
+hidden, after every check that costs nothing. It is not read from the shell, printed or stored. A
+text that is not shaped like a key is refused with its length and nothing of it, three times at
+most. On 24 December the steps that read and exported it went wrong.
+
+**What it changes now.** Nothing in the engine: `code_hash`, `run_hash` and the golden snapshots do
+not move. Rev 10 has 6 marks left for the send, of 11, and its note at the top. No procedure the
+patch-delivery skill describes changes.
+
 ## Working practice
 
 - **Deliver as a `.patch`, never a zip.** `git apply --check <file>.patch` first, then

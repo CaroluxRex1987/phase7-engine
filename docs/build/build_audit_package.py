@@ -160,10 +160,11 @@ MESSAGE2_DIR = os.path.join(OUT_DIR, "MESSAGE2_PART7")
 # auditor to look for.
 MESSAGE1_HAND_WRITTEN = [
     "item16_review_instruction_rev10.md",
-    # v1.1's audit copy takes this place if Viktor approves v1.1 before the
-    # send (PHASE7_DECISIONS.md, "Ruling, 20 December 2026 -- entry 23, C6 and
-    # C7 ..."); until then v1.0 is the Constitution in force.
-    "Phase7_Constitution_v1.0_RATIFIED_AUDITCOPY.txt",
+    # v1.1, the Constitution in force since 24 December 2026, whole but for the
+    # passages that say how an earlier audit came out
+    # (build_constitution_v1_1.py; PHASE7_DECISIONS.md, "Ruling, 24 December 2026
+    # -- v1.1 of the Constitution is ratified ...").
+    "Phase7_Constitution_v1.1_RATIFIED_AUDITCOPY.txt",
 ]
 
 # A hand-written file still holding one of these is a draft: rev 10 marks each

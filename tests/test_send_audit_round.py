@@ -130,14 +130,17 @@ fixture, so `run_tests.py` runs every one.
 """
 
 import contextlib
+import getpass
 import hashlib
 import importlib.util
 import io
 import json
 import os
+import re
 import shutil
 import subprocess
 import tempfile
+import warnings
 from pathlib import Path
 
 import pytest
@@ -293,17 +296,15 @@ class _Repo:
         spy = spy if spy is not None else _Spy()
         probe = probe if probe is not None else _Probe()
         models = {sar.TOKEN_CHECK_MODEL: _spec(str(self.tok), context)}
-        saved = os.environ.get("OPENROUTER_API_KEY")
-        os.environ["OPENROUTER_API_KEY"] = "sk-or-test"
-        try:
-            with contextlib.redirect_stdout(io.StringIO()):
-                code = sar.main(argv, repo_root=self.root, models=models,
-                                counter_factory=_words, send_fn=spy, probe_fn=probe)
-        finally:
-            if saved is None:
-                os.environ.pop("OPENROUTER_API_KEY", None)
-            else:
-                os.environ["OPENROUTER_API_KEY"] = saved
+        self.asked = 0
+
+        def key():
+            self.asked += 1
+            return "sk-or-test"
+
+        with contextlib.redirect_stdout(io.StringIO()):
+            code = sar.main(argv, repo_root=self.root, models=models, counter_factory=_words,
+                            send_fn=spy, probe_fn=probe, key_fn=key)
         return code, spy
 
     def refused(self, argv, context=10_000_000, probe=None, probed=False):
@@ -315,6 +316,7 @@ class _Repo:
             self.main(argv, context=context, spy=spy, probe=probe)
         assert spy.calls == [], "a refusal sent something"
         assert len(probe.calls) == (1 if probed else 0), "the probe went out when it should not"
+        assert self.asked == (1 if probed else 0), "the key was asked for before a refusal"
         return str(info.value)
 
     def close(self):
@@ -1702,10 +1704,11 @@ def test_the_look_goes_from_its_one_tag_pinned_and_capped_and_only_once():
         with contextlib.redirect_stdout(io.StringIO()) as out:
             code = scl.main(list(argv), repo_root=tmp,
                             probe=lambda key: (sor.CHECKPOINT, [{"probe": key}]),
-                            send=lambda *a: sent.append(a) or 0)
+                            send=lambda *a: sent.append(a) or 0,
+                            key_fn=lambda: asked.append(1) or "k")
         return code, out.getvalue()
 
-    key = os.environ.pop("OPENROUTER_API_KEY", None)
+    asked = []
     try:
         for path in (scl.INSTRUCTION, scl.DRAFT, scl.FULL_TEXT):
             (tmp / path).parent.mkdir(parents=True, exist_ok=True)
@@ -1719,13 +1722,10 @@ def test_the_look_goes_from_its_one_tag_pinned_and_capped_and_only_once():
             main("--send")
         assert "no tag v1.1-look-sent-<date>" in str(info.value)
         git("tag", "v1.1-look-sent-2026-12-24")
-        with pytest.raises(SystemExit) as info:
-            main("--send")
-        assert "OPENROUTER_API_KEY is not set" in str(info.value) and not sent
+        assert not asked and not sent
         # The working tree moves on; what the tag names is what goes.
         (tmp / scl.DRAFT).write_bytes(b"changed since\n")
-        os.environ["OPENROUTER_API_KEY"] = "k"
-        assert main("--send")[0] == 0
+        assert main("--send")[0] == 0 and asked == [1]
         body, used, run_dir, metadata = sent.pop()
         content = body["messages"][0]["content"]
         assert "changed since" not in content and "Page 38" in content
@@ -1738,12 +1738,152 @@ def test_the_look_goes_from_its_one_tag_pinned_and_capped_and_only_once():
         (run_dir / "report.md").write_text("half", encoding="utf-8")
         with pytest.raises(SystemExit) as info:
             main("--send")
-        assert run_dir.name in str(info.value) and not sent
+        assert run_dir.name in str(info.value) and not sent and asked == [1]
         git("tag", "v1.1-look-sent-2026-12-25")
         with pytest.raises(SystemExit):
             scl.find_tag(tmp)
     finally:
-        os.environ.pop("OPENROUTER_API_KEY", None)
-        if key is not None:
-            os.environ["OPENROUTER_API_KEY"] = key
         shutil.rmtree(tmp, ignore_errors=True)
+
+
+# --- the key (docs/build/_openrouter_key.py), 24 December 2026 -------------------------
+
+ork = _load("phase7_openrouter_key", "_openrouter_key.py")
+GOOD_KEY = "sk-or-v1-" + "0123456789abcdef" * 4
+
+
+def _ask(*given):
+    """ask_key fed these answers in turn; an exception among them is raised.
+    Returns (the key or the refusal's text, what was printed, answers left)."""
+    answers = list(given)
+
+    def read(prompt):
+        assert prompt == ork.PROMPT
+        answer = answers.pop(0)
+        if isinstance(answer, BaseException):
+            raise answer
+        return answer
+
+    out = io.StringIO()
+    with contextlib.redirect_stdout(out):
+        try:
+            result = ork.ask_key(read)
+        except SystemExit as stop:
+            result = str(stop)
+    return result, out.getvalue(), len(answers)
+
+
+def test_the_key_is_asked_for_hidden_and_never_repeated():
+    assert _ask(GOOD_KEY) == (GOOD_KEY, "", 0)
+    # A paste with spaces, or with the marks some terminals put round it.
+    assert _ask(f"  \x1b[200~{GOOD_KEY}\x1b[201~ ")[0] == GOOD_KEY
+    # Not a key: said with its length and without its text, and asked again.
+    wrong = "export OPENROUTER_API_KEY=" + GOOD_KEY
+    key, said, _ = _ask("", wrong, GOOD_KEY)
+    assert key == GOOD_KEY and "0 characters" in said and f"{len(wrong)} characters" in said
+    assert GOOD_KEY not in said and "export" not in said
+    refusal, said, left = _ask("a", "b", "c", GOOD_KEY)
+    assert refusal == "No key was given. Nothing was sent." and left == 1
+    assert "Nothing was sent" in _ask(KeyboardInterrupt())[0]
+
+    # A terminal that would show it: getpass warns and reads on, and this does not.
+    def shown(prompt):
+        warnings.warn("Can not control echo on the terminal.", getpass.GetPassWarning)
+        return GOOD_KEY
+
+    with pytest.raises(SystemExit) as info:
+        ork.ask_key(shown)
+    assert "cannot hide" in str(info.value)
+
+
+def test_every_send_script_asks_and_none_reads_the_shell():
+    build = Path(REPO_ROOT) / "docs" / "build"
+    senders = sorted(p.name for p in build.glob("send_*.py"))
+    assert len(senders) == 5, senders
+    for name in senders:
+        text = (build / name).read_text(encoding="utf-8")
+        assert "ask_key" in text, name
+        for word in ("OPENROUTER_API_KEY", "os.environ", "getenv"):
+            assert word not in text, (name, word)
+
+
+# --- v1.1 of the Constitution and the auditor's copy (docs/build/build_constitution_v1_1.py)
+#
+# PHASE7_DECISIONS.md, "Ruling, 24 December 2026 -- v1.1 of the Constitution is ratified
+# ..." and "Decision, 24 December 2026 -- v1.1 is built ...". Here and not in a module of
+# its own because these tests hold the words that say how an earlier audit came out.
+
+V11_PDF = "docs/Phase7_Engineering_Constitution_v1.1_RATIFIED.pdf"
+V11_TEXT = "docs/Phase7_Constitution_v1.1_full_text.txt"
+V11_COPY = "docs/audit_package/Phase7_Constitution_v1.1_RATIFIED_AUDITCOPY.txt"
+LOOK = "docs/audit_reports/v1.1-look_gpt-6-astra_2026-12-24/report.md"
+LEFT_OUT = r"\[Passage (\d) of 5 left out of this copy: it says how an earlier audit came out\.\]"
+
+
+def _constitution_words(path):
+    """The extracted text as one line of words: no page footers, no repeated table
+    heads, and no glossary markers where they stand on a line of their own."""
+    text = _working_tree(path).decode("utf-8").split("BEGIN EXTRACTED TEXT\n" + "=" * 80, 1)[1]
+    text = re.sub(r"(?m)^\f?Phase-7 Engineering Constitution — RATIFIED v1\.\d.*$", "", text)
+    text = re.sub(r"(?m)^\f? *(Version +Date +Status +Notes|Candidate +Proposed tier +Gist)$",
+                  "", text)
+    return " ".join(text.split())
+
+
+def test_the_auditors_copy_is_the_whole_of_v11_less_the_five_marked_passages():
+    assert V11_COPY.rsplit("/", 1)[1] in sar.MESSAGE1_ATTACHMENTS
+    full, copy = _constitution_words(V11_TEXT), _constitution_words(V11_COPY)
+    assert re.findall(LEFT_OUT, copy) == list("12345")
+    # What stands between two marks in the copy stands in the document too, in that
+    # order, and what is left between those pieces is what was left out.
+    left_out, at = [], 0
+    for piece in re.split(LEFT_OUT.replace("(", "(?:", 1), copy):
+        found = full.find(piece.strip(), at)
+        assert found >= 0, piece[:80]
+        left_out.append(full[at:found].strip())
+        at = found + len(piece.strip())
+    assert full[at:].strip() == "" and left_out[0] == ""
+    assert [words[:24] for words in left_out[1:]] == [
+        "Ten items are Compliant,", "with ten Tier 1 items No", "On August 27, 2026 that ",
+        "Two of them were Non-com", "— half the register came"]
+    # None of them is in the copy, header included; what an auditor is held to is.
+    whole = " ".join(_working_tree(V11_COPY).decode("utf-8").split())
+    for words in left_out[1:]:
+        assert words not in whole
+    for verdicts in ("ten Non-compliant", "rated Critical, one Unknown", "half the register",
+                     "findings are Critical", "are currently Non-compliant"):
+        assert verdicts not in whole, verdicts
+    for rule in ("Tier 1 and Tier 2 amendments require review by a party that is not Claude.",
+                 "No output of this engine may be relied on for a real trading decision while "
+                 "any Tier 1 finding rated Critical stands unresolved.",
+                 "Backtesting architecture is not built until Items 2, 3, 6 and 18 are all "
+                 "Compliant.", "as they stand at commit 8068bc8 of the project's repository"):
+        assert rule in copy, rule
+
+
+def test_each_text_names_the_pdf_it_was_made_from():
+    root = Path(REPO_ROOT)
+    ratified = hashlib.sha256((root / V11_PDF).read_bytes()).hexdigest()
+    copy_pdf = hashlib.sha256((root / V11_COPY.replace(".txt", ".pdf")).read_bytes()).hexdigest()
+    assert f"Source PDF SHA-256 : {ratified}" in _working_tree(V11_TEXT).decode("utf-8")
+    header = _working_tree(V11_COPY).decode("utf-8").split("BEGIN EXTRACTED TEXT", 1)[0]
+    assert f"Source PDF SHA-256   : {copy_pdf}" in header and ratified in header
+
+
+def test_items_7_and_16_are_the_reviewers_text_word_for_word():
+    """Viktor's ruling of 24 December 2026, 15:22. The reviewer's words are read from
+    its report as it came back, by the hash the run recorded."""
+    report = _working_tree(LOOK)
+    assert hashlib.sha256(report).hexdigest().startswith("26017ba188a8")
+    text = report.decode("utf-8")
+    item16, item7 = (text.split(f"## {n}. ", 1)[1].split("\n## ", 1)[0] for n in (1, 2))
+    # The glossary's marker after "empirically" is in a ratified sentence, not here.
+    ratified = _constitution_words(V11_TEXT)
+    given = [[" ".join(line[2:].split()) for line in part.splitlines()
+              if line.startswith("> ") and line[2:].strip()] for part in (item16, item7)]
+    assert [len(paragraphs) for paragraphs in given] == [2, 4]
+    for paragraphs in given:
+        places = [ratified.find(words) for words in paragraphs]
+        assert -1 not in places and places == sorted(places), places
+    # The four paragraphs of Item 7 follow its two ratified sentences without a break.
+    assert ("before it is presented as predictive. " + " ".join(given[1]) + "”") in ratified

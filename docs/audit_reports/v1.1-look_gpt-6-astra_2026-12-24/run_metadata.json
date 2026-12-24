@@ -1,0 +1,111 @@
+{
+  "model_requested": "openai/gpt-6-astra-20260903",
+  "checkpoint_pinned": "openai/gpt-6-astra-20260903",
+  "provider_pinned": "openai",
+  "max_output_tokens": 32000,
+  "reasoning_requested": {
+    "effort": "high"
+  },
+  "data_collection": "deny",
+  "commit": "8068bc8d4a023cf395ef08a4b3e7247ef0ea1050",
+  "tag": "v1.1-look-sent-2026-12-24",
+  "files": [
+    {
+      "name": "docs/audit_package/constitution_v1.1_look_instruction.md",
+      "bytes": 3683,
+      "sha256": "67317d73e935b9ecdcad4e26b41aebbe48245bfd84c1c8e7f304c6d68b355112"
+    },
+    {
+      "name": "docs/Phase7_Constitution_v1.1_draft.md",
+      "bytes": 28267,
+      "sha256": "3635dada1550298fe2a0ebf070b648e2e7596af1e4f16c5eb2866cf2f9e762ba"
+    },
+    {
+      "name": "docs/Phase7_Constitution_v1.0_full_text.txt",
+      "bytes": 145134,
+      "sha256": "2ff2e50229625026720ef16f0ff5656ebf6b28a2cea01251293b1b45e0fa416a"
+    }
+  ],
+  "payload_sha256": "d9cd959b641c90dd6b32172c01b5048dcf9bb53534647b77f80c4e582f214c4d",
+  "payload_bytes": 177588,
+  "size_estimate": {
+    "estimated_prompt_tokens": 42096,
+    "high_estimate": 53276,
+    "cost_at_most_usd": 2.27
+  },
+  "probes": [
+    {
+      "model_requested": "openai/gpt-6-astra-20260903",
+      "http_status": 200,
+      "generation_id": "gen-1798121616-t8RDwHm3b26YPNWGITNI",
+      "usage": {
+        "prompt_tokens": 21,
+        "completion_tokens": 19,
+        "total_tokens": 40,
+        "cost": 0.00116,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": 0.00116,
+          "upstream_inference_prompt_cost": 0.00021,
+          "upstream_inference_completions_cost": 0.00095
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 12,
+          "image_tokens": 0,
+          "audio_tokens": 0
+        }
+      },
+      "answer": "408",
+      "finish_reason": "stop",
+      "model_reported": "openai/gpt-6-astra-20260903",
+      "provider_reported": "OpenAI"
+    }
+  ],
+  "started_utc": "2026-12-24T14:13:50.001675+00:00",
+  "finished_utc": "2026-12-24T14:18:04.203695+00:00",
+  "generation_id": "gen-1798121630-A586uYli4tfXifnuP1Mk",
+  "finish_reason": "stop",
+  "usage": {
+    "prompt_tokens": 33173,
+    "completion_tokens": 14084,
+    "total_tokens": 47257,
+    "cost": 1.118855,
+    "is_byok": false,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 33170,
+      "audio_tokens": 0,
+      "video_tokens": 0,
+      "cache_write_tokens_details": {
+        "ttl_12h_tokens": 0,
+        "ttl_30m_tokens": 33170
+      }
+    },
+    "cost_details": {
+      "upstream_inference_cost": 1.118855,
+      "upstream_inference_prompt_cost": 0.414655,
+      "upstream_inference_completions_cost": 0.7042
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 9840,
+      "image_tokens": 0,
+      "audio_tokens": 0
+    }
+  },
+  "stream_error": null,
+  "report_chars": 21029,
+  "reasoning_chars": 1613,
+  "report_sha256": "26017ba188a83489dc9a4dd6c59944d882db692a94a95c311fc21e01c9855f79",
+  "reasoning_sha256": "baae64db6ed71d84f8395bda77507e1d831e54857d73557ebc8adf6f46d4382f",
+  "model_reported": "openai/gpt-6-astra-20260903",
+  "provider_reported": "OpenAI",
+  "native_tokens_prompt": 33173,
+  "native_tokens_completion": 14084,
+  "total_cost_usd": 1.118855
+}

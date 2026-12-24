@@ -232576,3 +232576,157 @@ Line 8291 of the version at `1498e36`:
 ~~~~~
   audit copy, once Viktor approves it, in the two scripts' lists as well; at the send, the endpoint
 ~~~~~
+
+## 24 December 2026 — the lines the rewrite of PHASE7_NEXT.md removed from its version at `8068bc8`
+
+*Moved here on 24 December 2026 by the commit after `8068bc8`, which files Viktor's ratification of
+version 1.1 of the Constitution and builds it, under "Ruling, 4 November 2026 — HISTORY keeps what
+each rewrite of PHASE7_NEXT.md removes, not the whole file" (DECISIONS). Below the rule, each block
+is a run of lines of the file as it stood at `8068bc8` that the rewrite deleted or replaced, word
+for word, labelled with its line numbers in that version. In the head block, "this commit" and "the
+one that writes this line" name `8068bc8`; the blocks further down were written by it or by earlier
+commits, and it names those. The whole version: `git show 8068bc8:docs/PHASE7_NEXT.md`. Checked by
+`python docs/build/check_history_move.py`.*
+
+---
+
+Lines 3–12 of the version at `8068bc8`:
+
+~~~~~
+*24 December 2026, in the session that opened at 11:37 that day, on Opus 5.6. Written by the
+commit that follows `1498e36`: **v1.1 of the Constitution is corrected before it is ruled on**
+(Viktor, about 11:42; DECISIONS, "Ruling, 24 December 2026 — v1.1 is corrected first …"). The
+Constitution has 38 pages; the outside reviewer was sent 29, and the drafts used none after page 24.
+Page 32 records that the scope freeze lifted on 27 August, and page 34 asks for an outside review of
+every changed rule text, which the new Items 16 and 7 have not had. The third draft puts that
+right, and a small request to GPT-6 Astra is built and **not sent** (DECISIONS, "Decision,
+24 December 2026 — v1.1's third draft …"). **What the Constitution says is read in
+`docs/Phase7_Constitution_v1.0_full_text.txt`**, all 38 pages, not in the audit copy. No engine
+file changes.
+~~~~~
+
+Lines 23–31 of the version at `8068bc8`:
+
+~~~~~
+**`1498e36`'s landing** was checked on 24 December at 11:37 and holds (the message that opened the
+session of 11:37; not repeated).
+**Next, Viktor's:** a yes or no to sending the second look at v1.1 (about 1.0 to 1.3 USD, 2.27 at
+most; Open items), then v1.1 as a whole when the reply has been read; entry 81; whether the
+four-hourly run moves to a rented server (Open items); and, when the send is near, whether the
+changed text of rev 10 goes back to an outside reviewer (paid). **Next, Claude's:** read the look's reply and bring v1.1 to
+him; the rest of the work before the send waits for v1.1 or for the send itself (Open items,
+"Claude's, before Amazon's send"). **Rev 10 is not sendable.** A paid step waits for Viktor's yes
+to that step.
+~~~~~
+
+Lines 34–37 of the version at `8068bc8`:
+
+~~~~~
+02:05 and 06:05 on 24 December are missing, and 10:05 that day wrote all ten (Open items).
+The counts are 1243 tests, two more than at `1498e36`. With `pandas_ta` 1243 passed, without it
+1003 passed and 236 skipped, and `run_tests.py` 1174 / 0 / 0 with 31 not run (Linux sandbox).
+**The patch-delivery skill** is current with DECISIONS at `d13f2ba`: four entries added since, two
+~~~~~
+
+Lines 50–51 of the version at `8068bc8`:
+
+~~~~~
+#362, `0259ad1` (v1.48), and three commits behind: `d13f2ba`, `1498e36` and the one that writes this
+line. The two that regenerated them, `9adadc9` and `cfc1726`, get no entry (Entry #144).
+~~~~~
+
+Line 55 of the version at `8068bc8`:
+
+~~~~~
+lines this commit removed from the version at `1498e36` are in HISTORY, which points to
+~~~~~
+
+Lines 3041–3045 of the version at `8068bc8`:
+
+~~~~~
+- **New, 24 December, about 11:42 — Viktor's, on Claude's suggestion: v1.1 is corrected first, its
+  new texts go to one more outside look, and he rules on v1.1 as a whole after it** (DECISIONS,
+  "Ruling, 24 December 2026 — v1.1 is corrected first …"). The look is GPT-6 Astra's, sent only
+  after a separate yes. v1.0 is in force until he has ruled. Items 16 and 7 keep the wording he
+  approved on 22 December.
+~~~~~
+
+Lines 3047–3049 of the version at `8068bc8`:
+
+~~~~~
+- **New, 24 December — Claude's, his to reverse: v1.1's third draft and the look's request**
+  (DECISIONS, "Decision, 24 December 2026 — v1.1's third draft …"). The freeze lifted on 27 August
+  by v1.0's own record (page 32), so it is not a reading to approve.
+~~~~~
+
+Lines 5844–5845 of the version at `8068bc8`:
+
+~~~~~
+- **Engineering Notes:** through Entry #362 (v1.48), which covers `0259ad1`; **three commits are
+  behind, `d13f2ba`, `1498e36` and the one that writes this line.** v1.48 is `cfc1726`, which as a regeneration has no
+~~~~~
+
+Lines 8238–8243 of the version at `8068bc8`:
+
+~~~~~
+- **Done in the session that opened at 11:37 on 24 December:** v1.1's draft read against the whole
+  Constitution, the question put to Viktor and ruled, the third draft, the full text filed, and the
+  second look's request built. Nothing was sent.
+- **`1498e36`'s landing:** checked on 24 December at 11:37 and holding, as the message that opened
+  the session says; not repeated. The session read off his disk at 11:38 `HEAD` at `1498e36`,
+  `origin/master` the same, and an empty `git status --short`.
+~~~~~
+
+Line 8276 of the version at `8068bc8`:
+
+~~~~~
+  written 21 December), rev 10 of Amazon's instruction checked sentence by
+~~~~~
+
+Lines 8289–8291 of the version at `8068bc8`:
+
+~~~~~
+  receives it, so it is part of the instruction; Viktor's to reverse); then Viktor's
+  approval of the drafts and v1.1,
+  which land before Amazon's audit. After Amazon's report: the score check against the
+~~~~~
+
+Lines 8296–8304 of the version at `8068bc8`:
+
+~~~~~
+- **Viktor's: a yes or no to sending the second look at v1.1** (DECISIONS, "Ruling, 24 December
+  2026 — v1.1 is corrected first …"): `docs/build/send_constitution_look.py`, GPT-6 Astra by its
+  pinned checkpoint, about 1.0 to 1.3 USD and 2.27 at most, at the prices read on 24 December.
+  The dry run sends nothing. Its commands go out after the yes.
+- **Then Claude's: the reply read and answered, and v1.1 brought to him as a whole**
+  (`docs/Phase7_Constitution_v1.1_draft.md`, the third draft): the two amendments, the four repairs,
+  the four more stale passages, and the passages that still say the scope is frozen. **Viktor's
+  then:** v1.1, yes or no. He approved the wording of Items 16 and 7 on 22 December at 00:36.
+- **Viktor's, only if he wants it: Item 20's gap** (page 35 of the Constitution: a crash reporter
+~~~~~
+
+Lines 8306–8308 of the version at `8068bc8`:
+
+~~~~~
+  v1.0 has it waiting since 27 August for a review by a party that is not Claude. If it is to be
+  closed, the second look is the cheap moment to have it read, so he says so before the send.
+  v1.1 leaves it as it is. The engine holds no credentials, so nothing is exposed today.
+~~~~~
+
+Lines 8316–8320 of the version at `8068bc8`:
+
+~~~~~
+  package …", its list). Done on 24 December: the send script and the cut. Left: v1.1's PDF and
+  audit copy, once Viktor approves it, in the two scripts' lists as well, the copy's header saying
+  which pages of the whole document it holds; at the send, the endpoint
+  read again, the 11 marks filled, both documents and the held-back defects checked at the build
+  commit, and the package counted again, which has 20,266 tokens to grow by.
+~~~~~
+
+Lines 8641–8643 of the version at `8068bc8`:
+
+~~~~~
+    pair, none degraded, on the candle that closed at 08:00 UTC, all under `13a10e43…`. No other run
+    was due when this was written, before 14:05. The two BLESSUSDT records of 10:39 and 10:53 that
+    day are runs by hand, not the task's.
+~~~~~

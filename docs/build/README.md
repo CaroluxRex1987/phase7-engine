@@ -9,7 +9,8 @@ documents, not just to its analyses.
 
 | Script | Output |
 |---|---|
-| `build_constitution_rev1.py` | `Phase7_Engineering_Constitution_v1.0_RATIFIED.pdf` |
+| `build_constitution_v1_1.py` | `Phase7_Engineering_Constitution_v1.1_RATIFIED.pdf`, in force; its text; and the auditor's copy with its text, in `docs/audit_package/` |
+| `build_constitution_rev1.py` | `Phase7_Engineering_Constitution_v1.0_RATIFIED.pdf`, the version before it |
 | `build_engineering_notes.py` | `Phase7_Engineering_Notes.pdf` |
 | `build_roadmap.py` | `Phase7_Roadmap.pdf` |
 | `build_remediation_plan.py` | `Phase7_Remediation_Plan.pdf` |
@@ -32,6 +33,8 @@ Running the script will not reproduce it.
 pip install reportlab
 python build_engineering_notes.py
 ```
+
+`build_constitution_v1_1.py` also needs `pdftotext`, from poppler, for the two texts.
 
 Every script writes its PDF into `docs/`, beside the sources that describe it. The path
 comes from `_output.py`, which resolves it from `__file__` — so it is the same path whether
@@ -137,7 +140,11 @@ refused unless a probe is served by the pinned checkpoint. Its tests are in
 draft …") sends v1.1's draft and the whole Constitution v1.0, as text, to the same reviewer for a
 second look, once. Its text is `docs/Phase7_Constitution_v1.0_full_text.txt`, made with
 `pdftotext -layout`, not the auditor's copy, which stops at page 29. Its tests are in the same
-module.
+module. It was sent on 24 December 2026 and refuses a second look.
+
+Every send script asks for the OpenRouter key itself, through `_openrouter_key.py`, once the
+checks that cost nothing have passed: paste it and press Enter, and nothing is shown. None reads
+it from the shell (PHASE7_DECISIONS.md, "Decision, 24 December 2026 — v1.1 is built …").
 
 From 17 October 2026 round 8's fix verification has a send of its own,
 `send_round8_fix_verification.py` (PHASE7_DECISIONS.md, "Decision, 17 October 2026 — the

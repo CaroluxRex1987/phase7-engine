@@ -48,8 +48,9 @@ Usage (from the repository root):
 
     python docs/build/send_outside_review.py
     git tag round9-review-sent-<date>
-    set OPENROUTER_API_KEY=sk-or-...
     python docs/build/send_outside_review.py --send
+
+The send asks for the OpenRouter key itself and does not show it (_openrouter_key.py).
 """
 
 from __future__ import annotations
@@ -57,7 +58,6 @@ from __future__ import annotations
 import argparse
 import importlib.util
 import json
-import os
 import re
 import sys
 import time
@@ -388,9 +388,7 @@ def main(argv=None, repo_root: Path | None = None) -> int:
         print("\nDry run. Nothing was sent.")
         return 0
 
-    api_key = os.environ.get("OPENROUTER_API_KEY", "").strip()
-    if not api_key:
-        raise SystemExit("OPENROUTER_API_KEY is not set in this shell. Nothing was sent.")
+    api_key = tools.ask_key()
     model, probes = probe(api_key)
     run_dir = (repo / "docs" / "audit_reports"
                / (RUN_DIR_PREFIX + tools._utc_now().strftime("%Y-%m-%d")))

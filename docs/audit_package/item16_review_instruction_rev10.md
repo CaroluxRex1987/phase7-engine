@@ -3,8 +3,8 @@
 > ⟦DRAFT — rev 10, all three pieces written, 21 December 2026. Not sendable while any ⟦…⟧
 > mark remains in this file; `build_audit_package.py` refuses to build the round while one
 > does. Every ⟦SEND: …⟧ mark waits for something that does not exist until the send: the
-> Constitution's version in force then, the build commit, the provider's endpoint, or the
-> date. What could be read from the package as built at `37330fa` with piece 3's changes is
+> build commit, the provider's endpoint, or the date. The marks that waited for the
+> Constitution were filled on 24 December, when version 1.1 was ratified. What could be read from the package as built at `37330fa` with piece 3's changes is
 > filled in. This block is removed with the last mark.⟧
 
 **Read this document in full before opening any other file.**
@@ -20,7 +20,7 @@ from your willingness to say what you actually find.
 | Rev | Date | Change |
 |---|---|---|
 | 1–9 | 30 August – 4 October 2026 | Issued for the first re-audit and rounds 2 to 8. Each was reissued after a round exposed a defect in the package or in this document. Revs 1–9 are preserved unedited in `docs/audit_package/` and are not part of your package. |
-| 10 | ⟦SEND: date of the send⟧ | Issued for round 9. **The engine you are auditing is not the one rounds 1 to 8 read**: its decision path was redesigned and rebuilt between 13 and 22 November 2026 (Section 4a). The package is built fresh from the current code. New in this revision: a defect no rule covers counts as a finding when you name its file and line (Sections 2 and 8); every Tier 1 finding says whether it can reach a live decision, and by which path (Section 6); each of the engine's requirements names its ruling and quotes the code that carries it (Section 4a); your output is limited, and Section 6a says how to spend it. |
+| 10 | ⟦SEND: date of the send⟧ | Issued for round 9. **The engine you are auditing is not the one rounds 1 to 8 read**: its decision path was redesigned and rebuilt between 13 and 22 November 2026 (Section 4a). The package is built fresh from the current code. The Constitution is version 1.1, and you are given all of it but five marked passages (Section 2). New in this revision: a defect no rule covers counts as a finding when you name its file and line (Sections 2 and 8); every Tier 1 finding says whether it can reach a live decision, and by which path (Section 6); each of the engine's requirements names its ruling and quotes the code that carries it (Section 4a); your output is limited, and Section 6a says how to spend it. |
 
 This document supersedes all earlier revisions and is self-contained.
 
@@ -97,28 +97,34 @@ table:
 - **Tier 3 (10 disciplines)** — Process.
 - **Tier 4 (6 preferences)** — Style.
 
-You will be given ⟦SEND: the audit copy's file name — the version in force at the send,
-v1.1 if the project owner has approved it, otherwise v1.0⟧. **Audit against that file and
-no other.**
+You will be given `Phase7_Constitution_v1.1_RATIFIED_AUDITCOPY.txt`: version 1.1, ratified
+on 24 December 2026. **Audit against that file and no other.**
 
 **It is text rather than PDF**, because a reviewer in an earlier round could see a PDF's
 file name and none of its contents. The text was produced mechanically with
 `pdftotext -layout`; the file's own header carries the source PDF's SHA-256, its page
-count and the checks run before it was sent. Nothing was edited, reordered or summarised.
+count and what was left out. Beyond that, nothing was edited, reordered or summarised.
 Layout extraction leaves artefacts — a footnote marker lands against the word it
 annotates, so you will read "Determinism6" — and those are not the standard's. If anything
 reads as damaged rather than merely awkward, say so.
 
-**It is a deliberate truncation**, ⟦SEND: pages kept⟧ of ⟦SEND: pages in the PDF⟧. The
-full document ends with a Version History whose later rows record the outcomes of earlier
-audits: which items were Compliant, which Non-compliant, which Critical. That is an answer
-key, and those pages were cut for that reason and no other. All 44 rules, the four tiers,
-the finding schema, the severity rubric, the Minimum Viable Audit and the Next Steps
-section are present and unedited. **If you find outcome language in the Constitution file —
-a row recording verdicts, a count of Compliant and Non-compliant items, a list of Critical
-findings — stop and say so.** An earlier attempt was correctly refused for exactly this,
-when the full document was supplied by mistake. You
-will not be penalised for refusing.
+**It is the whole document, less five passages.** One row of the Version History and the text
+around the release gate say how an earlier audit came out: which items were Compliant, which
+Non-compliant, which Critical. That is an answer key, and those words were taken out for that
+reason and no other. Where each stood, a note in square brackets says so: "Passage N of 5
+left out of this copy". Everything else is there and unedited: the 44 rules, the four tiers,
+Next Steps with its finding schema, severity rubric and Minimum Viable Audit, the Version
+History, Amendment control, the release gate and the glossary. Its Version History names
+models that reviewed the document or audited the engine; that is not an outcome. **If you
+find outcome language in the Constitution file — a count of Compliant and Non-compliant
+items, a rule named as failed, a list of Critical findings — stop and say so.** An earlier
+attempt was correctly refused for exactly this, when the full document was supplied by
+mistake. You will not be penalised for refusing.
+
+**Item 7 leans on a document you do not have**, the project's specification of its backtest,
+which it calls Goal B. The Version History's row "v1.1, Item 7" gives what the rule needs
+from it: when a trade is entered, what counts as a win and as a loss, and what is reported.
+That backtest has not been built, so there is no result, and none applies to this engine.
 
 *This* document refers to earlier rounds openly. How many findings they made does not say
 which rules failed, but the next subsection does: it lists the rules an earlier judgement
@@ -180,11 +186,11 @@ itself** — its verdict table, its findings, its severities as a set. If you fi
 The Constitution flags some things itself, before any auditing — among them the "Minimum
 Viable Audit", which names Items 2, 3, 6 and 18 as the highest-leverage subset. Treat what it
 flags as open questions, not settled ones. It also
-carries two items marked "Already known", in its Next Steps section. One describes a
-BTC-adjusted prediction, removed from the engine on 9 October 2026. The other calls the entry
-score's multipliers Unknown for circular reasoning (Item 11); those multipliers are gone too
-(Section 4a, "Entry quality and the tiers"). Test what replaced them, not what the
-Constitution describes. ⟦SEND: check this paragraph against the audit copy in force.⟧
+carries two items marked "Already known", in its Next Steps section, and says before each
+that the question is retired. One describes a BTC-adjusted prediction, removed from the
+engine on 9 October 2026. The other calls the entry score's multipliers Unknown for circular
+reasoning (Item 11); those multipliers are gone too (Section 4a, "Entry quality and the
+tiers"). Retiring a question answers nothing about what replaced it: test that.
 
 ### Grade the rules as written — and report what no rule covers
 
@@ -218,7 +224,7 @@ write "sequence item N" in full.
 This round reaches you in two messages. **The first** carries these files and nothing else:
 
 1. This document.
-2. ⟦SEND: the Constitution's audit copy⟧ — Section 2. The PDF is deliberately not in the
+2. `Phase7_Constitution_v1.1_RATIFIED_AUDITCOPY.txt` — Section 2. The PDF is deliberately not in the
    package: two files that both claim to be the standard is a defect Section 7.6 asks you
    to look for, and the package should not commit it.
 3. `phase7_engine_source.md` — every module the engine runs, complete, plus the files that
@@ -696,8 +702,8 @@ this document, line and quotation both, last held at `2294c9f` with R1 to R32 co
   `models/exit_model.py:268` (`since = ("the last measured run"`).
 - **R29.** The panel carries a line saying that a LONG or SHORT is a prediction no backtest
   has tested. It is on every panel that shows a decision, whatever the action. This is a
-  requirement on the panel; Item 7 of the Constitution you are given is graded on its own
-  words. "Ruling, 20 December 2026 — entry 23, C2: Item 7 keeps its text and gains one
+  requirement on the panel; Item 7 of the Constitution asks for more than this, and is
+  graded on its own words. "Ruling, 20 December 2026 — entry 23, C2: Item 7 keeps its text and gains one
   sentence …"; "Ruling, 21 December 2026 — entry 78 goes as a patch of its own …".
   `core/panel_render.py:28` (`UNTESTED_TEXT = (`), `core/panel_render.py:1152`
   (`f"UNTESTED      : {UNTESTED_TEXT}\n"`).
@@ -1029,8 +1035,9 @@ this suite test the engine, or does it test that the engine has not changed?
 
 **Part 5 — Release gate.** The Constitution's release gate reads: "No output of this engine
 may be relied on for a real trading decision while any Tier 1 finding rated Critical stands
-unresolved." The gate was added after ratification, in the part of the Version History cut from
-your copy (Section 2), so it is quoted here whole. State whether the gate is met, on your findings alone.
+unresolved." It stands in your copy under "The release gate", after the Version History. Four of
+the five passages left out stood around it (Section 2); the gate itself is whole. State whether
+it is met, on your findings alone.
 
 **Part 6 — Outside the Constitution.** Three labelled sections, kept apart:
 
