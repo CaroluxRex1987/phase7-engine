@@ -231959,3 +231959,105 @@ Line 7884 of the version at `a7bd2aa`:
 ~~~~~
   missing value in its place, in 82's patch.
 ~~~~~
+
+## 23 December 2026 — the lines the rewrite of PHASE7_NEXT.md removed from its version at `8dcd61a`
+
+*Moved here on 23 December 2026 by the commit after `8dcd61a`, which files the check of the
+outside review's Part 3 and the Part 7 document (DECISIONS, "Decision, 23 December 2026 — the
+outside review's Part 3 …"), under "Ruling, 4 November 2026 — HISTORY keeps what each rewrite of
+PHASE7_NEXT.md removes, not the whole file" (DECISIONS). Below the rule, each block is a run of
+lines of the file as it stood at `8dcd61a` that the rewrite deleted or replaced, word for word,
+labelled with its line numbers in that version. "This commit" in them names `8dcd61a`, which wrote
+that version, in the session that opened at 17:37 on 23 December. The whole version:
+`git show 8dcd61a:docs/PHASE7_NEXT.md`. Checked by `python docs/build/check_history_move.py`.*
+
+---
+
+Lines 3–9 of the version at `8dcd61a`:
+
+~~~~~
+*23 December 2026, in the session that opened at 17:37 that day, on Opus 5.6. Written by the
+commit that follows `a7bd2aa`: **entries 82, 83 and 84 are fixed in one patch** (DECISIONS,
+"Ruling, 23 December 2026 — entry 83 …"). The chart draws no stop and no targets when the
+panel prints no plan. A failed swing sequence, swing level or volume sentiment is recorded and
+refuses no trade, by Viktor's yes at 17:39, and Exit Watch says when it could not read the swing
+sequence or the SuperTrend. An infinite EMA50 slope is a missing value and not 0.0. Rev 10's
+R5, R7 and R26 say what the code now does, and its line citations follow.
+~~~~~
+
+Line 20 of the version at `8dcd61a`:
+
+~~~~~
+**`a7bd2aa`'s landing** was checked on 22 December at 08:07 and holds.
+~~~~~
+
+Lines 24–35 of the version at `8dcd61a`:
+
+~~~~~
+outside reviewer (paid). **Next, Claude's, in this order:** (1) the review's Part 3 and the
+Part 7 document, checked against the code point by point; what is still known and unfixed then
+joins its list; (2) a ledger entry for the review (roster section 7); then Amazon's send, whose
+own work is listed in "Decision, 21 December 2026 — round 9's package …" and "… the outside
+review's request …". **Rev 10 is not sendable.** A paid step waits for Viktor's yes to that step.
+`code_hash` moves to `13a10e43ee9c65a4ddb775f22e03110df174c0bc0e7bde63434cfdb7dcced27b`,
+and the forward measurement's count restarts. `run_hash` and the golden snapshots do not move.
+The counts are 1238 tests (1220 and eighteen new): with `pandas_ta` 1238 passed, without it
+998 passed and 236 skipped, and `run_tests.py` 1169 / 0 / 0 with 31 not run (Linux sandbox,
+Python 3.12.10, on the applied tree; his machine's are in the commit message). **The
+patch-delivery skill** is current with DECISIONS at `2294c9f`: three entries added since, this
+commit's included, none changing a procedure in it. **Entry 76** moves before the audit only
+~~~~~
+
+Line 46 of the version at `8dcd61a`:
+
+~~~~~
+#324, `7a4007d`, and thirty-seven commits behind: `2fed6cd`, `4160d27`, `b4c5bce`,
+~~~~~
+
+Lines 51–52 of the version at `8dcd61a`:
+
+~~~~~
+`a40ac14`, `a7bd2aa` and the commit that writes this line; their regeneration is on Claude's list
+after rev 10.
+~~~~~
+
+Lines 56–58 of the version at `8dcd61a`:
+
+~~~~~
+lines this commit removed from the version at `a7bd2aa` are in HISTORY, which points to
+that whole version in git. Viktor's usage is tight until its reset on Friday 25 December;
+shown an estimate for this patch on 23 December, he chose to start it at 17:39.
+~~~~~
+
+Line 8234 of the version at `8dcd61a`:
+
+~~~~~
+  is checked and rev 10 corrected, its Part 3 is still to be checked.
+~~~~~
+
+Lines 8243–8244 of the version at `8dcd61a`:
+
+~~~~~
+  exist too, and which model does it is brought to Viktor first. Owed: a ledger entry for the
+  review (roster section 7).
+~~~~~
+
+Lines 8875–8883 of the version at `8dcd61a`:
+
+~~~~~
+- **Viktor's, only if he wants it — an engine output with a section missing leaves no
+  record.** The router now reads every section of the engine's output by subscript
+  (the fallback sweep), so a missing one fails in `route_and_execute`'s own handler,
+  which renders an error and has never written a decision-log record or carried the
+  run's lineage — unlike a failure inside `_build_decision_object`, whose error record
+  keeps both and is logged. Unreachable: the engine writes every section on every
+  result that is not an error. Claude's question of 13 October said the lineage was
+  kept in both cases; it is not (DECISIONS, the sweep's ruling, "Claude's errors").
+  Whether that handler should log, with lineage, is his; nothing is owed.
+~~~~~
+
+Line 8986 of the version at `8dcd61a`:
+
+~~~~~
+- **The model roster and the independence ledger are one document**, reissued on
+~~~~~

@@ -1,12 +1,12 @@
 # Next step — read this first
 
-*23 December 2026, in the session that opened at 17:37 that day, on Opus 5.6. Written by the
-commit that follows `a7bd2aa`: **entries 82, 83 and 84 are fixed in one patch** (DECISIONS,
-"Ruling, 23 December 2026 — entry 83 …"). The chart draws no stop and no targets when the
-panel prints no plan. A failed swing sequence, swing level or volume sentiment is recorded and
-refuses no trade, by Viktor's yes at 17:39, and Exit Watch says when it could not read the swing
-sequence or the SuperTrend. An infinite EMA50 slope is a missing value and not 0.0. Rev 10's
-R5, R7 and R26 say what the code now does, and its line citations follow.
+*23 December 2026, in the session that opened at 19:27 that day, on Opus 5.6. Written by the
+commit that follows `8dcd61a`: **the outside review's Part 3 and the Part 7 document are checked
+against the code** (DECISIONS, "Decision, 23 December 2026 — the outside review's Part 3 …"), so
+the whole review is. The four held-back defects are in the code as described. The document's
+framing is corrected, and five known things join its list, K7 to K11. How a borderline sentence
+is scored is fixed before the send. The ledger has its entry for the review. No engine file, test
+or tool changes.
 **The project runs on Ubuntu since 22 December** (DECISIONS, "Decision, 22 December 2026 — the
 project runs on Ubuntu …").
 **The repository is `/home/msi/phase7_engine`**, a full clone with LF files; the files
@@ -17,22 +17,19 @@ folders before the move. **The forward measurement goes on** by a systemd user t
 (`systemd/`), first run at 06:05 on 22 December.
 It was paused from 10:01 on 22 December until 23 December, eight runs, and goes on since
 18:05 that day (Open items).
-**`a7bd2aa`'s landing** was checked on 22 December at 08:07 and holds.
+**`8dcd61a`'s landing** was checked on 23 December at 19:16 and holds.
 **Next, Viktor's:** v1.1 as a whole (`docs/Phase7_Constitution_v1.1_draft.md`; Items 16 and 7
 are approved, the rest is not), entry 81, whether the four-hourly run moves to a rented server
 (Open items), and, when the send is near, whether the changed text of rev 10 goes back to an
-outside reviewer (paid). **Next, Claude's, in this order:** (1) the review's Part 3 and the
-Part 7 document, checked against the code point by point; what is still known and unfixed then
-joins its list; (2) a ledger entry for the review (roster section 7); then Amazon's send, whose
-own work is listed in "Decision, 21 December 2026 — round 9's package …" and "… the outside
-review's request …". **Rev 10 is not sendable.** A paid step waits for Viktor's yes to that step.
-`code_hash` moves to `13a10e43ee9c65a4ddb775f22e03110df174c0bc0e7bde63434cfdb7dcced27b`,
-and the forward measurement's count restarts. `run_hash` and the golden snapshots do not move.
-The counts are 1238 tests (1220 and eighteen new): with `pandas_ta` 1238 passed, without it
-998 passed and 236 skipped, and `run_tests.py` 1169 / 0 / 0 with 31 not run (Linux sandbox,
-Python 3.12.10, on the applied tree; his machine's are in the commit message). **The
-patch-delivery skill** is current with DECISIONS at `2294c9f`: three entries added since, this
-commit's included, none changing a procedure in it. **Entry 76** moves before the audit only
+outside reviewer (paid). **Next, Claude's, in this order:** (1) the Engineering Notes (below);
+(2) Amazon's send, whose own work is listed in "Decision, 21 December 2026 — round 9's
+package …" and "… the outside review's request …". **Rev 10 is not sendable.** A paid step waits for Viktor's yes to that step.
+`code_hash` stays `13a10e43ee9c65a4ddb775f22e03110df174c0bc0e7bde63434cfdb7dcced27b`; the
+forward measurement's first run on it, 22:05 on 23 December, wrote all ten pairs (Open items).
+The counts are the 1238 tests of `8dcd61a`: with `pandas_ta` 1238 passed, without it 998 passed
+and 236 skipped, and `run_tests.py` 1169 / 0 / 0 with 31 not run. **The patch-delivery skill** is
+current with DECISIONS at `2294c9f`: four entries added since, this commit's included, none
+changing a procedure in it. **Entry 76** moves before the audit only
 if Viktor says so (his, Open items).
 **Found on 20 December at 01:07, by Viktor:** `entry17_gate5_measurement_v1.md` is in
 neither the repository nor the Random Files folder; Open items. **The tester
@@ -43,19 +40,18 @@ audit is late January at the earliest, more likely February (DECISIONS, "Correct
 19 December 2026 — the 10 January plan …", Claude's estimate, not measured). The redesign is
 built and merged (THE REDESIGN'S BUILD, below), and `master` runs it. `origin/redesign` is
 still on GitHub: deleting it is his call. The Engineering Notes are current through Entry
-#324, `7a4007d`, and thirty-seven commits behind: `2fed6cd`, `4160d27`, `b4c5bce`,
+#324, `7a4007d`, and thirty-eight commits behind: `2fed6cd`, `4160d27`, `b4c5bce`,
 `96d9abe`, `deddb2e`, `5459a91`, `f834c65`, `85e7fe3`, `66d0a2c`, `fc2d4d1`, `03ec41a`,
 `b8641d5`, `cb4d099`, `9cb82f4`, `52db05e`, `d428b6f`, `c432ea5`, `2824d5b`, `7c8c799`,
 `45c8257`, `d952d85`, `88877af`, `01501c4`, `0ea01e0`, `9eb9c65`, `8f28921`, `a4260e6`,
 `37330fa`, `9ac9475`, `d28ca18`, `928fb67`, `63493ce`, `fd1d53f`, `2294c9f`,
-`a40ac14`, `a7bd2aa` and the commit that writes this line; their regeneration is on Claude's list
-after rev 10.
+`a40ac14`, `a7bd2aa`, `8dcd61a` and the commit that writes this line; their regeneration is next
+on Claude's list.
 **The backup:**
 `fd1d53f`'s copies hold the live records written before 02:00 on 22 December; a push
 before about 29 December is not stopped for the backup (read from the rule, not run). The
-lines this commit removed from the version at `a7bd2aa` are in HISTORY, which points to
-that whole version in git. Viktor's usage is tight until its reset on Friday 25 December;
-shown an estimate for this patch on 23 December, he chose to start it at 17:39.
+lines this commit removed from the version at `8dcd61a` are in HISTORY, which points to
+that whole version in git. Viktor's usage is tight until its reset on Friday 25 December.
 Viktor's open calls are in Open items.
 This file is the project's current-state entry point: it states only what is true right
 now and what to do next, and is rewritten each session, not appended to. Standing
@@ -7895,6 +7891,22 @@ the work before the audit, entry 1 apart.
   forward fill after it removed, which would have put an earlier slope there
   (`tests/test_an_infinite_slope_is_not_flat.py`). Closed.
 
+- **No gate asks whether the plan's stop and targets are numbers** (GPT-6 Astra's review, its
+  Part 5, point 2; settled 23 December, run in the Linux sandbox). `DecisionModel.evaluate`
+  answers LONG on a stop or targets that are NaN: `_refuse_incoherent_plan` lets the action
+  stand when it cannot read the targets. A direct caller only; on the engine's path a price or
+  ATR that is not finite ends the run. K8 of the Part 7 document. Entry 85; not in the sort.
+  Claude's; after the audit, with H6, H8 and entry 73, in the same file.
+- **The turnover check passes a small candle with one figure at zero** (the same review, point 4;
+  measured again 23 December). `data/validation.py` allows each figure 0.01, so up to about a
+  hundredth of a coin passes, 1,000 USDT for a coin at 100,000, and the comment at line 385 says
+  that neither figure passes without the other. None of 10,543 archived candles has such a
+  zero. K9. Entry 86; not in the sort. Claude's; after the audit: a fix moves `code_hash` and
+  restarts the count, for a candle he has never had.
+- **A fallback that succeeds leaves no trace in the record** (the decision of 22 December on
+  entries 79 and 80). The number is `pandas_ta`'s; on which runs it was used is not known. K10.
+  Entry 87; not in the sort. Claude's; after the audit.
+
 ## Work order — Claude's, under Viktor's delegation
 
 Each code commit is its own commit and updates this file for its own landing.
@@ -8231,7 +8243,8 @@ give, not a decision.
   marks that wait for the send left in. The request is `d28ca18`
   (`docs/build/send_outside_review.py`). **The review was sent and is in, 21 December**
   (DECISIONS, "Decision, 21 December 2026 — GPT-6 Astra's review is in …"); its Part 2
-  is checked and rev 10 corrected, its Part 3 is still to be checked.
+  is checked and rev 10 corrected, and its Part 3 and the Part 7 document since 23 December
+  (DECISIONS, "Decision, 23 December 2026 — the outside review's Part 3 …").
   **Added 21 December:** the Part 7
   document for Amazon, `docs/audit_package/part7_material_round9_PART7_ONLY.md`, written by
   the same commit, with H3, H6, H7 and H8 and their "Found means" sentences at the tip's
@@ -8240,8 +8253,9 @@ give, not a decision.
   approval of the drafts and v1.1,
   which land before Amazon's audit. After Amazon's report: the score check against the
   "Found means" sentences (C5 (c)). For that check, GPT-6.2 and GPT-6.3 Astra
-  exist too, and which model does it is brought to Viktor first. Owed: a ledger entry for the
-  review (roster section 7).
+  exist too, and which model does it is brought to Viktor first; how a borderline sentence is
+  read is in the decision of 23 December. The review's ledger entry is in the roster's reissue
+  of 23 December, section 3d (below).
 - **Viktor's: v1.1 as a whole** (`docs/Phase7_Constitution_v1.1_draft.md`, the second
   draft): the four repairs, the five more stale passages and the reading that the scope
   freeze has lifted. He approved Items 16 and 7 as worded there on 22 December at 00:36.
@@ -8564,6 +8578,9 @@ give, not a decision.
     same day). **The first run after the pause, 18:05 on 23 December**, read off his disk at
     18:08: ten records, 18:05:04 to 18:05:29, one a pair, none degraded, on the candle that
     closed at 16:00 UTC, all under `baafc1a0…`.
+  - **The first scheduled run on `13a10e43…`, 22:05 on 23 December**, read off his disk at
+    22:08: ten records, 22:05:04 to 22:05:27, one a pair, none degraded, on the candle that
+    closed at 20:00 UTC. That version's count starts there.
   - **The task until then**, created by Viktor after `0491b84`'s push: `Phase7\forward
     measurement` in Windows Task Scheduler, `pythonw.exe` with the same pairs at the same
     minutes, from 14:05 on 17 October to 02:05 on 22 December.
@@ -8872,15 +8889,6 @@ give, not a decision.
     (`tests/test_count_forward_measurement.py`, 24 tests). For the reading:
     `python docs/build/count_forward_measurement.py logs --last-open "<the last candle
     closed before the logs are staged>"`.
-- **Viktor's, only if he wants it — an engine output with a section missing leaves no
-  record.** The router now reads every section of the engine's output by subscript
-  (the fallback sweep), so a missing one fails in `route_and_execute`'s own handler,
-  which renders an error and has never written a decision-log record or carried the
-  run's lineage — unlike a failure inside `_build_decision_object`, whose error record
-  keeps both and is logged. Unreachable: the engine writes every section on every
-  result that is not an error. Claude's question of 13 October said the lineage was
-  kept in both cases; it is not (DECISIONS, the sweep's ruling, "Claude's errors").
-  Whether that handler should log, with lineage, is his; nothing is owed.
 - **Viktor's, not ruled — what is left of the positions of 6 and 7 October** (DECISIONS,
   "Position, 6 October 2026 — all the work and the list for after the audit first, then
   one full audit by Amazon; not ruled"). Its questions 2 and 3 were ruled on 17 October
@@ -8983,7 +8991,12 @@ give, not a decision.
 - **Round 7's preparation list (items 1–13)** is closed: every item done, or ended
   with the round. Its full text, with item 10's checks at the send, is in HISTORY, in
   this file as it stood at `1523e0c`; round 8's list (above) points to it.
-- **The model roster and the independence ledger are one document**, reissued on
+- **The model roster and the independence ledger are one document. Its latest issue is of
+  23 December**, `Docs/Phase7_Model_Roster_and_Ledger_2026-12-23.md` in
+  `/home/msi/Phase_7_Engine_Random_Files` (SHA-256
+  `23b34064411ac1807c83d1f1c3148a5f2b6f4b7cae3ab5969d4934dec6d5ff69`; no PDF): the issue of
+  17 October with the outside review of 21 December added (section 3d), and nothing else
+  checked again. Before it, reissued on
   17 October as `Docs\Phase7_Model_Roster_and_Ledger_2026-10-17.pdf` (6 pages) and
   `.md` in `G:\Phase_7_Engine_Random_Files`; their SHA-256 are in `0491b84`'s
   message. It carries the 30 September document forward — kept as

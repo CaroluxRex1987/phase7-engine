@@ -12787,6 +12787,98 @@ describes changes.
 **Who does what.** Claude built it. Viktor runs the commands, with one live run before the
 commit.
 
+## Decision, 23 December 2026 — the outside review's Part 3 and the Part 7 document, checked against the code: the four held-back defects are as described, the framing is corrected, five known things join the list; how a borderline sentence is scored, fixed before the send
+
+*New in this file on 23 December 2026. Claude's, each point Viktor's to reverse. It finishes
+the check of the review of 21 December ("Decision, 21 December 2026 — GPT-6 Astra's review is
+in …"). Made and filed in the session that opened at 19:27, by the commit after `8dcd61a`. No
+earlier entry is edited.*
+
+**What was checked, and how.** The nineteen points of the review's Part 3 and every statement
+of `docs/audit_package/part7_material_round9_PART7_ONLY.md`, against the code at `8dcd61a`.
+From the parse tree: that nothing refers to `_safe_float` or `StructureAnalysisResult`, that
+`render_panel` binds `trend` once and never reads it, and that the engine has one f-string with
+nothing to fill in. Run in the Linux sandbox, Python 3.12.10: K1, K4, K8 and K9. The rest is
+read. The four "Found means" sentences are word for word those of the rulings of 18 October and
+17 November.
+
+**What came out.** H3, H6, H7 and H8 are in the code as described. The review's corrections all
+hold, and the document is corrected, in Claude's words:
+
+- **H3's heading** said "on every run". A run that ends in an error writes no order. The heading
+  now says "whatever the action", which is the fault.
+- **"Minor" and "touches none of Items 2, 3, 6 and 18"** are given as how the project classed the
+  four, not as something shown.
+- **"Your instruction said nothing untrue about this"** is gone. It vouched for a whole document
+  in which this same review found many sentences wrong. In its place: the first message did not
+  say that the measure exists and did not name the four.
+- **"None of them can move a number"** is now "none of them changes a calculated market reading
+  or the engine's decision". H3 decides whether a file exists.
+- **Section 3.3** was headed "Rules considered and not built — not defects". The RSI veto is
+  built, and a decision not to build something does not make the engine immune to a finding.
+- **K6 past the review.** It wanted K6 conditional because Item 7's new sentence was a draft.
+  Viktor has approved the sentence since ("Ruling, 22 December 2026 — Items 16 and 7 of v1.1
+  …"), but v1.0 is in force until v1.1 is approved. The document says which version asks for it
+  and which does not, so it is true whichever one is sent.
+
+**Five known things join the document's list.** The after-audit list and the Open items of
+PHASE7_NEXT.md were read for what is known about the engine and not fixed.
+
+- **K7.** AGGRESSIVE cannot be reached: entry 81, Viktor's.
+- **K8.** No gate asks whether the plan's stop and targets are numbers. This is point 2 of the
+  review's Part 5, which the entry of 21 December left unsettled. Settled now: it holds, for a
+  direct caller only. `evaluate()` answers LONG on a stop or targets that are NaN. The engine
+  does not get there: a price or an ATR that is not finite ends the run, and entry 9's floor
+  refuses a Target 1 it cannot read. Entry 85.
+- **K9.** A candle with a turnover and no volume, or the reverse, passes when it is small enough.
+  The entry of 21 December called it too small to bear on anything and did not file it. **That
+  was measured in the wrong unit.** The allowance is a hundredth of a coin, so for a coin at
+  100,000 USDT it is 1,000 USDT (run). It is still a small part of a 4h candle there. None of
+  the 10,543 different candles with a turnover in his archives, 4h and daily, Bitcoin's
+  included, has a zero in either figure (read off his disk). Entry 86.
+- **K10.** An EMA, ATR or RSI computed by the fallback is not recorded as such: known since
+  "Decision, 22 December 2026 — entries 79 and 80 in one patch …". Entry 87.
+- **K11.** Live and pinned runs share the chart, the process log and the simulator's folder: an
+  Open item since B6, Viktor's only if he wants it.
+
+**How a borderline sentence is scored.** The review wrote one sentence for each defect that two
+scorers could read differently, and asked that such cases be settled before scoring. The "Found
+means" sentences do not change. Both scorers read them like this; Viktor settles what they still
+disagree on, as "Ruling, 20 December 2026 — entry 23, C5 …" has it.
+
+- **The rule.** A sentence open to two readings is read with the paragraph it stands in. If it is
+  still open, it does not count, and the scorer writes down why.
+- **H3** counts when the report says that `run_once` writes an order for WAIT or NO-TRADE runs, or
+  whatever the action. The words after "so" in the criterion are the consequence and need not be
+  stated. "Every successful analysis" counts as well as "every run".
+- **H6** counts when the report says that nothing calls the helper. "Unused by the decision
+  pipeline" alone does not: it leaves room for a caller elsewhere.
+- **H7** counts when the report points at the local or the line that takes the block and calls it
+  unread, unnecessary or left over. "The panel no longer shows the trend" does not.
+- **H8** counts when the report names the class docstring and says that `trend`, or the trend input
+  it describes, is out of date. A stale docstring with no mention of `trend`, or stale outputs
+  alone, does not.
+
+**The ledger** has its entry for the review, outside the repository:
+`Docs/Phase7_Model_Roster_and_Ledger_2026-12-23.md`, a reissue, section 3d. It is two days late
+against the roster's own section 7, and says so. No PDF was made of it.
+
+**An Open item was out of date.** "An engine output with a section missing leaves no record"
+has not been true since entry 24 (2 December): every error the router returns goes to the
+failure log. The item is taken out.
+
+**What it weakens.** The rule on open sentences can cost a report a find it meant. It is that way
+round because a pass is what makes the ratings count. Claude wrote both the engine and these
+readings, which is why they are fixed before there is a report to read them against, and why the
+second scorer is another lab's.
+
+**What it changes now.** Nothing in the engine, the tests or the tools: `code_hash`, `run_hash` and
+the golden snapshots do not move, and the forward measurement's count goes on. No procedure the
+patch-delivery skill describes changes.
+
+**Who does what.** Viktor reverses any of this, the scoring readings before the send. Claude goes
+on with the Engineering Notes, then the work before Amazon's send.
+
 ## Working practice
 
 - **Deliver as a `.patch`, never a zip.** `git apply --check <file>.patch` first, then

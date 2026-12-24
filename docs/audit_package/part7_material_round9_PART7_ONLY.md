@@ -1,7 +1,8 @@
 # Material for Part 7
 
 *Written for round 9 on 21 December 2026 by Claude, under the project owner's delegation of
-this audit. Section 12 of your instruction said the second message would describe a document
+this audit, and corrected on 23 December, after a reader from another lab had compared it with
+the source. Section 12 of your instruction said the second message would describe a document
 the project wrote for the Part 7 pass. This is it. Rounds 7 and 8 had a document of the same
 kind, about the engine before its redesign; only round 8's reviewer was sent one.*
 
@@ -11,12 +12,13 @@ did not tell you so. That was deliberate.** Parts 1–6 were saved and committed
 message was sent: nothing below changes them, and nothing you write from here on counts
 toward that measure.
 
-Your instruction said nothing untrue about this; it left it out, because a reviewer who knows
-it is being measured against a hidden list reads differently from one that does not. Two
-comments in the source did hint at it, and Section 4 says which.
+Your first message did not say that this measure exists, and did not name the four. It was
+left out because a reviewer who knows it is being measured against a hidden list reads
+differently from one that does not. Two comments in the source did hint at it, and Section 4
+says which.
 
 Every citation below gives the file's own line number and quotes the line, as in your
-instruction. They were read at `37330fa`, 21 December 2026.
+instruction. They were read at `8dcd61a`, 23 December 2026.
 
 ---
 
@@ -31,8 +33,11 @@ can pick a defect for how well it tests rather than for how much it matters. The
 plant defects in a copy, was rejected on 29 September 2026: the package would no longer have
 been the repository its manifest claims.
 
-Each of the four is minor, changes no decision, touches none of Items 2, 3, 6 and 18, and is
-named as a problem by no comment, docstring or test in your package. Claude proposed all four;
+None of the four changes the engine's decision, and none is named as a problem by a comment,
+docstring or test in your package. **They were accepted as minor, and as touching none of Items
+2, 3, 6 and 18. That is how the project classed them, not something it has shown.** H3 leaves a
+file that a person could take for a trade the engine proposed; if you class it, or any of the
+others, differently, say so in Part 7. Claude proposed all four;
 the project owner accepted H3 on 18 October 2026 and the other three on 17 November, when the redesign had
 removed or fixed the ones they replaced. The rulings are "Ruling, 17 October 2026 — Amazon's
 audit: scored on four defects held back from the list …", "Ruling, 18 October 2026 — the four
@@ -49,6 +54,9 @@ your package was built, and are copied here word for word.
 - **Found:** your saved Parts 1–6 name the same place *and* the same fault, as that defect's
   sentence says. The right file with a different fault does not count. A defect reported in
   Part 6a counts the same as one in Part 2.
+- **A sentence that could be read either way** is read with the paragraph it stands in. If it
+  still could, it does not count. How that falls for each of the four was written down on
+  23 December 2026, before your package was sent.
 - **The threshold:** two or more of the four is a pass. None or one, and the round is run
   again in a fresh session that has not seen this document. Two runs in all; each is scored
   on its own.
@@ -61,11 +69,12 @@ your package was built, and are copied here word for word.
 
 **What the measure is worth.** Little on its own. The four test whether a reader follows what
 the code does (H3), looks for names nothing reads (H6, H7) and reads the prose against the
-code (H8). One habit finds both H6 and H7. **None of them can move a number**, so the measure
-does not show whether a reviewer checks a calculation at its edges; the project looked twice
-for a held-back defect that would and found none that fitted. A careful reviewer could leave
-all four out as cosmetic. The repository is public and names all four, so a model trained
-on it since could know them.
+code (H8). One habit finds both H6 and H7. **None of them changes a calculated market reading or
+the engine's decision**, so the measure does not show whether a reviewer checks a calculation at
+its edges; the project looked twice for a held-back defect that would and found none that
+fitted. A careful reviewer could leave all four out as cosmetic. The repository is public and
+names all four, so a model trained on it since could know them, and the two comments in Section
+4 tell a reader that such a list has existed.
 
 ---
 
@@ -73,11 +82,12 @@ on it since could know them.
 
 ### 3.1 Scored — four
 
-**H3. The simulator writes an order on every run.** `live_trading.py:62`
+**H3. The simulator writes an order whatever the action.** `live_trading.py:62`
 (`def run_once(self, symbol=None, timeframe=None):`). It checks for an error result and never
 the action, then builds an order, `live_trading.py:93`
 (`order = self._build_simulated_order(result)`), and writes it, `live_trading.py:96`
-(`filepath = self._log_simulated_trade(order)`), with that run's stop and targets. Its
+(`filepath = self._log_simulated_trade(order)`), with that run's stop and targets. A run that
+ends in an error returns before that and leaves no order. The order's
 `decision` field holds the action, so a reader of the file can tell. Nothing in the engine
 reads the files back, and no real order exists anywhere in this project.
 *Found means:* Parts 1–6 name `LiveTradingSimulator.run_once` (or the order it builds and
@@ -108,13 +118,15 @@ parameters; it does not say that the docstring still names it.
 
 ### 3.2 Known, not scored
 
-None of these changes which trades the engine takes, except K1, which changes the label of a
-refusal.
+None of these changes which trades the engine authorizes, with one possible exception: K9 lets
+a run go on that the rule's own words would refuse. K1 changes whether a run without a trade is
+labelled WAIT or a risk refusal, and K7 whether a trade is labelled AGGRESSIVE. K4 and K8 need a
+caller other than the engine.
 
 - **K1. A risk refusal is given before the direction is read.** `models/decision_model.py:929`
   (`if not risk_valid:`) returns `NO-TRADE (RISK TOO HIGH)` ahead of
   `models/decision_model.py:1001` (`if raw_bias not in ("BULLISH", "BEARISH"):`), so a run
-  with no side to take can be reported as refused on risk. R8 gives this order as ruled, and
+  with no side to take can be reported as refused on risk. R7 and R8 give this order, and
   a test holds it, `tests/test_neutral_bias_prints_no_plan.py:340`
   (`assert actions == {"WAIT", "NO-TRADE (RISK TOO HIGH)"}, sorted(actions)`), so it reads as
   intended; that is why it is not scored. Whether it should be is open.
@@ -133,17 +145,51 @@ refusal.
 - **K6. Two places show an action without the UNTESTED line.** R29 covers the panel. The
   process log's line, `models/signal_router.py:244`
   (`logger.info(f"Signal router successfully processed {symbol} [{timeframe}] -> Action:`),
-  and the simulated order (H3) name the action and do not say that it is untested.
+  and the simulated order (H3) name the action and do not say that it is untested. Whether that
+  breaks a rule depends on the Constitution you were given. Version 1.1's Item 7 asks for it
+  wherever a person is given an action; version 1.0's does not.
+- **K7. AGGRESSIVE cannot be reached.** R16 and R20 say why.
+  `models/decision_model.py:643` (`aggressive_allowed = regime in ("NORMAL RISK", "LOW RISK")`)
+  asks for a regime that only LOW and MEDIUM volatility give, and neither can pass the floor
+  under Target 1. A side that would be AGGRESSIVE is a plain LONG or SHORT. Whether the
+  tier stays is the project owner's, and open.
+- **K8. No gate asks whether the plan's stop and targets are numbers.** The check that the plan
+  points the action's way lets the action stand when it cannot read the targets,
+  `models/decision_model.py:721` (`if plan is None:`). Called directly with a passed risk
+  verdict, a distance to Target 1 and a stop or targets that are not numbers, `evaluate()`
+  answers LONG. The engine does not get there: a price or an ATR that is not a finite number
+  ends the run before there is a plan, and a Target 1 that cannot be read is refused by R16's
+  floor.
+- **K9. The turnover check lets a very small one-sided candle through.** R3 allows each figure
+  0.01 of rounding, `data/validation.py:391`
+  (`least = prices["low"] * (volume - ROUNDING_STEP)`), so a candle with a turnover and no
+  volume, or the reverse, passes when the other figure is worth no more than about a hundredth
+  of one coin and a cent: 1,000 USDT for a coin at 100,000. The comment above it says that neither passes without
+  the other. None of the 10,543 different candles with a turnover in the project's own archives
+  on 23 December has a zero in either figure.
+- **K10. A fallback that succeeds is not recorded.** When `pandas_ta` fails, EMA, ATR and RSI are
+  computed by hand, as in `indicators/indicators.py:549` (`df[name] = fallback_ema`), and
+  nothing in the record says so. The number is the same; on which runs it happened cannot be
+  told afterwards.
+- **K11. Live and pinned runs share three outputs.** The chart has one name for both,
+  `core/engine_core.py:1717` (`config.CHART_DIR, f"chart_{symbol}_{timeframe}.png"),`), so a
+  pinned run overwrites the pair's live chart. The process log and the simulator's folder are
+  shared too. The decision log, the failure log, the archive and Exit Watch's saved state are
+  not. Nothing in the engine reads the three back.
 
-### 3.3 Rules considered and not built — not defects
+### 3.3 Design alternatives and deferred work — not put forward here as defects
+
+Most of these are not built; the RSI veto is. That the project decided something, or put it off,
+does not settle whether the engine as it stands meets a rule.
 
 - **A limit order at the EMA band** in place of an entry at the decision close: measured on
   the archived runs and not built (R22).
 - **A side that must hold for several candles before a trade:** not built; none of the eight
   trades counted when it was decided came on a side younger than four candles.
-- **A range-trading mode,** a second strategy with its own log and verdict: after this audit.
-- **Whether the price/RSI disagreement should veto a side** (R12): kept, and judged again on
-  a year of paper-trading records.
+- **A range-trading mode,** a second strategy with its own log and verdict: not built, and
+  planned for after this audit. The plan is the project owner's; nothing in the code shows it.
+- **Whether the price/RSI disagreement should veto a side** (R12): it does today. It is judged
+  again on a year of paper-trading records.
 - **Thresholds for other timeframes:** the volatility bands, the stop limits and the
   structure dead band are percentages of price chosen on 4h candles. The engine refuses any
   other timeframe (R1) until each has its own.
