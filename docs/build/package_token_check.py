@@ -11,7 +11,9 @@ preparation list for the audit ruled on 29 September 2026 (Laguna S 2.1, pinned
 to Poolside, the full package in one session). From 4 October 2026 it also
 carries MiMo-V2.6-Pro, round 8's auditor (PHASE7_DECISIONS.md, "Decision,
 4 October 2026 -- round 8: Xiaomi MiMo-V2.6-Pro, the full package in one
-session", check 4), and --model has no default: the model is named on every
+session", check 4), and from 24 December 2026 Amazon Ergo 1.0, round 9's
+(PHASE7_DECISIONS.md, "Ruling, 24 December 2026 -- Amazon's audit sends Ergo
+1.0 ..."), and --model has no default: the model is named on every
 run, so a count cannot be made for the previous round's auditor by leaving it
 out.
 
@@ -179,7 +181,64 @@ def _render_mimo(user_messages, replies=()):
     return "".join(parts)
 
 
+# Amazon Ergo 1.0's chat_template.jinja at 6c3135e (Amazon-FMR/Ergo), written out
+# for the case the send uses. Every turn is Label<ctrl0>TEXT<ctrl100>, turns are
+# joined by a newline, and with no system message the template supplies the one
+# below. The reply is opened with its reasoning block, <ctrl1>. An earlier reply is
+# written Assistant<ctrl0><ctrl1>REASONING<ctrl2>ANSWER<ctrl100>, REASONING taken
+# only from a `reasoning_content` field, as MiMo's template does: a `reasoning`
+# field, the name OpenRouter's API uses, is not read by the template itself.
+# Checked against the template rendered by jinja2 (sandboxed, trim_blocks and
+# lstrip_blocks, loop controls on) on 24 December 2026, for one message, for two
+# with an empty reply between, and for two with a written reply and its reasoning
+# between (the commit that adds this entry). What Amazon Bedrock puts around a
+# request itself is not published; the provider's own count after a send shows it.
+_ERGO_SYSTEM = ("You are Ergo, a model built by Amazon. You are a helpful agent that "
+                "is good at everything. Do not present yourself as a real human being; "
+                "act as a helpful assistant.")
+
+
+def _render_ergo(user_messages, replies=()):
+    """As _render_laguna: `replies[k]` is (reasoning, answer) of the reply to
+    `user_messages[k]`, and a reply not given is rendered empty."""
+    parts = ["System<ctrl0>" + _ERGO_SYSTEM + "<ctrl100>"]
+    for i, text in enumerate(user_messages):
+        if i:
+            reasoning, answer = replies[i - 1] if i - 1 < len(replies) else ("", "")
+            parts.append("\nAssistant<ctrl0><ctrl1>" + reasoning + "<ctrl2>" + answer
+                         + "<ctrl100>")
+        parts.append("\nUser<ctrl0>" + text + "<ctrl100>")
+    parts.append("\nAssistant<ctrl0><ctrl1>")
+    return "".join(parts)
+
+
 MODELS = {
+    "ergo-1.0": ModelSpec(
+        name="Amazon Ergo 1.0",
+        hf_repo="Amazon-FMR/Ergo",
+        hf_revision="6c3135eb42c8ef2ae46eb693e1a503f57432ff26",
+        # 1,048,568 context and 131,072 output: both of Amazon Bedrock's endpoints
+        # for amazon/ergo-1.0 on OpenRouter (its endpoints API, read 24 December
+        # 2026 in the browser on Viktor's machine). The other ten endpoints serve
+        # 1,048,576; the audit is pinned to Bedrock, so the smaller figure stands.
+        context_tokens=1_048_568,
+        max_output_tokens=131_072,
+        render=_render_ergo,
+        # Downloaded by Viktor on 24 December 2026 into
+        # /home/msi/Phase_7_Engine_Random_Files/Docs/04_Data/Ergo-1.0_tokenizer_6c3135e/.
+        # Checked the same day against Hugging Face's file listing at 6c3135e: the
+        # two small files' git blob ids recomputed from these bytes
+        # (chat_template.jinja 63df6593..., tokenizer_config.json e3ac4081...), and
+        # tokenizer.json, which is stored in LFS, by the SHA-256 below, its LFS id.
+        files={
+            "chat_template.jinja":
+                "e97f1384e4a5379843a16a329a5eb049e1ee51d4018525bd96685cfe389e871a",
+            "tokenizer.json":
+                "c93b11a3d64e1cd925d2264178fce1741f31bf44d20ee1f2259ea2bdd01f8282",
+            "tokenizer_config.json":
+                "de4a4da1aa15630d853359abaae977b0dc5c1566b97b0925eacdc03942e2b627",
+        },
+    ),
     "mimo-v2.6-pro": ModelSpec(
         name="MiMo-V2.6-Pro",
         hf_repo="XiaomiMiMo/MiMo-V2.6-Pro-MOPD",

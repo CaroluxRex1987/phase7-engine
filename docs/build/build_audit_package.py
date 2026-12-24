@@ -99,8 +99,8 @@ REPO = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)
 #
 # round9/ is this build, from 21 December 2026: Amazon's audit, of the engine
 # as redesigned and merged on 22 November (PHASE7_DECISIONS.md, "Ruling, 17
-# October 2026 -- Amazon's audit ..." and "Ruling, 9 November 2026 -- Amazon's
-# audit sends Nova 2 Lite ..."). It is built afresh from the current code, so
+# October 2026 -- Amazon's audit ..." and "Ruling, 24 December 2026 -- Amazon's
+# audit sends Ergo 1.0 ..."). It is built afresh from the current code, so
 # it writes round9/ and round 7's files are out of its reach. Once round 9 has
 # been sent, SENT goes back to True. send_audit_round.py still sends round 8's
 # folders: it is repointed at the send, with the model's tokenizer and pins.
@@ -205,6 +205,10 @@ PART7_COMMITS_SINCE = "e186423"
 # the messages since e186423 were 1,231,282 bytes at 37330fa; at the 0.25 to
 # 0.26 tokens a byte rounds 7 and 8's packages measured, the second request
 # would have passed 1,000,000 tokens, the context Nova 2 Lite is served with.
+# The auditor is Ergo 1.0 since 24 December 2026, and by its own tokenizer these
+# 49 are still too many beside two full replies: a further cut is owed before the
+# send (PHASE7_DECISIONS.md, "Ruling, 24 December 2026 -- Amazon's audit sends
+# Ergo 1.0 ...").
 # The rest are documents, tests and tooling, whose shape the history file shows.
 PART7_COMMIT_PATHS = ("*.py", ":!docs", ":!tests", ":!run_tests.py", ":!test_live.py")
 

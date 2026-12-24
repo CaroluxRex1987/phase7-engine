@@ -12879,6 +12879,106 @@ patch-delivery skill describes changes.
 **Who does what.** Viktor reverses any of this, the scoring readings before the send. Claude goes
 on with the Engineering Notes, then the work before Amazon's send.
 
+## Ruling, 24 December 2026 — Amazon's audit sends Ergo 1.0, not Nova 2 Lite, through OpenRouter, pinned to Amazon Bedrock
+
+*New in this file on 24 December 2026. Viktor's, at 10:18, on Claude's suggestion, in the
+session that opened at 08:25; filed by the commit after `cfc1726`. It replaces the model in
+"Ruling, 9 November 2026 — Amazon's audit sends Nova 2 Lite, through OpenRouter's API" and
+nothing else in it. No earlier entry is edited.*
+
+**How it came about.** Claude started the work before Amazon's send with the token count that
+"Ruling, 26 September 2026 — the pre-send token check is audit preparation, not an engine item"
+requires. AWS's model card for Nova 2 Lite lists token counting as not supported, and no
+published tokenizer was found. Claude put two ways to show the fit to Viktor. At 10:11: "Perhaps
+we should find another model?" Claude looked and suggested Ergo. At 10:15 he asked: "Have you
+checked the roster towards new models on the market? Also cost is not an issue." At 10:18: "We go
+with Ergo if you still think that is the best option". Claude does.
+
+**What was ruled.** The model of Amazon's audit is **Amazon Ergo 1.0** (`amazon/ergo-1.0`,
+checkpoint `amazon/ergo-1.0-20261201`), sent through OpenRouter's API. The lab is the same, so
+every ruling on Amazon's audit stands: the four held-back defects, two runs at most, its ratings
+the ones that count, the fallback. The route stands too: the provider pinned to Amazon Bedrock,
+no fallback host. A paid step still waits for his yes to that step.
+
+**What was read, 24 December.**
+
+- **OpenRouter's list and endpoints API**, in the browser on Viktor's machine: Ergo is served on
+  twelve endpoints, two of them Amazon Bedrock's, each with a context of 1,048,568, a reply of at
+  most 131,072 and `reasoning` among its parameters; 1.00 and 3.00 USD per million tokens on the
+  global one. Nova 2 Lite's one endpoint: 1,000,000 and 65,535.
+- **Amazon's Hugging Face page**, `Amazon-FMR/Ergo` at `6c3135e`: open weights, with
+  `tokenizer.json`. Viktor downloaded it, its two companions and Amazon's training summary. The
+  three are pinned in `docs/build/package_token_check.py`, whose rendering of a request equals the
+  chat template's, rendered by jinja2.
+- **Amazon's "Public Summary of Training Content"** (version 1.0, 29 November): no model
+  dependencies; the web crawl ran from November 2023 to May 2026; the latest data was acquired in
+  November 2026; synthetic data came from Amazon's own "and third-party general-purpose AI
+  models", of which it names only Nova 2 Lite and Nova Premier.
+
+**The other clean labs.** The roster's "Amazon alone can take a full round" is out of date.
+Checked: every model on OpenRouter with a context of 250,000 or more from a lab not on the spent
+list. Scores are Artificial Analysis's index, version 5, through secondary sites; the best model
+has 65.
+
+- **Ergo 38.** First: the same lab, countable, made for code.
+- **MiniMax M4, 47, and StepFun Step 5, 40.** Anthropic accuses MiniMax, and a joint advisory of
+  US agencies both, of training on Claude's answers. Claude wrote most of this code, so an auditor
+  trained on Claude may share its blind spots. Anthropic also makes Claude; the accusation is
+  weighed with that in mind. MiniMax's weights are not released.
+- **Tencent Hy4, 35.** Runner-up: open weights, on neither list of accused labs; no training
+  cutoff found.
+- **ERNIE 5.5 Flash 31, Inkling 2 Small 31, Beam 1.0 18, Nemotron 3.5 Super 14.** Weaker. The
+  first Inkling's early post-training used data from Kimi, a spent lab's.
+- **Out by what they are built on:** SubQ Savant (reported to start from Qwen), INTELLECT-4 and
+  Particle-1 (DeepSeek), Ember-1 (Kimi K3), ERNIE Light DT (GLM).
+- **Not checked:** models not on OpenRouter, Ant Group's Ling 3.1, and the lineage of ERNIE 5.5.
+
+**The count, exact.** Round 9's package, a draft built from `cfc1726`, with Ergo's tokenizer in
+the Linux sandbox: 778,092 tokens in the first message's files and 152,668 in the second's, 930,760 in
+all. The first request fits with a full reply. The second does not when both replies are full: that
+leaves 117,808 tokens for the two, and they may take 262,144.
+
+**Claude's errors, recorded.**
+
+1. The estimate in "Decision, 21 December 2026 — round 9's package …", point 2, was too low:
+   898,000 to 944,000 tokens for the second request. The same two tokenizers give 953,919 (MiMo's)
+   and 994,424 (Laguna's) for that day's package. The rate came from first messages, and commit
+   messages take more tokens a byte.
+2. The question on Nova was put to Viktor before newer models were looked for. The same miss was
+   recorded on 21 December about GPT-6 Astra.
+3. Claude told Viktor that Ergo cannot have learned this code, from its stated cutoff of May or June
+   2026. The training summary's November 2026 says otherwise: unlikely, not impossible. He was told
+   so at about 10:22, with the unnamed third-party models, before this was filed.
+
+**Left open, Claude's, with the send script's repointing.** What is cut so that the second request
+fits. Measured: the 49 commit messages take 148,385 tokens; those from the redesign's first stage
+on (`6038283`, 14 November) 92,764; those from the merge's day on (22 November) 66,048. The
+version-control history takes 69,919, or 50,175 with each commit's documents folded into one line.
+Also the reply caps, and the reasoning effort, the highest that fits them.
+
+**Viktor's, later.** Whether Tencent's Hy4 takes the scoped round's place in "Ruling, 17 October
+2026 — if Amazon fails the check twice …", now that other labs can take a full round.
+
+**What it weakens.**
+
+- Ergo may have been trained on Claude's answers; Amazon does not say. Its lineage is clean by the
+  project's rule, as Xiaomi's was with the same gap.
+- It may have seen this repository, public since 24 August. Rev 10 asks the auditor to say so.
+- Amazon is an investor in Anthropic. That is not lineage, and is recorded here.
+- Amazon Bedrock lists summarised reasoning, so the record may not hold the reasoning in full.
+- A run costs at most about 2.60 USD, against about 0.95 for Nova 2 Lite.
+- No independent test of how it reads very long texts was found.
+- Not tested: that the endpoint takes `data_collection: deny`, and the reasoning effort. The probe
+  before the send shows both.
+
+**What it changes now.** `docs/build/package_token_check.py` carries Ergo, with three tests; the
+Portfolio Document names it. Nothing in the engine: `code_hash`, `run_hash` and the golden snapshots
+do not move. `send_audit_round.py` still sends round 8's folders. No procedure the patch-delivery
+skill describes changes.
+
+**Who does what.** Claude repoints the send script and cuts the package next. Viktor reverses this
+any time before the send.
+
 ## Working practice
 
 - **Deliver as a `.patch`, never a zip.** `git apply --check <file>.patch` first, then

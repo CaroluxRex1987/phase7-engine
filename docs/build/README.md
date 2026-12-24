@@ -79,7 +79,10 @@ Poolside's Hugging Face repository at revision `e80da38` into
 29 September 2026. For MiMo-V2.6-Pro, round 8's auditor, they were downloaded from
 Xiaomi's repository `XiaomiMiMo/MiMo-V2.6-Pro-MOPD` at revision `adea8e2` into
 `/home/msi/Phase_7_Engine_Random_Files/Docs/04_Data/MiMo-V2.6-Pro-MOPD_tokenizer_adea8e2/` on
-4 October 2026. From that day `--model` has no default and is named on every run. Its
+4 October 2026. For Amazon Ergo 1.0, round 9's auditor, they were downloaded from Amazon's
+repository `Amazon-FMR/Ergo` at revision `6c3135e` into
+`/home/msi/Phase_7_Engine_Random_Files/Docs/04_Data/Ergo-1.0_tokenizer_6c3135e/` on
+24 December 2026. From 4 October `--model` has no default and is named on every run. Its
 own docstring says what it counts and what it cannot know.
 
 From 29 September 2026 `send_audit_round.py` runs the check itself, so it cannot be

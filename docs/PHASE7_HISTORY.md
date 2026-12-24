@@ -232235,3 +232235,135 @@ Line 8208 of the version at `9adadc9`:
 ~~~~~
   generated, `HEAD` at `0259ad1`, an empty `git status --short` and the same index as a clone's.
 ~~~~~
+
+## 24 December 2026 — the lines the rewrite of PHASE7_NEXT.md removed from its version at `cfc1726`
+
+*Moved here on 24 December 2026 by the commit after `cfc1726`, which files Viktor's ruling that
+Amazon's audit sends Ergo 1.0, under "Ruling, 4 November 2026 — HISTORY keeps what each rewrite of
+PHASE7_NEXT.md removes, not the whole file" (DECISIONS). Below the rule, each block is a run of
+lines of the file as it stood at `cfc1726` that the rewrite deleted or replaced, word for word,
+labelled with its line numbers in that version. In the head block, "this commit" and "the one that
+writes this line" name `cfc1726`; the blocks further down were written by earlier commits, and it
+names those. The whole version: `git show cfc1726:docs/PHASE7_NEXT.md`. Checked by
+`python docs/build/check_history_move.py`.*
+
+---
+
+Lines 4–6 of the version at `cfc1726`:
+
+~~~~~
+commit that follows `9adadc9`: **the Engineering Notes' second batch of two**, v1.48, Entries #344
+to #362, the nineteen commits from `45c8257` to `0259ad1`. The Notes are current. No engine file,
+test or tool changes, and nothing is ruled.
+~~~~~
+
+Lines 17–18 of the version at `cfc1726`:
+
+~~~~~
+**`9adadc9`'s landing** was checked on 24 December at 08:25 and holds (the message that opened
+the session of 08:25; not repeated).
+~~~~~
+
+Line 22 of the version at `cfc1726`:
+
+~~~~~
+outside reviewer (paid). **Next, Claude's:** the work before Amazon's send, listed in "Decision, 21 December 2026 — round 9's
+~~~~~
+
+Lines 26–29 of the version at `cfc1726`:
+
+~~~~~
+02:05 and 06:05 on 24 December are missing (Open items).
+The counts are the 1238 tests of `8dcd61a`: with `pandas_ta` 1238 passed, without it 998 passed
+and 236 skipped, and `run_tests.py` 1169 / 0 / 0 with 31 not run. **The patch-delivery skill** is
+current with DECISIONS at `2294c9f`: four entries added since, the last by `0259ad1`, none
+~~~~~
+
+Lines 41–42 of the version at `cfc1726`:
+
+~~~~~
+#362, `0259ad1` (v1.48). The two commits that regenerated them, `9adadc9` and the one that
+writes this line, get no entry (Entry #144); the next commit is the first one behind.
+~~~~~
+
+Line 46 of the version at `cfc1726`:
+
+~~~~~
+lines this commit removed from the version at `9adadc9` are in HISTORY, which points to
+~~~~~
+
+Lines 3186–3187 of the version at `cfc1726`:
+
+~~~~~
+- **New, 9 November — Viktor's: Amazon's audit sends Nova 2 Lite, through OpenRouter's
+  API** (DECISIONS, "Ruling, 9 November 2026 — Amazon's audit sends Nova 2 Lite, through
+~~~~~
+
+Lines 3200–3203 of the version at `cfc1726`:
+
+~~~~~
+  above: Nova 2 Lite. The Bedrock billing is off the audit's path. Claude's before
+  the send: whether reasoning counts against the cap, the count with Nova's own
+  tokenizer, and the endpoint's data policy; if the fit cannot be counted without the
+  package reaching Amazon, changing the ruling of 26 September is Viktor's.
+~~~~~
+
+Lines 5811–5812 of the version at `cfc1726`:
+
+~~~~~
+- **Engineering Notes:** through Entry #362 (v1.48), which covers `0259ad1`; **no commit is
+  behind.** v1.48 covers the nineteen commits from `45c8257` to `0259ad1`, one entry each, the
+~~~~~
+
+Line 5905 of the version at `cfc1726`:
+
+~~~~~
+  matches the engine after waves 3 and 4 is not checked (24 December).
+~~~~~
+
+Lines 8204–8208 of the version at `cfc1726`:
+
+~~~~~
+  batch, v1.48, as sized and agreed before `9adadc9`. Docs only.
+- **`9adadc9`'s landing:** checked on 24 December at 08:25 and holding, as the message that
+  opened the session says; not repeated. The session read off his disk, before the patch was
+  generated, `HEAD` at `9adadc9`, an empty `git status --short` and the same index as a clone's.
+- **By which model:** the session's work and its commit were Claude Opus 5.6's.
+~~~~~
+
+Lines 8270–8271 of the version at `cfc1726`:
+
+~~~~~
+  package …", its list): `send_audit_round.py` repointed, Nova's own token count, the
+  endpoint read again, the 11 marks filled, both documents checked at the build commit.
+~~~~~
+
+Lines 8943–8946 of the version at `cfc1726`:
+
+~~~~~
+  only. Then the check of reach and fit, Claude's, no
+  longer waiting on the Bedrock billing; before the send, whether reasoning counts
+  against the cap, the count with Nova's own tokenizer, and the endpoint's data
+  policy.
+~~~~~
+
+Line 8999 of the version at `cfc1726`:
+
+~~~~~
+  23 December**, `Docs/Phase7_Model_Roster_and_Ledger_2026-12-23.md` in
+~~~~~
+
+Line 9001 of the version at `cfc1726`:
+
+~~~~~
+  `23b34064411ac1807c83d1f1c3148a5f2b6f4b7cae3ab5969d4934dec6d5ff69`; no PDF): the issue of
+~~~~~
+
+Lines 9011–9014 of the version at `cfc1726`:
+
+~~~~~
+  fix verification) added. **Clean for a full round:** Amazon alone (Nova 2 Pro, a
+  preview release on 22 September; the audit's model is Nova 2 Lite since Viktor's
+  ruling of 9 November, and the roster is not reissued for it). **Scoped rounds only:** Upstage, NVIDIA, Cohere,
+  AI21. Mistral is spent (HISTORY, 2 September; reaffirmed 29 September). Viktor stated
+~~~~~

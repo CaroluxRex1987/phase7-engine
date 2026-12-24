@@ -26,6 +26,10 @@ MiMo-V2.6-Pro, the full package in one session"). This file is one of the two
 test files changed while the code is frozen for round 8 (PHASE7_DECISIONS.md,
 "Decision, 4 October 2026 -- round 8's package: the tag's, with only the
 instruction and the Part 7 document corrected; the freeze holds").
+
+From 24 December 2026 it also carries Amazon Ergo 1.0, round 9's auditor
+(PHASE7_DECISIONS.md, "Ruling, 24 December 2026 -- Amazon's audit sends Ergo
+1.0 ...").
 """
 
 import contextlib
@@ -212,6 +216,49 @@ def test_mimos_entry_is_pinned_to_the_files_checked_on_4_october():
     assert sorted(spec.files) == ["chat_template.jinja", "tokenizer.json",
                                   "tokenizer_config.json"]
     assert (spec.context_tokens, spec.max_output_tokens) == (1_048_576, 131_072)
+
+
+def test_ergos_renderer_writes_the_templates_frame_around_each_message():
+    # The frame of Ergo's chat_template.jinja at 6c3135e, for user messages only,
+    # as rendered by the template itself (jinja2, sandboxed, trim_blocks and
+    # lstrip_blocks, loop controls on) on 24 December 2026: a system turn of the
+    # template's own, a newline between turns and none before the first, and the
+    # reply opened with its reasoning block.
+    render = ptc.MODELS["ergo-1.0"].render
+    head = ("System<ctrl0>You are Ergo, a model built by Amazon. You are a helpful agent "
+            "that is good at everything. Do not present yourself as a real human being; "
+            "act as a helpful assistant.<ctrl100>")
+    assert render(["A\r\nB"]) == head + ("\nUser<ctrl0>A\r\nB<ctrl100>"
+                                         "\nAssistant<ctrl0><ctrl1>")
+    assert render(["A", "C"]) == head + ("\nUser<ctrl0>A<ctrl100>"
+                                         "\nAssistant<ctrl0><ctrl1><ctrl2><ctrl100>"
+                                         "\nUser<ctrl0>C<ctrl100>"
+                                         "\nAssistant<ctrl0><ctrl1>")
+
+
+def test_ergos_renderer_writes_a_written_reply_with_its_reasoning():
+    # The template writes an earlier reply
+    # Assistant<ctrl0><ctrl1>REASONING<ctrl2>ANSWER<ctrl100>, the reasoning taken
+    # from `reasoning_content` (rendered by jinja2, 24 December 2026). No reasoning
+    # is an empty block, the worst-case frame.
+    render = ptc.MODELS["ergo-1.0"].render
+    head = render(["A"])[:-len("\nAssistant<ctrl0><ctrl1>")]
+    assert render(["A", "C"], replies=[("thought\n", "answer\r\n")]) == (
+        head + "\nAssistant<ctrl0><ctrl1>thought\n<ctrl2>answer\r\n<ctrl100>"
+        "\nUser<ctrl0>C<ctrl100>\nAssistant<ctrl0><ctrl1>")
+    assert render(["A", "C"], replies=[("", "")]) == render(["A", "C"])
+
+
+def test_ergos_entry_is_pinned_to_the_files_checked_on_24_december():
+    spec = ptc.MODELS["ergo-1.0"]
+    assert spec.hf_repo == "Amazon-FMR/Ergo"
+    assert spec.hf_revision == "6c3135eb42c8ef2ae46eb693e1a503f57432ff26"
+    assert spec.files["tokenizer.json"] == (
+        "c93b11a3d64e1cd925d2264178fce1741f31bf44d20ee1f2259ea2bdd01f8282")
+    assert sorted(spec.files) == ["chat_template.jinja", "tokenizer.json",
+                                  "tokenizer_config.json"]
+    # Amazon Bedrock's endpoints, eight tokens under the other hosts' context.
+    assert (spec.context_tokens, spec.max_output_tokens) == (1_048_568, 131_072)
 
 
 def test_the_command_names_its_model_every_time():

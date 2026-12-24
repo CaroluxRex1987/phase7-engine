@@ -839,7 +839,7 @@ story.append(P(
     "though later rounds found defects in the code it marks.", "Body"))
 story.append(P(
     "Next is an independent audit by a model from a lab the project has sent nothing to: "
-    "Amazon's Nova 2 Lite, sent through OpenRouter. It audits the redesigned engine in full, is "
+    "Amazon's Ergo 1.0, sent through OpenRouter. It audits the redesigned engine in full, is "
     "scored on whether it finds the four known defects held back from what it is shown, and its "
     "ratings are the ones that count toward the release gate and toward opening backtesting. "
     "The engine is then judged by a year of paper trading against the definition of finished "

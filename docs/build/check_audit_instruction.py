@@ -55,7 +55,7 @@ TITLE = re.compile(r'"((?:Ruling|Decision|Correction|Amendment|Three rulings)\b[
 
 PARTIES = ("Luna Pro", "GLM", "Kimi", "GPT-6 Astra", "Muse Spark", "MiMo", "Laguna",
            "Grok", "Gemini", "DeepSeek", "Qwen", "Copilot", "Mistral", "Claude")
-ADDRESSED = ("Amazon", "Nova", "Bedrock")
+ADDRESSED = ("Amazon", "Nova", "Ergo", "Bedrock")
 CRITICALS = re.compile(r"\b(?:the )?(?:one|two|three|four|five|six|first|second|third|"
                        r"fourth|fifth|sixth|last) Criticals?\b")
 

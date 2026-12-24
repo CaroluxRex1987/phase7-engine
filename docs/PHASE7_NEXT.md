@@ -1,9 +1,10 @@
 # Next step — read this first
 
 *24 December 2026, in the session that opened at 08:25 that day, on Opus 5.6. Written by the
-commit that follows `9adadc9`: **the Engineering Notes' second batch of two**, v1.48, Entries #344
-to #362, the nineteen commits from `45c8257` to `0259ad1`. The Notes are current. No engine file,
-test or tool changes, and nothing is ruled.
+commit that follows `cfc1726`: **Amazon's audit sends Ergo 1.0, not Nova 2 Lite** (Viktor, 10:18;
+DECISIONS, "Ruling, 24 December 2026 — Amazon's audit sends Ergo 1.0 …"), and the token check
+carries Ergo's tokenizer. The package is counted for the first time with the auditor's own: 930,760
+tokens, too many beside two full replies, so part of it is cut before the send. No engine file changes.
 **The project runs on Ubuntu since 22 December** (DECISIONS, "Decision, 22 December 2026 — the
 project runs on Ubuntu …").
 **The repository is `/home/msi/phase7_engine`**, a full clone with LF files; the files
@@ -14,19 +15,20 @@ folders before the move. **The forward measurement goes on** by a systemd user t
 (`systemd/`), first run at 06:05 on 22 December.
 It was paused from 10:01 on 22 December until 23 December, eight runs, and goes on since
 18:05 that day (Open items).
-**`9adadc9`'s landing** was checked on 24 December at 08:25 and holds (the message that opened
-the session of 08:25; not repeated).
+**`cfc1726`'s landing** was checked on 24 December at 09:57 and holds, off his disk and from GitHub.
 **Next, Viktor's:** v1.1 as a whole (`docs/Phase7_Constitution_v1.1_draft.md`; Items 16 and 7
 are approved, the rest is not), entry 81, whether the four-hourly run moves to a rented server
 (Open items), and, when the send is near, whether the changed text of rev 10 goes back to an
-outside reviewer (paid). **Next, Claude's:** the work before Amazon's send, listed in "Decision, 21 December 2026 — round 9's
+outside reviewer (paid). **Next, Claude's:** `send_audit_round.py` pointed at Ergo, in one patch with
+the cut that makes the second request fit (the ruling above, "Left open", has the counts); then the
+rest of the work before the send, listed in "Decision, 21 December 2026 — round 9's
 package …" and "… the outside review's request …". **Rev 10 is not sendable.** A paid step waits for Viktor's yes to that step.
 `code_hash` stays `13a10e43ee9c65a4ddb775f22e03110df174c0bc0e7bde63434cfdb7dcced27b`; the
 forward measurement's first run on it, 22:05 on 23 December, wrote all ten pairs; the runs of
-02:05 and 06:05 on 24 December are missing (Open items).
-The counts are the 1238 tests of `8dcd61a`: with `pandas_ta` 1238 passed, without it 998 passed
-and 236 skipped, and `run_tests.py` 1169 / 0 / 0 with 31 not run. **The patch-delivery skill** is
-current with DECISIONS at `2294c9f`: four entries added since, the last by `0259ad1`, none
+02:05 and 06:05 on 24 December are missing, and 10:05 that day wrote all ten (Open items).
+The counts are 1241 tests: with `pandas_ta` 1241 passed, without it 1001 passed
+and 236 skipped, and `run_tests.py` 1172 / 0 / 0 with 31 not run (Linux sandbox). **The patch-delivery skill** is
+current with DECISIONS at `2294c9f`: five entries added since, the last by this commit, none
 changing a procedure in it. **Entry 76** moves before the audit only
 if Viktor says so (his, Open items).
 **Found on 20 December at 01:07, by Viktor:** `entry17_gate5_measurement_v1.md` is in
@@ -38,12 +40,12 @@ audit is late January at the earliest, more likely February (DECISIONS, "Correct
 19 December 2026 — the 10 January plan …", Claude's estimate, not measured). The redesign is
 built and merged (THE REDESIGN'S BUILD, below), and `master` runs it. `origin/redesign` is
 still on GitHub: deleting it is his call. **The Engineering Notes** are current through Entry
-#362, `0259ad1` (v1.48). The two commits that regenerated them, `9adadc9` and the one that
-writes this line, get no entry (Entry #144); the next commit is the first one behind.
+#362, `0259ad1` (v1.48), and one commit behind: the one that writes this line. The two that
+regenerated them, `9adadc9` and `cfc1726`, get no entry (Entry #144).
 **The backup:**
 `fd1d53f`'s copies hold the live records written before 02:00 on 22 December; a push
 before about 29 December is not stopped for the backup (read from the rule, not run). The
-lines this commit removed from the version at `9adadc9` are in HISTORY, which points to
+lines this commit removed from the version at `cfc1726` are in HISTORY, which points to
 that whole version in git.
 Viktor's open calls are in Open items.
 This file is the project's current-state entry point: it states only what is true right
@@ -3029,6 +3031,11 @@ only: no engine code, no test, no tooling; it moves no `code_hash`.
 
 ## Ruled — in force
 
+- **New, 24 December, 10:18 — Viktor's: Amazon's audit sends Ergo 1.0, for Nova 2 Lite**
+  (DECISIONS, "Ruling, 24 December 2026 — Amazon's audit sends Ergo 1.0 …"), on Claude's
+  suggestion. Same lab and same route: OpenRouter, pinned to Amazon Bedrock. Every other ruling
+  on Amazon's audit stands. Its tokenizer is public, so the ruling of 26 September can be met.
+
 - **New, 23 December, 17:39 — Viktor's: a failed reading that no gate uses is recorded and
   refuses no trade** (DECISIONS, "Ruling, 23 December 2026 — entry 83 …"). It covers the 4h swing
   sequence, swing level and volume sentiment. A later change that lets one of them decide
@@ -3183,8 +3190,8 @@ only: no engine code, no test, no tooling; it moves no `code_hash`.
   comes after this one. Left his then, and ruled at 08:55 the same day (above): the bar
   as his ruling, and whether the scheduled task goes on running and is read again.
 
-- **New, 9 November — Viktor's: Amazon's audit sends Nova 2 Lite, through OpenRouter's
-  API** (DECISIONS, "Ruling, 9 November 2026 — Amazon's audit sends Nova 2 Lite, through
+- **9 November — Viktor's: Amazon's audit sends Nova 2 Lite, through OpenRouter's
+  API; the model replaced by his ruling of 24 December, above** (DECISIONS, "Ruling, 9 November 2026 — Amazon's audit sends Nova 2 Lite, through
   OpenRouter's API"). It replaces the model rule of Claude's decision below; Nova 2 Pro
   is not sought at the send. His reasons: Nova 2 Pro is not released, and OpenRouter
   hosts Nova 2 Lite; Vercel stays a backup only. The route, its pin to Amazon Bedrock
@@ -3197,10 +3204,9 @@ only: no engine code, no test, no tooling; it moves no `code_hash`.
   provider is pinned to Amazon Bedrock with no fallbacks, and Vercel's gateway is the
   fallback route. Its rule choosing the model at the send, Nova 2 Pro if it could be
   reached then, otherwise Nova 2 Lite, is replaced by Viktor's ruling of the same day,
-  above: Nova 2 Lite. The Bedrock billing is off the audit's path. Claude's before
-  the send: whether reasoning counts against the cap, the count with Nova's own
-  tokenizer, and the endpoint's data policy; if the fit cannot be counted without the
-  package reaching Amazon, changing the ruling of 26 September is Viktor's.
+  above, and that by his ruling of 24 December. The Bedrock billing is off the audit's path.
+  Claude's before the send: whether reasoning counts against the cap, and the endpoint's data
+  policy. The count is made with Ergo's own tokenizer.
 
 - **New, 9 November — Viktor's, by agreeing to Claude's suggestion: the redesign's exit
   watch drops its exhaustion and reversal flags** (DECISIONS, "Ruling, 9 November 2026
@@ -5808,8 +5814,9 @@ only: no engine code, no test, no tooling; it moves no `code_hash`.
   then run on Windows at 09:06 on 12 October: both matched (792; 721 / 0 / 32). One test,
   `test_the_commit_messages_up_to_the_tag_are_round_7s_to_the_byte`, runs `git log` up
   to the tag `round7-sent-2026-09-30`: it needs the tag, which a full clone has.
-- **Engineering Notes:** through Entry #362 (v1.48), which covers `0259ad1`; **no commit is
-  behind.** v1.48 covers the nineteen commits from `45c8257` to `0259ad1`, one entry each, the
+- **Engineering Notes:** through Entry #362 (v1.48), which covers `0259ad1`; **one commit is
+  behind, the one that writes this line.** v1.48 is `cfc1726`, which as a regeneration has no
+  entry. It covers the nineteen commits from `45c8257` to `0259ad1`, one entry each, the
   second of two batches; the backup commit `fd1d53f` has an entry of its own. Each is written
   from its commit's own message, read whole in the session of 08:25 on 24 December; no DECISIONS
   entry was read for them, and none is re-checked against the code or the running engine.
@@ -5902,7 +5909,8 @@ only: no engine code, no test, no tooling; it moves no `code_hash`.
 - **Portfolio Document and AI-Attribution Statement:** both current with their scripts.
   The Portfolio Document's sentence on the default pair, out of date from `85e7fe3`, is
   current again since `45c8257`: it gives BLESSUSDT. Whether the rest of its text still
-  matches the engine after waves 3 and 4 is not checked (24 December).
+  matches the engine after waves 3 and 4 is not checked (24 December). It names Ergo 1.0 as the
+  next auditor since the commit that writes this line.
   The Attribution Statement's script and PDF last changed at `923afaf` (this bullet
   said they "change in the commit that writes this line" from `fef9b4a` to `5acbf80`;
   corrected on 26 November); its script rebuilt unchanged first gave the committed PDF's extracted text exactly
@@ -8201,11 +8209,16 @@ Each code commit is its own commit and updates this file for its own landing.
 ## Resolved this session
 
 - **Done in the session that opened at 08:25 on 24 December:** the Engineering Notes' second
-  batch, v1.48, as sized and agreed before `9adadc9`. Docs only.
-- **`9adadc9`'s landing:** checked on 24 December at 08:25 and holding, as the message that
-  opened the session says; not repeated. The session read off his disk, before the patch was
-  generated, `HEAD` at `9adadc9`, an empty `git status --short` and the same index as a clone's.
-- **By which model:** the session's work and its commit were Claude Opus 5.6's.
+  batch, v1.48 (`cfc1726`); then the start of the work before Amazon's send, which became Viktor's
+  ruling on Ergo 1.0, the token check's entry for it, the first exact count of the package, and
+  the roster's reissue outside the repository.
+- **`cfc1726`'s landing:** checked on 24 December at 09:57 and holding. Off his disk: the tree is
+  its `Verified-Tree:`, the message the one delivered byte for byte, the index the same as a
+  clone's, `git status --short` empty, no delivery file left, both test records later than the
+  apply (`run_tests.py` 1169 / 0 / 0, 31 not run). From GitHub: the tip, and the history check
+  with `--base` gives its recorded line. One step was missed and caught before the commit: the
+  `git add` of this file, seen by Viktor in `git status --short`.
+- **By which model:** the session's work and its commits were Claude Opus 5.6's.
 
 ## Open items
 
@@ -8267,8 +8280,12 @@ give, not a decision.
   the Part 7 document discloses both. Rewording them would move no `code_hash` (the hash
   reads no comments) and would be an edit of the audited code for the auditor's sake.
 - **Claude's, before Amazon's send** (DECISIONS, "Decision, 21 December 2026 — round 9's
-  package …", its list): `send_audit_round.py` repointed, Nova's own token count, the
-  endpoint read again, the 11 marks filled, both documents checked at the build commit.
+  package …", its list): `send_audit_round.py` pointed at Ergo, the package cut until the second
+  request fits by Ergo's own count, the endpoint read again, the 11 marks filled, both documents
+  checked at the build commit.
+- **Viktor's, later:** whether Tencent's Hy4 takes the scoped round's place if Amazon fails the
+  check twice (DECISIONS, "Ruling, 17 October 2026 — if Amazon fails the check twice …"), now that
+  other labs can take a full round (the ruling of 24 December).
 - **Viktor's call: whether to delete `origin/redesign`** on GitHub. The local branch
   and the worktree are gone (Resolved this session); nothing reads the remote branch.
 - **Viktor's, when he reads it: stage 2's three readings, stage 3's four, stage
@@ -8585,6 +8602,8 @@ give, not a decision.
   - **Missing, 24 December:** the runs of 02:05 and 06:05. Read off his disk at 07:41 that day:
     the newest scheduled record and the process log's last line are those of 22:05 on
     23 December. By his word above, the PC was off, asleep or on battery.
+  - **10:05 on 24 December**, read off his disk at 10:09: ten records, 10:05:04 to 10:05:24, one a
+    pair, none degraded, on the candle that closed at 08:00 UTC, all under `13a10e43…`.
   - **The task until then**, created by Viktor after `0491b84`'s push: `Phase7\forward
     measurement` in Windows Task Scheduler, `pythonw.exe` with the same pairs at the same
     minutes, from 14:05 on 17 October to 02:05 on 22 December.
@@ -8940,10 +8959,8 @@ give, not a decision.
   9 November** (DECISIONS, "Ruling, 9 November 2026 — Amazon's audit sends Nova 2 Lite,
   through OpenRouter's API"): the model is Nova 2 Lite, Viktor's, replacing the
   decision's rule of Nova 2 Pro if it could be reached at the send; Vercel a backup
-  only. Then the check of reach and fit, Claude's, no
-  longer waiting on the Bedrock billing; before the send, whether reasoning counts
-  against the cap, the count with Nova's own tokenizer, and the endpoint's data
-  policy.
+  only. **Ruled 24 December:** Ergo 1.0 in Nova 2 Lite's place (above). Before the send,
+  Claude's: whether reasoning counts against the cap, and the endpoint's data policy.
 - **Viktor's, not ruled — what the triage left open** (DECISIONS, "Ruling, 5 October
   2026 — round 8 triaged …", "Not ruled"): F7; B4's divergence veto; C1–C7; the ten
   questions of 1 October. B5 and the severity of F4's third path
@@ -8996,9 +9013,12 @@ give, not a decision.
   with the round. Its full text, with item 10's checks at the send, is in HISTORY, in
   this file as it stood at `1523e0c`; round 8's list (above) points to it.
 - **The model roster and the independence ledger are one document. Its latest issue is of
-  23 December**, `Docs/Phase7_Model_Roster_and_Ledger_2026-12-23.md` in
+  24 December**, `Docs/Phase7_Model_Roster_and_Ledger_2026-12-24.md` in
   `/home/msi/Phase_7_Engine_Random_Files` (SHA-256
-  `23b34064411ac1807c83d1f1c3148a5f2b6f4b7cae3ab5969d4934dec6d5ff69`; no PDF): the issue of
+  `29e53f33b42c46f961bd95bd1b2f269a8db6f8593b17c140aca4cc140477cca4`; no PDF): the clean
+  reserve rewritten from OpenRouter's live list, eight labs with the context for a full round where it had
+  Amazon alone. Before it, the issue of 23 December (`…_2026-12-23.md`, SHA-256
+  `23b34064411ac1807c83d1f1c3148a5f2b6f4b7cae3ab5969d4934dec6d5ff69`): the issue of
   17 October with the outside review of 21 December added (section 3d), and nothing else
   checked again. Before it, reissued on
   17 October as `Docs\Phase7_Model_Roster_and_Ledger_2026-10-17.pdf` (6 pages) and
@@ -9008,10 +9028,8 @@ give, not a decision.
   `edb506c258c1bd711dc7b36263500b62c6f7e96ffcb1a29f469ce798eb39a656`), itself made from
   five earlier records — and where they disagree the later wins; its section 9 lists
   what changed. **Spent:** thirteen labs, Poolside (round 7) and Xiaomi (round 8 and the
-  fix verification) added. **Clean for a full round:** Amazon alone (Nova 2 Pro, a
-  preview release on 22 September; the audit's model is Nova 2 Lite since Viktor's
-  ruling of 9 November, and the roster is not reissued for it). **Scoped rounds only:** Upstage, NVIDIA, Cohere,
-  AI21. Mistral is spent (HISTORY, 2 September; reaffirmed 29 September). Viktor stated
+  fix verification) added. **Clean for a full round, and scoped rounds only:** the issue of 24 December, section 5; the
+  audit's model is Amazon Ergo 1.0. Mistral is spent (HISTORY, 2 September; reaffirmed 29 September). Viktor stated
   on 29 September that he has never used an NVIDIA or Poolside model anywhere, and on
   4 October a Xiaomi or MiMo model; on 17 October, that no Amazon model has been sent
   anything from the project. Model facts: Xiaomi's from the endpoints file saved
