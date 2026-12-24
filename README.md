@@ -1,6 +1,6 @@
 # Phase-7 Engine
 
-A structural market-analysis engine for a single crypto asset, built as a personal
+A structural market-analysis engine for crypto, one pair at a time, built as a personal
 project, together with the engineering constitution written to govern it.
 
 This is the third build. The first two broke — the second on backtesting, which took
@@ -19,10 +19,10 @@ by one person, with heavy AI assistance.**
 | | |
 |---|---|
 | Constitution | Version 1.1, ratified 24 December 2026; version 1.0 was ratified on 26 August. 44 rules, 21 / 7 / 10 / 6, the same count in both. The scope freeze lifted on 27 August. Version 1.1 amends Items 7 and 16, after a review by a model from another lab, and repairs text that had gone stale. |
-| Independent audit | **The original four-run audit, plus seven further rounds since** (2, 5, 5, 12 and 13 September, 30 September and 4 October). Of the first five, three were both independent and complete: round 2 produced no report, and round 3's reviewer was not independent (see below). Round 7 (Poolside's Laguna S 2.1) found none of the four known defects an auditor is scored on, in either of its two runs, so none of its ratings count. Round 8 (Xiaomi's MiMo-V2.6-Pro) found two of the four in its second run; I sent its findings to triage and decided its ratings do not count toward opening backtesting. The triage ruled one Critical, found by a review I had Claude write beside round 8, not by round 8 itself: the stop's distance depended on how convinced the engine was of its direction, a break of Item 14. The fix landed, round 8's auditor verified it, and I accepted that on 17 October. Every finding ruled Critical up to 17 October has a landed fix verified by an independent auditor. Of the three ruled since, one — round 8's F2, ruled on 7 November — was fixed and verified before it was ruled; the other two are open (see Engine code). The engine has changed since round 8 read it; each change is listed for the next full round, which is not yet scheduled. Full record in [`docs/audit_reports/`](docs/audit_reports/). |
-| Engine code | **Two Criticals open**, both in the entry score and both breaking Tier 1 Item 11 by letting a setup move between LONG and CONSERVATIVE LONG: macro's push (round 8's F4, its third path), ruled on 20 October 2026, and a bonus for agreeing with the trend the trade's direction already comes from, rated on 25 October 2026 by Claude under a decision I delegated. Both fixes land in one change before the next independent audit. Nine are resolved — the original four, three more a later round found (see below), one from round 8's triage, and round 8's F2: the risk regime read ADX, a measure of trend strength, so a weak trend was labelled high risk and kept a setup out of AGGRESSIVE — a break of Item 14, fixed on 6 October, verified on 17 October, and ruled Critical by me on 7 November 2026, though it never decided a live run. All sixteen remediation-sequence items complete. |
+| Independent audit | **The original four-run audit, plus seven further rounds since** (2, 5, 5, 12 and 13 September, 30 September and 4 October). Of the first five, three were both independent and complete: round 2 produced no report, and round 3's reviewer was not independent (see below). Round 7 (Poolside's Laguna S 2.1) found none of the four known defects an auditor is scored on, in either of its two runs, so none of its ratings count. Round 8 (Xiaomi's MiMo-V2.6-Pro) found two of the four in its second run; I sent its findings to triage and decided its ratings do not count toward opening backtesting. The triage ruled one Critical, found by a review I had Claude write beside round 8, not by round 8 itself: the stop's distance depended on how convinced the engine was of its direction, a break of Item 14. The fix landed, round 8's auditor verified it, and I accepted that on 17 October. Every finding ruled Critical up to 17 October has a landed fix verified by an independent auditor. Of the three ruled since, one — round 8's F2, ruled on 7 November — was fixed and verified before it was ruled; the other two are open (see Engine code). The engine has changed since round 8 read it, most of all by the redesign merged on 22 November; each change is listed for the next full round, which Amazon's Ergo 1.0 is to run and which has not been sent. Full record in [`docs/audit_reports/`](docs/audit_reports/). |
+| Engine code | **Two Criticals open**, both in the entry score and both breaking Tier 1 Item 11 by letting a setup move between LONG and CONSERVATIVE LONG: macro's push (round 8's F4, its third path), ruled on 20 October 2026, and a bonus for agreeing with the trend the trade's direction already comes from, rated on 25 October 2026 by Claude under a decision I delegated. Both were fixed in the code by the redesign merged on 22 November 2026, and stay open here until the next independent audit has verified the fixes. Nine are resolved — the original four, three more a later round found (see below), one from round 8's triage, and round 8's F2: the risk regime read ADX, a measure of trend strength, so a weak trend was labelled high risk and kept a setup out of AGGRESSIVE — a break of Item 14, fixed on 6 October, verified on 17 October, and ruled Critical by me on 7 November 2026, though it never decided a live run. All sixteen remediation-sequence items complete. |
 | Tests | 1258 pass with `pandas_ta` installed (1010 pass, 239 skip without it). The fixture-free runner (`run_tests.py`) reports 1189 passed, 0 failed, 0 errors and a number not run — the tests written with pytest fixtures or parameters, which that runner deliberately doesn't support and leaves to pytest; see its own docstring. That number is watched, and written in one place only: [`docs/PHASE7_NEXT.md`](docs/PHASE7_NEXT.md), under "Test suite". |
-| Release gate | **Closed** since 20 October 2026, when I ruled the first Critical above; it reopens once both fixes have landed and been independently re-audited. Declared open 15 September 2026 and tagged `portfolio-v1` in this repository. Closed from 5 to 17 October while the Critical from round 8's triage was fixed and verified, then open until 20 October — see below. |
+| Release gate | **Closed** since 20 October 2026, when I ruled the first Critical above; it reopens once both fixes, which landed on 22 November, have been independently re-audited. Declared open 15 September 2026 and tagged `portfolio-v1` in this repository. Closed from 5 to 17 October while the Critical from round 8's triage was fixed and verified, then open until 20 October — see below. |
 | Backtesting | Not yet rebuilt, and closed. What opens it was ruled on 29 September: it may be built only once an independent auditor has rated Items 2, 3, 6 and 18 Compliant (or confirmed the fix of each gap), no Critical or Major finding is open, every other finding is ruled, every fix is confirmed by that auditor, and I declare it; a backtest may be run only once its harness is built and tested and the engine passes a known-good checkpoint. Not met yet: round 8 rated Items 2, 3 and 6 Partially compliant and 18 Compliant, and by my decision of 4 October none of its ratings count toward it. |
 | Live trading | Read-only market access only. The engine cannot place orders — enforced by five guards, each verified by injecting its violation. |
 
@@ -53,7 +53,8 @@ The Criticals, stated plainly:
   direction chosen by whoever wrote the fallback). A failed indicator now drops its
   column and reports what the engine lost by it; the run continues in an explicitly
   degraded state, with the missing input named, and **a degraded result cannot
-  authorize a trade.** (Until the redesign, confidence and trade quality were also
+  authorize a trade.** A failed reading that no gate uses is recorded and, since December,
+  refuses nothing. (Until the redesign, confidence and trade quality were also
   capped in a degraded run; both quantities are gone, and the cap with them.)
 - ✅ **Item 11 — No Circular Reasoning.** *Resolved.* One quantity (`trend_health`) had
   been counted at least four times and presented on the panel as four agreeing signals.
@@ -286,7 +287,8 @@ now", under "Test suite"), so this page cannot fall behind it.
 ```
 phase7_engine/
 ├── main.py             entry point
-├── live_trading.py     read-only live market access (Item 18)
+├── live_trading.py     writes a run's decision to a file in an order's form;
+│                       sends none (Item 18)
 ├── test_live.py
 ├── run_tests.py        fixture-free test runner
 ├── core/               config, engine_core, panel_render, decision_contract,
@@ -298,10 +300,11 @@ phase7_engine/
 │                       entry_model, exit_model, risk_model, signal_router
 ├── structure/          structure
 ├── utils/              plotting, decision_log_backup
-├── tests/              the suite, plus pinned fixtures
+├── tests/              the suite, plus pinned fixtures and thirteen recorded runs
 ├── githooks/           pre-push hook: runs the session handover check;
 │                       commit-msg hook: checks the staged tree against the
 │                       commit's Verified-Tree line
+├── systemd/            the timer that runs ten pairs every four hours, logging only
 ├── decision_log_backups/
 │                       one committed copy of each live decision log and
 │                       failure log, kept current by utils/decision_log_backup.py
@@ -314,7 +317,7 @@ phase7_engine/
 └── docs/               the constitution, audit record, engineering log, and the
     │                   project's own record (PHASE7_*.md — see below)
     └── build/          the reportlab scripts that generate the PDFs, and the
-                        audit, handover-check and indicator tools
+                        audit, handover-check and measuring tools
 ```
 
 Twenty-three files across `core/`, `data/`, `indicators/`, `models/`, `structure/`
@@ -333,10 +336,10 @@ table above.
 
 `docs/build/` holds the scripts that generate every PDF in `docs/`, and beside them the
 project's tools, among them the audit package builders and send scripts, the session
-handover check the pre-push hook runs, and the indicator overlap tool. The PDF scripts
-are committed so the documents are reproducible from source rather than existing only as
-rendered output — the constitution's own reproducibility rule applies to its own
-documents too.
+handover check the pre-push hook runs, and the scripts that count and measure recorded
+runs. The PDF scripts are committed so the documents are reproducible from source rather
+than existing only as rendered output — the constitution's own reproducibility rule applies
+to its own documents too.
 
 The project's working record is three plain-text files in `docs/`:
 [`PHASE7_NEXT.md`](docs/PHASE7_NEXT.md) is the entry point — the current state and

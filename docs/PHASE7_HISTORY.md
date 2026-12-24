@@ -232946,3 +232946,179 @@ Lines 8321–8323 of the version at `69409f6`:
   by, from 10,290 before K6 (a draft built with its patch applied, Linux sandbox). If that is too few,
   the next cuts are named in "Decision, 24 December 2026 — round 9's send …", about 16,000 tokens.
 ~~~~~
+
+## 24 December 2026 — the lines the rewrite of PHASE7_NEXT.md removed from its version at `430a24e`
+
+*Moved here on 24 December 2026 by the commit after `430a24e`, which mends three tests
+and corrects the Portfolio Document and README.md against the code, under "Ruling, 4 November 2026 — HISTORY keeps what each rewrite of
+PHASE7_NEXT.md removes, not the whole file" (DECISIONS). Below the rule, each block is a run of lines
+of the file as it stood at `430a24e` that the rewrite deleted or replaced, word for word, labelled
+with its line numbers in that version. In the head block, "this commit" and "the one that writes this
+line" name `430a24e`; the blocks further down were written by it or by earlier commits, and in the
+README bullet "the commit that writes this line" names `66d0a2c`. The whole version:
+`git show 430a24e:docs/PHASE7_NEXT.md`. Checked by `python docs/build/check_history_move.py`.*
+
+---
+
+
+Lines 3–7 of the version at `430a24e`:
+
+~~~~~
+*24 December 2026, in the session that opened at 16:21 that day, on Opus 5.6. Written by the
+commit that follows `69409f6`: **Item 16's list is written** (DECISIONS, "Decision, 24 December 2026 —
+Item 16's list …"): `docs/audit_package/phase7_parts_list.md` says what each part of the engine is
+for and which recorded run or test shows that it does it, and a test makes the comparison. **It
+found three rules that cannot change an outcome** (entry 88, Viktor's). No engine file changes.
+~~~~~
+
+Line 9 of the version at `430a24e`:
+
+~~~~~
+audit copy. Both duties v1.1 brought are now carried out; what Item 16 calls findings the list names.
+~~~~~
+
+Lines 20–21 of the version at `430a24e`:
+
+~~~~~
+**`69409f6`'s landing** was checked on 24 December at 17:53, off his disk and on GitHub, and holds.
+**Next, Claude's:** nothing before the send itself (Open items, "Claude's, before Amazon's send").
+~~~~~
+
+Lines 27–32 of the version at `430a24e`:
+
+~~~~~
+The counts are 1258 tests, six more than at `69409f6`. With `pandas_ta` 1258 passed, without it
+1010 passed and 239 skipped (the new file is skipped whole), and `run_tests.py` 1189 / 0 / 0 with 31
+not run (Linux sandbox). `run_hash` and the golden snapshots do not move.
+**The patch-delivery skill** is current with DECISIONS at `d13f2ba`: eight entries added since, one
+by this commit, and none changes a procedure that is not in it already. An edit to it was proposed
+on 24 December (a rehearsal runs in a new `mktemp` folder and never sets git config). **Entry 76**
+~~~~~
+
+Lines 43–44 of the version at `430a24e`:
+
+~~~~~
+#362, `0259ad1` (v1.48), and six commits behind: `d13f2ba`, `1498e36`, `8068bc8`, `dbce477`,
+`69409f6` and the one that writes this line. The two that regenerated them, `9adadc9` and `cfc1726`, get no entry (Entry #144).
+~~~~~
+
+Line 48 of the version at `430a24e`:
+
+~~~~~
+lines this commit removed from the version at `69409f6` are in HISTORY, which points to
+~~~~~
+
+Line 291 of the version at `430a24e`:
+
+~~~~~
+  change until Amazon's audit.
+~~~~~
+
+Lines 5849–5850 of the version at `430a24e`:
+
+~~~~~
+- **Engineering Notes:** through Entry #362 (v1.48), which covers `0259ad1`; **six commits are
+  behind, `d13f2ba`, `1498e36`, `8068bc8`, `dbce477`, `69409f6` and the one that writes this line.** v1.48 is `cfc1726`, which as a regeneration has no
+~~~~~
+
+Lines 5942–5945 of the version at `430a24e`:
+
+~~~~~
+  The Portfolio Document's sentence on the default pair, out of date from `85e7fe3`, is
+  current again since `45c8257`: it gives BLESSUSDT. Whether the rest of its text still
+  matches the engine after waves 3 and 4 is not checked (24 December). It names Ergo 1.0 as the
+  next auditor since `d13f2ba`.
+~~~~~
+
+Lines 5949–5950 of the version at `430a24e`:
+
+~~~~~
+  (Linux sandbox, Python 3.12.3, reportlab 5.1.0). The Portfolio Document's script and
+  PDF last changed at `9708a35`. Both scripts, rebuilt unchanged at `008f27b` (Linux
+~~~~~
+
+Line 5976 of the version at `430a24e`:
+
+~~~~~
+  The document's other claims were not re-checked. The shape is the one corrected on
+~~~~~
+
+Lines 6000–6060 of the version at `430a24e`:
+
+~~~~~
+- **README.md:** **`706e858` changed its "Independent audit" and "Engine code"
+  rows**, for the ruling of 7 November on F2, in wording Claude wrote and put to
+  Viktor before his commit, and nothing else in it. **Its test counts are current (1142,
+  930 / 208 and 1073 passed, 0 failed, 0 errors), last changed by the commit that
+  writes this line, which changes only the numbers, for its nine new
+  tests, in its Tests row and its paragraph "All tests currently pass"; before it by
+  `85e7fe3`, the same, for its eleven; before it by
+  `f834c65`, the same, for its twenty-seven; before it by
+  `5459a91`, the same, for its eight; before it by `96d9abe`, the
+  same, for its ten; before it by `b4c5bce`, the
+  same, for its five; before it by
+  `dbc239d` (this
+  bullet said "the commit that writes this line" of it at `7a4007d`, which did not
+  bring it current; corrected by `65c3626`), for its five new
+  tests, with its Tests row's and its paragraph "All
+  tests currently pass"'s sentence on `run_tests.py`, for entry 35, and that
+  paragraph's counts, which had been stage 4's (1061, 873 / 177) since `ebd98e5`
+  though this bullet called README's counts current; before it by `e0d1870`, which
+  changed only the numbers, for its nine new tests; before that by
+  `eb0819a`, which changed only the numbers, for its six new tests; before that by `3cbcd36`,
+  which changed only the numbers, for its two new tests; before that by `9ae39a1`,
+  for its eighteen tests more, with the layout tree's line for
+  `decision_log_backups/`; before that by `31e650b`, which changed only the numbers, for
+  its one new test; before that by `1e8810a`,
+  for its ten, with the `logs/` line of the layout tree, and by `cfa7b88`, which
+  changed only the numbers, for its four (this bullet gave the counts as 1017, 844 / 169
+  and 948 and named `008f27b` last at `cfa7b88` and `1e8810a`, which did not bring it
+  current; corrected by `31e650b`); before those by `008f27b`,
+  which changed only the numbers, for its six new tests (`c89fdf3` does not change
+  `README.md`); before it by
+  `df011da`,
+  for its one; before that by `5acbf80`
+  and `49ca50c`, each changing only the numbers, for their new tests, and by the BLESS
+  commit, `e022337`** (this bullet gave the counts as 1004, 835 / 165 and 935 from
+  `49ca50c` to `1d57c00`, and the BLESS commit as "the commit that writes this line"
+  from `a2fd788` to `1d57c00`, which did not bring it current; corrected by
+  `df011da`); **before the BLESS commit by `4200f3b`, stage 7, with four stale passages** (THE REDESIGN'S BUILD, stage 7; stages 2 to 4 changed the counts too,
+  and stage 5 did not); before the build they were last changed by `340ee8d`, which changed only
+  the numbers, for its two new tests (`82b824d`, `6bb82cc`, `e4363d5`, `a60d66b` and `4cdad4e` do not change
+  `README.md`), and before it by `4ab59d7`, which changed only the numbers, for its 24 new tests (`94b7e96`,
+  `a11ffc4`, `542085f`, `b874ec1`, `82ea40e`, `9db4ae2` and `7dac328` do not change
+  `README.md`), and
+  before it by
+  `b990c93`, which changed only the numbers, for its 18 new
+  tests, and before it by `5fe8522`, which changed only the
+  numbers, for entry 59's two tests more, and before it by `1b82ed0`, which changed
+  only the numbers, for its 20 new tests, and before it by `713e084`, which took the error count
+  out of its Tests row
+  and its paragraph "All tests currently pass", each now pointing to "Test suite"
+  above, and reworded that paragraph's sentence on when the count moves (entry 50) —
+  new wording, put to Viktor before his commit — and before it by `a1c4218`, which
+  changed the numbers there and the layout block's `githooks/` line, for the new hook,
+  and by `3d7e6cb`, which changed only the numbers, and not by `78204ff`, `0d86fda`,
+  `b8f88d8`, `134f85b`, `fad0588`, `3dbd8dc`, `a2ca918`, `d7d3ae0`, `b233c4a`,
+  `6d073f9`, `8c810b1`, `248037d`, `e748b0b`, `f6aa126`, `e69d5bb`, `e8b42b8`,
+  `d6fba83`, `7c23886`, `e939734`, `7ff8128`, `7b93769`, `f8805a6`, `0a518fd`,
+  `a0ca299` or `bc250fc` (this file at `b990c93` still had "the commit that writes this line" in this
+  list, carried from `7b93769`; corrected on 4 November). **Its
+  audit
+  history and
+  layout block are current** since `134f85b`, in wording Claude drafted and Viktor
+~~~~~
+
+Lines 8252–8260 of the version at `430a24e`:
+
+~~~~~
+- **Done in the session that opened at 16:21 on 24 December:** K6 fixed (`69409f6`). Then Item 16's
+  list, its test on 13 recorded runs, the count over 805 (`docs/build/measure_parts.py`), and the
+  manifest's shorter hashes. Nothing was sent.
+- **`69409f6`'s landing:** checked on 24 December at 17:53 and holding. The commit's tree is the one
+  its `Verified-Tree:` line names, its message the one delivered; `origin/master` the same, by his
+  push; `git status --short` empty and no delivery file left; the file list equal to a clone's of
+  GitHub's tip; both suites run after the apply, `run_tests.py` 1183 / 0 / 0 with 31 not run and no
+  failure in pytest's record; the live run of 17:50 on `e8a764c0…` with Python 3.12.10.
+- **By which model:** the session's work and its commits were Claude Opus 5.6's.
+~~~~~

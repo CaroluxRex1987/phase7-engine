@@ -13444,6 +13444,41 @@ not move, and the forward measurement's count goes on. Six tests more, about hal
 package has about 6,200 tokens to spare (Ergo's tokenizer, a draft built with this commit applied, Linux
 sandbox). No procedure the patch-delivery skill describes changes.
 
+## Decision, 24 December 2026 — `430a24e` does not pass its own suite: three tests read HEAD; they now build the package that was sent, and a delivery's tests run on the patch committed as well
+
+*New in this file on 24 December 2026. Claude's, his to reverse. Found and made in the session that
+opened at 19:01 that day at `430a24e`, and filed by the commit after it. No earlier entry is edited.*
+
+**What was found.** pytest on a clone of `430a24e`: 3 failed, 1255 passed (Linux sandbox, Python
+3.12.10). The three are in `tests/test_send_round8_fix_verification.py`. The same file passes whole at
+`69409f6`.
+
+**The cause.** Those tests built round 8's fix-verification package at HEAD, and the build refuses a
+file under `tests/` that is not text. `430a24e` added thirteen archives there. Its patch was tested
+before the commit, in the cloud sandbox and by Viktor, when HEAD was still `69409f6`; so every run was
+green, the counts in its message were read and not invented, and the commit was red. The landing check
+reads that the runs happened after the apply and what they counted. It cannot see this.
+
+**What was decided.**
+
+1. **The three tests build the package at the commit it was sent from**, the tag
+   `round8-verify-sent-2026-10-17`, and one of them now holds the result to the file hashes and the
+   payload hash that the send recorded. It is the same, byte for byte. HEAD was right until that send
+   and has been wrong since.
+2. **A delivery's tests run a second time with the patch committed**, in a throwaway clone, before it
+   goes out: pytest with `pandas_ta`. "Working practice" has a bullet for it, and the patch-delivery
+   skill gets it (section 4).
+
+**What it weakens.** The tests no longer show that the script can build a package from the newest
+commit. It has made its one send, and a second would be read from the tag. The second run costs a
+session about seven minutes.
+
+**What it changes now.** One test file. No engine file and no tool: `code_hash`, `run_hash` and the
+golden snapshots do not move, and the counts are `430a24e`'s message's, 1258.
+
+**Other tests that read HEAD** were not read one by one. All of them ran on the committed patch, and
+passed.
+
 ## Working practice
 
 - **Deliver as a `.patch`, never a zip.** `git apply --check <file>.patch` first, then
@@ -13451,6 +13486,8 @@ sandbox). No procedure the patch-delivery skill describes changes.
   stage them out with explicit paths, then delete them.
 - **Apply with `git apply --index`, and no `git add` steps.** Added 24 December 2026 (the
   ruling of that date). It takes the place of the plain `git apply` in the bullet above.
+- **Run the tests with the patch committed, too.** Added 24 December 2026 (the decision of that
+  date on `430a24e`). A test that reads HEAD cannot see a patch that is only applied.
 - **When several fixes are landing in the same session, deliver one patch's files at a
   time** — write, apply, commit, delete — rather than placing more than one patch and
   commit-message pair on disk together. `git add -A` sweeps in whatever is still sitting

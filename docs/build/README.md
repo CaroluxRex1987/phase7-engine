@@ -12,6 +12,8 @@ documents, not just to its analyses.
 | `build_constitution_v1_1.py` | `Phase7_Engineering_Constitution_v1.1_RATIFIED.pdf`, in force; its text; and the auditor's copy with its text, in `docs/audit_package/` |
 | `build_constitution_rev1.py` | `Phase7_Engineering_Constitution_v1.0_RATIFIED.pdf`, the version before it |
 | `build_engineering_notes.py` | `Phase7_Engineering_Notes.pdf` |
+| `build_portfolio_document.py` | `Phase7_Portfolio_Document.pdf` |
+| `build_ai_attribution.py` | `Phase7_AI_Attribution.pdf` |
 | `build_roadmap.py` | `Phase7_Roadmap.pdf` |
 | `build_remediation_plan.py` | `Phase7_Remediation_Plan.pdf` |
 | `build_audit_instructions.py` | `Phase7_Audit_Execution_Instructions.pdf` |
@@ -153,24 +155,15 @@ from git at the commit tagged `round8-verify-sent-<date>`, measured with the sam
 check, and refused unless a probe is served by round 8's checkpoint. It builds no folder:
 the package is read from git when it is sent. A dry run without the tag builds from HEAD.
 
-## Indicator overlap and decision impact
+## Indicator overlap and decision impact: the tool is gone
 
-`indicator_overlap.py` builds no document either. Added on 24 October 2026, at Viktor's
-request, it measures two things with the engine's own functions, on the archived runs in
-`logs/archive/`: how much the indicators agree (base rates, agreement corrected for
-chance, correlations), and how many of the engine's actions change when one disputed
-factor is removed, the full decision path run per bar. It never reads a price after the
-bar it judges, so it says nothing about whether a change would be better; that is
-backtesting. With `--logs logs` it also checks that its baseline reproduces the actions
-the engine logged.
-
-```
-python docs/build/indicator_overlap.py logs/archive --logs logs
-```
-
-Its numbers are behind the document on the engine's indicators, kept outside the
-repository (PHASE7_NEXT.md, "Where the project is"). Its docstring says what it does not
-model, and `tests/test_indicator_overlap_tool.py` checks it.
+`indicator_overlap.py`, added on 24 October 2026 at Viktor's request, measured how much the
+indicators agreed and how many actions changed when one disputed factor was left out of the
+weighted bias score. The redesign removed that score, and `f6fff24` (16 November 2026) deleted
+the tool and its test with it. Its numbers are behind the document on the engine's indicators,
+kept outside the repository. The tool itself is in git:
+`git show f6fff24~1:docs/build/indicator_overlap.py`. Until 24 December 2026 this section
+described it as if it were still here.
 
 ## The reading of 14 November: the redesign draft's gaps
 
@@ -227,7 +220,7 @@ and how often the side it reads differs. Where it and the entry differ, the entr
 the choices it had to make are listed in its docstring. It needs pandas_ta.
 
 ```
-python docs/build/measure_entries_16_25.py logs\archive
+python docs/build/measure_entries_16_25.py logs/archive
 ```
 
 `tests/test_measure_entries_16_25.py` checks it on synthetic series only and never reads
@@ -248,7 +241,7 @@ differ, the entry holds; the choices it had to make are listed in its docstring.
 pandas_ta.
 
 ```
-python docs/build/measure_entries_4_6.py decision_log_backups logs\archive
+python docs/build/measure_entries_4_6.py decision_log_backups logs/archive
 ```
 
 `tests/test_measure_entries_4_6.py` checks its counting on made-up values only and never
@@ -268,11 +261,30 @@ the next candle's open instead. Where it and the entry differ, the entry holds; 
 choices it had to make are listed in its docstring. It does not need pandas_ta.
 
 ```
-python docs/build/measure_entry_3.py decision_log_backups logs\archive
+python docs/build/measure_entry_3.py decision_log_backups logs/archive
 ```
 
 `tests/test_measure_entry_3.py` checks its functions on made-up candles only and never
 reads the logs or the archives.
+
+## Item 16: how often each part changes an outcome
+
+`measure_parts.py` builds no document either. Added on 24 December 2026 for
+PHASE7_DECISIONS.md's "Decision, 24 December 2026 — Item 16's list …", it decides again, with
+today's code, on every archived run in the folder given first, once whole and once without each
+part that decides, and counts the runs in which the action, the entry, the stop or the targets
+differ. The results go to the file given second; a second start goes on where the first
+stopped, and `--report` prints the table. An archive that holds no turnover is skipped and
+counted. Where it and the entry differ, the entry holds. It needs pandas_ta and has no test:
+what Item 16 asks for is shown by `tests/test_each_deciding_part_changes_an_outcome.py`.
+
+```
+python docs/build/measure_parts.py logs/archive results.jsonl
+```
+
+```
+python docs/build/measure_parts.py --report results.jsonl
+```
 
 ## HISTORY's entry for each rewrite of PHASE7_NEXT.md
 

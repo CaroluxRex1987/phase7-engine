@@ -1,12 +1,18 @@
 # Next step — read this first
 
-*24 December 2026, in the session that opened at 16:21 that day, on Opus 5.6. Written by the
-commit that follows `69409f6`: **Item 16's list is written** (DECISIONS, "Decision, 24 December 2026 —
-Item 16's list …"): `docs/audit_package/phase7_parts_list.md` says what each part of the engine is
-for and which recorded run or test shows that it does it, and a test makes the comparison. **It
-found three rules that cannot change an outcome** (entry 88, Viktor's). No engine file changes.
+*24 December 2026, in the session that opened at 19:01 that day, on Opus 5.6. Written by the
+commit that follows `430a24e`, which does two things. **It turns the suite green again:** three tests
+failed on `430a24e` as committed, though they had passed on its patch, because they read HEAD
+(DECISIONS, "Decision, 24 December 2026 — `430a24e` does not pass its own suite …"). A delivery's
+tests now run on the patch committed as well. **And the Portfolio Document and README.md are read
+against the code**, the document for the first time since waves 3 and 4. Its gate table lacked the two
+gates of 20 December, and four of its statements had been wrong since September, the worst that every
+run's decision is checked against the decision contract; only the test suite does that. All are
+corrected, and its section 12 names the four ("Where things stand", their bullets). No engine file
+changes.
 **What the Constitution says is read in `docs/Phase7_Constitution_v1.1_full_text.txt`**, not in the
-audit copy. Both duties v1.1 brought are now carried out; what Item 16 calls findings the list names.
+audit copy. Both duties v1.1 brought are carried out; what Item 16 calls findings,
+`docs/audit_package/phase7_parts_list.md` names (entries 81 and 88, Viktor's).
 **The project runs on Ubuntu since 22 December** (DECISIONS, "Decision, 22 December 2026 — the
 project runs on Ubuntu …").
 **The repository is `/home/msi/phase7_engine`**, a full clone with LF files; the files
@@ -17,19 +23,23 @@ folders before the move. **The forward measurement goes on** by a systemd user t
 (`systemd/`), first run at 06:05 on 22 December.
 It was paused from 10:01 on 22 December until 23 December, eight runs, and goes on since
 18:05 that day (Open items).
-**`69409f6`'s landing** was checked on 24 December at 17:53, off his disk and on GitHub, and holds.
-**Next, Claude's:** nothing before the send itself (Open items, "Claude's, before Amazon's send").
+**`430a24e`'s landing** was checked on 24 December at 18:58, off his disk and on GitHub, and holds;
+the check reads that the tests ran on the patch, and so could not see the three.
+`docs/build/measure_parts.py` was run again on the same 1,726 archives, in the bridge's
+shell on his machine, and gave every row of the table in DECISIONS.
+**Next, Claude's:** nothing before the send itself (Open items, "Claude's, before Amazon's send"), and
+the next batch of the Engineering Notes, seven commits behind.
 **Next, Viktor's, none of it urgent:** entries 81 and 88; whether the four-hourly run moves to a rented server; Item
 20's gap; and, when the send is near, whether the changed text of rev 10 goes back to an outside
 reviewer (paid). **Rev 10 is not sendable.** A paid step waits for Viktor's yes to that step.
 `code_hash` stays `e8a764c0eca754de263ef57e5d6369472afe60643e247f6710d5f9fde54e5db2`; the forward
 measurement's first run on it, 18:05 on 24 December, wrote all ten pairs (Open items).
-The counts are 1258 tests, six more than at `69409f6`. With `pandas_ta` 1258 passed, without it
-1010 passed and 239 skipped (the new file is skipped whole), and `run_tests.py` 1189 / 0 / 0 with 31
-not run (Linux sandbox). `run_hash` and the golden snapshots do not move.
-**The patch-delivery skill** is current with DECISIONS at `d13f2ba`: eight entries added since, one
-by this commit, and none changes a procedure that is not in it already. An edit to it was proposed
-on 24 December (a rehearsal runs in a new `mktemp` folder and never sets git config). **Entry 76**
+The counts are those of `430a24e`'s message, 1258 tests: with `pandas_ta` 1258 passed, without it 1010 passed and
+239 skipped, and `run_tests.py` 1189 / 0 / 0 with 31 not run (Linux sandbox). `run_hash` and the golden snapshots do not move.
+**The patch-delivery skill** is current with DECISIONS at `d13f2ba`: nine entries added since. The
+one by this commit changes a procedure, the second test run; an edit with it was proposed on
+24 December, together with the one of that afternoon (a rehearsal runs in a new `mktemp` folder and
+never sets git config), which the skill as the session of 19:01 loaded it did not have. **Entry 76**
 moves before the audit only if Viktor says so (his, Open items).
 **Found on 20 December at 01:07, by Viktor:** `entry17_gate5_measurement_v1.md` is in
 neither the repository nor the Random Files folder; Open items. **The tester
@@ -40,12 +50,12 @@ audit is late January at the earliest, more likely February (DECISIONS, "Correct
 19 December 2026 — the 10 January plan …", Claude's estimate, not measured). The redesign is
 built and merged (THE REDESIGN'S BUILD, below), and `master` runs it. `origin/redesign` is
 still on GitHub: deleting it is his call. **The Engineering Notes** are current through Entry
-#362, `0259ad1` (v1.48), and six commits behind: `d13f2ba`, `1498e36`, `8068bc8`, `dbce477`,
-`69409f6` and the one that writes this line. The two that regenerated them, `9adadc9` and `cfc1726`, get no entry (Entry #144).
+#362, `0259ad1` (v1.48), and seven commits behind: `d13f2ba`, `1498e36`, `8068bc8`, `dbce477`,
+`69409f6`, `430a24e` and the one that writes this line. The two that regenerated them, `9adadc9` and `cfc1726`, get no entry (Entry #144).
 **The backup:**
 `fd1d53f`'s copies hold the live records written before 02:00 on 22 December; a push
 before about 29 December is not stopped for the backup (read from the rule, not run). The
-lines this commit removed from the version at `69409f6` are in HISTORY, which points to
+lines this commit removed from the version at `430a24e` are in HISTORY, which points to
 that whole version in git.
 Viktor's open calls are in Open items.
 This file is the project's current-state entry point: it states only what is true right
@@ -288,7 +298,7 @@ is clean and a WAIT at gate 8 after it. The stage's entry has the scope as measu
   passages, did not name them. Brought current by stage 7 — a fifth passage, Claude's
   addition, Viktor's to remove. README's "Two Criticals open" row is left as it is: it
   states the audit's and the gate's position in his voice, which the merge does not
-  change until Amazon's audit.
+  change until Amazon's audit. (Its last sentence says since 24 December that both fixes landed.)
 
 **Left for a later stage on purpose, by stage 5** (the entry's readings, and
 what it weakens):
@@ -5846,8 +5856,9 @@ only: no engine code, no test, no tooling; it moves no `code_hash`.
   then run on Windows at 09:06 on 12 October: both matched (792; 721 / 0 / 32). One test,
   `test_the_commit_messages_up_to_the_tag_are_round_7s_to_the_byte`, runs `git log` up
   to the tag `round7-sent-2026-09-30`: it needs the tag, which a full clone has.
-- **Engineering Notes:** through Entry #362 (v1.48), which covers `0259ad1`; **six commits are
-  behind, `d13f2ba`, `1498e36`, `8068bc8`, `dbce477`, `69409f6` and the one that writes this line.** v1.48 is `cfc1726`, which as a regeneration has no
+- **Engineering Notes:** through Entry #362 (v1.48), which covers `0259ad1`; **seven commits are
+  behind, `d13f2ba`, `1498e36`, `8068bc8`, `dbce477`, `69409f6`, `430a24e` and the one that writes
+  this line.** v1.48 is `cfc1726`, which as a regeneration has no
   entry. It covers the nineteen commits from `45c8257` to `0259ad1`, one entry each, the
   second of two batches; the backup commit `fd1d53f` has an entry of its own. Each is written
   from its commit's own message, read whole in the session of 08:25 on 24 December; no DECISIONS
@@ -5939,15 +5950,24 @@ only: no engine code, no test, no tooling; it moves no `code_hash`.
   One page of the new entries was rendered and looked at; the others were read as
   extracted text only.
 - **Portfolio Document and AI-Attribution Statement:** both current with their scripts.
-  The Portfolio Document's sentence on the default pair, out of date from `85e7fe3`, is
-  current again since `45c8257`: it gives BLESSUSDT. Whether the rest of its text still
-  matches the engine after waves 3 and 4 is not checked (24 December). It names Ergo 1.0 as the
-  next auditor since `d13f2ba`.
+  **The Portfolio Document was read against the code at `430a24e` on 24 December, every statement
+  about the engine, and revised by the commit after it.** What December changed is in: the two
+  gates of 20 December, that only high volatility can trade, the first golden decision (NO-TRADE
+  (TARGET TOO CLOSE) since then), the failure log, Ubuntu, version 1.1, how rarely the engine
+  trades, and the four rules that cannot change an outcome. **Four statements had been wrong since
+  the document was written (`69f1972`, 14 September):** that every run's decision is checked
+  against the decision contract before the panel or the log, which only the tests do; that
+  `live_trading.py` is the engine's only market-facing code, where only `data/data_fetcher.py`
+  reaches the exchange; that `run_tests.py` works with nothing installed; and that the engine
+  degrades without `pandas_ta`, where it does not start. `9708a35` left all four in, and its
+  message says that every claim about the code was read for it. Section 12 of the document names
+  them. Its module tables gain `utils/`, which they had never listed. **Not re-derived:** its
+  claims about the project's history. It names Ergo 1.0 as the next auditor since `d13f2ba`.
   The Attribution Statement's script and PDF last changed at `923afaf` (this bullet
   said they "change in the commit that writes this line" from `fef9b4a` to `5acbf80`;
   corrected on 26 November); its script rebuilt unchanged first gave the committed PDF's extracted text exactly
-  (Linux sandbox, Python 3.12.3, reportlab 5.1.0). The Portfolio Document's script and
-  PDF last changed at `9708a35`. Both scripts, rebuilt unchanged at `008f27b` (Linux
+  (Linux sandbox, Python 3.12.3, reportlab 5.1.0). Whether the Statement's text still matches the
+  code was not read on 24 December. Both scripts, rebuilt unchanged at `008f27b` (Linux
   sandbox, Python 3.12.3, reportlab 5.1.2), give the committed PDFs' extracted text
   exactly (the session of 18:36 on 27 November), and again at `7a4007d` (the same,
   the session of 15:50 on 9 December).
@@ -5973,7 +5993,7 @@ only: no engine code, no test, no tooling; it moves no `code_hash`.
   code at `a2fd788`, as `9708a35`'s message says every claim about the code was; it
   describes the guard the ruling of 20 October planned as if it were there. True since
   `49ca50c`, so the document is not wrong at the tip and there is nothing to change.
-  The document's other claims were not re-checked. The shape is the one corrected on
+  The document's other claims were not re-checked until 24 December (above). The shape is the one corrected on
   22 November (DECISIONS, "Correction, 22 November 2026 — the merge's commit message
   says the run of 14:05 ran `master`'s version …"): a thing stated as done before it
   was.
@@ -5997,67 +6017,22 @@ only: no engine code, no test, no tooling; it moves no `code_hash`.
   the three rulings Claude's. The PDF's extracted text differs from the committed one
   only in that sentence and those five cells; still five pages, and page 3, the table,
   was rendered and looked at.
-- **README.md:** **`706e858` changed its "Independent audit" and "Engine code"
-  rows**, for the ruling of 7 November on F2, in wording Claude wrote and put to
-  Viktor before his commit, and nothing else in it. **Its test counts are current (1142,
-  930 / 208 and 1073 passed, 0 failed, 0 errors), last changed by the commit that
-  writes this line, which changes only the numbers, for its nine new
-  tests, in its Tests row and its paragraph "All tests currently pass"; before it by
-  `85e7fe3`, the same, for its eleven; before it by
-  `f834c65`, the same, for its twenty-seven; before it by
-  `5459a91`, the same, for its eight; before it by `96d9abe`, the
-  same, for its ten; before it by `b4c5bce`, the
-  same, for its five; before it by
-  `dbc239d` (this
-  bullet said "the commit that writes this line" of it at `7a4007d`, which did not
-  bring it current; corrected by `65c3626`), for its five new
-  tests, with its Tests row's and its paragraph "All
-  tests currently pass"'s sentence on `run_tests.py`, for entry 35, and that
-  paragraph's counts, which had been stage 4's (1061, 873 / 177) since `ebd98e5`
-  though this bullet called README's counts current; before it by `e0d1870`, which
-  changed only the numbers, for its nine new tests; before that by
-  `eb0819a`, which changed only the numbers, for its six new tests; before that by `3cbcd36`,
-  which changed only the numbers, for its two new tests; before that by `9ae39a1`,
-  for its eighteen tests more, with the layout tree's line for
-  `decision_log_backups/`; before that by `31e650b`, which changed only the numbers, for
-  its one new test; before that by `1e8810a`,
-  for its ten, with the `logs/` line of the layout tree, and by `cfa7b88`, which
-  changed only the numbers, for its four (this bullet gave the counts as 1017, 844 / 169
-  and 948 and named `008f27b` last at `cfa7b88` and `1e8810a`, which did not bring it
-  current; corrected by `31e650b`); before those by `008f27b`,
-  which changed only the numbers, for its six new tests (`c89fdf3` does not change
-  `README.md`); before it by
-  `df011da`,
-  for its one; before that by `5acbf80`
-  and `49ca50c`, each changing only the numbers, for their new tests, and by the BLESS
-  commit, `e022337`** (this bullet gave the counts as 1004, 835 / 165 and 935 from
-  `49ca50c` to `1d57c00`, and the BLESS commit as "the commit that writes this line"
-  from `a2fd788` to `1d57c00`, which did not bring it current; corrected by
-  `df011da`); **before the BLESS commit by `4200f3b`, stage 7, with four stale passages** (THE REDESIGN'S BUILD, stage 7; stages 2 to 4 changed the counts too,
-  and stage 5 did not); before the build they were last changed by `340ee8d`, which changed only
-  the numbers, for its two new tests (`82b824d`, `6bb82cc`, `e4363d5`, `a60d66b` and `4cdad4e` do not change
-  `README.md`), and before it by `4ab59d7`, which changed only the numbers, for its 24 new tests (`94b7e96`,
-  `a11ffc4`, `542085f`, `b874ec1`, `82ea40e`, `9db4ae2` and `7dac328` do not change
-  `README.md`), and
-  before it by
-  `b990c93`, which changed only the numbers, for its 18 new
-  tests, and before it by `5fe8522`, which changed only the
-  numbers, for entry 59's two tests more, and before it by `1b82ed0`, which changed
-  only the numbers, for its 20 new tests, and before it by `713e084`, which took the error count
-  out of its Tests row
-  and its paragraph "All tests currently pass", each now pointing to "Test suite"
-  above, and reworded that paragraph's sentence on when the count moves (entry 50) —
-  new wording, put to Viktor before his commit — and before it by `a1c4218`, which
-  changed the numbers there and the layout block's `githooks/` line, for the new hook,
-  and by `3d7e6cb`, which changed only the numbers, and not by `78204ff`, `0d86fda`,
-  `b8f88d8`, `134f85b`, `fad0588`, `3dbd8dc`, `a2ca918`, `d7d3ae0`, `b233c4a`,
-  `6d073f9`, `8c810b1`, `248037d`, `e748b0b`, `f6aa126`, `e69d5bb`, `e8b42b8`,
-  `d6fba83`, `7c23886`, `e939734`, `7ff8128`, `7b93769`, `f8805a6`, `0a518fd`,
-  `a0ca299` or `bc250fc` (this file at `b990c93` still had "the commit that writes this line" in this
-  list, carried from `7b93769`; corrected on 4 November). **Its
-  audit
-  history and
-  layout block are current** since `134f85b`, in wording Claude drafted and Viktor
+- **README.md:** **read against the code and the record at `430a24e` on 24 December, and corrected
+  by the commit after it**, in wording Claude wrote and put to Viktor with the delivery, his to
+  change. Its rows "Independent audit", "Engine code" and "Release gate" each lose one stale
+  sentence: the fixes of the two open Criticals landed with the redesign on 22 November, where the
+  rows had them still to come, and the next full round is Ergo's. Two lines still named the
+  indicator overlap tool, deleted by `f6fff24` on 16 November; the layout block called
+  `live_trading.py` market access and did not list `systemd/`; the first sentence said "a single
+  crypto asset". **Not re-read:** its counts of models and of rounds. `docs/build/README.md` still
+  described the deleted tool, left two PDF scripts out of its table and gave three commands a
+  Windows path; corrected in the same commit, with a section for `measure_parts.py`.
+  **Its test counts are current** (1258, 1010 / 239, and 1189 passed, 0 failed, 0 errors), last
+  changed by `430a24e`; which commit changed them before that is in git, and the list this bullet
+  carried, which stopped at `66d0a2c`, is in HISTORY.
+  **`706e858` changed its "Independent audit" and "Engine code" rows**, for the ruling of
+  7 November on F2, in wording Claude wrote and put to Viktor before his commit. **Its audit
+  history is current** since `134f85b`, in wording Claude drafted and Viktor
   approved, on 27 October at 18:52 and, one paragraph corrected, at 19:09: "The
   audit, and what it found" counts
   seven rounds since the original audit, rounds 7 and 8 among them, and "How this was
@@ -8249,15 +8224,13 @@ Each code commit is its own commit and updates this file for its own landing.
 
 ## Resolved this session
 
-- **Done in the session that opened at 16:21 on 24 December:** K6 fixed (`69409f6`). Then Item 16's
-  list, its test on 13 recorded runs, the count over 805 (`docs/build/measure_parts.py`), and the
-  manifest's shorter hashes. Nothing was sent.
-- **`69409f6`'s landing:** checked on 24 December at 17:53 and holding. The commit's tree is the one
-  its `Verified-Tree:` line names, its message the one delivered; `origin/master` the same, by his
-  push; `git status --short` empty and no delivery file left; the file list equal to a clone's of
-  GitHub's tip; both suites run after the apply, `run_tests.py` 1183 / 0 / 0 with 31 not run and no
-  failure in pytest's record; the live run of 17:50 on `e8a764c0…` with Python 3.12.10.
-- **By which model:** the session's work and its commits were Claude Opus 5.6's.
+- **Done in the session that opened at 19:01 on 24 December:** the scheduled runs since 18:05 read
+  off his disk at 19:02 (none due before 22:05, none missing). The Portfolio Document and README.md
+  read against the code and corrected. The three tests that failed on `430a24e` found, by running the
+  suite on the unchanged tip, and fixed. Nothing was sent.
+- **`430a24e`'s landing:** checked on 24 December at 18:58 and holding, by the message that opened
+  the session; not repeated.
+- **By which model:** the session's work and its commit were Claude Opus 5.6's.
 
 ## Open items
 

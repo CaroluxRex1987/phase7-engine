@@ -92,20 +92,24 @@ def _patched(**values):
             setattr(svr, name, value)
 
 
-def _instruction_at_head(repo, commit, path):
-    """The instruction from the working tree when the commit does not hold it
-    yet -- the suite runs before the commit that adds it -- otherwise git's."""
-    if path == svr.INSTRUCTION:
-        try:
-            return svr.blob(repo, commit, path)
-        except SystemExit:
-            return (repo / path).read_bytes().replace(b"\r\n", b"\n")
-    return svr.blob(repo, commit, path)
+# 24 DECEMBER 2026: the package is built at the commit it was sent from. Until
+# then these tests built it at HEAD, which was right only up to the send of
+# 17 October: every file added under tests/ after it went into the tests'
+# package and not into the one that was sent. 430a24e added thirteen binary run
+# archives there, the build refuses a file that is not text, and three tests
+# failed from that commit on. They had passed on its patch, because HEAD was
+# still the commit before.
+SENT_RUN = "docs/audit_reports/round8-verify_mimo-v2.6-pro_2026-10-17/run_metadata.json"
+
+
+def _sent_commit():
+    found = svr.find_verify_tag(REPO)
+    assert found, f"no {svr.VERIFY_TAG_PREFIX}<date> tag: a full clone has it"
+    return found[1]
 
 
 def _real_package():
-    head = svr._git_text(REPO, "rev-parse", "HEAD")
-    return svr.build_package(REPO, head, show=_instruction_at_head)
+    return svr.build_package(REPO, _sent_commit())
 
 
 # --- the package, on this repository ------------------------------------------------
@@ -122,17 +126,17 @@ def test_the_engine_round_8_read_is_the_engine_it_was_sent_from():
 def test_the_package_carries_what_the_decision_names_in_order():
     files = _real_package()
     names = [n for n, _ in files]
-    head = svr._git_text(REPO, "rev-parse", "HEAD")
-    engine = svr.engine_files(REPO, head)
+    sent = _sent_commit()
+    engine = svr.engine_files(REPO, sent)
     read_tests = svr.files_under_tests(REPO, svr.READ_COMMIT)
-    added = [p for p in svr.files_under_tests(REPO, head)
+    added = [p for p in svr.files_under_tests(REPO, sent)
              if p not in read_tests and p not in svr.OWN_TESTS]
     assert names == ([svr.INSTRUCTION] + list(svr.ROUND8_REPORTS)
                      + [svr.RULINGS_NAME, svr.CONSTITUTION, svr.ENGINE_DIFF_NAME]
                      + engine + [svr.TESTS_DIFF_NAME] + added)
     assert "tests/test_send_round8_fix_verification.py" not in names
     assert added, "no test file was added since e186423"
-    # Every engine file is one the code fingerprint walks.
+    # Every engine file, at HEAD, is one the code fingerprint walks.
     #
     # THE REDESIGN'S STAGE 7, 21 November 2026: `engine` is git's list at
     # HEAD and the walk reads the working tree, so between the apply and the
@@ -143,6 +147,7 @@ def test_the_package_carries_what_the_decision_names_in_order():
     # deletion, not a disagreement between the two exclusion rules, which is
     # what this compares; it is left out of the comparison, nothing else is,
     # and after the commit the two lists are the same files again.
+    engine = svr.engine_files(REPO, "HEAD")
     walked = set(_fingerprint_files())
     on_disk = [p for p in engine if (REPO / p).is_file()]
     assert on_disk, engine
@@ -215,7 +220,11 @@ def test_the_rulings_excerpt_is_refused_when_its_bounds_are_not_one_each():
 def test_the_payload_is_the_same_bytes_every_time_and_names_every_file_once():
     files = _real_package()
     payload = svr.build_payload(files)
-    assert svr.build_payload(_real_package()) == payload
+    # The same bytes as on 17 October, by what the send recorded of them.
+    meta = json.loads((REPO / SENT_RUN).read_text(encoding="utf-8"))
+    assert meta["commit"] == _sent_commit()
+    assert svr.records(files) == meta["files"]
+    assert _sha(payload.encode("utf-8")) == meta["payload_sha256"]
     assert payload.startswith(svr.DELIVERY_NOTE.format(n=len(files) - 1))
     for name, _ in files[1:]:
         assert payload.count(f"===== BEGIN FILE: {name} =====") == 1
