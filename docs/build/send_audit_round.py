@@ -299,6 +299,7 @@ PRICE_OUT = 3.30 / 1_000_000
 INSTRUCTION_FILE = "item16_review_instruction_rev10.md"
 MESSAGE1_ATTACHMENTS = [
     "Phase7_Constitution_v1.1_RATIFIED_AUDITCOPY.txt",
+    "phase7_parts_list.md",
     "phase7_engine_source.md",
     "phase7_test_suite.md",
     "MANIFEST.md",

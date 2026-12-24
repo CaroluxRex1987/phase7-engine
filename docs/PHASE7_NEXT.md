@@ -1,13 +1,12 @@
 # Next step — read this first
 
 *24 December 2026, in the session that opened at 16:21 that day, on Opus 5.6. Written by the
-commit that follows `dbce477`: **K6 is fixed** (DECISIONS, "Decision, 24 December 2026 — K6 is
-fixed …"). The process log's line, the simulated order and the chart of a run with a plan say that
-the prediction is untested, in the panel's words, as Item 7 of the Constitution asks since version
-1.1. **What the Constitution says is read in `docs/Phase7_Constitution_v1.1_full_text.txt`**, not in
-the audit copy. **Of the two duties v1.1 brought that the engine did not meet, one is left:** no
-document says what each part is for and what shows it (Item 16). It is Claude's to put right before
-Amazon's send (Open items).
+commit that follows `69409f6`: **Item 16's list is written** (DECISIONS, "Decision, 24 December 2026 —
+Item 16's list …"): `docs/audit_package/phase7_parts_list.md` says what each part of the engine is
+for and which recorded run or test shows that it does it, and a test makes the comparison. **It
+found three rules that cannot change an outcome** (entry 88, Viktor's). No engine file changes.
+**What the Constitution says is read in `docs/Phase7_Constitution_v1.1_full_text.txt`**, not in the
+audit copy. Both duties v1.1 brought are now carried out; what Item 16 calls findings the list names.
 **The project runs on Ubuntu since 22 December** (DECISIONS, "Decision, 22 December 2026 — the
 project runs on Ubuntu …").
 **The repository is `/home/msi/phase7_engine`**, a full clone with LF files; the files
@@ -18,19 +17,17 @@ folders before the move. **The forward measurement goes on** by a systemd user t
 (`systemd/`), first run at 06:05 on 22 December.
 It was paused from 10:01 on 22 December until 23 December, eight runs, and goes on since
 18:05 that day (Open items).
-**`dbce477`'s landing** was checked on 24 December at 16:20 and holds (the message that opened the
-session of 16:21; not repeated).
-**Next, Claude's:** Item 16's list of the engine's parts, in a patch of its own; the rest waits for
-the send itself (Open items, "Claude's, before Amazon's send"). **Next,
-Viktor's, none of it urgent:** entry 81; whether the four-hourly run moves to a rented server; Item
+**`69409f6`'s landing** was checked on 24 December at 17:53, off his disk and on GitHub, and holds.
+**Next, Claude's:** nothing before the send itself (Open items, "Claude's, before Amazon's send").
+**Next, Viktor's, none of it urgent:** entries 81 and 88; whether the four-hourly run moves to a rented server; Item
 20's gap; and, when the send is near, whether the changed text of rev 10 goes back to an outside
 reviewer (paid). **Rev 10 is not sendable.** A paid step waits for Viktor's yes to that step.
-`code_hash` moves to `e8a764c0eca754de263ef57e5d6369472afe60643e247f6710d5f9fde54e5db2`,
-and the forward measurement's count restarts; when read at 16:28 on 24 December, `13a10e43…` had two
-scheduled runs, 22:05 on 23 December and 10:05 on the 24th (Open items). `run_hash` and the golden snapshots do not move.
-The counts are 1252 tests, four more than at `dbce477`. With `pandas_ta` 1252 passed, without it
-1010 passed and 238 skipped, and `run_tests.py` 1183 / 0 / 0 with 31 not run (Linux sandbox).
-**The patch-delivery skill** is current with DECISIONS at `d13f2ba`: seven entries added since, one
+`code_hash` stays `e8a764c0eca754de263ef57e5d6369472afe60643e247f6710d5f9fde54e5db2`; the forward
+measurement's first run on it, 18:05 on 24 December, wrote all ten pairs (Open items).
+The counts are 1258 tests, six more than at `69409f6`. With `pandas_ta` 1258 passed, without it
+1010 passed and 239 skipped (the new file is skipped whole), and `run_tests.py` 1189 / 0 / 0 with 31
+not run (Linux sandbox). `run_hash` and the golden snapshots do not move.
+**The patch-delivery skill** is current with DECISIONS at `d13f2ba`: eight entries added since, one
 by this commit, and none changes a procedure that is not in it already. An edit to it was proposed
 on 24 December (a rehearsal runs in a new `mktemp` folder and never sets git config). **Entry 76**
 moves before the audit only if Viktor says so (his, Open items).
@@ -43,12 +40,12 @@ audit is late January at the earliest, more likely February (DECISIONS, "Correct
 19 December 2026 — the 10 January plan …", Claude's estimate, not measured). The redesign is
 built and merged (THE REDESIGN'S BUILD, below), and `master` runs it. `origin/redesign` is
 still on GitHub: deleting it is his call. **The Engineering Notes** are current through Entry
-#362, `0259ad1` (v1.48), and five commits behind: `d13f2ba`, `1498e36`, `8068bc8`, `dbce477` and the
-one that writes this line. The two that regenerated them, `9adadc9` and `cfc1726`, get no entry (Entry #144).
+#362, `0259ad1` (v1.48), and six commits behind: `d13f2ba`, `1498e36`, `8068bc8`, `dbce477`,
+`69409f6` and the one that writes this line. The two that regenerated them, `9adadc9` and `cfc1726`, get no entry (Entry #144).
 **The backup:**
 `fd1d53f`'s copies hold the live records written before 02:00 on 22 December; a push
 before about 29 December is not stopped for the backup (read from the rule, not run). The
-lines this commit removed from the version at `dbce477` are in HISTORY, which points to
+lines this commit removed from the version at `69409f6` are in HISTORY, which points to
 that whole version in git.
 Viktor's open calls are in Open items.
 This file is the project's current-state entry point: it states only what is true right
@@ -3034,6 +3031,12 @@ only: no engine code, no test, no tooling; it moves no `code_hash`.
 
 ## Ruled — in force
 
+- **New, 24 December — Claude's, his to reverse before the send: Item 16's list, and how a part is
+  shown** (DECISIONS, "Decision, 24 December 2026 — Item 16's list …"). A part that decides is shown
+  by the whole engine with and without it, on a recorded run where one shows it, otherwise on altered
+  candles. A new part that decides gets its row in the list and in
+  `tests/test_each_deciding_part_changes_an_outcome.py` with the patch that brings it.
+
 - **New, 24 December — Claude's, his to reverse before the send: how K6 is fixed** (DECISIONS,
   "Decision, 24 December 2026 — K6 is fixed …"). The panel's text, unchanged, in the process log's
   line, the simulated order and the chart of a run with a plan. A later place that shows a person an
@@ -3047,7 +3050,7 @@ only: no engine code, no test, no tooling; it moves no `code_hash`.
 - **New, 24 December — Claude's, his to reverse before the send: how v1.1 is built, and what follows
   from it** (DECISIONS, "Decision, 24 December 2026 — v1.1 is built …"). The auditor's copy is the
   whole document less five passages that say how August's audit came out. K6 is fixed before the
-  send (done, above). Item 16's list is written before the send. The send scripts ask for the
+  send (done, above). Item 16's list is written before the send (done, above). The send scripts ask for the
   OpenRouter key themselves.
 
 - **New, 24 December — Claude's, his to reverse before the send: how round 9 is sent** (DECISIONS,
@@ -5843,8 +5846,8 @@ only: no engine code, no test, no tooling; it moves no `code_hash`.
   then run on Windows at 09:06 on 12 October: both matched (792; 721 / 0 / 32). One test,
   `test_the_commit_messages_up_to_the_tag_are_round_7s_to_the_byte`, runs `git log` up
   to the tag `round7-sent-2026-09-30`: it needs the tag, which a full clone has.
-- **Engineering Notes:** through Entry #362 (v1.48), which covers `0259ad1`; **five commits are
-  behind, `d13f2ba`, `1498e36`, `8068bc8`, `dbce477` and the one that writes this line.** v1.48 is `cfc1726`, which as a regeneration has no
+- **Engineering Notes:** through Entry #362 (v1.48), which covers `0259ad1`; **six commits are
+  behind, `d13f2ba`, `1498e36`, `8068bc8`, `dbce477`, `69409f6` and the one that writes this line.** v1.48 is `cfc1726`, which as a regeneration has no
   entry. It covers the nineteen commits from `45c8257` to `0259ad1`, one entry each, the
   second of two batches; the backup commit `fd1d53f` has an entry of its own. Each is written
   from its commit's own message, read whole in the session of 08:25 on 24 December; no DECISIONS
@@ -7950,6 +7953,13 @@ the work before the audit, entry 1 apart.
 - **A fallback that succeeds leaves no trace in the record** (the decision of 22 December on
   entries 79 and 80). The number is `pandas_ta`'s; on which runs it was used is not known. K10.
   Entry 87; not in the sort. Claude's; after the audit.
+- **Three rules cannot change an outcome** (found 24 December, writing Item 16's list; a test goes
+  through the volatilities): the stop limits of 8% and 15%, and the fee of 0.10%. Outside EXTREME
+  volatility, refused in any case, no stop is over 6.48%; and no Target 1 lies between 2.4% and
+  3.24%, where the fee would tell. By Item 16 each is a finding, and the list says so. K12. Entry 88;
+  not in the sort. **Viktor's, with entry 81:** all came from his rulings. Claude's view: leave them
+  until the paper-trading year. They cost nothing, other volatility limits or stop factors would
+  bring them back into play, and removing one moves `code_hash`.
 
 ## Work order — Claude's, under Viktor's delegation
 
@@ -8239,12 +8249,15 @@ Each code commit is its own commit and updates this file for its own landing.
 
 ## Resolved this session
 
-- **Done in the session that opened at 16:21 on 24 December:** K6 fixed, with its tests; R29 of rev 10,
-  K6 of the Part 7 document and the lines both cite brought after it. Nothing was sent.
-- **`dbce477`'s landing:** checked on 24 December at 16:20 and holding, as the message that opened
-  the session says; not repeated. The session read off his disk at 16:22 `HEAD` at `dbce477`,
-  `origin/master` the same, and an empty `git status --short`.
-- **By which model:** the session's work and its commit were Claude Opus 5.6's.
+- **Done in the session that opened at 16:21 on 24 December:** K6 fixed (`69409f6`). Then Item 16's
+  list, its test on 13 recorded runs, the count over 805 (`docs/build/measure_parts.py`), and the
+  manifest's shorter hashes. Nothing was sent.
+- **`69409f6`'s landing:** checked on 24 December at 17:53 and holding. The commit's tree is the one
+  its `Verified-Tree:` line names, its message the one delivered; `origin/master` the same, by his
+  push; `git status --short` empty and no delivery file left; the file list equal to a clone's of
+  GitHub's tip; both suites run after the apply, `run_tests.py` 1183 / 0 / 0 with 31 not run and no
+  failure in pytest's record; the live run of 17:50 on `e8a764c0…` with Python 3.12.10.
+- **By which model:** the session's work and its commits were Claude Opus 5.6's.
 
 ## Open items
 
@@ -8294,10 +8307,6 @@ give, not a decision.
   exist too, and which model does it is brought to Viktor first; how a borderline sentence is
   read is in the decision of 23 December. The review's ledger entry is in the roster's reissue
   of 23 December, section 3d (below).
-- **Claude's, the next patch, before Amazon's send: Item 16's list** (DECISIONS, "Decision,
-  24 December 2026 — v1.1 is built …"): each part of the engine,
-  what it is for, and the recorded run or the test that shows that it does it. It goes to the auditor,
-  so it has to fit the room the package has left.
 - **For the next amendment of the Constitution, not urgent:** pages 14 and 22 of v1.1 call
   backtesting "the next major build". No ruling says whether it or the range-trading mode is first.
   Page 14 is the reason of a Tier 1 item, so a change needs an outside look.
@@ -8316,11 +8325,11 @@ give, not a decision.
   reads no comments) and would be an edit of the audited code for the auditor's sake.
 - **Claude's, before Amazon's send** (DECISIONS, "Decision, 21 December 2026 — round 9's
   package …", its list). Done on 24 December: the send script, the cut, v1.1's PDF and audit
-  copy, in the two scripts' lists as well, and K6. Left: Item 16's list, above; at the send, the endpoint
+  copy, in the two scripts' lists as well, K6, and Item 16's list. Left, at the send: the endpoint
   read again, the 6 marks left filled, both documents and the held-back defects checked at the build
-  commit, and the package counted again, which has about 7,600 tokens to grow
-  by, from 10,290 before K6 (a draft built with its patch applied, Linux sandbox). If that is too few,
-  the next cuts are named in "Decision, 24 December 2026 — round 9's send …", about 16,000 tokens.
+  commit, and the package counted again, which has about 6,200 tokens to
+  grow by (a draft built with this commit's patch applied, Linux sandbox). If that is too few, the cut
+  left of the two in "Decision, 24 December 2026 — round 9's send …" is about 9,000 tokens.
 - **Viktor's, later:** whether Tencent's Hy4 takes the scoped round's place if Amazon fails the
   check twice (DECISIONS, "Ruling, 17 October 2026 — if Amazon fails the check twice …"), now that
   other labs can take a full round (the ruling of 24 December).
@@ -8647,6 +8656,9 @@ give, not a decision.
   - **`13a10e43…`'s count ends with the apply of K6's patch**, the commit after `dbce477`. Read off
     his disk at 16:28 on 24 December: two runs, ten records each, those of 22:05 and 10:05 above. No
     run was due between 14:05 and then.
+  - **`e8a764c0…`'s count starts at 18:05 on 24 December**, read off his disk at 18:11: all ten pairs,
+    none degraded, on the candle that closed at 17:00, eight NO-TRADE (MACRO AGAINST) and two WAIT.
+    BLESSUSDT's record of 17:50 that day is a run by hand.
   - **The task until then**, created by Viktor after `0491b84`'s push: `Phase7\forward
     measurement` in Windows Task Scheduler, `pythonw.exe` with the same pairs at the same
     minutes, from 14:05 on 17 October to 02:05 on 22 December.

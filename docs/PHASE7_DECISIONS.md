@@ -13346,6 +13346,104 @@ The forward measurement's count restarts. `run_hash` and the golden snapshots do
 decision does. The auditor's package grows by about 2,700 tokens and has about 7,600 to spare
 (Ergo's tokenizer, a draft built with this commit applied, Linux sandbox). No procedure the patch-delivery skill describes changes.
 
+## Decision, 24 December 2026 — Item 16's list: what each part of the engine is for, and the recorded run or the test that shows it; three rules cannot change an outcome; the manifest gives sixteen digits of each hash
+
+*New in this file on 24 December 2026. Claude's, each point Viktor's to reverse before Amazon's
+send. Made in the session that opened at 16:21 that day, and filed by the commit after `69409f6`.
+It carries out the part on Item 16 of "Decision, 24 December 2026 — v1.1 is built …". Nothing was
+sent and nothing paid. No earlier entry is edited.*
+
+**What Item 16 asks.** What each part is for is stated. A part that decides is shown able to change
+the action, the entry, the stop or the targets: the engine with and without it, on the same inputs,
+by a recorded run where one shows it, otherwise by a test, and the documents say which.
+
+**What was decided.**
+
+1. **The list is `docs/audit_package/phase7_parts_list.md`**, and goes to the auditor in the first
+   message. Parts that decide; parts that decide and cannot be shown to change anything; parts that
+   inform, record or protect.
+2. **The comparison is a test, on recorded runs.** `tests/test_each_deciding_part_changes_an_outcome.py`
+   runs the whole engine on the candles a run archived, with a part and without it. 21 parts are
+   shown on 13 recorded runs, 8 on one of those runs with altered candles, and the 4h rule by asking
+   for a daily run. The test also holds the list's rows to its own.
+3. **The 13 archives are copied into the repository**, `tests/fixtures/recorded_runs/`, 450 KB. The
+   engine deletes an archive after 90 days, and evidence that goes away is none. They hold public
+   prices and the engine's settings.
+4. **The manifest gives the first sixteen digits of each hash** and not all 64: about 7,000 tokens,
+   the second of the two cuts "Decision, 24 December 2026 — round 9's send …" names. Without it the
+   list and its test left almost no room.
+
+**What it found: three rules cannot change an outcome** (entry 88), beside AGGRESSIVE (entry 81).
+
+- *The stop limits of 8% and 15%.* Outside EXTREME volatility no stop is over 6.48%, and EXTREME is
+  refused in any case. The 15% limit was known and kept as a backstop ("Ruling, 15 October 2026 —
+  B7 …"); that the 8% limit has the same shape is new.
+- *The fee of 0.10%.* The floor asks 3% after the fee, so 3.1% before it. No stop, and so no Target
+  1, lies between 2.4% (the widest in MEDIUM) and 3.24% (the nearest in HIGH). The fee changes the
+  printed figure and no action.
+- *Guards no run gets to* are named in the list too: RISK NOT ASSESSED, PLAN CONTRADICTS ACTION,
+  inputs that are not dictionaries, and the fallbacks for EMA, RSI and ATR.
+
+By Item 16's words each is an audit finding, and the list says so. **Whether any goes is Viktor's**,
+with entry 81. Claude's view: leave them all until the paper-trading year. They cost nothing, a
+change of the volatility limits or the stop's factors would bring the limits and the fee back into
+play, and removing one moves `code_hash`.
+
+**How often each part changes an outcome**, counted by `docs/build/measure_parts.py` on the 1,726
+archives on Viktor's disk at 18:00 on 24 December, in the shell of the bridge on his machine. 805
+hold the turnover the engine needs, 22 November to 24 December; the other 921 are older. Decided on
+again by today's code, all 805 give the recorded stop and 771 the recorded action. The 34 others were
+all recorded before the floor and the HVN gate of 20 December.
+
+| Without | outcome differs | action differs | a trade more | a trade less |
+|---|---|---|---|---|
+| EMA_50's slope | 124 | 123 | 0 | 0 |
+| EMA_20 against EMA_50 | 128 | 114 | 1 | 0 |
+| Risk check | 88 | 88 | 0 | 0 |
+| its EXTREME volatility alone | 10 | 10 | 0 | 0 |
+| its 8% limit alone, its 15% limit alone | 0 | 0 | 0 | 0 |
+| Stop under 0.2% | 0 | 0 | 0 | 0 |
+| 4h structure | 153 | 153 | 15 | 0 |
+| Structure's dead band | 9 | 9 | 0 | 0 |
+| ADX floor | 94 | 94 | 3 | 0 |
+| Price/RSI disagreement | 23 | 23 | 0 | 0 |
+| Daily trend | 60 | 60 | 2 | 0 |
+| Liquidity floor | 0 | 0 | 0 | 0 |
+| Floor under Target 1 | 34 | 34 | 1 | 0 |
+| its fee alone | 0 | 0 | 0 | 0 |
+| HVN in the way | 2 | 2 | 0 | 0 |
+| Trigger candle | 17 | 17 | 17 | 0 |
+| Trigger volume | 4 | 4 | 4 | 0 |
+| Entry quality, distance | 8 | 8 | 0 | 8 |
+| Entry quality, HVN | 3 | 3 | 0 | 3 |
+| Tier line at 50 | 56 | 56 | 54 | 0 |
+| Tier line at 70 | 8 | 8 | 0 | 0 |
+| AGGRESSIVE, PLAN CONTRADICTS ACTION | 0 | 0 | 0 | 0 |
+| Degraded run, volume-spike guard, unbacked candle | 0 | 0 | 0 | 0 |
+| Stop factor, LOW | 0 | 0 | 0 | 0 |
+| Stop factor, HIGH | 508 | 64 | 0 | 3 |
+| Stop factor, EXTREME | 88 | 0 | 0 | 0 |
+
+Today's code names a side on 8 of the 805. **None of this says that a part makes the trades better**, and
+no number here is a reason to move one: that is Goal B's and the paper-trading year's.
+
+**What the list does not say.** It names none of H3, H6, H7 and H8. It says that it lists parts and
+not single functions, and it describes the simulated order as what it is, a run's decision written
+in an order's form. The Part 7 document now says that the list did not name them.
+
+**What it weakens.**
+
+- The purposes in the list are Claude's words for reasons the rulings give. None is measured, and the
+  list says so.
+- A recorded run is replayed under a test's pair name, through replies built from its archive. The
+  indicators, the gates and the plan are the engine's own.
+- An auditor who reads the list is told which rules it can report. That is the price of an honest one.
+
+**What it changes now.** Nothing in the engine: `code_hash`, `run_hash` and the golden snapshots do
+not move, and the forward measurement's count goes on. Six tests more, about half a minute. The
+package has about 6,200 tokens to spare (Ergo's tokenizer, a draft built with this commit applied, Linux
+sandbox). No procedure the patch-delivery skill describes changes.
+
 ## Working practice
 
 - **Deliver as a `.patch`, never a zip.** `git apply --check <file>.patch` first, then

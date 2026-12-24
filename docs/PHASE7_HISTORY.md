@@ -232841,3 +232841,108 @@ Line 8321 of the version at `dbce477`:
 ~~~~~
   commit, and the package counted again, which has about 10,290 tokens to grow by. If that is too few,
 ~~~~~
+
+## 24 December 2026 — the lines the rewrite of PHASE7_NEXT.md removed from its version at `69409f6`
+
+*Moved here on 24 December 2026 by the commit after `69409f6`, which files Item 16's list, under
+"Ruling, 4 November 2026 — HISTORY keeps what each rewrite of PHASE7_NEXT.md removes, not the whole
+file" (DECISIONS). Below the rule, each block is a run of lines of the file as it stood at `69409f6`
+that the rewrite deleted or replaced, word for word, labelled with its line numbers in that version.
+In the head block, "this commit" and "the one that writes this line" name `69409f6`; the blocks
+further down were written by it or by earlier commits, and it names those. The whole version:
+`git show 69409f6:docs/PHASE7_NEXT.md`. Checked by `python docs/build/check_history_move.py`.*
+
+---
+
+Lines 4–10 of the version at `69409f6`:
+
+~~~~~
+commit that follows `dbce477`: **K6 is fixed** (DECISIONS, "Decision, 24 December 2026 — K6 is
+fixed …"). The process log's line, the simulated order and the chart of a run with a plan say that
+the prediction is untested, in the panel's words, as Item 7 of the Constitution asks since version
+1.1. **What the Constitution says is read in `docs/Phase7_Constitution_v1.1_full_text.txt`**, not in
+the audit copy. **Of the two duties v1.1 brought that the engine did not meet, one is left:** no
+document says what each part is for and what shows it (Item 16). It is Claude's to put right before
+Amazon's send (Open items).
+~~~~~
+
+Lines 21–25 of the version at `69409f6`:
+
+~~~~~
+**`dbce477`'s landing** was checked on 24 December at 16:20 and holds (the message that opened the
+session of 16:21; not repeated).
+**Next, Claude's:** Item 16's list of the engine's parts, in a patch of its own; the rest waits for
+the send itself (Open items, "Claude's, before Amazon's send"). **Next,
+Viktor's, none of it urgent:** entry 81; whether the four-hourly run moves to a rented server; Item
+~~~~~
+
+Lines 28–33 of the version at `69409f6`:
+
+~~~~~
+`code_hash` moves to `e8a764c0eca754de263ef57e5d6369472afe60643e247f6710d5f9fde54e5db2`,
+and the forward measurement's count restarts; when read at 16:28 on 24 December, `13a10e43…` had two
+scheduled runs, 22:05 on 23 December and 10:05 on the 24th (Open items). `run_hash` and the golden snapshots do not move.
+The counts are 1252 tests, four more than at `dbce477`. With `pandas_ta` 1252 passed, without it
+1010 passed and 238 skipped, and `run_tests.py` 1183 / 0 / 0 with 31 not run (Linux sandbox).
+**The patch-delivery skill** is current with DECISIONS at `d13f2ba`: seven entries added since, one
+~~~~~
+
+Lines 46–47 of the version at `69409f6`:
+
+~~~~~
+#362, `0259ad1` (v1.48), and five commits behind: `d13f2ba`, `1498e36`, `8068bc8`, `dbce477` and the
+one that writes this line. The two that regenerated them, `9adadc9` and `cfc1726`, get no entry (Entry #144).
+~~~~~
+
+Line 51 of the version at `69409f6`:
+
+~~~~~
+lines this commit removed from the version at `dbce477` are in HISTORY, which points to
+~~~~~
+
+Line 3050 of the version at `69409f6`:
+
+~~~~~
+  send (done, above). Item 16's list is written before the send. The send scripts ask for the
+~~~~~
+
+Lines 5846–5847 of the version at `69409f6`:
+
+~~~~~
+- **Engineering Notes:** through Entry #362 (v1.48), which covers `0259ad1`; **five commits are
+  behind, `d13f2ba`, `1498e36`, `8068bc8`, `dbce477` and the one that writes this line.** v1.48 is `cfc1726`, which as a regeneration has no
+~~~~~
+
+Lines 8242–8247 of the version at `69409f6`:
+
+~~~~~
+- **Done in the session that opened at 16:21 on 24 December:** K6 fixed, with its tests; R29 of rev 10,
+  K6 of the Part 7 document and the lines both cite brought after it. Nothing was sent.
+- **`dbce477`'s landing:** checked on 24 December at 16:20 and holding, as the message that opened
+  the session says; not repeated. The session read off his disk at 16:22 `HEAD` at `dbce477`,
+  `origin/master` the same, and an empty `git status --short`.
+- **By which model:** the session's work and its commit were Claude Opus 5.6's.
+~~~~~
+
+Lines 8297–8300 of the version at `69409f6`:
+
+~~~~~
+- **Claude's, the next patch, before Amazon's send: Item 16's list** (DECISIONS, "Decision,
+  24 December 2026 — v1.1 is built …"): each part of the engine,
+  what it is for, and the recorded run or the test that shows that it does it. It goes to the auditor,
+  so it has to fit the room the package has left.
+~~~~~
+
+Line 8319 of the version at `69409f6`:
+
+~~~~~
+  copy, in the two scripts' lists as well, and K6. Left: Item 16's list, above; at the send, the endpoint
+~~~~~
+
+Lines 8321–8323 of the version at `69409f6`:
+
+~~~~~
+  commit, and the package counted again, which has about 7,600 tokens to grow
+  by, from 10,290 before K6 (a draft built with its patch applied, Linux sandbox). If that is too few,
+  the next cuts are named in "Decision, 24 December 2026 — round 9's send …", about 16,000 tokens.
+~~~~~

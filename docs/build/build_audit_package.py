@@ -165,7 +165,17 @@ MESSAGE1_HAND_WRITTEN = [
     # (build_constitution_v1_1.py; PHASE7_DECISIONS.md, "Ruling, 24 December 2026
     # -- v1.1 of the Constitution is ratified ...").
     "Phase7_Constitution_v1.1_RATIFIED_AUDITCOPY.txt",
+    # What each part of the engine is for and what shows it, which Item 16 has
+    # asked for since version 1.1. tests/test_each_deciding_part_changes_an_outcome.py
+    # holds its first table (PHASE7_DECISIONS.md, "Decision, 24 December 2026 --
+    # Item 16's list ...").
+    "phase7_parts_list.md",
 ]
+
+# How many of a SHA-256's 64 hex digits the manifest gives for each file. All of
+# them until 24 December 2026: they were about 7,000 tokens, and sixteen tell a
+# changed file as well (the same decision).
+MANIFEST_DIGITS = 16
 
 # A hand-written file still holding one of these is a draft: rev 10 marks each
 # fact it is waiting for this way. main() refuses to build a round from one;
@@ -781,16 +791,17 @@ def main(argv=()):
         f"- Test files: {len(test_entries)}",
         f"- Test files left out, by name: {', '.join(WITHHELD_TESTS)}",
         "",
-        "Every file's SHA-256 is listed below, computed from the exact bytes placed in",
-        "the bundle. If a file in the bundle does not hash to the value here, the",
-        "package was altered after it was built and you should say so in your report.",
+        f"The first {MANIFEST_DIGITS} hex digits of every file's SHA-256 are listed below, computed",
+        "from the exact bytes placed in the bundle. If a file in the bundle does not",
+        "hash to a value that begins so, the package was altered after it was built and",
+        "you should say so in your report.",
         "",
     ]
     for label, entries in (("Source", source_entries), ("Tests", test_entries)):
         manifest.append(f"## {label}")
         manifest.append("")
         for rel, size, digest in entries:
-            manifest.append(f"- `{rel}` — {size} bytes — `{digest}`")
+            manifest.append(f"- `{rel}` — {size} bytes — `{digest[:MANIFEST_DIGITS]}`")
         manifest.append("")
 
     import shutil

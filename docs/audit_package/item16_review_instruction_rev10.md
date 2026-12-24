@@ -236,9 +236,14 @@ This round reaches you in two messages. **The first** carries these files and no
    `tests/test_send_round8_fix_verification.py`. They test the scripts the project measures
    and sends audits with, which are under `docs/` and not in your package either, and they
    describe earlier rounds' sends and results.
-5. `MANIFEST.md` — file counts and a SHA-256 for every file in the two bundles.
+5. `MANIFEST.md` — file counts, and the first sixteen hex digits of a SHA-256 for every file in
+   the two bundles.
 6. `version_control_history.md` — the shape of the repository's history.
 7. `execution_transcripts.md` — output the engine actually produced when run.
+8. `phase7_parts_list.md` — what each part of the engine is for and what shows that it does it,
+   which Item 16 asks the project to say. It is written by hand, and it is a claim like any other:
+   check it against the code and the tests, and report a part it leaves out or a comparison that
+   does not show what the list says.
 
 The manifest reads `Round: round9`. ⟦SEND: the build commit the manifest reads.⟧
 
@@ -759,7 +764,7 @@ only.
 `models/signal_router.py`, `structure/structure.py`, `utils/decision_log_backup.py`,
 `utils/plotting.py`.
 
-**Tests, 62 new,** under `tests/`:
+**Tests, 63 new,** under `tests/`:
 `suite_guard/sitecustomize.py`, `test_a_failed_4h_supertrend_refuses_nothing.py`,
 `test_a_fallback_gives_pandas_tas_number.py`,
 `test_a_failed_run_is_recorded.py`, `test_a_neutral_chart_draws_no_plan.py`,
@@ -775,7 +780,8 @@ only.
 `test_candle_bodies_are_as_wide_as_their_spacing.py`, `test_check_audit_instruction.py`,
 `test_check_history_move.py`, `test_clean_series_methods.py`, `test_commit_msg_hook.py`,
 `test_compared_value_text.py`, `test_count_forward_measurement.py`,
-`test_direction_is_the_slow_trends_side.py`, `test_each_reading_is_printed_once.py`,
+`test_direction_is_the_slow_trends_side.py`,
+`test_each_deciding_part_changes_an_outcome.py`, `test_each_reading_is_printed_once.py`,
 `test_engine_refuses_other_timeframes.py`,
 `test_fallback_leftovers_are_not_readings.py`, `test_flat_candle_goes_to_its_bin.py`,
 `test_gates_6_to_8.py`, `test_macro_reads_200_closed_daily_candles.py`,

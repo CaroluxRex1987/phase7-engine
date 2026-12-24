@@ -2,7 +2,7 @@
 
 *Written for round 9 on 21 December 2026 by Claude, under the project owner's delegation of
 this audit, and corrected on 23 December, after a reader from another lab had compared it with
-the source, and on 24 December in Section 5 and in K6 and K7. Section 12 of your instruction
+the source, and on 24 December in Sections 1 and 5 and in K6, K7 and K12. Section 12 of your instruction
 said the second message would describe a document the project wrote for the Part 7 pass. This is
 it. Rounds 7 and 8 had a document of the same kind, about the engine before its redesign; only
 round 8's reviewer was sent one.*
@@ -36,7 +36,8 @@ plant defects in a copy, was rejected on 29 September 2026: the package would no
 been the repository its manifest claims.
 
 None of the four changes the engine's decision, and none is named as a problem by a comment,
-docstring or test in your package. **They were accepted as minor, and as touching none of Items
+docstring or test in your package. The list of the engine's parts you were given does not name
+them either. **They were accepted as minor, and as touching none of Items
 2, 3, 6 and 18. That is how the project classed them, not something it has shown.** H3 leaves a
 file that a person could take for a trade the engine proposed; if you class it, or any of the
 others, differently, say so in Part 7. Claude proposed all four;
@@ -182,6 +183,9 @@ need a caller other than the engine.
   pinned run overwrites the pair's live chart. The process log and the simulator's folder are
   shared too. The decision log, the failure log, the archive and Exit Watch's saved state are
   not. Nothing in the engine reads the three back.
+- **K12. Three rules cannot change an outcome:** the stop limits of 8% and 15%, and the fee. Section
+  2 of the list of parts you were given says why. The 15% limit was known and kept as a backstop
+  since October; the other two were found making that list, 24 December 2026.
 
 ### 3.3 Design alternatives and deferred work — not put forward here as defects
 

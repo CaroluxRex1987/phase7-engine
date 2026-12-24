@@ -434,6 +434,12 @@ def test_every_file_the_build_writes_is_one_the_send_sends():
         assert sorted(os.listdir(bap.MESSAGE1_DIR)) == sorted(sar.MESSAGE1_FILES)
         assert bap.MESSAGE2_HAND_WRITTEN == ["part7_material_round9_PART7_ONLY.md"]
         assert sorted(os.listdir(bap.MESSAGE2_DIR)) == sorted(sar.MESSAGE2_FILES)
+        # Sixteen digits of each file's hash since 24 December 2026, not all 64.
+        with open(os.path.join(bap.MESSAGE1_DIR, "MANIFEST.md"), encoding="utf-8") as fh:
+            digests = dict(re.findall(r"- `(.+)` — \d+ bytes — `([0-9a-f]+)`", fh.read()))
+        whole = hashlib.sha256(bap._read("main.py").encode("utf-8")).hexdigest()
+        assert digests["main.py"] == whole[:16]
+        assert {len(digest) for digest in digests.values()} == {16}
         assert bap.MESSAGE1_DIR.endswith("MESSAGE1_PARTS1-6")
         assert bap.MESSAGE2_DIR.endswith("MESSAGE2_PART7")
         # And the send reads the folders the build writes, with nothing named.
