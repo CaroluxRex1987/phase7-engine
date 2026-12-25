@@ -1,6 +1,6 @@
 # Next step — read this first
 
-*25 December 2026, by the commit after `c42e78d`. This file is the entry point: what is true now,
+*25 December 2026, by the commit after `0abd247`. This file is the entry point: what is true now,
 what is next, what is Viktor's, and what is open. It is rewritten each session and kept to a few
 pages. What a rewrite removes is in git and nowhere else (DECISIONS, "Ruling, 24 December 2026 —
 less paperwork …").*
@@ -17,12 +17,14 @@ that list's.*
   `docs/audit_package/phase7_parts_list.md`. The rules and rulings: `docs/PHASE7_DECISIONS.md`. The
   Constitution in force: v1.1, read in `docs/Phase7_Constitution_v1.1_full_text.txt`.
 - **`code_hash`** is `e8a764c0eca754de263ef57e5d6369472afe60643e247f6710d5f9fde54e5db2`, under
-  Python 3.12.10. This commit changes tests, tooling and documents and does not move it.
+  Python 3.12.10. This commit changes tooling and documents and does not move it.
 - **Test suite:** 1268 tests. With `pandas_ta` 1268 passed; without it 1020 passed and 239 skipped;
   `run_tests.py` 1199 passed, 0 failed, 0 errors, 31 not run. This is the one place the not-run
   count is written. One test needs the tag `round7-sent-2026-09-30`, which a full clone has.
-- **A delivery lands by `docs/build/land.py`** from this commit on: one command, which applies, tests
-  with four workers, commits and pushes, and stops at the first difference.
+- **A delivery lands by `docs/build/land.py`** since `0abd247`: one command, which applies, tests with
+  four workers, commits and pushes, and stops at the first difference.
+- **GitHub runs the three configurations on every push** from this commit on
+  (`.github/workflows/tests.yml`). A landing check reads its result.
 - **The release gate is closed** since 20 October. Both open Criticals (F4's third path, the trend
   multiplier) were fixed by the redesign on 22 November; the gate opens when Amazon's audit has
   checked them. **Backtesting is closed.** What opens it: DECISIONS, "Ruling, 29 September 2026 —
@@ -42,8 +44,8 @@ that list's.*
   such as Ergo's result. **HISTORY** stops at the entry that `92edbba` added.
 - **The model roster and ledger**, which says which labs are spent, is in the Random Files folder:
   `Docs/Phase7_Model_Roster_and_Ledger_2026-12-24.md`.
-- **`92edbba`'s and `c42e78d`'s landings** were checked on 25 December, off his disk and on GitHub,
-  and hold.
+- **The landings of `92edbba`, `c42e78d` and `0abd247`** were checked on 25 December, off his disk and
+  on GitHub, and hold. `0abd247`'s 1268 tests took 1 min 32 s on his machine.
 
 ## What the records show (found 24 December, checked again 25 December)
 
@@ -80,26 +82,24 @@ From the ten pairs' records in `decision_log_backups/`, to 22:05 on 21 December.
 
 ## Next — Claude's, in this order
 
-1. **GitHub runs the suite on every push,** a commit of its own: GitHub refuses a workflow file from a
-   sign-in without that right, and nothing else should wait on it.
-2. **Goal B rewritten for his rulings of 25 December,** brought to him before any result exists: the
+1. **Goal B rewritten for his rulings of 25 December,** brought to him before any result exists: the
    dataset of ten pairs, how far back MEXC's candles go for each, the buy-and-hold comparison,
    "clearly better" in numbers, and the replay that shows two versions decide the same. Building it
    waits for what opens backtesting.
-3. **Before 10 January: the list of what can be deleted**, each with its reason and what refers to it,
+2. **Before 10 January: the list of what can be deleted**, each with its reason and what refers to it,
    for one yes from Viktor. HISTORY first, with its check and tests; then among others
    `origin/redesign`, `build_findings_bundle.py` and old audit packages. The packages built for rounds 7
    and 8 are only on his disk. Never deleted: the ratified Constitution, the audit reports, the live
    decision logs and their backups. Git history is never rewritten.
-4. **The version for the tester, 10 January**, labelled not yet re-audited.
-5. **Before Amazon's send** (rev 10 is not sendable): the endpoint read again, rev 10's marks filled,
+3. **The version for the tester, 10 January**, labelled not yet re-audited.
+4. **Before Amazon's send** (rev 10 is not sendable): the endpoint read again, rev 10's marks filled,
    rev 10, the Part 7 document and the four held-back defects (H3, H6, H7, H8) checked at the build
    commit, and the package counted again; it had about 6,200 tokens to grow by. If that is too few,
    what goes next is in DECISIONS, "Decision, 24 December 2026 — round 9's send …". Then the probe.
-6. **After Amazon's report:** its score against the "Found means" sentences by GPT-6 Astra, which
+5. **After Amazon's report:** its score against the "Found means" sentences by GPT-6 Astra, which
    model exactly brought to Viktor first; the ledger's entry; one entry in the Engineering Notes; and
    DECISIONS compressed to the rulings in force, not before, since rev 10's check reads its titles.
-7. **Before the paper year: the always-on machine.** The price of the smallest server to Viktor first,
+6. **Before the paper year: the always-on machine.** The price of the smallest server to Viktor first,
    then whether MEXC answers from it; then runs that make up a missed one, marked.
 
 Until Amazon's audit, a commit that changes engine code, tests or tooling adds its row to

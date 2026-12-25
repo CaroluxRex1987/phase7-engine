@@ -1,0 +1,43 @@
+# The test suite on a clean machine, for every push (25 December 2026).
+#
+# The three configurations that a delivery is verified in. Python is the project's
+# exact version: code_hash is one value only within one patch release. The whole
+# history is fetched, because some tests read earlier commits and a tag. The two
+# actions are pinned to commits, since a tag can be moved. It can read this
+# repository and change nothing, and it holds no key.
+name: tests
+
+on:
+  push:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  suite:
+    name: ${{ matrix.name }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - name: pytest with pandas_ta
+            command: python -m pytest -q --color=no -n 4
+          - name: pytest without pandas_ta
+            command: python -m pip uninstall -y pandas_ta && python -m pytest -q --color=no -n 4
+          - name: run_tests.py
+            command: python run_tests.py -q
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0  # v7.1.0
+        with:
+          python-version: "3.12.10"
+      - name: Install the pinned requirements
+        run: python -m pip install -r requirements.txt -r requirements-dev.txt
+      - name: Run the tests
+        run: ${{ matrix.command }}
