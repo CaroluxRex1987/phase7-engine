@@ -296,6 +296,14 @@ python docs/build/measure_parts.py logs/archive results.jsonl
 python docs/build/measure_parts.py --report results.jsonl
 ```
 
+## What Goal B's numbers rest on
+
+`measure_candle_checks.py` counts how many decisions of 2020 to May 2026 the engine would refuse
+for MEXC's candles, and keeps no price; `measure_candle_checks.json` is its run of 25 December 2026.
+`measure_goal_b_rules.py` counts how often Goal B's rules are passed by luck, on made-up markets
+(PHASE7_DECISIONS.md, "Ruling, 25 December 2026 — Goal B for ten pairs …"). Neither runs the engine.
+`tests/test_goal_b_measurements.py` checks both and never asks MEXC.
+
 ## HISTORY's entry for each rewrite of PHASE7_NEXT.md
 
 **Ended on 24 December 2026** (PHASE7_DECISIONS.md, "Ruling, 24 December 2026 — less paperwork …"):

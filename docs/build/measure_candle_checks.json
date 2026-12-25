@@ -1,0 +1,893 @@
+{
+ "asked": "2026-12-25 15:28 UTC",
+ "url": "https://api.mexc.com/api/v3/klines",
+ "fetched_from": "2019-05-01 00:00",
+ "decisions_from": "2020-01-01 00:00",
+ "to": "2026-06-01 00:00",
+ "pairs": [
+  {
+   "symbol": "AEROUSDT",
+   "errors": [],
+   "candles_that_fail": {
+    "4h": {},
+    "1d": {}
+   },
+   "years": {
+    "2025": {
+     "decisions": 1104,
+     "hole_4h": 0,
+     "bad_4h": 0,
+     "hole_or_bad_1d": 0,
+     "refused": 0,
+     "guard_only": 81,
+     "accepted": 1023,
+     "would_break_the_chain_check": 0
+    },
+    "2026": {
+     "decisions": 906,
+     "hole_4h": 0,
+     "bad_4h": 0,
+     "hole_or_bad_1d": 0,
+     "refused": 0,
+     "guard_only": 26,
+     "accepted": 880,
+     "would_break_the_chain_check": 0
+    }
+   },
+   "first_decision": "2025-07-01 00:00"
+  },
+  {
+   "symbol": "ETHUSDT",
+   "errors": [],
+   "candles_that_fail": {
+    "4h": {
+     "does not open at the last close": {
+      "candles": 112,
+      "first": [
+       "2019-05-02 16:00",
+       "2019-05-03 00:00",
+       "2019-05-03 16:00",
+       "2019-05-07 08:00",
+       "2019-05-07 20:00"
+      ]
+     }
+    },
+    "1d": {
+     "does not open at the last close": {
+      "candles": 23,
+      "first": [
+       "2019-05-08 00:00",
+       "2019-06-14 00:00",
+       "2019-06-20 00:00",
+       "2019-07-13 00:00",
+       "2019-07-14 00:00"
+      ]
+     }
+    }
+   },
+   "years": {
+    "2020": {
+     "decisions": 2196,
+     "hole_4h": 0,
+     "bad_4h": 0,
+     "hole_or_bad_1d": 0,
+     "refused": 0,
+     "guard_only": 97,
+     "accepted": 2099,
+     "would_break_the_chain_check": 276
+    },
+    "2021": {
+     "decisions": 2190,
+     "hole_4h": 0,
+     "bad_4h": 0,
+     "hole_or_bad_1d": 0,
+     "refused": 0,
+     "guard_only": 72,
+     "accepted": 2118,
+     "would_break_the_chain_check": 0
+    },
+    "2022": {
+     "decisions": 2190,
+     "hole_4h": 449,
+     "bad_4h": 0,
+     "hole_or_bad_1d": 0,
+     "refused": 449,
+     "guard_only": 151,
+     "accepted": 1590,
+     "would_break_the_chain_check": 779
+    },
+    "2023": {
+     "decisions": 2190,
+     "hole_4h": 0,
+     "bad_4h": 0,
+     "hole_or_bad_1d": 0,
+     "refused": 0,
+     "guard_only": 232,
+     "accepted": 1958,
+     "would_break_the_chain_check": 0
+    },
+    "2024": {
+     "decisions": 2196,
+     "hole_4h": 0,
+     "bad_4h": 0,
+     "hole_or_bad_1d": 0,
+     "refused": 0,
+     "guard_only": 141,
+     "accepted": 2055,
+     "would_break_the_chain_check": 0
+    },
+    "2025": {
+     "decisions": 2190,
+     "hole_4h": 0,
+     "bad_4h": 0,
+     "hole_or_bad_1d": 0,
+     "refused": 0,
+     "guard_only": 51,
+     "accepted": 2139,
+     "would_break_the_chain_check": 0
+    },
+    "2026": {
+     "decisions": 906,
+     "hole_4h": 0,
+     "bad_4h": 0,
+     "hole_or_bad_1d": 0,
+     "refused": 0,
+     "guard_only": 0,
+     "accepted": 906,
+     "would_break_the_chain_check": 0
+    }
+   },
+   "first_decision": "2020-01-01 00:00"
+  },
+  {
+   "symbol": "SOLUSDT",
+   "errors": [],
+   "candles_that_fail": {
+    "4h": {
+     "does not open at the last close": {
+      "candles": 3,
+      "first": [
+       "2022-01-14 00:00",
+       "2022-12-02 08:00",
+       "2023-02-27 04:00"
+      ]
+     }
+    },
+    "1d": {
+     "does not open at the last close": {
+      "candles": 2,
+      "first": [
+       "2022-01-14 00:00",
+       "2023-02-27 00:00"
+      ]
+     }
+    }
+   },
+   "years": {
+    "2021": {
+     "decisions": 2052,
+     "hole_4h": 0,
+     "bad_4h": 0,
+     "hole_or_bad_1d": 0,
+     "refused": 0,
+     "guard_only": 45,
+     "accepted": 2007,
+     "would_break_the_chain_check": 0
+    },
+    "2022": {
+     "decisions": 2190,
+     "hole_4h": 450,
+     "bad_4h": 0,
+     "hole_or_bad_1d": 0,
+     "refused": 450,
+     "guard_only": 138,
+     "accepted": 1602,
+     "would_break_the_chain_check": 955
+    },
+    "2023": {
+     "decisions": 2190,
+     "hole_4h": 0,
+     "bad_4h": 0,
+     "hole_or_bad_1d": 0,
+     "refused": 0,
+     "guard_only": 142,
+     "accepted": 2048,
+     "would_break_the_chain_check": 1469
+    },
+    "2024": {
+     "decisions": 2196,
+     "hole_4h": 0,
+     "bad_4h": 0,
+     "hole_or_bad_1d": 0,
+     "refused": 0,
+     "guard_only": 34,
+     "accepted": 2162,
+     "would_break_the_chain_check": 0
+    },
+    "2025": {
+     "decisions": 2190,
+     "hole_4h": 0,
+     "bad_4h": 0,
+     "hole_or_bad_1d": 0,
+     "refused": 0,
+     "guard_only": 11,
+     "accepted": 2179,
+     "would_break_the_chain_check": 0
+    },
+    "2026": {
+     "decisions": 906,
+     "hole_4h": 0,
+     "bad_4h": 0,
+     "hole_or_bad_1d": 0,
+     "refused": 0,
+     "guard_only": 0,
+     "accepted": 906,
+     "would_break_the_chain_check": 0
+    }
+   },
+   "first_decision": "2021-01-24 00:00"
+  },
+  {
+   "symbol": "XRPUSDT",
+   "errors": [],
+   "candles_that_fail": {
+    "4h": {
+     "turnover does not fit": {
+      "candles": 1,
+      "first": [
+       "2023-02-02 04:00"
+      ]
+     },
+     "does not open at the last close": {
+      "candles": 96,
+      "first": [
+       "2019-05-08 12:00",
+       "2019-05-09 00:00",
+       "2019-05-09 08:00",
+       "2019-05-10 00:00",
+       "2019-05-13 00:00"
+      ]
+     }
+    },
+    "1d": {
+     "does not open at the last close": {
+      "candles": 21,
+      "first": [
+       "2019-05-13 00:00",
+       "2019-05-16 00:00",
+       "2019-06-14 00:00",
+       "2019-06-20 00:00",
+       "2019-07-13 00:00"
+      ]
+     }
+    }
+   },
+   "years": {
+    "2020": {
+     "decisions": 2196,
+     "hole_4h": 0,
+     "bad_4h": 0,
+     "hole_or_bad_1d": 0,
+     "refused": 0,
+     "guard_only": 78,
+     "accepted": 2118,
+     "would_break_the_chain_check": 276
+    },
+    "2021": {
+     "decisions": 2190,
+     "hole_4h": 0,
+     "bad_4h": 0,
+     "hole_or_bad_1d": 0,
+     "refused": 0,
+     "guard_only": 61,
+     "accepted": 2129,
+     "would_break_the_chain_check": 0
+    },
+    "2022": {
+     "decisions": 2190,
+     "hole_4h": 450,
+     "bad_4h": 0,
+     "hole_or_bad_1d": 0,
+     "refused": 450,
+     "guard_only": 227,
+     "accepted": 1513,
+     "would_break_the_chain_check": 778
+    },
+    "2023": {
+     "decisions": 2190,
+     "hole_4h": 0,
+     "bad_4h": 449,
+     "hole_or_bad_1d": 0,
+     "refused": 449,
+     "guard_only": 181,
+     "accepted": 1560,
+     "would_break_the_chain_check": 899
+    },
+    "2024": {
+     "decisions": 2196,
+     "hole_4h": 0,
+     "bad_4h": 0,
+     "hole_or_bad_1d": 0,
+     "refused": 0,
+     "guard_only": 101,
+     "accepted": 2095,
+     "would_break_the_chain_check": 0
+    },
+    "2025": {
+     "decisions": 2190,
+     "hole_4h": 0,
+     "bad_4h": 0,
+     "hole_or_bad_1d": 0,
+     "refused": 0,
+     "guard_only": 45,
+     "accepted": 2145,
+     "would_break_the_chain_check": 0
+    },
+    "2026": {
+     "decisions": 906,
+     "hole_4h": 0,
+     "bad_4h": 0,
+     "hole_or_bad_1d": 0,
+     "refused": 0,
+     "guard_only": 0,
+     "accepted": 906,
+     "would_break_the_chain_check": 0
+    }
+   },
+   "first_decision": "2020-01-01 00:00"
+  },
+  {
+   "symbol": "BNBUSDT",
+   "errors": [],
+   "candles_that_fail": {
+    "4h": {
+     "does not open at the last close": {
+      "candles": 113,
+      "first": [
+       "2019-05-09 12:00",
+       "2019-05-14 00:00",
+       "2019-06-11 04:00",
+       "2019-06-20 16:00",
+       "2019-07-12 00:00"
+      ]
+     }
+    },
+    "1d": {
+     "does not open at the last close": {
+      "candles": 24,
+      "first": [
+       "2019-05-14 00:00",
+       "2019-06-14 00:00",
+       "2019-06-20 00:00",
+       "2019-07-12 00:00",
+       "2019-07-13 00:00"
+      ]
+     }
+    }
+   },
+   "years": {
+    "2020": {
+     "decisions": 2196,
+     "hole_4h": 0,
+     "bad_4h": 0,
+     "hole_or_bad_1d": 0,
+     "refused": 0,
+     "guard_only": 40,
+     "accepted": 2156,
+     "would_break_the_chain_check": 276
+    },
+    "2021": {
+     "decisions": 2190,
+     "hole_4h": 0,
+     "bad_4h": 0,
+     "hole_or_bad_1d": 0,
+     "refused": 0,
+     "guard_only": 52,
+     "accepted": 2138,
+     "would_break_the_chain_check": 0
+    },
+    "2022": {
+     "decisions": 2190,
+     "hole_4h": 450,
+     "bad_4h": 0,
+     "hole_or_bad_1d": 0,
+     "refused": 450,
+     "guard_only": 171,
+     "accepted": 1569,
+     "would_break_the_chain_check": 0
+    },
+    "2023": {
+     "decisions": 2190,
+     "hole_4h": 0,
+     "bad_4h": 0,
+     "hole_or_bad_1d": 0,
+     "refused": 0,
+     "guard_only": 172,
+     "accepted": 2018,
+     "would_break_the_chain_check": 1198
+    },
+    "2024": {
+     "decisions": 2196,
+     "hole_4h": 0,
+     "bad_4h": 0,
+     "hole_or_bad_1d": 0,
+     "refused": 0,
+     "guard_only": 23,
+     "accepted": 2173,
+     "would_break_the_chain_check": 0
+    },
+    "2025": {
+     "decisions": 2190,
+     "hole_4h": 0,
+     "bad_4h": 0,
+     "hole_or_bad_1d": 0,
+     "refused": 0,
+     "guard_only": 112,
+     "accepted": 2078,
+     "would_break_the_chain_check": 0
+    },
+    "2026": {
+     "decisions": 906,
+     "hole_4h": 0,
+     "bad_4h": 0,
+     "hole_or_bad_1d": 0,
+     "refused": 0,
+     "guard_only": 0,
+     "accepted": 906,
+     "would_break_the_chain_check": 0
+    }
+   },
+   "first_decision": "2020-01-01 00:00"
+  },
+  {
+   "symbol": "DOGEUSDT",
+   "errors": [],
+   "candles_that_fail": {
+    "4h": {
+     "turnover does not fit": {
+      "candles": 1,
+      "first": [
+       "2023-02-06 12:00"
+      ]
+     },
+     "does not open at the last close": {
+      "candles": 104,
+      "first": [
+       "2019-06-20 16:00",
+       "2019-07-12 12:00",
+       "2019-07-12 16:00",
+       "2019-07-12 20:00",
+       "2019-07-13 00:00"
+      ]
+     }
+    },
+    "1d": {
+     "does not open at the last close": {
+      "candles": 21,
+      "first": [
+       "2019-06-14 00:00",
+       "2019-06-20 00:00",
+       "2019-07-13 00:00",
+       "2019-07-14 00:00",
+       "2019-07-15 00:00"
+      ]
+     }
+    }
+   },
+   "years": {
+    "2020": {
+     "decisions": 2196,
+     "hole_4h": 0,
+     "bad_4h": 0,
+     "hole_or_bad_1d": 0,
+     "refused": 0,
+     "guard_only": 173,
+     "accepted": 2023,
+     "would_break_the_chain_check": 276
+    },
+    "2021": {
+     "decisions": 2190,
+     "hole_4h": 0,
+     "bad_4h": 0,
+     "hole_or_bad_1d": 0,
+     "refused": 0,
+     "guard_only": 237,
+     "accepted": 1953,
+     "would_break_the_chain_check": 0
+    },
+    "2022": {
+     "decisions": 2190,
+     "hole_4h": 450,
+     "bad_4h": 0,
+     "hole_or_bad_1d": 0,
+     "refused": 450,
+     "guard_only": 208,
+     "accepted": 1532,
+     "would_break_the_chain_check": 0
+    },
+    "2023": {
+     "decisions": 2190,
+     "hole_4h": 0,
+     "bad_4h": 449,
+     "hole_or_bad_1d": 0,
+     "refused": 449,
+     "guard_only": 164,
+     "accepted": 1577,
+     "would_break_the_chain_check": 753
+    },
+    "2024": {
+     "decisions": 2196,
+     "hole_4h": 0,
+     "bad_4h": 0,
+     "hole_or_bad_1d": 0,
+     "refused": 0,
+     "guard_only": 181,
+     "accepted": 2015,
+     "would_break_the_chain_check": 0
+    },
+    "2025": {
+     "decisions": 2190,
+     "hole_4h": 0,
+     "bad_4h": 0,
+     "hole_or_bad_1d": 0,
+     "refused": 0,
+     "guard_only": 16,
+     "accepted": 2174,
+     "would_break_the_chain_check": 0
+    },
+    "2026": {
+     "decisions": 906,
+     "hole_4h": 0,
+     "bad_4h": 0,
+     "hole_or_bad_1d": 0,
+     "refused": 0,
+     "guard_only": 20,
+     "accepted": 886,
+     "would_break_the_chain_check": 0
+    }
+   },
+   "first_decision": "2020-01-01 00:00"
+  },
+  {
+   "symbol": "ADAUSDT",
+   "errors": [],
+   "candles_that_fail": {
+    "4h": {
+     "does not open at the last close": {
+      "candles": 111,
+      "first": [
+       "2019-07-12 08:00",
+       "2019-07-12 12:00",
+       "2019-07-12 16:00",
+       "2019-07-12 20:00",
+       "2019-07-13 00:00"
+      ]
+     }
+    },
+    "1d": {
+     "does not open at the last close": {
+      "candles": 21,
+      "first": [
+       "2019-07-13 00:00",
+       "2019-07-14 00:00",
+       "2019-07-15 00:00",
+       "2019-07-16 00:00",
+       "2019-07-17 00:00"
+      ]
+     }
+    }
+   },
+   "years": {
+    "2020": {
+     "decisions": 2118,
+     "hole_4h": 0,
+     "bad_4h": 0,
+     "hole_or_bad_1d": 0,
+     "refused": 0,
+     "guard_only": 104,
+     "accepted": 2014,
+     "would_break_the_chain_check": 198
+    },
+    "2021": {
+     "decisions": 2190,
+     "hole_4h": 0,
+     "bad_4h": 0,
+     "hole_or_bad_1d": 0,
+     "refused": 0,
+     "guard_only": 203,
+     "accepted": 1987,
+     "would_break_the_chain_check": 0
+    },
+    "2022": {
+     "decisions": 2190,
+     "hole_4h": 450,
+     "bad_4h": 0,
+     "hole_or_bad_1d": 0,
+     "refused": 450,
+     "guard_only": 190,
+     "accepted": 1550,
+     "would_break_the_chain_check": 778
+    },
+    "2023": {
+     "decisions": 2190,
+     "hole_4h": 0,
+     "bad_4h": 0,
+     "hole_or_bad_1d": 0,
+     "refused": 0,
+     "guard_only": 241,
+     "accepted": 1949,
+     "would_break_the_chain_check": 1198
+    },
+    "2024": {
+     "decisions": 2196,
+     "hole_4h": 0,
+     "bad_4h": 0,
+     "hole_or_bad_1d": 0,
+     "refused": 0,
+     "guard_only": 164,
+     "accepted": 2032,
+     "would_break_the_chain_check": 0
+    },
+    "2025": {
+     "decisions": 2190,
+     "hole_4h": 0,
+     "bad_4h": 0,
+     "hole_or_bad_1d": 0,
+     "refused": 0,
+     "guard_only": 43,
+     "accepted": 2147,
+     "would_break_the_chain_check": 0
+    },
+    "2026": {
+     "decisions": 906,
+     "hole_4h": 0,
+     "bad_4h": 0,
+     "hole_or_bad_1d": 0,
+     "refused": 0,
+     "guard_only": 0,
+     "accepted": 906,
+     "would_break_the_chain_check": 0
+    }
+   },
+   "first_decision": "2020-01-14 00:00"
+  },
+  {
+   "symbol": "LINKUSDT",
+   "errors": [],
+   "candles_that_fail": {
+    "4h": {
+     "does not open at the last close": {
+      "candles": 115,
+      "first": [
+       "2019-06-20 16:00",
+       "2019-07-02 16:00",
+       "2019-07-09 04:00",
+       "2019-07-12 08:00",
+       "2019-07-12 12:00"
+      ]
+     }
+    },
+    "1d": {
+     "does not open at the last close": {
+      "candles": 20,
+      "first": [
+       "2019-06-20 00:00",
+       "2019-07-13 00:00",
+       "2019-07-14 00:00",
+       "2019-07-15 00:00",
+       "2019-07-16 00:00"
+      ]
+     }
+    }
+   },
+   "years": {
+    "2020": {
+     "decisions": 2196,
+     "hole_4h": 0,
+     "bad_4h": 0,
+     "hole_or_bad_1d": 0,
+     "refused": 0,
+     "guard_only": 38,
+     "accepted": 2158,
+     "would_break_the_chain_check": 270
+    },
+    "2021": {
+     "decisions": 2190,
+     "hole_4h": 0,
+     "bad_4h": 0,
+     "hole_or_bad_1d": 0,
+     "refused": 0,
+     "guard_only": 103,
+     "accepted": 2087,
+     "would_break_the_chain_check": 0
+    },
+    "2022": {
+     "decisions": 2190,
+     "hole_4h": 450,
+     "bad_4h": 0,
+     "hole_or_bad_1d": 0,
+     "refused": 450,
+     "guard_only": 79,
+     "accepted": 1661,
+     "would_break_the_chain_check": 0
+    },
+    "2023": {
+     "decisions": 2190,
+     "hole_4h": 0,
+     "bad_4h": 0,
+     "hole_or_bad_1d": 0,
+     "refused": 0,
+     "guard_only": 68,
+     "accepted": 2122,
+     "would_break_the_chain_check": 1198
+    },
+    "2024": {
+     "decisions": 2196,
+     "hole_4h": 0,
+     "bad_4h": 0,
+     "hole_or_bad_1d": 0,
+     "refused": 0,
+     "guard_only": 229,
+     "accepted": 1967,
+     "would_break_the_chain_check": 934
+    },
+    "2025": {
+     "decisions": 2190,
+     "hole_4h": 0,
+     "bad_4h": 0,
+     "hole_or_bad_1d": 0,
+     "refused": 0,
+     "guard_only": 28,
+     "accepted": 2162,
+     "would_break_the_chain_check": 264
+    },
+    "2026": {
+     "decisions": 906,
+     "hole_4h": 0,
+     "bad_4h": 0,
+     "hole_or_bad_1d": 0,
+     "refused": 0,
+     "guard_only": 3,
+     "accepted": 903,
+     "would_break_the_chain_check": 0
+    }
+   },
+   "first_decision": "2020-01-01 00:00"
+  },
+  {
+   "symbol": "AVAXUSDT",
+   "errors": [],
+   "candles_that_fail": {
+    "4h": {
+     "does not open at the last close": {
+      "candles": 3,
+      "first": [
+       "2022-01-14 00:00",
+       "2022-12-02 08:00",
+       "2023-03-06 04:00"
+      ]
+     }
+    },
+    "1d": {
+     "impossible candle": {
+      "candles": 1,
+      "first": [
+       "2022-12-02 00:00"
+      ]
+     },
+     "does not open at the last close": {
+      "candles": 2,
+      "first": [
+       "2022-01-14 00:00",
+       "2023-03-06 00:00"
+      ]
+     }
+    }
+   },
+   "years": {
+    "2022": {
+     "decisions": 1758,
+     "hole_4h": 68,
+     "bad_4h": 0,
+     "hole_or_bad_1d": 174,
+     "refused": 242,
+     "guard_only": 28,
+     "accepted": 1488,
+     "would_break_the_chain_check": 781
+    },
+    "2023": {
+     "decisions": 2190,
+     "hole_4h": 0,
+     "bad_4h": 0,
+     "hole_or_bad_1d": 1026,
+     "refused": 1026,
+     "guard_only": 32,
+     "accepted": 1132,
+     "would_break_the_chain_check": 558
+    },
+    "2024": {
+     "decisions": 2196,
+     "hole_4h": 0,
+     "bad_4h": 0,
+     "hole_or_bad_1d": 0,
+     "refused": 0,
+     "guard_only": 113,
+     "accepted": 2083,
+     "would_break_the_chain_check": 0
+    },
+    "2025": {
+     "decisions": 2190,
+     "hole_4h": 0,
+     "bad_4h": 0,
+     "hole_or_bad_1d": 0,
+     "refused": 0,
+     "guard_only": 39,
+     "accepted": 2151,
+     "would_break_the_chain_check": 0
+    },
+    "2026": {
+     "decisions": 906,
+     "hole_4h": 0,
+     "bad_4h": 0,
+     "hole_or_bad_1d": 0,
+     "refused": 0,
+     "guard_only": 20,
+     "accepted": 886,
+     "would_break_the_chain_check": 0
+    }
+   },
+   "first_decision": "2022-03-14 00:00"
+  },
+  {
+   "symbol": "SUIUSDT",
+   "errors": [],
+   "candles_that_fail": {
+    "4h": {},
+    "1d": {}
+   },
+   "years": {
+    "2023": {
+     "decisions": 258,
+     "hole_4h": 0,
+     "bad_4h": 0,
+     "hole_or_bad_1d": 0,
+     "refused": 0,
+     "guard_only": 39,
+     "accepted": 219,
+     "would_break_the_chain_check": 0
+    },
+    "2024": {
+     "decisions": 2196,
+     "hole_4h": 0,
+     "bad_4h": 0,
+     "hole_or_bad_1d": 0,
+     "refused": 0,
+     "guard_only": 150,
+     "accepted": 2046,
+     "would_break_the_chain_check": 0
+    },
+    "2025": {
+     "decisions": 2190,
+     "hole_4h": 0,
+     "bad_4h": 0,
+     "hole_or_bad_1d": 0,
+     "refused": 0,
+     "guard_only": 12,
+     "accepted": 2178,
+     "would_break_the_chain_check": 0
+    },
+    "2026": {
+     "decisions": 906,
+     "hole_4h": 0,
+     "bad_4h": 0,
+     "hole_or_bad_1d": 0,
+     "refused": 0,
+     "guard_only": 2,
+     "accepted": 904,
+     "would_break_the_chain_check": 0
+    }
+   },
+   "first_decision": "2023-11-19 00:00"
+  }
+ ]
+}

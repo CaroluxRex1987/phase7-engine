@@ -261,25 +261,36 @@ The order is deliberate: cheapest information first.
   shape, so the already-tested pinned path is reused rather than extended to a new format.
   *Amended 25 December 2026: all ten pairs of the forward measurement, each with its 4h and
   1d series, and `BTCUSDT_4h`.* "Ruling, 25 December 2026 — the backtest comes first …"
-  states it with what it weakens.
+  states it with what it weakens. *A pair is decided on from the first 4h close that has 449
+  closed 4h candles and 200 closed daily ones behind it, what a live run reads.*
 - Fixed multi-regime historical range — bull, bear, chop — never a rolling relative
   window. **Regime boundaries are set independently of the engine's own indicators**
   (external criteria, not `classify_risk_regime` or its ADX thresholds), and are locked
   into `data_manifest.json` at dataset creation and never adjusted once results exist.
   Boundaries that can move after a result is visible are a knob that sets the verdict.
+  *Set 25 December 2026: by calendar quarter, on Bitcoin's own change from the quarter's first
+  open to its last close on MEXC: rising at +15% or more, falling at −15% or less, else
+  sideways.*
 - Integrity: SHA256 recorded in `data_manifest.json`; any divergence halts execution
   before any simulation runs. Data quality — monotonic timestamps, no duplicates, expected
   bar count, no non-finite or non-positive prices — verified through
   `data/validation.py::validate_ohlcv`, already wired into `load_csv` via
-  `.attrs["validation_error"]`, rather than a new mechanism.
+  `.attrs["validation_error"]`, rather than a new mechanism. *Amended 25 December 2026:* on the
+  frame truncated at `t`, not on the whole file, so that one bad candle refuses the runs that
+  read it and no others. No candle is repaired or filled in.
 - The dataset build itself carries a provenance record: which endpoint, fetched when, what
   range, what was done about gaps. The dataset the engine will be judged on gets the same
   treatment as a live run.
 - IS/OOS split is **chronological**, explicitly — never random. In-sample metrics are
-  documented for tuning provenance; the verdict comes from out-of-sample only.
+  documented for tuning provenance; the verdict comes from out-of-sample only. *Set
+  25 December 2026:* in-sample, "the older data", is the decisions from 1 January 2020 to
+  31 December 2023; out-of-sample, "the verdict data", those from 1 January 2024 to 31 May 2026.
+  "Ruling, 25 December 2026 — Goal B for ten pairs …".
 - **Scope honesty, to be carried into any document quoting the result:** this evaluates
   one pair with BTC context over these windows. It is not evidence that the engine
-  generalises across coins, and nothing downstream may present it as such.
+  generalises across coins, and nothing downstream may present it as such. *From 25 December
+  2026: ten pairs, chosen in October 2026, all alive then, and moving mostly together. It is not
+  evidence about coins that were not chosen or did not survive.*
 
 ### Lookahead — what already exists, and what does not
 
@@ -306,7 +317,10 @@ control (precondition 2) is what covers it.
   context.
 - **Benchmark: buy-and-hold over identical windows, reported in aggregate and per
   regime.** A strategy that trails across the full range but beats the benchmark in the
-  bear window is a real result that a single aggregate comparison would flatten.
+  bear window is a real result that a single aggregate comparison would flatten. *For ten pairs
+  (25 December 2026):* both accounts are ten equal slices, one a pair, never rebalanced. The
+  benchmark buys each pair at its first decision and holds it, with the same fee. Until then the
+  slice is USDT in both.
 - **NO-TRADE states and degraded runs count as flat**, never omitted from the statistics.
   Omitting them would report only the runs where the data happened to be clean.
 - **Deterministic verification only — no external audit round.** The checks are
@@ -334,7 +348,19 @@ control (precondition 2) is what covers it.
 - **How a trade ends** *(added 29 September 2026)*: T1 before the stop is a win, the
   stop first a loss. At T1 half is sold and the stop moves to the entry; the rest runs
   to T2 or T3, back to the entry, or to a SHORT signal. The same rules as paper
-  trading — the same ruling, points 8 and C; C states what it weakens.
+  trading — the same ruling, points 8 and C; C states what it weakens. *Set 25 December 2026:*
+  a quarter is sold at T2 and a quarter at T3, and a candle that reaches both the entry and T2,
+  or the entry and T3, counts as the entry.
+- **Costs** *(added 25 December 2026)*: 0.10% a round trip, the engine's own figure. The result
+  at 0.30% is reported beside it, not graded.
+- **A candle that does not open at the last close** *(added 25 December 2026)*: a live run
+  refuses on it; a pinned file is not held to that, and the backtest reads pinned files. The
+  trades decided on a frame with such a candle are counted and shown beside the result.
+- **The luck test** *(added 25 December 2026)*: every closed trade's profit after fees, less that
+  of the average random long on the same pair over the same data, with the engine's own stop and
+  targets there. The differences are added up by the calendar month of the entry, all pairs
+  together, and the months are redrawn with replacement 10,000 times, from a seed fixed before
+  the run. The test's figure is the share of draws in which the sum is above zero.
 - **A candle that touches both the stop and T1** *(added 29 October 2026)*: counts as
   the stop. The stop moves to the entry at the close of T1's candle, not within it. The
   trades the first rule decided, and the T1 candles that also reached the entry, are
@@ -349,14 +375,17 @@ is exhaustive by construction, so no judgment call is left at the finish line �
 the one moment in this project where Viktor's own judgment is least independent, having
 spent months earning the number he would be grading.
 
-1. **Step 0 — sample size.** OOS trades < 30 → **INCONCLUSIVE.** This gate measures
+1. **Step 0 — sample size.** Closed OOS trades < 100 → **INCONCLUSIVE.** This gate measures
    whether the strategy acted enough to be judged at all; Sharpe is computed on bar
    returns, so it is not a statistical-power test of the Sharpe estimate.
 2. **Step 1 — positive.** Sharpe delta ≥ **+0.30** *and* strategy maximum drawdown ≤
-   benchmark maximum drawdown → **POSITIVE.**
+   benchmark maximum drawdown *and* the luck test at 95% or more → **POSITIVE.**
 3. **Step 2 — negative.** Sharpe delta ≤ **−0.30** *and* strategy maximum drawdown ≥
    benchmark maximum drawdown → **NEGATIVE.**
 4. **Step 3 — catch-all.** Everything else → **NEUTRAL.**
+
+*(Amended 25 December 2026, before any result: step 0 was 30 trades, and step 1 had no luck
+test. "Ruling, 25 December 2026 — Goal B for ten pairs …" says why.)*
 
 Deltas are **absolute differences in Sharpe units**, never relative percentages: a
 multiplicative rule inverts when the benchmark Sharpe is negative, which is entirely
@@ -13564,6 +13593,71 @@ of the last six versions, 20 to 24 December.
 its `code_hash`, so the stricter count can always be made. A made-up decision is weaker evidence than
 one logged at the time. A second machine is a second place for the code and the logs, to be kept
 current and backed up.
+
+## Ruling, 25 December 2026 — Goal B for ten pairs: the years, the buy-and-hold comparison, "clearly better" in numbers, the replay, and the exits at T2 and T3
+
+*Viktor's, 16:31 on 25 December, by agreeing to Claude's suggestions, all seven points ("I say yes
+to points 1-7 if you also agree"; Claude did). Before any backtest exists. Goal B's text above is
+amended where each point falls, and says so there.*
+
+1. **The years.** Older data: decisions from 1 January 2020 to 31 December 2023. Verdict data: from
+   1 January 2024 to 31 May 2026. From 2020 on the ten pairs' candles have one hole, 9 January 2022.
+   The oldest candle in the engine's archives is from 3 June 2026, so nothing the engine was shaped on
+   is in the verdict. By Bitcoin's public quarterly returns both parts hold rising, falling and flat
+   quarters. AERO can be decided on from 1 July 2025, so it is only in the verdict; SUI from
+   19 November 2023, AVAX from 14 March 2022, SOL from 24 January 2021.
+2. **LINKUSDT stays the trial coin.** Its first decision is 1 January 2020. ADA is not needed.
+3. **Buy-and-hold for ten pairs, and two changes to the verdict.** Ten equal slices, never
+   rebalanced, on both sides. INCONCLUSIVE is now under 100 closed trades, where it was 30.
+   POSITIVE also needs the luck test (Goal B, Methodology) at 95%.
+4. **"Clearly better".** Another version takes the place of today's engine only if, on the older data,
+   it has at least 100 closed trades, an average profit per trade after fees above zero, and a gain
+   over today's engine that passes the luck test at 97.5%: the two versions' monthly sums, one less the
+   other. If both pass, the one without only the structure gate is taken, unless the third beats
+   it by the same test.
+5. **The replay that shows two versions decide the same** (the ruling above, point 1). Both run
+   through the live path at every 4h close of the older data and of the archives. Action, entry, stop
+   and the three targets must agree, numbers to nine significant digits. It counts only when it
+   holds at least 100 LONGs and when it catches a version with one gate removed on purpose. It never
+   reads the verdict data before the verdict is taken.
+6. **The exits, and costs.** A quarter is sold at T2 and a quarter at T3: "T2 or T3" (28 September,
+   point 8) did not say how much where. A candle that reaches the entry and T2, or the entry and T3,
+   counts as the entry. The result at a cost of 0.30% is reported beside the one at 0.10%.
+7. **Bad candles stay bad.** A run that reads one is refused, as live, and nothing is repaired. A candle
+   that does not open at the last close refuses no backtest run; trades decided on such a frame
+   are counted and shown.
+
+**What was measured.** `docs/build/measure_candle_checks.py`, run by Viktor at 16:28, counts and no
+prices: of the older data's 63,156 decisions 5,315 are refused (8.4%), 3,217 for the hole and the rest
+for three candles, XRP's of 2 February 2023 and DOGE's of 6 February 2023 (4h, 449 decisions each) and
+AVAX's of 2 December 2022 (daily, 1,200). Of the verdict data's 49,638, none. Point 7's candles would
+refuse 12,916 more, and 1,198 of LINK's in the verdict. The volume and wide-candle guards hold back
+6.0% and 3.3%. One whole decision takes 0.43 s in the cloud sandbox (52 timed).
+
+`docs/build/measure_goal_b_rules.py`, 1,000 made-up markets a line, no real price: under September's
+rule an engine with no skill was graded POSITIVE in 9% to 23% of them, and with the luck test in at most
+3.3%. A version that was no better passed Goal B's own margin, a Sharpe ratio 0.30 higher, in 9% to 46%,
+and point 4 in at most 3.8%.
+
+**What it weakens.**
+- An engine whose trades reach T1 60% of the time, with 170 to 200 trades, is POSITIVE in only 49% to
+  62% of the made-up markets, where it was in 67% to 87%. The rest is NEUTRAL.
+- Point 4 finds a version whose trades reach T1 60% of the time in 27% to 48%, one at 66% in 75% to 96%.
+  A small real improvement is mostly missed, and today's engine stays.
+- The made-up markets are simpler than real ones, and their numbers of trades are guesses.
+- AERO's eleven months hold no quarter in which Bitcoin rose by 15%.
+- By point 7 the backtest sometimes decides where today's live engine would refuse.
+
+**Claude's, his to reverse.** The definition of a rising, falling and flat quarter. The average random
+long is taken over every candle at which the engine could decide and its own plan passes the risk check
+and the floor under Target 1; nothing is drawn. A trade still open at the end is worth the last close in
+the account, and is in neither the 100 nor the luck test. And one thing for the harness: `_load_pinned`
+checks the whole file before it takes the tail (`data/data_fetcher.py`), so the hole of 2022 would
+refuse every run after it. The harness checks the frame, as a live run does.
+
+**Claude's errors.** Claude told Viktor that every MEXC candle opens where the last one closed; in the
+older data some do not. The first comparison with random longs, taken quarter by quarter, scored an
+engine with no skill below zero, and was replaced before anything was put to him.
 
 ## Working practice
 
