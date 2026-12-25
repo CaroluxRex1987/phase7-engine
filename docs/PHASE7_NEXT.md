@@ -1,6 +1,6 @@
 # Next step — read this first
 
-*25 December 2026, by the commit after `4a67524`. This file is the entry point: what is true now,
+*25 December 2026, by the commit after `9226a79`. This file is the entry point: what is true now,
 what is next, what is Viktor's, and what is open. It is rewritten each session and kept to a few
 pages. What a rewrite removes is in git and nowhere else (DECISIONS, "Ruling, 24 December 2026 —
 less paperwork …").*
@@ -20,16 +20,19 @@ that list's.*
   `docs/audit_package/phase7_parts_list.md`. The rules and rulings: `docs/PHASE7_DECISIONS.md`. The
   Constitution in force: v1.1, read in `docs/Phase7_Constitution_v1.1_full_text.txt`.
 - **`code_hash`** is `e8a764c0eca754de263ef57e5d6369472afe60643e247f6710d5f9fde54e5db2`, under
-  Python 3.12.10. This commit adds a page and a workflow, and does not move it.
+  Python 3.12.10. This commit mends a test and a workflow, and does not move it.
 - **Test suite:** 1253 tests. With `pandas_ta` 1253 passed; without it 1004 passed and 240 skipped;
   `run_tests.py` 1184 passed, 0 failed, 0 errors, 31 not run. This is the one place the not-run
   count is written. One test needs the tag `round7-sent-2026-09-30`, which a full clone has.
 - **A delivery lands by `docs/build/land.py`** since `0abd247`: one command, which applies, tests with
   four workers, commits and pushes, and stops at the first difference.
 - **GitHub runs the three configurations on every push** since `5521919`
-  (`.github/workflows/tests.yml`). Since this commit it also installs the project from nothing on
+  (`.github/workflows/tests.yml`). Since `9226a79` it also installs the project from nothing on
   Windows, a Mac and Linux, when `docs/TESTER.md` or the requirements change and when a `tester-` tag
-  is pushed (`install.yml`). A landing check reads the results.
+  is pushed (`install.yml`). A landing check reads the results. `install`'s first run, on `9226a79`:
+  Linux passed; Windows installed everything and failed eight tests, for one fault in the set-up of
+  `tests/test_land.py`; no Mac was free. This commit mends the fault, shown so far only on Linux with
+  git set to behave as on Windows.
 - **The release gate is closed** since 20 October. Both open Criticals (F4's third path, the trend
   multiplier) were fixed by the redesign on 22 November; the gate opens when Amazon's audit has
   checked them. **Backtesting is closed.** What opens it: DECISIONS, "Ruling, 29 September 2026 —
@@ -50,8 +53,8 @@ that list's.*
   such as Ergo's result.
 - **The model roster and ledger**, which says which labs are spent, is in the Random Files folder:
   `Docs/Phase7_Model_Roster_and_Ledger_2026-12-24.md`.
-- **The landings of `92edbba` to `4a67524`** were checked on 25 December, off his disk and on GitHub,
-  and hold; GitHub's runs of the tests on `5521919`, `8fd6edd` and `4a67524` passed. The branch
+- **The landings of `92edbba` to `9226a79`** were checked on 25 December, off his disk and on GitHub,
+  and hold; GitHub's runs of the tests on `5521919` and every commit since passed. The branch
   `redesign` is gone from GitHub, and what that day's ruling deletes from his disk is gone from it.
 - **The tester's version is prepared** (DECISIONS, "Decision, 25 December 2026 — the tester's version
   …"): the page `docs/TESTER.md`, and the tag `tester-2027-01-10-not-yet-re-audited`, not made yet.
@@ -94,10 +97,10 @@ From the ten pairs' records in `decision_log_backups/`, to 22:05 on 21 December.
 
 ## Next — Claude's, in this order
 
-1. **What is left of the tester's version.** GitHub's first run of `install` is read, and what fails
-   on Windows or a Mac is mended, or the page says which tests fail there and why. When Viktor has said
-   what is tested, the page is read against it. On 10 January, the four steps in point 4 of the
-   decision named above.
+1. **What is left of the tester's version.** `install`'s run on this commit is read: the whole suite and
+   the panel on Windows, and a Mac for the first time. What fails is mended, or the page says which tests
+   fail there and why. When Viktor has said what is tested, the page is read against it. On 10 January,
+   the four steps in point 4 of the decision named above.
 2. **Before Amazon's send** (rev 10 is not sendable): the endpoint read again, rev 10's marks filled,
    entry 89 put in the Part 7 document, rev 10, that document and the four held-back defects (H3, H6,
    H7, H8) checked at the build commit, and the package counted again; it had about 6,200 tokens to

@@ -35,7 +35,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        machine: [windows-2025, macos-15, ubuntu-24.04]
+        machine: [windows-2025, macos-15, macos-15-intel, ubuntu-24.04]
     steps:
       - name: uv, on Windows
         if: runner.os == 'Windows'
@@ -48,7 +48,8 @@ jobs:
         run: git clone --branch "$GITHUB_REF_NAME" "https://github.com/$GITHUB_REPOSITORY.git" phase7-engine
 
       # Every command in a box on the page that begins with uv, down to the run on
-      # made-up candles, and then the answer that the page says that run gives.
+      # made-up candles, and then the answer that the page says that run gives. One that
+      # fails does not stop the ones after it, so one run shows all there is to see.
       - name: The page's own commands
         working-directory: phase7-engine
         run: |
@@ -56,28 +57,27 @@ jobs:
           awk '/^```/ { box = !box; next } box && /^uv / { print; if (/--env-file/) exit }' ../page.md > ../commands.txt
           cat ../commands.txt
           test "$(wc -l < ../commands.txt)" -eq 4 || { echo "::error::the page has not four uv commands down to that run"; exit 1; }
+          failed=0
           while read -r command; do
             echo "== $command"
-            $command < /dev/null 2>&1 | tee ../output.txt || {
-              echo "::error::failed: $command"
-              grep -E '^(FAILED|ERROR) ' ../output.txt | head -9 | sed 's/^/::error::/' || true
-              exit 1
-            }
-            cat ../output.txt >> ../all.txt
+            $command < /dev/null 2>&1 | tee ../output.txt || { echo "::error::failed: $command"; failed=1; }
+            tr -d '\r' < ../output.txt >> ../all.txt
           done < ../commands.txt
           answer="$(grep -o 'DECISION      : [^`]*' ../page.md)"
-          grep -F "$answer" ../output.txt || { echo "::error::the panel does not say: $answer"; exit 1; }
+          grep -F "$answer" ../output.txt || { echo "::error::the panel does not say: $answer"; failed=1; }
+          exit "$failed"
 
-      # The run's page shows this to a reader who is not signed in; the log it does not.
+      # As notices and errors: the run's page shows those to a reader who is not signed
+      # in, and neither the log nor a job summary (seen on the first run).
       - name: What came out
         if: always()
         working-directory: phase7-engine
         run: |
+          test -f ../all.txt || exit 0
           {
-            echo "### ${{ matrix.machine }}"
-            echo '```'
-            grep -hE '^(FAILED|ERROR) |[0-9]+ (passed|failed)|^DECISION  ' ../all.txt ../output.txt | sort -u || true
-            grep -ho '"code_hash": "[^"]*"' logs/pinned/phase7_decision_log_aerousdt.jsonl | sort -u || true
-            sed -n '/= FAILURES =/,$p' ../output.txt | head -c 200000 || true
-            echo '```'
-          } >> "$GITHUB_STEP_SUMMARY"
+            grep -E '[0-9]+ (passed|failed).* in |^DECISION  ' ../all.txt
+            grep -ho '"code_hash": "[^"]*"' logs/pinned/phase7_decision_log_aerousdt.jsonl
+          } | sort -u | sed 's/^/::notice::/' || true
+          grep -E '^(FAILED|ERROR) ' ../all.txt | cut -c1-300 | head -9 | sed 's/^/::error::/' || true
+          text="$(sed -n '/= FAILURES =/,$p' ../all.txt | head -c 6000 | sed 's/%/%25/g' | awk '{ printf "%s%%0A", $0 }')"
+          test -z "$text" || echo "::error title=How it failed::$text"

@@ -67,6 +67,8 @@ class Repo:
         for key, value in (("user.name", "Test"), ("user.email", "t@example.com")):
             _git(self.root, "config", key, value)
         _git(self.root, "add", ".")
+        # In the index too: git on Windows does not read the bit off the file.
+        _git(self.root, "update-index", "--chmod=+x", "githooks/commit-msg", "githooks/pre-push")
         _git(self.root, "commit", "-q", "-m", "first")
         _git(self.root, "remote", "add", "origin", self.github)
         _git(self.root, "push", "-q", "-u", "origin", "master")
