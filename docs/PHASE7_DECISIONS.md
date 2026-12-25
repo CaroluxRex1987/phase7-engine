@@ -259,6 +259,9 @@ The order is deliberate: cheapest information first.
   `BTCUSDT_4h` (context) — the three series `data/data_fetcher.py`'s own docstring records
   the engine fetching every run. Pinned CSVs in the existing `{SYMBOL}_{TIMEFRAME}.csv`
   shape, so the already-tested pinned path is reused rather than extended to a new format.
+  *Amended 25 December 2026: all ten pairs of the forward measurement, each with its 4h and
+  1d series, and `BTCUSDT_4h`.* "Ruling, 25 December 2026 — the backtest comes first …"
+  states it with what it weakens.
 - Fixed multi-regime historical range — bull, bear, chop — never a rolling relative
   window. **Regime boundaries are set independently of the engine's own indicators**
   (external criteria, not `classify_risk_regime` or its ADX thresholds), and are locked
@@ -13504,6 +13507,64 @@ backups. Git history is never rewritten.
 knows to look there, and no script shows that an open item was not lost on the way. The Notes no
 longer tell the story after `b2c4856`.
 
+## Ruling, 25 December 2026 — the backtest comes first after Ergo's audit, on all ten pairs and on years with rising markets; LINK is the trial coin; three versions are compared on the older data
+
+*Viktor's, 13:58 and 14:01 on 25 December, by agreeing to Claude's suggestions. Made before any
+backtest exists, so no result could steer it.*
+
+1. **The backtest comes before the range-trading mode.** It is the "next major build" that pages 14
+   and 22 of the Constitution name.
+2. **All ten pairs, over years that include rising markets.** Every record since the merge was made
+   under a falling daily trend, so nothing yet says how the engine trades a rising one. This replaces
+   point D of "Ruling, 28 September 2026 — what "finished" means …" and Goal B's three series.
+3. **LINKUSDT is the trial coin:** the first run on the older data, to show that the backtest itself
+   works. ADAUSDT takes its place if MEXC's LINK candles do not reach a rising period such as
+   2020–2021. The verdict comes from all ten together, once. How far back MEXC's candles go has not
+   been checked for any pair.
+4. **Three versions are compared, on the older data only:** the engine as it is; without the structure
+   gate; without the structure gate, the price/RSI disagreement gate, and the HVN's gate and 20
+   points. One of them runs once on the verdict data.
+5. **In the third version the distance to the EMA band counts for all 100 points,** so a trade needs a
+   close within 1.5 ATR of the band's middle; today that is 1.1 to 1.9, depending on the HVN.
+6. **Today's engine stays unless another version is clearly better.** Claude puts "clearly better" in
+   numbers, and rewrites the buy-and-hold comparison for ten pairs, and brings both to Viktor before
+   any result.
+
+**What it weakens.** The ten pairs were chosen in October 2026 and are alive today, which flatters a
+backtest. They mostly move with Bitcoin, so ten pairs are far fewer than ten independent tests. The
+best of three looks better than it is, which is why the verdict data is used once, by one. If the
+second or third version wins, the engine changes after Ergo has read it, and that change needs a
+check of its own.
+
+## Ruling, 25 December 2026 — the paper year's count continues when a replay decides the same, and an always-on machine comes before the paper year starts
+
+*Viktor's, 14:04 and 14:16 on 25 December, by agreeing to Claude's suggestions.*
+
+1. **A change to the engine does not restart the count when a replay of the new code gives the same
+   action, entry, stop and targets as the old on every candle.** One difference, and it starts over.
+   This replaces "its count starts again from zero" in point 5 of "Ruling, 28 September 2026 — what
+   "finished" means …", for such a change only.
+2. **The replay must include rising markets,** so it also uses the backtest's older data: the archives
+   hold no LONG.
+3. **A change to what happens when data is missing or a reading fails restarts the count whatever the
+   replay says,** since a replay of whole candles cannot show it. The commit message states whether a
+   change is of that kind.
+4. **An always-on machine runs the measurement before the paper year starts.** Until then it stays on
+   Viktor's PC, and development stays there for good. Whether MEXC answers from a server is tested
+   first, on the smallest rental, after his yes to its price. If MEXC refuses, a server in another
+   country, or a small computer at home. MEXC stays the only source of candles.
+5. **A missed run is made up afterwards,** from the same closed candles and by the code in force when
+   the candle closed. It is marked as made up, and a reading says how many there are.
+
+**Why.** Since the merge `code_hash` has changed 24 times, five of them for nothing that decides, and
+161 of 393 scheduled runs happened. Today's code gives the logged action on all 100 scheduled records
+of the last six versions, 20 to 24 December.
+
+**What it weakens.** "Same decisions" holds for the candles replayed and no others. Each record keeps
+its `code_hash`, so the stricter count can always be made. A made-up decision is weaker evidence than
+one logged at the time. A second machine is a second place for the code and the logs, to be kept
+current and backed up.
+
 ## Working practice
 
 - **Deliver as a `.patch`, never a zip.** `git apply --check <file>.patch` first, then
@@ -13513,9 +13574,12 @@ longer tell the story after `b2c4856`.
   ruling of that date). It takes the place of the plain `git apply` in the bullet above.
 - **Run the tests with the patch committed, too.** Added 24 December 2026 (the decision of that
   date on `430a24e`). A test that reads HEAD cannot see a patch that is only applied.
+- **A delivery lands by one script,** `docs/build/land.py`. Added 25 December 2026, by Viktor's
+  instruction. It applies, tests, commits and pushes, and stops at the first difference. It ends the
+  command list, and `run_tests.py` on his machine: Claude runs that before a delivery.
 - **HISTORY and the Engineering Notes stand still.** Added 25 December 2026 (the ruling of
   24 December on paperwork). It ends rule 2 of the token-saving rules below for the Notes, and
-  item 4 of the handover check.
+  item 4 of the handover check, which the script no longer prints.
 - **When several fixes are landing in the same session, deliver one patch's files at a
   time** — write, apply, commit, delete — rather than placing more than one patch and
   commit-message pair on disk together. `git add -A` sweeps in whatever is still sitting

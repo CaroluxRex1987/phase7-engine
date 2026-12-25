@@ -108,6 +108,27 @@ if SUITE_GUARD_DIR not in _pythonpath:
 
 SUITE_GUARD.install([REPO_ROOT], SUITE_GUARD_REPORT)
 
+
+def pytest_sessionfinish(session):
+    """
+    The alarm once more, when every test is done (25 December 2026).
+
+    The guard test sees what its own process did before it ran. With several
+    workers (pytest-xdist) that is a part of the suite. Each worker is a child
+    of the process that started them, so it also reports to that one's file, and
+    that is the file read here. pytest then ends with exit code 1, whatever the
+    tests said. `run_tests.py` is one process and has the guard test alone.
+    """
+    if os.environ.get("PYTEST_XDIST_WORKER"):
+        return
+    found = SUITE_GUARD.read_report(SUITE_GUARD_REPORT, REPO_ROOT)
+    if found:
+        print("\nTHE SUITE CHANGED A REAL LOG DIRECTORY:")
+        for entry in found:
+            print(f"  {entry['event']} {entry['path']}  (test {entry['test']})")
+        session.exitstatus = 1
+
+
 _SUITE_LOG_DIR = tempfile.mkdtemp(prefix="phase7_suite_logs_")
 atexit.register(shutil.rmtree, _SUITE_LOG_DIR, True)
 

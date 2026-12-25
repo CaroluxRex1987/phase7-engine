@@ -1,11 +1,11 @@
 # Next step — read this first
 
-*25 December 2026, by the commit after `92edbba`. This file is the entry point: what is true now,
+*25 December 2026, by the commit after `c42e78d`. This file is the entry point: what is true now,
 what is next, what is Viktor's, and what is open. It is rewritten each session and kept to a few
 pages. What a rewrite removes is in git and nowhere else (DECISIONS, "Ruling, 24 December 2026 —
 less paperwork …").*
 
-*It was 9,242 lines until this commit. That version is `git show 92edbba:docs/PHASE7_NEXT.md`. A
+*It was 9,242 lines until `c42e78d`. That version is `git show 92edbba:docs/PHASE7_NEXT.md`. A
 comment, test or document that cites this file's "Found after 22 September", "THE REDESIGN'S BUILD",
 "Work order", "Review findings" or "Sandbox practice" means that version. An entry number below is
 that list's.*
@@ -17,10 +17,12 @@ that list's.*
   `docs/audit_package/phase7_parts_list.md`. The rules and rulings: `docs/PHASE7_DECISIONS.md`. The
   Constitution in force: v1.1, read in `docs/Phase7_Constitution_v1.1_full_text.txt`.
 - **`code_hash`** is `e8a764c0eca754de263ef57e5d6369472afe60643e247f6710d5f9fde54e5db2`, under
-  Python 3.12.10. This commit changes documents only and does not move it.
-- **Test suite:** 1258 tests. With `pandas_ta` 1258 passed; without it 1010 passed and 239 skipped;
-  `run_tests.py` 1189 passed, 0 failed, 0 errors, 31 not run. This is the one place the not-run
+  Python 3.12.10. This commit changes tests, tooling and documents and does not move it.
+- **Test suite:** 1268 tests. With `pandas_ta` 1268 passed; without it 1020 passed and 239 skipped;
+  `run_tests.py` 1199 passed, 0 failed, 0 errors, 31 not run. This is the one place the not-run
   count is written. One test needs the tag `round7-sent-2026-09-30`, which a full clone has.
+- **A delivery lands by `docs/build/land.py`** from this commit on: one command, which applies, tests
+  with four workers, commits and pushes, and stops at the first difference.
 - **The release gate is closed** since 20 October. Both open Criticals (F4's third path, the trend
   multiplier) were fixed by the redesign on 22 November; the gate opens when Amazon's audit has
   checked them. **Backtesting is closed.** What opens it: DECISIONS, "Ruling, 29 September 2026 —
@@ -31,8 +33,8 @@ that list's.*
   names E:, G: or D: means these folders before a move.
 - **The forward measurement:** ten pairs, by `phase7-forward.timer`, at 02:05, 06:05, 10:05, 14:05,
   18:05 and 22:05 Swedish time, logging only. A missed run is not made up and means that the PC was
-  off. `e8a764c0…`'s count starts at 18:05 on 24 December. Read at 12:27 on 25 December: that is
-  its only run, and the four from 22:05 to 10:05 are missing. Counted by
+  off. `e8a764c0…`'s count starts at 18:05 on 24 December. Read at 14:29 on 25 December: it has
+  that run and the one of 14:05, and the four from 22:05 to 10:05 are missing. Counted by
   `docs/build/count_forward_measurement.py`; how is in DECISIONS, 17 October.
 - **The backup** (`decision_log_backups/`) holds the records written before 02:00 on 22 December. A
   push after about 29 December is stopped until the backup is taken.
@@ -40,7 +42,8 @@ that list's.*
   such as Ergo's result. **HISTORY** stops at the entry that `92edbba` added.
 - **The model roster and ledger**, which says which labs are spent, is in the Random Files folder:
   `Docs/Phase7_Model_Roster_and_Ledger_2026-12-24.md`.
-- **`92edbba`'s landing** was checked on 25 December, off his disk and on GitHub, and holds.
+- **`92edbba`'s and `c42e78d`'s landings** were checked on 25 December, off his disk and on GitHub,
+  and hold.
 
 ## What the records show (found 24 December, checked again 25 December)
 
@@ -63,15 +66,26 @@ From the ten pairs' records in `decision_log_backups/`, to 22:05 on 21 December.
 - **EMA_20, EMA_50, RSI, ATR and ADX are computed right:** plain Python that shares no code with the
   engine or `pandas_ta` gives the same values on the 13 recorded runs in `tests/fixtures/`, the pair
   and Bitcoin, to one part in 10¹¹.
-- **pytest with two workers** (`pytest-xdist`): the same 1258 in 3 min 11 s (Linux sandbox).
+- **Counted 25 December: today's code opens no LONG on any candle it could be asked about.** Replayed
+  on the ten pairs' archived candles, 17 October to 24 December: on the 1,670 decisions the scheduled
+  runs would have made, 13 SHORT signals, which are 12 separate trades on 8 days; on every candle,
+  4,100 decisions, 33 signals, 24 trades on 13 days. One position a pair until its stop or T1 is
+  touched; who won was not looked at. ADA, LINK and SUI have 5 of the 24 each, AVAX 4, XRP 2, DOGE,
+  SOL and AERO 1, ETH and BNB none. The daily trend was BULLISH on 165 of the 4,100, none after
+  5 November; the 4h direction agreed on 38, and the confirmation gate refused 29 of those, the 3%
+  floor 9. Limits: October has as few as 136 daily candles where the engine asks for 200, and older
+  candles' quote volume is volume times close. Viktor's machine's Linux shell, Python 3.12.10.
+- **Same decisions across versions:** today's code gives the logged action on all 100 scheduled
+  records since 20 December, made by six versions.
 
 ## Next — Claude's, in this order
 
-1. **Count the separate trades** that today's code would have opened on Viktor's archived runs, LONG
-   and SHORT apart. No engine change.
-2. **One landing script** that stops at the first difference; pytest in parallel; `run_tests.py` out
-   of Viktor's list; GitHub running the suite on every push. With it, the handover check stops asking
-   whether the Engineering Notes are current.
+1. **GitHub runs the suite on every push,** a commit of its own: GitHub refuses a workflow file from a
+   sign-in without that right, and nothing else should wait on it.
+2. **Goal B rewritten for his rulings of 25 December,** brought to him before any result exists: the
+   dataset of ten pairs, how far back MEXC's candles go for each, the buy-and-hold comparison,
+   "clearly better" in numbers, and the replay that shows two versions decide the same. Building it
+   waits for what opens backtesting.
 3. **Before 10 January: the list of what can be deleted**, each with its reason and what refers to it,
    for one yes from Viktor. HISTORY first, with its check and tests; then among others
    `origin/redesign`, `build_findings_bundle.py` and old audit packages. The packages built for rounds 7
@@ -85,22 +99,16 @@ From the ten pairs' records in `decision_log_backups/`, to 22:05 on 21 December.
 6. **After Amazon's report:** its score against the "Found means" sentences by GPT-6 Astra, which
    model exactly brought to Viktor first; the ledger's entry; one entry in the Engineering Notes; and
    DECISIONS compressed to the rulings in force, not before, since rev 10's check reads its titles.
+7. **Before the paper year: the always-on machine.** The price of the smallest server to Viktor first,
+   then whether MEXC answers from it; then runs that make up a missed one, marked.
 
 Until Amazon's audit, a commit that changes engine code, tests or tooling adds its row to
 `docs/audit_change_list.md`.
 
 ## Viktor's
 
-**To rule, one at a time, with Claude's suggestion, which is yes to each:**
-
-1. After Ergo the backtest comes first, on all ten pairs and on years with rising markets, and that
-   change is made before any result exists.
-2. The backtest compares three versions, named before any result and compared on the older data only:
-   as it is; without the structure gate; without the structure gate, RSI and HVN. The verdict data is
-   used once, by one version.
-3. The paper year's count continues across a commit when a replay gives the same decisions.
-4. An always-on machine before the paper year starts. Whether MEXC answers from a server is tested
-   first; renting one is a paid step.
+**Ruled 25 December,** the four that stood here: the backtest first, on ten pairs, with three versions
+compared; the paper year's count and its machine. DECISIONS, the two rulings of that date.
 
 **Open, not decided:**
 
@@ -143,9 +151,8 @@ nothing waits on it; the one to read first is that a degraded run no longer caps
   TOO HIGH) where the ladder would say WAIT. No trade changes.
 - Entry 66, `StructureAnalysisResult`, which nothing refers to. Entry 86, a turnover check that passes
   a very small candle with one figure at zero. Entry 87, a fallback that succeeds leaves no trace.
-- Entry 10, the range-trading mode. Whether Fable 5.1 builds is asked again there. No ruling says
-  whether it or backtesting is the next major build; pages 14 and 22 of the Constitution say
-  backtesting, so the next amendment settles it, with an outside look.
+- Entry 10, the range-trading mode, after the backtest (his ruling of 25 December). Whether Fable 5.1
+  builds is asked again there.
 
 **On the paper year's records, LONG included:** entry 17, gate 5's price/RSI disagreement; its
 measurement file is on neither of his folders, so its 15 and its 3 of 14 are not cited as measured.
@@ -182,7 +189,7 @@ Open in the old version, and named here because they are not carried:
   Files folder today, and the two test failures it reported and did not explain; README's paragraph
   rewritten at `6469a67`, which stands; the BLESSUSDT screenshot; a command-line wrapper for
   `verify_against_record()`; whether the overlap between indicators is measured again, which the
-  backtest's three versions (his 2, above) would answer in part.
+  backtest's three versions answer in part.
 
 ## Rules a session needs from the start
 

@@ -5,3 +5,5 @@
 #
 # Pinned per audit Finding 15 -- see requirements.txt's header.
 pytest==9.1.1
+# Several workers at once: docs/build/land.py asks for them when this is installed.
+pytest-xdist==3.9.0

@@ -167,7 +167,9 @@ def test_the_real_log_directory_was_not_written_to_or_deleted():
     ORDER-DEPENDENT, deliberately and with its limits stated: it reads what
     was recorded before it ran. The guarantee is conftest's redirection; this
     is the alarm for when something finds a way around it. What the hook
-    cannot see is listed in its module's docstring.
+    cannot see is listed in its module's docstring. Under pytest the same
+    question is asked again when the session ends, of every worker at once
+    (`conftest.pytest_sessionfinish`), and the control for that is below.
 
     The scheduled task's writes are never here: it is not a process of the
     suite (entry 59).
@@ -362,3 +364,36 @@ def test_a_process_the_suite_did_not_start_is_not_recorded():
     finally:
         stop()
         shutil.rmtree(root, ignore_errors=True)
+
+
+def test_a_write_by_any_worker_fails_the_session():
+    """
+    The alarm at the end of the session (`conftest.pytest_sessionfinish`),
+    which with pytest-xdist is the only one that sees every worker: the guard
+    test above runs in one of them. A whole session, in a stand-in repository
+    whose one toy test writes to `logs/` and passes; then the same with a test
+    that writes nothing, which must end with 0. With two workers where
+    pytest-xdist is installed, and in one process always.
+    """
+    import importlib.util
+
+    ways = [[]] + ([["-n", "2"]] if importlib.util.find_spec("xdist") else [])
+    env = {k: v for k, v in os.environ.items()
+           if not k.startswith(("PYTEST_", "PHASE7_SUITE_GUARD_"))}
+    for way in ways:
+        for folder, code in (("logs", 1), ("notes", 0)):
+            with tempfile.TemporaryDirectory(prefix="phase7_guard_session_") as root:
+                for rel in ("tests/conftest.py", "tests/suite_guard/sitecustomize.py",
+                            "core/__init__.py", "core/config.py"):
+                    os.makedirs(os.path.dirname(os.path.join(root, rel)), exist_ok=True)
+                    shutil.copy(os.path.join(conftest.REPO_ROOT, rel), os.path.join(root, rel))
+                with open(os.path.join(root, "pytest.ini"), "w") as fh:
+                    fh.write("[pytest]\ntestpaths = tests\n")
+                with open(os.path.join(root, "tests", "test_toy.py"), "w") as fh:
+                    fh.write("import os\n\n\ndef test_toy():\n"
+                             f"    os.makedirs({os.path.join(root, folder)!r})\n")
+                proc = subprocess.run([sys.executable, "-m", "pytest", "-q", *way], cwd=root,
+                                      env=env, capture_output=True, text=True, timeout=120)
+                assert "1 passed" in proc.stdout, (way, proc.stdout, proc.stderr)
+                assert proc.returncode == code, (way, folder, proc.stdout)
+                assert ("os.mkdir logs" in proc.stdout) == (code == 1), (way, folder, proc.stdout)

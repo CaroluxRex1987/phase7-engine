@@ -3,11 +3,12 @@
 Answers the git-answerable items from docs/PHASE7_DECISIONS.md's "Working practice"
 handover checklist (items 3, 5 and 7, plus items 8, 9 and 10 below) by running the
 actual commands rather than relying on anyone remembering to. It does NOT
-answer items 1, 2, 4 and 6 -- whether this session's state is written into
+answer items 1, 2 and 6 -- whether this session's state is written into
 PHASE7_NEXT.md, whether today's rulings are recorded (there or in
-PHASE7_DECISIONS.md, as fits), whether the
-Engineering Notes gap is current or explicitly stated, and whether any
-evidence is still sitting only in a chat window. Those four ask whether
+PHASE7_DECISIONS.md, as fits), and whether any
+evidence is still sitting only in a chat window. (Item 4 asked about the
+Engineering Notes and ended on 25 December 2026: they stop at v1.49.)
+Those three ask whether
 specific prose is accurate and current, which needs something reading
 and judging content -- a script cannot do that, so they stay a manual
 step every session close and are printed as a reminder at the end.
@@ -381,7 +382,6 @@ def main() -> None:
     print("## them because the checks above came back clean:")
     print("  - Is the current session's state written into PHASE7_NEXT.md, not only in chat?")
     print("  - Are today's rulings recorded, in PHASE7_NEXT.md or PHASE7_DECISIONS.md as fits, with what they decided and why?")
-    print("  - Are the Engineering Notes current, or is the gap stated explicitly?")
     print("  - Is any evidence -- a review, a transcript, a reasoning dump -- still only in a chat window?")
 
     flagged = bool(modified or ignored or loose or staged or hooks or backup)

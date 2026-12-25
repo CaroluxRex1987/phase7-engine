@@ -63,6 +63,16 @@ paragraph said no copy of the round-1 outputs had been found (searched 20 Septem
 `docs/PHASE7_HISTORY.md`, "20 September 2026 — correction: the round-1 audit outputs were
 lost", and "26 September 2026 — correction: the round-1 audit outputs were recovered").
 
+## Landing a delivery
+
+`land.py` applies one delivered patch, runs the tests, commits and pushes, and stops at the first
+thing that is not as the commit message says. Its docstring has the steps, and what a stop leaves.
+It can always be run again. Exit 0 is landed, 1 a difference, 2 the wait for the live run.
+
+```
+/home/msi/phase7_venv/bin/python /home/msi/phase7_engine/docs/build/land.py <name>
+```
+
 ## The pre-send token check
 
 `package_token_check.py` builds no document. It measures an audit package with the
