@@ -233122,3 +233122,101 @@ Lines 8252–8260 of the version at `430a24e`:
   failure in pytest's record; the live run of 17:50 on `e8a764c0…` with Python 3.12.10.
 - **By which model:** the session's work and its commits were Claude Opus 5.6's.
 ~~~~~
+
+## 24 December 2026 — the lines the rewrite of PHASE7_NEXT.md removed from its version at `b2c4856`
+
+*Moved here on 24 December 2026 by the commit after `b2c4856`, which brings the Engineering Notes
+to v1.49, under "Ruling, 4 November 2026 — HISTORY keeps what each rewrite of PHASE7_NEXT.md
+removes, not the whole file" (DECISIONS). Below the rule, each block is a run of lines of the file
+as it stood at `b2c4856` that the rewrite deleted or replaced, word for word, labelled with its line
+numbers in that version. "The one that writes this line" in them names `b2c4856`, and so does "this
+commit", but for the one in Open items on the package's count, which names `430a24e`. The whole
+version: `git show b2c4856:docs/PHASE7_NEXT.md`. Checked by
+`python docs/build/check_history_move.py`.*
+
+---
+
+Lines 3–12 of the version at `b2c4856`:
+
+~~~~~
+*24 December 2026, in the session that opened at 19:01 that day, on Opus 5.6. Written by the
+commit that follows `430a24e`, which does two things. **It turns the suite green again:** three tests
+failed on `430a24e` as committed, though they had passed on its patch, because they read HEAD
+(DECISIONS, "Decision, 24 December 2026 — `430a24e` does not pass its own suite …"). A delivery's
+tests now run on the patch committed as well. **And the Portfolio Document and README.md are read
+against the code**, the document for the first time since waves 3 and 4. Its gate table lacked the two
+gates of 20 December, and four of its statements had been wrong since September, the worst that every
+run's decision is checked against the decision contract; only the test suite does that. All are
+corrected, and its section 12 names the four ("Where things stand", their bullets). No engine file
+changes.
+~~~~~
+
+Lines 26–34 of the version at `b2c4856`:
+
+~~~~~
+**`430a24e`'s landing** was checked on 24 December at 18:58, off his disk and on GitHub, and holds;
+the check reads that the tests ran on the patch, and so could not see the three.
+`docs/build/measure_parts.py` was run again on the same 1,726 archives, in the bridge's
+shell on his machine, and gave every row of the table in DECISIONS.
+**Next, Claude's:** nothing before the send itself (Open items, "Claude's, before Amazon's send"), and
+the next batch of the Engineering Notes, seven commits behind.
+**Next, Viktor's, none of it urgent:** entries 81 and 88; whether the four-hourly run moves to a rented server; Item
+20's gap; and, when the send is near, whether the changed text of rev 10 goes back to an outside
+reviewer (paid). **Rev 10 is not sendable.** A paid step waits for Viktor's yes to that step.
+~~~~~
+
+Line 37 of the version at `b2c4856`:
+
+~~~~~
+The counts are those of `430a24e`'s message, 1258 tests: with `pandas_ta` 1258 passed, without it 1010 passed and
+~~~~~
+
+Line 40 of the version at `b2c4856`:
+
+~~~~~
+one by this commit changes a procedure, the second test run; an edit with it was proposed on
+~~~~~
+
+Line 42 of the version at `b2c4856`:
+
+~~~~~
+never sets git config), which the skill as the session of 19:01 loaded it did not have. **Entry 76**
+~~~~~
+
+Lines 53–54 of the version at `b2c4856`:
+
+~~~~~
+#362, `0259ad1` (v1.48), and seven commits behind: `d13f2ba`, `1498e36`, `8068bc8`, `dbce477`,
+`69409f6`, `430a24e` and the one that writes this line. The two that regenerated them, `9adadc9` and `cfc1726`, get no entry (Entry #144).
+~~~~~
+
+Line 58 of the version at `b2c4856`:
+
+~~~~~
+lines this commit removed from the version at `430a24e` are in HISTORY, which points to
+~~~~~
+
+Lines 5859–5861 of the version at `b2c4856`:
+
+~~~~~
+- **Engineering Notes:** through Entry #362 (v1.48), which covers `0259ad1`; **seven commits are
+  behind, `d13f2ba`, `1498e36`, `8068bc8`, `dbce477`, `69409f6`, `430a24e` and the one that writes
+  this line.** v1.48 is `cfc1726`, which as a regeneration has no
+~~~~~
+
+Lines 8227–8232 of the version at `b2c4856`:
+
+~~~~~
+- **Done in the session that opened at 19:01 on 24 December:** the scheduled runs since 18:05 read
+  off his disk at 19:02 (none due before 22:05, none missing). The Portfolio Document and README.md
+  read against the code and corrected. The three tests that failed on `430a24e` found, by running the
+  suite on the unchanged tip, and fixed. Nothing was sent.
+- **`430a24e`'s landing:** checked on 24 December at 18:58 and holding, by the message that opened
+  the session; not repeated.
+~~~~~
+
+Line 8304 of the version at `b2c4856`:
+
+~~~~~
+  grow by (a draft built with this commit's patch applied, Linux sandbox). If that is too few, the cut
+~~~~~

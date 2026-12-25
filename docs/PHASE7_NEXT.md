@@ -1,15 +1,10 @@
 # Next step — read this first
 
-*24 December 2026, in the session that opened at 19:01 that day, on Opus 5.6. Written by the
-commit that follows `430a24e`, which does two things. **It turns the suite green again:** three tests
-failed on `430a24e` as committed, though they had passed on its patch, because they read HEAD
-(DECISIONS, "Decision, 24 December 2026 — `430a24e` does not pass its own suite …"). A delivery's
-tests now run on the patch committed as well. **And the Portfolio Document and README.md are read
-against the code**, the document for the first time since waves 3 and 4. Its gate table lacked the two
-gates of 20 December, and four of its statements had been wrong since September, the worst that every
-run's decision is checked against the decision contract; only the test suite does that. All are
-corrected, and its section 12 names the four ("Where things stand", their bullets). No engine file
-changes.
+*24 December 2026, in the session that opened at 19:46 that day, on Opus 5.6. Written by the
+commit that follows `b2c4856`: **the Engineering Notes are current**, v1.49, Entries #363 to #369,
+one for each of the seven commits from `d13f2ba` to `b2c4856`. No engine file, test or tool
+changes, and nothing is ruled. **A delivery's tests run a second time with the patch committed**,
+since `b2c4856` (DECISIONS, "Decision, 24 December 2026 — `430a24e` does not pass its own suite …").
 **What the Constitution says is read in `docs/Phase7_Constitution_v1.1_full_text.txt`**, not in the
 audit copy. Both duties v1.1 brought are carried out; what Item 16 calls findings,
 `docs/audit_package/phase7_parts_list.md` names (entries 81 and 88, Viktor's).
@@ -23,23 +18,23 @@ folders before the move. **The forward measurement goes on** by a systemd user t
 (`systemd/`), first run at 06:05 on 22 December.
 It was paused from 10:01 on 22 December until 23 December, eight runs, and goes on since
 18:05 that day (Open items).
-**`430a24e`'s landing** was checked on 24 December at 18:58, off his disk and on GitHub, and holds;
-the check reads that the tests ran on the patch, and so could not see the three.
-`docs/build/measure_parts.py` was run again on the same 1,726 archives, in the bridge's
-shell on his machine, and gave every row of the table in DECISIONS.
-**Next, Claude's:** nothing before the send itself (Open items, "Claude's, before Amazon's send"), and
-the next batch of the Engineering Notes, seven commits behind.
-**Next, Viktor's, none of it urgent:** entries 81 and 88; whether the four-hourly run moves to a rented server; Item
-20's gap; and, when the send is near, whether the changed text of rev 10 goes back to an outside
-reviewer (paid). **Rev 10 is not sendable.** A paid step waits for Viktor's yes to that step.
+**`b2c4856`'s landing** was checked on 24 December at 19:45, off his disk and on GitHub, and holds
+(the message that opened the session; not repeated).
+**Next, Claude's:** nothing before the send itself (Open items, "Claude's, before Amazon's send").
+**Next, Viktor's, none of it urgent:** entries 81 and 88 (Claude's view: leave them until the
+paper-trading year); whether the four-hourly run moves to a rented server; Item 20's gap; whether
+Tencent's Hy4 takes the scoped round's place if Amazon fails the check twice; what the tester tests;
+and, when the send is near, whether the changed text of rev 10 goes back to an outside
+reviewer (paid; Claude's view: yes). **Rev 10 is not sendable.** A paid step waits for Viktor's yes to that step.
 `code_hash` stays `e8a764c0eca754de263ef57e5d6369472afe60643e247f6710d5f9fde54e5db2`; the forward
 measurement's first run on it, 18:05 on 24 December, wrote all ten pairs (Open items).
-The counts are those of `430a24e`'s message, 1258 tests: with `pandas_ta` 1258 passed, without it 1010 passed and
+The counts are those of `b2c4856`'s message, 1258 tests: with `pandas_ta` 1258 passed, without it 1010 passed and
 239 skipped, and `run_tests.py` 1189 / 0 / 0 with 31 not run (Linux sandbox). `run_hash` and the golden snapshots do not move.
 **The patch-delivery skill** is current with DECISIONS at `d13f2ba`: nine entries added since. The
-one by this commit changes a procedure, the second test run; an edit with it was proposed on
+one by `b2c4856` changes a procedure, the second test run; an edit with it was proposed on
 24 December, together with the one of that afternoon (a rehearsal runs in a new `mktemp` folder and
-never sets git config), which the skill as the session of 19:01 loaded it did not have. **Entry 76**
+never sets git config). The skill as the session of 19:46 loaded it has neither; until it does,
+DECISIONS is followed. **Entry 76**
 moves before the audit only if Viktor says so (his, Open items).
 **Found on 20 December at 01:07, by Viktor:** `entry17_gate5_measurement_v1.md` is in
 neither the repository nor the Random Files folder; Open items. **The tester
@@ -50,12 +45,12 @@ audit is late January at the earliest, more likely February (DECISIONS, "Correct
 19 December 2026 — the 10 January plan …", Claude's estimate, not measured). The redesign is
 built and merged (THE REDESIGN'S BUILD, below), and `master` runs it. `origin/redesign` is
 still on GitHub: deleting it is his call. **The Engineering Notes** are current through Entry
-#362, `0259ad1` (v1.48), and seven commits behind: `d13f2ba`, `1498e36`, `8068bc8`, `dbce477`,
-`69409f6`, `430a24e` and the one that writes this line. The two that regenerated them, `9adadc9` and `cfc1726`, get no entry (Entry #144).
+#369, `b2c4856` (v1.49). The commits that regenerated them last, `9adadc9`, `cfc1726` and the one
+that writes this line, get no entry (Entry #144); the next commit is the first one behind.
 **The backup:**
 `fd1d53f`'s copies hold the live records written before 02:00 on 22 December; a push
 before about 29 December is not stopped for the backup (read from the rule, not run). The
-lines this commit removed from the version at `430a24e` are in HISTORY, which points to
+lines this commit removed from the version at `b2c4856` are in HISTORY, which points to
 that whole version in git.
 Viktor's open calls are in Open items.
 This file is the project's current-state entry point: it states only what is true right
@@ -5856,9 +5851,14 @@ only: no engine code, no test, no tooling; it moves no `code_hash`.
   then run on Windows at 09:06 on 12 October: both matched (792; 721 / 0 / 32). One test,
   `test_the_commit_messages_up_to_the_tag_are_round_7s_to_the_byte`, runs `git log` up
   to the tag `round7-sent-2026-09-30`: it needs the tag, which a full clone has.
-- **Engineering Notes:** through Entry #362 (v1.48), which covers `0259ad1`; **seven commits are
-  behind, `d13f2ba`, `1498e36`, `8068bc8`, `dbce477`, `69409f6`, `430a24e` and the one that writes
-  this line.** v1.48 is `cfc1726`, which as a regeneration has no
+- **Engineering Notes:** through Entry #369 (v1.49), which covers `b2c4856`; **no commit is
+  behind.** v1.49 covers the seven commits from `d13f2ba` to `b2c4856`, one entry each, written
+  from each commit's own message, read whole in the session of 19:46 on 24 December. The DECISIONS
+  entries those commits filed were read in it too, for the patch-delivery skill's check; a script
+  compared every number, hash and quotation of an entry with its message. None is re-checked
+  against the code or the running engine. `code_hash` was computed on every one of the seven trees
+  under Python 3.12.10 (Linux sandbox), and every value is its commit's message's; one move, at
+  `69409f6`, and neither golden fixture changed in the range. **v1.48** is `cfc1726`, which as a regeneration has no
   entry. It covers the nineteen commits from `45c8257` to `0259ad1`, one entry each, the
   second of two batches; the backup commit `fd1d53f` has an entry of its own. Each is written
   from its commit's own message, read whole in the session of 08:25 on 24 December; no DECISIONS
@@ -8224,12 +8224,13 @@ Each code commit is its own commit and updates this file for its own landing.
 
 ## Resolved this session
 
-- **Done in the session that opened at 19:01 on 24 December:** the scheduled runs since 18:05 read
-  off his disk at 19:02 (none due before 22:05, none missing). The Portfolio Document and README.md
-  read against the code and corrected. The three tests that failed on `430a24e` found, by running the
-  suite on the unchanged tip, and fixed. Nothing was sent.
-- **`430a24e`'s landing:** checked on 24 December at 18:58 and holding, by the message that opened
-  the session; not repeated.
+- **Done in the session that opened at 19:46 on 24 December:** the Engineering Notes, v1.49. The
+  suite was run on the unchanged tip first, in all three configurations, and passed with
+  `b2c4856`'s counts (Linux sandbox). The scheduled runs were read off his disk at 19:47: none has
+  been due since 18:05, and none is missing. Docs only; nothing was sent.
+- **`b2c4856`'s landing:** checked on 24 December at 19:45 and holding, by the message that opened
+  the session; not repeated. The session read off his disk, before the patch was made, `HEAD` at
+  `b2c4856` and an empty `git status --short`.
 - **By which model:** the session's work and its commit were Claude Opus 5.6's.
 
 ## Open items
@@ -8301,7 +8302,7 @@ give, not a decision.
   copy, in the two scripts' lists as well, K6, and Item 16's list. Left, at the send: the endpoint
   read again, the 6 marks left filled, both documents and the held-back defects checked at the build
   commit, and the package counted again, which has about 6,200 tokens to
-  grow by (a draft built with this commit's patch applied, Linux sandbox). If that is too few, the cut
+  grow by (a draft built with `430a24e`'s patch applied, Linux sandbox; not counted again since). If that is too few, the cut
   left of the two in "Decision, 24 December 2026 — round 9's send …" is about 9,000 tokens.
 - **Viktor's, later:** whether Tencent's Hy4 takes the scoped round's place if Amazon fails the
   check twice (DECISIONS, "Ruling, 17 October 2026 — if Amazon fails the check twice …"), now that
