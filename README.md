@@ -346,7 +346,8 @@ The project's working record is three plain-text files in `docs/`:
 what comes next, rewritten each session;
 [`PHASE7_DECISIONS.md`](docs/PHASE7_DECISIONS.md) holds the standing rules,
 specifications and rulings in force; [`PHASE7_HISTORY.md`](docs/PHASE7_HISTORY.md) is
-the dated record, append-only. Before 18 September 2026 all three were one file,
+the dated record up to 24 December 2026, closed since: git keeps every earlier version of
+all three. Before 18 September 2026 they were one file,
 `PHASE7_NEXT.md`, so older documents cite that name for content now in the other two.
 What each part of the engine is for, and the recorded run or test that shows that it does
 it, is in [`phase7_parts_list.md`](docs/audit_package/phase7_parts_list.md).

@@ -13479,6 +13479,31 @@ golden snapshots do not move, and the counts are `430a24e`'s message's, 1258.
 **Other tests that read HEAD** were not read one by one. All of them ran on the committed patch, and
 passed.
 
+## Ruling, 24 December 2026 — less paperwork: HISTORY stops growing, the Engineering Notes stop at v1.49, PHASE7_NEXT.md is cut to a few pages, this file is for real decisions only, and all documentation is gone through
+
+*Viktor's, 20:39 and 20:40 on 24 December, by agreeing to Claude's suggestion. That the documentation
+is gone through, and what is not needed is deleted or compressed, was his own wish. Filed by the
+commit after `92edbba`.*
+
+1. **PHASE7_HISTORY.md stops growing.** Git keeps every old version. This replaces "Ruling, 4 November
+   2026 — HISTORY keeps what each rewrite of PHASE7_NEXT.md removes …", and `check_history_move.py`
+   leaves the command list. A rewrite of PHASE7_NEXT.md appends nothing anywhere.
+2. **The Engineering Notes stop at v1.49.** A new entry only at a milestone, such as Ergo's result.
+3. **PHASE7_NEXT.md is cut to a few pages:** where we are, what is next, what is Viktor's, the open
+   list. Every open item is carried over or named as closed. Done by the commit that files this.
+4. **This file is for real decisions only**, about half a page each. Commit messages stay the main
+   record, and get shorter.
+5. **All documentation is gone through.** Before 10 January: a list of what can be deleted, each with
+   its reason and what refers to it, for one yes from Viktor, HISTORY first. After Ergo's audit: this
+   file is compressed to the rulings in force, not before, because rev 10's check reads its titles.
+
+**Never deleted:** the ratified Constitution, the audit reports, the live decision logs and their
+backups. Git history is never rewritten.
+
+**What it weakens.** What a rewrite of PHASE7_NEXT.md removes is now found only in git, by whoever
+knows to look there, and no script shows that an open item was not lost on the way. The Notes no
+longer tell the story after `b2c4856`.
+
 ## Working practice
 
 - **Deliver as a `.patch`, never a zip.** `git apply --check <file>.patch` first, then
@@ -13488,6 +13513,9 @@ passed.
   ruling of that date). It takes the place of the plain `git apply` in the bullet above.
 - **Run the tests with the patch committed, too.** Added 24 December 2026 (the decision of that
   date on `430a24e`). A test that reads HEAD cannot see a patch that is only applied.
+- **HISTORY and the Engineering Notes stand still.** Added 25 December 2026 (the ruling of
+  24 December on paperwork). It ends rule 2 of the token-saving rules below for the Notes, and
+  item 4 of the handover check.
 - **When several fixes are landing in the same session, deliver one patch's files at a
   time** — write, apply, commit, delete — rather than placing more than one patch and
   commit-message pair on disk together. `git add -A` sweeps in whatever is still sitting

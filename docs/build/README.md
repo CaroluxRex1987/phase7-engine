@@ -288,6 +288,10 @@ python docs/build/measure_parts.py --report results.jsonl
 
 ## HISTORY's entry for each rewrite of PHASE7_NEXT.md
 
+**Ended on 24 December 2026** (PHASE7_DECISIONS.md, "Ruling, 24 December 2026 — less paperwork …"):
+HISTORY is closed, and nobody runs this script. It and its tests stay until the list of what can be
+deleted is ruled on. What follows is how it worked.
+
 `check_history_move.py` builds no document either. Added on 4 November 2026 with
 PHASE7_DECISIONS.md's "Ruling, 4 November 2026 — HISTORY keeps what each rewrite of
 PHASE7_NEXT.md removes, not the whole file": a commit that changes PHASE7_NEXT.md
@@ -321,7 +325,8 @@ numbered log entries.
 
 ## Two things worth knowing before editing
 
-**The Engineering Notes are append-only.** Entries are never rewritten after the fact.
+**The Engineering Notes are append-only,** and stop at v1.49 until a milestone (the ruling of
+24 December 2026). Entries are never rewritten after the fact.
 If something turns out to be wrong, a later entry records the correction and the
 original stays. Several entries exist specifically to record errors rather than to hide
 them.
