@@ -1,0 +1,83 @@
+# Installs the project from nothing on Windows, a Mac and Linux, by docs/TESTER.md's
+# own commands (25 December 2026).
+#
+# It is for the tester's version: nobody had followed that page on Windows or a Mac.
+# It runs when the page or the requirements change, and, from the tag itself, when a
+# tag for the tester is pushed. uv and the clone are written out below. From inside the
+# folder on, the commands are read off the page, so the two cannot differ. It can read
+# this repository and change nothing, uses no action, and holds no key.
+name: install
+
+on:
+  push:
+    branches: [master]
+    tags: ["tester-*"]
+    paths:
+      - docs/TESTER.md
+      - .github/workflows/install.yml
+      - tests/fixtures/pinned.env
+      - requirements.txt
+      - requirements-dev.txt
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+defaults:
+  run:
+    shell: bash
+
+jobs:
+  from-nothing:
+    name: ${{ matrix.machine }}
+    runs-on: ${{ matrix.machine }}
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        machine: [windows-2025, macos-15, ubuntu-24.04]
+    steps:
+      - name: uv, on Windows
+        if: runner.os == 'Windows'
+        shell: powershell
+        run: powershell -ExecutionPolicy ByPass -c "irm https://astral.sh/uv/install.ps1 | iex"
+      - name: uv, on a Mac or Linux
+        if: runner.os != 'Windows'
+        run: curl -LsSf https://astral.sh/uv/install.sh | sh
+      - name: The clone
+        run: git clone --branch "$GITHUB_REF_NAME" "https://github.com/$GITHUB_REPOSITORY.git" phase7-engine
+
+      # Every command in a box on the page that begins with uv, down to the run on
+      # made-up candles, and then the answer that the page says that run gives.
+      - name: The page's own commands
+        working-directory: phase7-engine
+        run: |
+          tr -d '\r' < docs/TESTER.md > ../page.md
+          awk '/^```/ { box = !box; next } box && /^uv / { print; if (/--env-file/) exit }' ../page.md > ../commands.txt
+          cat ../commands.txt
+          test "$(wc -l < ../commands.txt)" -eq 4 || { echo "::error::the page has not four uv commands down to that run"; exit 1; }
+          while read -r command; do
+            echo "== $command"
+            $command < /dev/null 2>&1 | tee ../output.txt || {
+              echo "::error::failed: $command"
+              grep -E '^(FAILED|ERROR) ' ../output.txt | head -9 | sed 's/^/::error::/' || true
+              exit 1
+            }
+            cat ../output.txt >> ../all.txt
+          done < ../commands.txt
+          answer="$(grep -o 'DECISION      : [^`]*' ../page.md)"
+          grep -F "$answer" ../output.txt || { echo "::error::the panel does not say: $answer"; exit 1; }
+
+      # The run's page shows this to a reader who is not signed in; the log it does not.
+      - name: What came out
+        if: always()
+        working-directory: phase7-engine
+        run: |
+          {
+            echo "### ${{ matrix.machine }}"
+            echo '```'
+            grep -hE '^(FAILED|ERROR) |[0-9]+ (passed|failed)|^DECISION  ' ../all.txt ../output.txt | sort -u || true
+            grep -ho '"code_hash": "[^"]*"' logs/pinned/phase7_decision_log_aerousdt.jsonl | sort -u || true
+            sed -n '/= FAILURES =/,$p' ../output.txt | head -c 200000 || true
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"

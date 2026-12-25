@@ -13700,6 +13700,44 @@ versions; the audit reports; the live decision logs and their backups.
 **What it weakens.** A reader of the folder no longer finds the project's early story there, only the
 Engineering Notes' account of it. Part 3 cannot be undone.
 
+## Decision, 25 December 2026 — the tester's version is a tag with its label in its name, installed by docs/TESTER.md, whose commands GitHub follows on Windows, a Mac and Linux
+
+*Claude's, Viktor's to reverse. On 25 December he asked for what does not depend on what the tester
+tests: what the tester gets, how it is installed from nothing, and where the label stands. What the
+tester tests is still his, when the tester is back ("Ruling, 20 December 2026 — what the tester will
+test …"), and if his answer asks for another handover, this gives way.*
+
+1. **What the tester gets:** a clone of the repository at the tag
+   `tester-2027-01-10-not-yet-re-audited`, put on master's tip on 10 January. Not a ZIP: from one, 13 of
+   the 1253 tests fail, of tools that ask git and none of the engine. Not a GitHub release: its page would
+   offer that ZIP, and would call the version released while the release gate is closed.
+2. **How it is installed:** by `docs/TESTER.md`, with the same commands on Windows, a Mac and Linux. uv
+   fetches Python 3.12.10, and the packages lie in `.venv` in the clone, which `code_hash` does not read.
+   `.github/workflows/install.yml` follows the page on a clean machine of each kind when the page or the
+   requirements change, and when a `tester-` tag is pushed. From the folder on it reads the commands off
+   the page, so the two cannot differ. GitHub's standard machines cost nothing for a public repository.
+3. **Where the label stands:** in the tag's name, so that the version cannot be named without it; in the
+   tag's message; and first on the page. Not on the panel: that would move `code_hash` and restart the
+   forward measurement's count, and do both again when it came off after the audit.
+4. **On 10 January:** `install` green on master's tip, started by hand if nothing on the page has changed;
+   the tag, with the page's label as its message; its push; `install` green from the tag. Only then does
+   the tester get the link.
+
+**What was measured,** in the Linux cloud sandbox: from an empty home folder the page's commands give
+1253 passed, the panel that the page promises, this project's `code_hash`, and a clean `git status`. All
+28 packages exist ready-built for Windows on Intel or AMD, both kinds of Mac, and Linux. uv came from its
+GitHub page, and MEXC was out of reach, so the page's two runs on the market were not seen. **Not seen
+either:** the page followed on Windows or a Mac. The project left Windows on 22 December, and no record
+shows it on a Mac. GitHub's first run of `install`, on this commit, is the first evidence of either.
+
+**What it weakens.** A picture of the panel or the chart says that the action is untested, and not that
+the version is not re-audited.
+
+**Found on the way, entry 89.** When its output goes to a file under Windows's usual encoding, `main.py`
+prints no panel and still ends as a success: the engine's name holds a hyphen, U+2011, that cp1252 has
+not got. Simulated in the sandbox, not seen on Windows. The record is written as always. The page's
+`-X utf8` goes round it; the fix rides in the next patch that moves `code_hash` for a reason of its own.
+
 ## Working practice
 
 - **Deliver as a `.patch`, never a zip.** `git apply --check <file>.patch` first, then

@@ -242,6 +242,16 @@ safeguard ceremonial.
 
 ---
 
+## Installing and running it
+
+[`docs/TESTER.md`](docs/TESTER.md) goes from a computer that has none of it to a first run, on
+Windows, a Mac or Linux. It names the version made for a tester; leave `--branch` and the name
+after it out of its step 3 for the newest one. GitHub follows the page's commands on a clean
+machine of each kind when they change:
+[the runs](https://github.com/CaroluxRex1987/phase7-engine/actions/workflows/install.yml).
+
+---
+
 ## Running the tests
 
 ```
@@ -302,6 +312,8 @@ phase7_engine/
 ├── structure/          structure
 ├── utils/              plotting, decision_log_backup
 ├── tests/              the suite, plus pinned fixtures and thirteen recorded runs
+├── .github/workflows/  what GitHub runs: the tests on every push, and the
+│                       installation when docs/TESTER.md changes
 ├── githooks/           pre-push hook: runs the session handover check;
 │                       commit-msg hook: checks the staged tree against the
 │                       commit's Verified-Tree line

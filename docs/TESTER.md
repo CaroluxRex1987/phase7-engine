@@ -1,0 +1,136 @@
+# Phase-7, the tester's version
+
+> **NOT YET RE-AUDITED.** No independent auditor has read this version. The last one to read the
+> whole engine did so on 4 October 2026, and the engine was rebuilt on 22 November. The rebuild fixed
+> two faults rated Critical, and nobody independent has checked those fixes. The project's release
+> gate is therefore closed: do not base a real trade on anything this engine prints. No backtest has
+> been run either, so nothing shows that its signals are any good.
+
+What to test comes from Viktor and is not on this page. The page says what you have, how to install
+it on a computer that has none of it, and how to run it.
+
+## What you have
+
+- **One version that does not change:** the tag `tester-2027-01-10-not-yet-re-audited`. The project
+  goes on being changed after it. Viktor makes the tag on 10 January 2027; before that, step 3 below
+  finds nothing.
+- **An engine that reads and reports.** It reads the closed 4-hour candles of one crypto pair from the
+  exchange MEXC and prints a panel: LONG, SHORT, WAIT or NO-TRADE, the entry, the stop, three targets,
+  and the reasons. It is for the spot market, where SHORT means sell and wait.
+- **It cannot trade.** It needs no account and no key, and nothing in it can place an order. It reads
+  public prices from `api.mexc.com` and connects to nothing else.
+- **Its tests, and its record:** what it has decided on ten pairs since October, one line a run, in
+  [`decision_log_backups/`](../decision_log_backups/).
+
+Worth reading first: the [README](../README.md) for the state of the project, and
+[what each part is for](audit_package/phase7_parts_list.md). Behind them are
+[the rules it is held to](Phase7_Constitution_v1.1_full_text.txt) and
+[what is open or already known](PHASE7_NEXT.md).
+
+## Installing it
+
+For Windows (Intel or AMD), a Mac, or Linux, with about 1 GB free. Type the commands in PowerShell on
+Windows, in Terminal on the others. If a step fails, stop there, and send Viktor the command and what it
+answered.
+
+**1. Git,** from [git-scm.com/downloads](https://git-scm.com/downloads). You have it if this answers with
+a version:
+
+```
+git --version
+```
+
+**2. uv,** which fetches the right Python by itself. On Windows:
+
+```
+powershell -ExecutionPolicy ByPass -c "irm https://astral.sh/uv/install.ps1 | iex"
+```
+
+On a Mac or Linux:
+
+```
+curl -LsSf https://astral.sh/uv/install.sh | sh
+```
+
+Then close the window and open a new one.
+
+**3. This version.** Git will say "detached HEAD", which is right: it means that the version is fixed.
+
+```
+git clone --branch tester-2027-01-10-not-yet-re-audited https://github.com/CaroluxRex1987/phase7-engine.git
+```
+
+**4. Its folder.** Every command from here on is given there.
+
+```
+cd phase7-engine
+```
+
+**5. Python 3.12.10,** the version the project uses, kept in the folder:
+
+```
+uv venv --python 3.12.10
+```
+
+**6. The packages,** each at the version the project uses:
+
+```
+uv pip install -r requirements.txt -r requirements-dev.txt
+```
+
+**7. The tests,** a few minutes. The last line must say `passed`, and not `failed`:
+
+```
+uv run pytest -q -n 4
+```
+
+Take the clone and not GitHub's ZIP file: some of the tests read the project's history, which a ZIP
+does not have, and they fail without it.
+
+## Running it
+
+**First on made-up candles** that come with the project, so the answer is the same on every computer.
+The panel must say `DECISION      : NO-TRADE (TARGET TOO CLOSE)`:
+
+```
+uv run --env-file tests/fixtures/pinned.env python -X utf8 main.py AEROUSDT
+```
+
+**Then on the market as it is now,** on BLESSUSDT, the pair it runs when none is named:
+
+```
+uv run python -X utf8 main.py
+```
+
+**Or on other pairs,** any that MEXC trades on the spot market against USDT, in capital letters:
+
+```
+uv run python -X utf8 main.py ETHUSDT SOLUSDT
+```
+
+- Nearly every run says WAIT or NO-TRADE. That is how it is built, and not a fault.
+- In the first minute after a 4-hour candle closes (00, 04, 08, 12, 16 and 20 UTC) a run is refused as
+  "not yet final". Run it again a minute later.
+- Keep `-X utf8`. Without it, a panel sent to a file (`> panel.txt`) can be lost on Windows.
+
+Each run on the market adds a line to `logs/phase7_decision_log_<pair>.jsonl`: what it read, what it
+decided and why, and which code it was. The candles go to `logs/archive/` and the chart to
+`logs/charts/`. The run on made-up candles keeps its line and its candles apart, in `logs/pinned/`.
+
+## When you find something
+
+Tell Viktor what you did, what you saw, and what you had expected. If it is about a run, send the panel,
+the last line of that pair's decision log, and the file in `logs/archive/` that the line names. They hold
+prices and settings, and nothing about you or your computer.
+
+## Removing it
+
+Delete the folder. What uv fetched goes with these two:
+
+```
+uv python uninstall 3.12.10
+```
+
+```
+uv cache clean
+```

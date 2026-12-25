@@ -1,6 +1,6 @@
 # Next step — read this first
 
-*25 December 2026, by the commit after `8fd6edd`. This file is the entry point: what is true now,
+*25 December 2026, by the commit after `4a67524`. This file is the entry point: what is true now,
 what is next, what is Viktor's, and what is open. It is rewritten each session and kept to a few
 pages. What a rewrite removes is in git and nowhere else (DECISIONS, "Ruling, 24 December 2026 —
 less paperwork …").*
@@ -20,14 +20,16 @@ that list's.*
   `docs/audit_package/phase7_parts_list.md`. The rules and rulings: `docs/PHASE7_DECISIONS.md`. The
   Constitution in force: v1.1, read in `docs/Phase7_Constitution_v1.1_full_text.txt`.
 - **`code_hash`** is `e8a764c0eca754de263ef57e5d6369472afe60643e247f6710d5f9fde54e5db2`, under
-  Python 3.12.10. This commit deletes documents, scripts and tests, and does not move it.
+  Python 3.12.10. This commit adds a page and a workflow, and does not move it.
 - **Test suite:** 1253 tests. With `pandas_ta` 1253 passed; without it 1004 passed and 240 skipped;
   `run_tests.py` 1184 passed, 0 failed, 0 errors, 31 not run. This is the one place the not-run
   count is written. One test needs the tag `round7-sent-2026-09-30`, which a full clone has.
 - **A delivery lands by `docs/build/land.py`** since `0abd247`: one command, which applies, tests with
   four workers, commits and pushes, and stops at the first difference.
 - **GitHub runs the three configurations on every push** since `5521919`
-  (`.github/workflows/tests.yml`). A landing check reads its result.
+  (`.github/workflows/tests.yml`). Since this commit it also installs the project from nothing on
+  Windows, a Mac and Linux, when `docs/TESTER.md` or the requirements change and when a `tester-` tag
+  is pushed (`install.yml`). A landing check reads the results.
 - **The release gate is closed** since 20 October. Both open Criticals (F4's third path, the trend
   multiplier) were fixed by the redesign on 22 November; the gate opens when Amazon's audit has
   checked them. **Backtesting is closed.** What opens it: DECISIONS, "Ruling, 29 September 2026 —
@@ -38,8 +40,8 @@ that list's.*
   names E:, G: or D: means these folders before a move.
 - **The forward measurement:** ten pairs, by `phase7-forward.timer`, at 02:05, 06:05, 10:05, 14:05,
   18:05 and 22:05 Swedish time, logging only. A missed run is not made up and means that the PC was
-  off. `e8a764c0…`'s count starts at 18:05 on 24 December. Read at 14:29 on 25 December: it has
-  that run and the one of 14:05, and the four from 22:05 to 10:05 are missing. Counted by
+  off. `e8a764c0…`'s count starts at 18:05 on 24 December. Read at 18:45 on 25 December: it has
+  that run and those of 14:05 and 18:05, and the four from 22:05 to 10:05 are missing. Counted by
   `docs/build/count_forward_measurement.py`; how is in DECISIONS, 17 October.
 - **The backup** (`decision_log_backups/`) holds the records written before 02:00 on 22 December. From
   02:05 on 29 December a push is stopped until the backup is taken; it comes first, and a patch is
@@ -48,9 +50,11 @@ that list's.*
   such as Ergo's result.
 - **The model roster and ledger**, which says which labs are spent, is in the Random Files folder:
   `Docs/Phase7_Model_Roster_and_Ledger_2026-12-24.md`.
-- **The landings of `92edbba`, `c42e78d`, `0abd247`, `5521919` and `8fd6edd`** were checked on
-  25 December, off his disk and on GitHub, and hold. GitHub's first run of the tests, on `5521919`,
-  passed all three jobs; its run on `8fd6edd` has not been read.
+- **The landings of `92edbba` to `4a67524`** were checked on 25 December, off his disk and on GitHub,
+  and hold; GitHub's runs of the tests on `5521919`, `8fd6edd` and `4a67524` passed. The branch
+  `redesign` is gone from GitHub, and what that day's ruling deletes from his disk is gone from it.
+- **The tester's version is prepared** (DECISIONS, "Decision, 25 December 2026 — the tester's version
+  …"): the page `docs/TESTER.md`, and the tag `tester-2027-01-10-not-yet-re-audited`, not made yet.
 - **Goal B is written for ten pairs** (DECISIONS, "Ruling, 25 December 2026 — Goal B for ten pairs …"):
   the years, the comparison with buy-and-hold, "clearly better" in numbers and the replay. Nothing of
   it is built; building waits for what opens backtesting, above.
@@ -90,11 +94,15 @@ From the ten pairs' records in `decision_log_backups/`, to 22:05 on 21 December.
 
 ## Next — Claude's, in this order
 
-1. **The version for the tester, 10 January**, labelled not yet re-audited.
+1. **What is left of the tester's version.** GitHub's first run of `install` is read, and what fails
+   on Windows or a Mac is mended, or the page says which tests fail there and why. When Viktor has said
+   what is tested, the page is read against it. On 10 January, the four steps in point 4 of the
+   decision named above.
 2. **Before Amazon's send** (rev 10 is not sendable): the endpoint read again, rev 10's marks filled,
-   rev 10, the Part 7 document and the four held-back defects (H3, H6, H7, H8) checked at the build
-   commit, and the package counted again; it had about 6,200 tokens to grow by. If that is too few,
-   what goes next is in DECISIONS, "Decision, 24 December 2026 — round 9's send …". Then the probe.
+   entry 89 put in the Part 7 document, rev 10, that document and the four held-back defects (H3, H6,
+   H7, H8) checked at the build commit, and the package counted again; it had about 6,200 tokens to
+   grow by. If that is too few, what goes next is in DECISIONS, "Decision, 24 December 2026 — round 9's
+   send …". Then the probe.
 3. **After Amazon's report:** its score against the "Found means" sentences by GPT-6 Astra, which
    model exactly brought to Viktor first; the ledger's entry; one entry in the Engineering Notes; and
    DECISIONS compressed to the rulings in force, not before, since rev 10's check reads its titles.
@@ -112,8 +120,8 @@ count and its machine; Goal B's numbers; and what is deleted. DECISIONS, the fou
 
 **Open, not decided:**
 
-- What the tester tests, when the tester is back. Claude's suggestion: Ergo's audit goes after the
-  tester has finished.
+- What the tester tests, when the tester is back, and on what computer: the page does not cover
+  Windows on an ARM processor. Claude's suggestion: Ergo's audit goes after the tester has finished.
 - Whether rev 10's changed text goes back to an outside reviewer. Claude's view: yes, priced first.
 - Entry 81 (AGGRESSIVE cannot be reached, since only HIGH volatility trades) and entry 88 (the stop
   limits of 8% and 15% and the fee of 0.10% cannot change an outcome). With 81, whether the three
@@ -151,6 +159,8 @@ nothing waits on it; the one to read first is that a degraded run no longer caps
   TOO HIGH) where the ladder would say WAIT. No trade changes.
 - Entry 66, `StructureAnalysisResult`, which nothing refers to. Entry 86, a turnover check that passes
   a very small candle with one figure at zero. Entry 87, a fallback that succeeds leaves no trace.
+- Entry 89, `main.py` sending its output to a file under Windows's usual encoding prints no panel and
+  ends as a success. Simulated, not seen on Windows; `docs/TESTER.md` goes round it.
 - Entry 10, the range-trading mode, after the backtest (his ruling of 25 December). Whether Fable 5.1
   builds is asked again there.
 
