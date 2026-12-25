@@ -21,7 +21,7 @@ by one person, with heavy AI assistance.**
 | Constitution | Version 1.1, ratified 24 December 2026; version 1.0 was ratified on 26 August. 44 rules, 21 / 7 / 10 / 6, the same count in both. The scope freeze lifted on 27 August. Version 1.1 amends Items 7 and 16, after a review by a model from another lab, and repairs text that had gone stale. |
 | Independent audit | **The original four-run audit, plus seven further rounds since** (2, 5, 5, 12 and 13 September, 30 September and 4 October). Of the first five, three were both independent and complete: round 2 produced no report, and round 3's reviewer was not independent (see below). Round 7 (Poolside's Laguna S 2.1) found none of the four known defects an auditor is scored on, in either of its two runs, so none of its ratings count. Round 8 (Xiaomi's MiMo-V2.6-Pro) found two of the four in its second run; I sent its findings to triage and decided its ratings do not count toward opening backtesting. The triage ruled one Critical, found by a review I had Claude write beside round 8, not by round 8 itself: the stop's distance depended on how convinced the engine was of its direction, a break of Item 14. The fix landed, round 8's auditor verified it, and I accepted that on 17 October. Every finding ruled Critical up to 17 October has a landed fix verified by an independent auditor. Of the three ruled since, one — round 8's F2, ruled on 7 November — was fixed and verified before it was ruled; the other two are open (see Engine code). The engine has changed since round 8 read it, most of all by the redesign merged on 22 November; each change is listed for the next full round, which Amazon's Ergo 1.0 is to run and which has not been sent. Full record in [`docs/audit_reports/`](docs/audit_reports/). |
 | Engine code | **Two Criticals open**, both in the entry score and both breaking Tier 1 Item 11 by letting a setup move between LONG and CONSERVATIVE LONG: macro's push (round 8's F4, its third path), ruled on 20 October 2026, and a bonus for agreeing with the trend the trade's direction already comes from, rated on 25 October 2026 by Claude under a decision I delegated. Both were fixed in the code by the redesign merged on 22 November 2026, and stay open here until the next independent audit has verified the fixes. Nine are resolved — the original four, three more a later round found (see below), one from round 8's triage, and round 8's F2: the risk regime read ADX, a measure of trend strength, so a weak trend was labelled high risk and kept a setup out of AGGRESSIVE — a break of Item 14, fixed on 6 October, verified on 17 October, and ruled Critical by me on 7 November 2026, though it never decided a live run. All sixteen remediation-sequence items complete. |
-| Tests | 1268 pass with `pandas_ta` installed (1020 pass, 239 skip without it). The fixture-free runner (`run_tests.py`) reports 1199 passed, 0 failed, 0 errors and a number not run — the tests written with pytest fixtures or parameters, which that runner deliberately doesn't support and leaves to pytest; see its own docstring. That number is watched, and written in one place only: [`docs/PHASE7_NEXT.md`](docs/PHASE7_NEXT.md), under "Test suite". GitHub runs all three configurations on every push: [the runs](https://github.com/CaroluxRex1987/phase7-engine/actions/workflows/tests.yml). |
+| Tests | 1253 pass with `pandas_ta` installed (1004 pass, 240 skip without it). The fixture-free runner (`run_tests.py`) reports 1184 passed, 0 failed, 0 errors and a number not run — the tests written with pytest fixtures or parameters, which that runner deliberately doesn't support and leaves to pytest; see its own docstring. That number is watched, and written in one place only: [`docs/PHASE7_NEXT.md`](docs/PHASE7_NEXT.md), under "Test suite". GitHub runs all three configurations on every push: [the runs](https://github.com/CaroluxRex1987/phase7-engine/actions/workflows/tests.yml). |
 | Release gate | **Closed** since 20 October 2026, when I ruled the first Critical above; it reopens once both fixes, which landed on 22 November, have been independently re-audited. Declared open 15 September 2026 and tagged `portfolio-v1` in this repository. Closed from 5 to 17 October while the Critical from round 8's triage was fixed and verified, then open until 20 October — see below. |
 | Backtesting | Not yet rebuilt, and closed. What opens it was ruled on 29 September: it may be built only once an independent auditor has rated Items 2, 3, 6 and 18 Compliant (or confirmed the fix of each gap), no Critical or Major finding is open, every other finding is ruled, every fix is confirmed by that auditor, and I declare it; a backtest may be run only once its harness is built and tested and the engine passes a known-good checkpoint. Not met yet: round 8 rated Items 2, 3 and 6 Partially compliant and 18 Compliant, and by my decision of 4 October none of its ratings count toward it. |
 | Live trading | Read-only market access only. The engine cannot place orders — enforced by five guards, each verified by injecting its violation. |
@@ -187,8 +187,8 @@ round 3 reviewed work carried out under its own lab's plan. Its findings stand o
 own evidence; the round does not count as independent. The other three ran on models
 that had never worked on the build. Where a model, or another model from its lab, had
 read the project in an earlier chat session, that exposure is cleared by the project's
-rule on session exposure (`docs/PHASE7_HISTORY.md`, "Independence — what kind of
-exposure, and what clears it"). A caveat worth stating rather than skipping: several of
+rule on session exposure (`docs/PHASE7_DECISIONS.md`, "Ruling, 25 December 2026 — what
+is no longer needed is deleted …", point 4). A caveat worth stating rather than skipping: several of
 these models
 cannot confirm their own exact checkpoint from the inside, so "no prior exposure" rests
 on the provider's session being genuinely fresh, not on the model itself vouching for
@@ -208,8 +208,9 @@ defects the remediation itself introduced, usually on the first run after a chan
 chart renderer drawing charts with no price candles, a `NameError` that killed every run,
 and a test that contradicted the design it was written to check.
 
-The remediation sequence is in [`docs/Phase7_Roadmap.pdf`](docs/), and the reasoning
-behind its ordering in [`docs/Phase7_Remediation_Plan.pdf`](docs/).
+The reasoning behind the order of the remediation is in
+[`docs/Phase7_Remediation_Plan.pdf`](docs/). The roadmap built from it was deleted on
+25 December 2026, when its work was long done; git keeps it.
 
 ---
 
@@ -269,7 +270,7 @@ It discards a passing test's output and prints a failing one's, which is not a c
 choice: two defects were found in output that a *passing* test had been burying, and one
 of them was a chart renderer failing silently for as long as anyone can tell.
 
-**All tests currently pass.** 1268 with `pandas_ta` installed, 1020 (plus 239 skipped)
+**All tests currently pass.** 1253 with `pandas_ta` installed, 1004 (plus 240 skipped)
 without it. `run_tests.py` also reports tests it did not run — those written with
 pytest fixtures (`monkeypatch`, `tmp_path`, and similar) or parameters, which this
 fixture-free runner deliberately doesn't support, since supporting them would mean
@@ -308,8 +309,6 @@ phase7_engine/
 ├── decision_log_backups/
 │                       one committed copy of each live decision log and
 │                       failure log, kept current by utils/decision_log_backup.py
-├── Claude outputs/     Claude's working products — comparisons, write-ups;
-│                       not evidence (see its README)
 ├── logs/               the live decision log, its candle archive, and a
 │                       record of each run that returned an error; runs
 │                       on pinned data keep their own in logs/pinned/ —
@@ -341,14 +340,14 @@ runs. The PDF scripts are committed so the documents are reproducible from sourc
 than existing only as rendered output — the constitution's own reproducibility rule applies
 to its own documents too.
 
-The project's working record is three plain-text files in `docs/`:
+The project's working record is two plain-text files in `docs/`:
 [`PHASE7_NEXT.md`](docs/PHASE7_NEXT.md) is the entry point — the current state and
 what comes next, rewritten each session;
 [`PHASE7_DECISIONS.md`](docs/PHASE7_DECISIONS.md) holds the standing rules,
-specifications and rulings in force; [`PHASE7_HISTORY.md`](docs/PHASE7_HISTORY.md) is
-the dated record up to 24 December 2026, closed since: git keeps every earlier version of
-all three. Before 18 September 2026 they were one file,
-`PHASE7_NEXT.md`, so older documents cite that name for content now in the other two.
+specifications and rulings in force. Git keeps every earlier version of both. A third,
+`PHASE7_HISTORY.md`, the dated record up to 24 December 2026, was deleted on 25 December
+2026: `git show 8fd6edd:docs/PHASE7_HISTORY.md`. Before 18 September 2026 all three were one
+file, `PHASE7_NEXT.md`, so older documents cite that name for content since moved.
 What each part of the engine is for, and the recorded run or test that shows that it does
 it, is in [`phase7_parts_list.md`](docs/audit_package/phase7_parts_list.md).
 

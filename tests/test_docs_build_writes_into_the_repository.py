@@ -32,12 +32,8 @@ built from text matches things that are not code.
 """
 
 import ast
-import contextlib
 import importlib.util
-import io
 import os
-import shutil
-import tempfile
 
 import pytest
 
@@ -45,19 +41,15 @@ from conftest import REPO_ROOT
 
 BUILD_DIR = os.path.join(REPO_ROOT, "docs", "build")
 
-# The nine that hardcoded an output path. `build_audit_package.py` is the tenth
-# `build_*.py` and was never one of them -- it already resolved repo-relative
+# The nine that hardcoded an output path, less the four deleted on 25 December
+# 2026. `build_audit_package.py` is the tenth `build_*.py` and was never one of them -- it already resolved repo-relative
 # from `__file__` (line 47), which is why its manifests verify byte-for-byte
 # and is the model `_output.py` was extracted from.
 PDF_BUILDERS = [
-    "build_audit_instructions.py",
     "build_change_log_standard.py",
     "build_constitution_rev1.py",
     "build_credential_protocol.py",
     "build_engineering_notes.py",
-    "build_findings_bundle.py",
-    "build_remediation_plan.py",
-    "build_roadmap.py",
     "build_tier0_companion.py",
 ]
 
@@ -192,43 +184,3 @@ def test_output_path_rejects_a_path_rather_than_a_filename():
     ]:
         with pytest.raises(ValueError):
             output.output_path(rejected)
-
-
-def test_require_source_exits_and_names_what_is_missing():
-    """The two scripts whose source material is not in this repository.
-
-    Repointing their output does not make them runnable. What this replaces is
-    a bare FileNotFoundError raised somewhere below, naming a /tmp directory,
-    on a machine where nothing is wrong.
-
-    Takes no fixtures deliberately: `run_tests.py` calls test functions with no
-    arguments, and a test that needs one is not run there but counted apart
-    (as an error until entry 35, 9 December 2026). That count is watched; its
-    current figure is in docs/PHASE7_NEXT.md, "Where things stand, right now",
-    under "Test suite". (Part 4's test shapes, 15 October 2026: this said 29,
-    three short of the count, and the figure is no longer written here.)
-    """
-    output = _load_output_module()
-    workspace = tempfile.mkdtemp(prefix="phase7_require_source_")
-    try:
-        absent = os.path.join(workspace, "audit_raw")
-        captured = io.StringIO()
-
-        with contextlib.redirect_stderr(captured):
-            with pytest.raises(SystemExit) as exit_info:
-                output.require_source(
-                    absent, "Phase7_Remediation_Plan.pdf", "the reason"
-                )
-
-        assert exit_info.value.code == 2
-        message = captured.getvalue()
-        assert absent in message
-        assert "Phase7_Remediation_Plan.pdf" in message
-        assert "the reason" in message
-
-        present = os.path.join(workspace, "present.md")
-        with open(present, "w", encoding="utf-8") as handle:
-            handle.write("x")
-        assert output.require_source(present, "doc", "why") == present
-    finally:
-        shutil.rmtree(workspace, ignore_errors=True)

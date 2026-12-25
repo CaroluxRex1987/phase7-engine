@@ -1,6 +1,6 @@
 # Next step — read this first
 
-*25 December 2026, by the commit after `5521919`. This file is the entry point: what is true now,
+*25 December 2026, by the commit after `8fd6edd`. This file is the entry point: what is true now,
 what is next, what is Viktor's, and what is open. It is rewritten each session and kept to a few
 pages. What a rewrite removes is in git and nowhere else (DECISIONS, "Ruling, 24 December 2026 —
 less paperwork …").*
@@ -10,6 +10,9 @@ comment, test or document that cites this file's "Found after 22 September", "TH
 "Work order", "Review findings" or "Sandbox practice" means that version. An entry number below is
 that list's.*
 
+*PHASE7_HISTORY.md and 34 other files were deleted on 25 December (DECISIONS, "Ruling, 25 December 2026
+— what is no longer needed is deleted …"). Whatever still cites one means `git show 8fd6edd:<path>`.*
+
 ## Where things stand, right now
 
 - **The engine** is the redesign, merged on 22 November, with waves 1 to 4 of the list after it. It
@@ -17,10 +20,9 @@ that list's.*
   `docs/audit_package/phase7_parts_list.md`. The rules and rulings: `docs/PHASE7_DECISIONS.md`. The
   Constitution in force: v1.1, read in `docs/Phase7_Constitution_v1.1_full_text.txt`.
 - **`code_hash`** is `e8a764c0eca754de263ef57e5d6369472afe60643e247f6710d5f9fde54e5db2`, under
-  Python 3.12.10. This commit changes documents, two measuring scripts and a test file, and does not
-  move it.
-- **Test suite:** 1272 tests. With `pandas_ta` 1272 passed; without it 1023 passed and 240 skipped;
-  `run_tests.py` 1203 passed, 0 failed, 0 errors, 31 not run. This is the one place the not-run
+  Python 3.12.10. This commit deletes documents, scripts and tests, and does not move it.
+- **Test suite:** 1253 tests. With `pandas_ta` 1253 passed; without it 1004 passed and 240 skipped;
+  `run_tests.py` 1184 passed, 0 failed, 0 errors, 31 not run. This is the one place the not-run
   count is written. One test needs the tag `round7-sent-2026-09-30`, which a full clone has.
 - **A delivery lands by `docs/build/land.py`** since `0abd247`: one command, which applies, tests with
   four workers, commits and pushes, and stops at the first difference.
@@ -43,11 +45,12 @@ that list's.*
   02:05 on 29 December a push is stopped until the backup is taken; it comes first, and a patch is
   built on top of it.
 - **The Engineering Notes** stop at v1.49, Entry #369, `b2c4856`. A new entry only at a milestone,
-  such as Ergo's result. **HISTORY** stops at the entry that `92edbba` added.
+  such as Ergo's result.
 - **The model roster and ledger**, which says which labs are spent, is in the Random Files folder:
   `Docs/Phase7_Model_Roster_and_Ledger_2026-12-24.md`.
-- **The landings of `92edbba`, `c42e78d`, `0abd247` and `5521919`** were checked on 25 December, off
-  his disk and on GitHub, and hold. GitHub's first run of the tests passed all three jobs.
+- **The landings of `92edbba`, `c42e78d`, `0abd247`, `5521919` and `8fd6edd`** were checked on
+  25 December, off his disk and on GitHub, and hold. GitHub's first run of the tests, on `5521919`,
+  passed all three jobs; its run on `8fd6edd` has not been read.
 - **Goal B is written for ten pairs** (DECISIONS, "Ruling, 25 December 2026 — Goal B for ten pairs …"):
   the years, the comparison with buy-and-hold, "clearly better" in numbers and the replay. Nothing of
   it is built; building waits for what opens backtesting, above.
@@ -87,20 +90,16 @@ From the ten pairs' records in `decision_log_backups/`, to 22:05 on 21 December.
 
 ## Next — Claude's, in this order
 
-1. **Before 10 January: the list of what can be deleted**, each with its reason and what refers to it,
-   for one yes from Viktor. HISTORY first, with its check and tests; then among others
-   `origin/redesign`, `build_findings_bundle.py` and old audit packages. The packages built for rounds 7
-   and 8 are only on his disk. Never deleted: the ratified Constitution, the audit reports, the live
-   decision logs and their backups. Git history is never rewritten.
-2. **The version for the tester, 10 January**, labelled not yet re-audited.
-3. **Before Amazon's send** (rev 10 is not sendable): the endpoint read again, rev 10's marks filled,
+1. **The version for the tester, 10 January**, labelled not yet re-audited.
+2. **Before Amazon's send** (rev 10 is not sendable): the endpoint read again, rev 10's marks filled,
    rev 10, the Part 7 document and the four held-back defects (H3, H6, H7, H8) checked at the build
    commit, and the package counted again; it had about 6,200 tokens to grow by. If that is too few,
    what goes next is in DECISIONS, "Decision, 24 December 2026 — round 9's send …". Then the probe.
-4. **After Amazon's report:** its score against the "Found means" sentences by GPT-6 Astra, which
+3. **After Amazon's report:** its score against the "Found means" sentences by GPT-6 Astra, which
    model exactly brought to Viktor first; the ledger's entry; one entry in the Engineering Notes; and
    DECISIONS compressed to the rulings in force, not before, since rev 10's check reads its titles.
-5. **Before the paper year: the always-on machine.** The price of the smallest server to Viktor first,
+   Then the second list of what can be deleted: the ruling of 25 December names what waits for it.
+4. **Before the paper year: the always-on machine.** The price of the smallest server to Viktor first,
    then whether MEXC answers from it; then runs that make up a missed one, marked.
 
 Until Amazon's audit, a commit that changes engine code, tests or tooling adds its row to
@@ -109,7 +108,7 @@ Until Amazon's audit, a commit that changes engine code, tests or tooling adds i
 ## Viktor's
 
 **Ruled 25 December:** the backtest first, on ten pairs, with three versions compared; the paper year's
-count and its machine; and Goal B's numbers. DECISIONS, the three rulings of that date.
+count and its machine; Goal B's numbers; and what is deleted. DECISIONS, the four rulings of that date.
 
 **Open, not decided:**
 

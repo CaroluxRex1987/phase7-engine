@@ -5,8 +5,9 @@ file's own head block and this patch's commit message for the reconciliation pro
 Everything in this file is verbatim content moved from docs/PHASE7_NEXT.md, except
 one new subsection explicitly marked as new where it appears below. This is where
 standing rules, ratified specifications and rulings that remain in force live.
-docs/PHASE7_NEXT.md is the entry point for current state; docs/PHASE7_HISTORY.md is
-the dated narrative record of how the project got here. Read this file when a rule or
+docs/PHASE7_NEXT.md is the entry point for current state. PHASE7_HISTORY.md, the dated
+narrative record of how the project got here, was deleted on 25 December 2026; where this file
+cites it, read `git show 8fd6edd:docs/PHASE7_HISTORY.md`. Read this file when a rule or
 a ruling is actually in question, not as routine orientation.*
 
 ---
@@ -13659,6 +13660,46 @@ refuse every run after it. The harness checks the frame, as a live run does.
 older data some do not. The first comparison with random longs, taken quarter by quarter, scored an
 engine with no skill below zero, and was replaced before anything was put to him.
 
+## Ruling, 25 December 2026 — what is no longer needed is deleted, and the rulings that only HISTORY held are kept here
+
+*Viktor's, 17:44 on 25 December: "I say yes to all three", to Claude's list in three parts. It is the
+list that "Ruling, 24 December 2026 — less paperwork …" asked for.*
+
+1. **From the repository, 35 files, 18.7 MB:** PHASE7_HISTORY.md with its check and tests; the audit
+   bundles of 30 August and a package list; audit instructions 1 to 7; the four `qwen_reasoning` files,
+   which are parts of Kimi's transcript filed under round 2; the text of Constitution v1.0 made for a
+   review; the August roadmap and audit manual with their scripts, and a command sheet; two scripts that
+   could not run; and `Claude outputs/`. **Any of them is `git show 8fd6edd:<path>`.** A comment, test or
+   dated record that cites one means that. The `.git` folder does not shrink: history is never rewritten.
+2. **On GitHub, the branch `redesign`.** Its last commit, `4eb71aa`, is in master.
+3. **On his disk only, for good:** the built packages of rounds 2 to 7, whose manifests stay and whose
+   reviewers' replies are filed in `docs/audit_reports/`; the tokenizers of Laguna and MiMo; three disk
+   listings from the move off Windows. Round 7's files are also in round 8's package or in git. The exact
+   packages of rounds 2 to 6 can no longer be shown, only the code they were built from.
+4. **Rulings in force that only HISTORY held,** found while preparing the deletion and not on the list
+   Viktor said yes to:
+   - **What clears a model's exposure** (2 September, delegated to Claude). *Session:* it read the project
+     in a chat; a fresh conversation clears it, if chats do not feed training. *Training:* it is in the
+     model's weights; nothing clears it. *Lineage:* another model of its lab worked on it; nothing clears
+     it. Where it cannot be known whether a chat fed training, it counts as permanent. Having
+     written part of the work is a reason of its own: "Ruling, 20 September 2026 — round 3 …".
+   - **A run whose decision log cannot be written still authorizes a trade** (Viktor's, 2 September,
+     against Claude's advice): it warns, and claims no record. `tests/test_unwritable_log_dir.py`.
+   - **An amendment's outside review is of its text,** not only of the problem it fixes; and **the engine
+     may be run while a Critical is open** (3 September).
+   - **The engine computes no position size** (29 August); the other rulings of that day are elsewhere in
+     this file or in the code.
+
+**It replaces** his ruling of 5 September to keep the comparison of rounds 3 and 4, in `Claude outputs/`.
+
+**Kept until Ergo's audit is closed:** round 8's package, instructions 8 and 9 with the scripts and
+documents of rounds 7 to 9, Constitution v1.0's audit copies and v1.1's draft, the redesign's draft, the
+measuring scripts, and `docs/audit_change_list.md`. **Never deleted:** the ratified Constitution, both
+versions; the audit reports; the live decision logs and their backups.
+
+**What it weakens.** A reader of the folder no longer finds the project's early story there, only the
+Engineering Notes' account of it. Part 3 cannot be undone.
+
 ## Working practice
 
 - **Deliver as a `.patch`, never a zip.** `git apply --check <file>.patch` first, then
@@ -13714,7 +13755,7 @@ engine with no skill below zero, and was replaced before anything was put to him
      only the two generated PDFs are batched.
   3. `docs/audit_package/`'s `qwen_reasoning_*.txt` files and superseded audit-round
      folders are not staged or re-read as routine workflow, only when a question calls
-     back to that specific round by name.
+     back to that specific round by name. *Deleted on 25 December 2026, all but round 8's.*
   4. When a patch ships with a commit message, the chat reply stays predictions-and-
      commands only, regardless of how small the patch feels — the discipline compounds
      across a session, a single lapse does not.
@@ -13876,7 +13917,8 @@ engine with no skill below zero, and was replaced before anything was put to him
     than a disclosure — publish and accept that no future model is provably clean, or stay
     private until the audits are done. Cheaper to choose than to discover.
 27. **Name which KIND of exposure you are recording, because they have different
-    remedies.** See the ruling below. The register spent models permanently for a reason
+    remedies.** See "Ruling, 25 December 2026 — what is no longer needed is deleted …", point 4.
+    The register spent models permanently for a reason
     that a fresh conversation removes, and the two rulings that disagreed about it sat in
     two documents for a week without anyone noticing they could not both be true.
 28. **Where a mistake cannot be undone, change the structure rather than writing an

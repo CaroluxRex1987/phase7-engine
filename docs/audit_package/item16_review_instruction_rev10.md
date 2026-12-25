@@ -778,7 +778,7 @@ only.
 `test_band_distance_is_from_the_midpoint.py`, `test_btc_is_reference_only.py`,
 `test_btc_section_names_what_it_lacked.py`,
 `test_candle_bodies_are_as_wide_as_their_spacing.py`, `test_check_audit_instruction.py`,
-`test_check_history_move.py`, `test_clean_series_methods.py`, `test_commit_msg_hook.py`,
+`test_clean_series_methods.py`, `test_commit_msg_hook.py`,
 `test_compared_value_text.py`, `test_count_forward_measurement.py`,
 `test_direction_is_the_slow_trends_side.py`,
 `test_each_deciding_part_changes_an_outcome.py`, `test_each_reading_is_printed_once.py`,

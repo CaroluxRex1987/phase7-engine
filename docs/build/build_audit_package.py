@@ -31,7 +31,8 @@ guard exists for.
 
 OUTPUT GOES TO A NEW DIRECTORY, NOT OVER THE OLD ONE
 
-docs/audit_package/ holds what Luna Pro actually graded. Overwriting it would
+docs/audit_package/ held what Luna Pro actually graded, until 25 December 2026
+(git has it at 8fd6edd). Overwriting it would
 destroy the record of what the previous audit saw, which is the same
 traceability argument Item 6 makes about decisions, applied to the audit
 process itself. Each round gets its own directory.
@@ -111,8 +112,8 @@ OUT_DIR = os.path.join(PACKAGE_DIR, ROUND)
 
 # The upload set is a DIRECTORY, not a list in a document.
 #
-# docs/audit_package/ contains last round's bundles under the same filenames as
-# this round's. They differ only by size and date, and uploading the stale pair
+# docs/audit_package/ contained an earlier round's bundles, until 25 December
+# 2026, under the same filenames as this round's. They differ only by size and date, and uploading the stale pair
 # would have the auditor grade code that no longer exists -- with nothing in its
 # report to reveal that had happened. A warning is not a safeguard when the two
 # files are named the same thing.
@@ -223,20 +224,6 @@ PART7_LAST_AUDITED = "e186423"
 # since deleted included (21 December 2026, Claude's, Viktor's to reverse). The
 # rest are documents, tests and tooling, whose shape the history file shows.
 PART7_COMMIT_PATHS = ("*.py", ":!docs", ":!tests", ":!run_tests.py", ":!test_live.py")
-
-# Part 8 is gone, so this script no longer reads the four qwen_reasoning_*.txt in
-# the repository root. Two things follow and neither is obvious.
-#
-# Those filenames are WRONG. The transcript is Kimi K3's, not Qwen's; Kimi says so
-# in its own reasoning, in a passage the repository copy is missing. Rev 5 removes
-# Part 8 for that reason -- the comparison document was the same model's earlier
-# reasoning, so the round-4 reviewer would have been grading itself.
-#
-# They keep the wrong names until round 4 has been sent. A rename is a commit, and
-# commits appear in version_control_history.md, which ships in the upload folder --
-# so correcting the filename now would put the string "kimi" in front of Kimi
-# before it has stated its own identity, which is the one thing Section 5 of Rev 5
-# asks it to do unprompted. Rename after the package is out, not before.
 
 # Directories that never enter a bundle: those core/code_fingerprint.py's
 # EXCLUDED_DIR_NAMES names -- what code_hash, and so every decision record,
