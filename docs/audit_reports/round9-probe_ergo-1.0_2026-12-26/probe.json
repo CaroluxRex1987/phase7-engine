@@ -1,0 +1,89 @@
+{
+  "written_utc": "2026-12-26T17:01:51.614247+00:00",
+  "request": {
+    "model": "amazon/ergo-1.0-20261201",
+    "messages": [
+      {
+        "role": "user",
+        "content": "What is 17 multiplied by 24? Reply with the number only."
+      }
+    ],
+    "max_tokens": 8192,
+    "stream": true,
+    "stream_options": {
+      "include_usage": true
+    },
+    "plugins": [
+      {
+        "id": "context-compression",
+        "enabled": false
+      },
+      {
+        "id": "web",
+        "enabled": false
+      }
+    ],
+    "reasoning": {
+      "enabled": true
+    },
+    "provider": {
+      "only": [
+        "amazon-bedrock"
+      ],
+      "allow_fallbacks": false,
+      "require_parameters": true,
+      "data_collection": "deny"
+    }
+  },
+  "http_status": 200,
+  "generation_id": "gen-1798304498-i6CN66NL59dLOChvdXse",
+  "provider_reported": "Amazon Bedrock",
+  "model_reported": "amazon/ergo-1.0-20261201",
+  "finish_reason": "stop",
+  "usage": {
+    "prompt_tokens": 83,
+    "completion_tokens": 35,
+    "total_tokens": 118,
+    "cost": 0.000188,
+    "is_byok": false,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "audio_tokens": 0,
+      "video_tokens": 0
+    },
+    "cost_details": {
+      "upstream_inference_cost": 0.000188,
+      "upstream_inference_prompt_cost": 8.3e-05,
+      "upstream_inference_completions_cost": 0.000105
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 32,
+      "image_tokens": 0,
+      "audio_tokens": 0
+    }
+  },
+  "answer": "408",
+  "reasoning_chars": 60,
+  "reasoning": "Computed the product and planned to respond with the result.",
+  "reasoning_details": [
+    {
+      "type": "reasoning.summary",
+      "summary": "Computed the product and planned to respond with the result.",
+      "format": "unknown",
+      "index": 0
+    },
+    {
+      "type": "reasoning.encrypted",
+      "data": "rsn_eyJhbGciOiJFUzI1NiIsInR5cCI6ImFyY2grandzIiwicHJvZmlsZSI6ImFyY2gtMSIsImlzcyI6ImF3cyIsImtpZCI6ImN2T1V0a0VTWW5rbTFlb2FQSGRoQlgzU0JaenJuc2ZzREQ3M2h6SU1JdmsiLCJjZXJ0aWZpY2F0ZSI6ImV5SmhiR2NpT2lKRlV6STFOaUlzSW5SNWNDSTZJbUZ5WTJndGMybG5ibVZ5SzJwM2N5SXNJbkJ5YjJacGJHVWlPaUpoY21Ob0xURWlMQ0pwYzNNaU9pSmhkM01pTENKcmFXUWlPaUpGUVhkSVJEWm9aWGMwV1RkR05rTlNUbWhmVjJobldsQjZOVlJQZFZCUGRVeHZTRXBmYlhjdFRFNUJJbjAuZXlKcWQyc2lPbnNpYTNSNUlqb2lSVU1pTENKamNuWWlPaUpRTFRJMU5pSXNJbmdpT2lKUlVtdE5Sa3BxVkZoMU1qRjBaa2MyU1dSTk9Wb3pjR2xLZEVwdmFVMHdSME5PUzFNNE1UWkVPVmRGSWl3aWVTSTZJa3hvTW5aTllURTBXbXBWTjJGb1dGcG5jRTV0ZFhJMFkwd3RkbWx2TTJWZlFXVlRWVzVQVVhWVk16Z2lMQ0oxYzJVaU9pSnphV2NpTENKaGJHY2lPaUpGVXpJMU5pSXNJbXRwWkNJNkltTjJUMVYwYTBWVFdXNXJiVEZsYjJGUVNHUm9RbGd6VTBKYWVuSnVjMlp6UkVRM00yaDZTVTFKZG1zaWZTd2ljSEp2ZG1sa1pYSnpJanBiSW1GdFlYcHZiaUpkTENKM2NtbDBaVjltY205dElqb3hOems0TWpZek5qVTVMQ0ozY21sMFpWOTFiblJwYkNJNk1UYzVPRE0xTURBMU9Td2ljbVZoWkY5MWJuUnBiQ0k2TVRnNU16TTJPVFl3TUgwLnUxNElDMVE2cVRUYUVxY2NLOVhqX0g3djhrdTBfNXV0ME9XUW8wdzJKZHMtaUVmci1ueDhJRVNQRmZkR3ZMV0lDWWM3ZWdNX21XS0x5OTRPN0hTYWJnIiwiaXNzX21ldGEiOnsicm91dGluZyI6IkNNSDY1NTM1In19.eyJwcm90ZWN0ZWQiOiJleUppY21GdVkyaGZhV1FpT2lKM1RHVmlWV2d3TjFSNk1UZHJWVzVDY1RCemJrRm5JaXdpYzJGc2RDSTZJbFppWlVKcmFIRjBiaTFhVG1GdVVucE9jVU52Ym5sNWF6RkNWR2xaYm10U1NrWTRZV2RxTm5sT1FrMGlMQ0pqYjI1MFpXNTBYMjV2Ym1ObElqb2lZWGhzYTA0NWRFcDNSMHRTTlVSeGF5SXNJbkpsWTJsd2FXVnVkSE1pT2x0N0luQnNZWFJtYjNKdElqb2lZWGR6SWl3aWEybGtJam9pYUdVMlFrSkpOME5SV1c5clMwSm1Ta1JUUkhSck1tWjNOalUyYmxGWlgzcFlUVVppTUZwRFVUVlZZeUlzSW1WdVkzSjVjSFJsWkY5aWNtRnVZMmdpT2lKS1ptSlRWMGwwWHkxMWEzVnBjbFZLV1dKYVQyeHNSemRZUmpsRWJuQklOVGxNTUhGWFdXWnFjbGg2TlZZMlNsWlBWRzlFVVdKNGVXb3RVa05sWkVkM2NEZFdWRFEzZGxoRldrcFRYM0V3TFZsb1FVVkZkM2sxV1dRdGVFbExRWFphVHpKUFZXVk9aMWhFUnpORGExQlRXRzFtTlRSSWQxQmlXVzlvVkRGbFYyUkNhV2xLWkVselRFMVdjRXB4ZDI1UFJuRjVUMFkxZFhCYWNrZEphVWxmUlVGblIxSXlRM2hPY2tNNFJUbERZbEJ6UVc1VVkxQk5PVVZsV0hSV05FbGlRbEZvTmkxbFpESkpTRXR3Ykdsa2RtWlhRV0ZHVTFCc1FVcFlhVk4yWkhwbWFWcG1iV0l6TUVsT1ZXOUlSMkpmU2tjeWJUZ3hlWFo1VnpJNVpVaEROelZIZWt0MVpFSkJZMjVNWDI1S01rMXRRa296ZWxSNlpXbFphVkUzV1hWU1ptaG9PSGgyUTFSVVduZHRlWFpVTVhab1dGQXhjbGROZW01bmJuVklXRFZCU21kVFJGbFBVazlUV0Vwb1FuaEdkR3hqUjBOM2IwNXRhRUkyV0dOT1IwUkZiRXg1U0dOVFpHTnlZM1pqZWpreFRXeG9NbFZ6TVZVd2VtVkhSakpRY1dkbGRETjZaMHh6UkhaUlFYZHRRblpLVTIxbVNXTkRVVmRDV0hkS2FIaGpTWGxXVWxkNlNYZE9VbFJqVnpRM1Ftd3dlV3BXVXpGbVpYRjVMVlk0ZUhWSlUzUkVTa2RpY0hSU1ZIZE1lbVEwUzNGQmJuRXRTQzFNTTFob2VqaHRUakE0Wm10dGNWSjJiVFZqWWs1WGFFVkdSbVZ1V0cxS2FURkhUMGx4U3lKOVhYMCIsImNpcGhlcnRleHQiOiJJTU5BQ2Nobm5tT3RfZWRGZE9YeWczdVQyd3VmM2FNTXlTQ29jd3Fqb01IV1BaaWdiZ1RtbGljdGRoYlFINkdoVFpUb0NOaWhCZTFra3p6WUFPWmhWbFpnT1cyeFBWM1RVVkpFQ1VwWVZ4QTVaQ1RMRmx1Z1owMmdBdU5rSnpaN2IxWlFJUVJtV2NsZkZaV1JWLWNmUlNDVjhqR1FoM2lsdnRvRkdNQTZPckh1bnZSR3BORHFyOEFzVHdpUGE3am9YVXRQUU52M2FZYVBMUzQ2MmFIQjdfUlJZMmRSUF9qRFcwS0FVX19keTBpN0ZKSnBiZVR3V082a09ldUNNemVhWG80ajd6a3ZmRktjdURubkd2QUczT25sZTF0d0otQnB6NENDWlNfeElmQ3lqYTZfYVpBR2lRUjRfRlVvN2stTS1vTXNrUXRkOGFvQjhsTlp4ZDJyaUI4MVlhdGF1YjZWY1dRQVpkN1dPeGg0dng3ODVYWGFGUUo3T0JqTUtqbHNDRncxekRvb1Byd29aOGdieGhDdDhMN2VIWjc3V0xMNElzYTRGTHFSSl9LcWxVaUY5dldITkpNRzdQM1AyNkVQUnpIU3dvakQteV9uY3M5N1dqUnA2RjFMS0dROHlsMDZNZ1k2UlFvWUE4RlUwN2t2dHp5Wm9yRHg1b0pSSFpmeHJsdXkyMjhCSjk5clU1ZzY1UUE2aXJtUVVfbWtrQkN3bmcwaHM1RFBlWFotYmxOMEhiVlJTaV93RWhsTFNzSkZPU29oRzZUV0tMOWUwcjJHZkhLUXJOc1g3N0QyRXMtX0VKc2d2ZUFBRDJmRUJPZlMwb3dCbjZZM3hGRXdJaGZETmZQZ0twOVljODhSdFNGU2k3LU5uZjFCR2NGc2g1ektPcW9IME92LW5BdE9XQTVKVTJ4bzFCaERpM2xMckVZemJpM1BQczF3dEN6anV2YUx1dmxqc3Y1MmgtMnlNUFFvOVBoSWJzRXNxX2VZcWtQODJkTzFYX1FGdUVVQzBuR0dIX2o0WVA3N29mSklnMkR3TXJ4cDU4d1IzY0pzeUlXNjlZdllNRzc5YVhNUEFkVGFYVTVqU0Y5WFoyYWxDcmk1eHNfc05iRWZaNUUifQ.PtBPTmfITbhOpeRGzpyzeqyphT9WXGA-CQIT9OIWXD1a_6Ou9_r4eJE6-q8CqS2C0zlS-hbjrTKRCkcHo-lhqg.eyJlbmRwb2ludF9zbHVnIjoiYW1hem9uL2VyZ28tMS4wLTIwMjYxMjAxfGFtYXpvbi1iZWRyb2NrL2dsb2JhbCJ9",
+      "format": "unknown",
+      "id": "rs_182d34b800665628acd8b6894ee503bc",
+      "index": 1
+    }
+  ],
+  "reasoning_detail_types": [
+    "reasoning.encrypted",
+    "reasoning.summary"
+  ],
+  "reasoning_tokens": 32
+}

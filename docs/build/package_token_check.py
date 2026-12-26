@@ -62,7 +62,9 @@ Once a reply has been written it is no longer a guess. send_audit_round.py's
 second request -- the Part 7 material, sent after the reply to the first is
 committed -- carries that reply, and its reasoning, as they were written. That
 request is counted exactly (`check_known`): rendered with the real reply in it,
-plus the reserve for the reply still to come.
+plus the reserve for the reply still to come. Reasoning that comes back sealed, as
+round 9's auditor sends it, cannot be rendered; send_audit_round.py adds the number
+of tokens the provider counted when it was written.
 
 A request fits when prompt + reserve <= context, the same comparison a provider
 makes when it accepts or refuses `max_tokens`.
@@ -196,6 +198,7 @@ def _render_mimo(user_messages, replies=()):
 # with an empty reply between, and for two with a written reply and its reasoning
 # between (the commit that adds this entry). What Amazon Bedrock puts around a
 # request itself is not published; the provider's own count after a send shows it.
+# On the probe of 26 December 2026 it was 18 tokens: 83 by Bedrock's count, 65 here.
 _ERGO_SYSTEM = ("You are Ergo, a model built by Amazon. You are a helpful agent that "
                 "is good at everything. Do not present yourself as a real human being; "
                 "act as a helpful assistant.")

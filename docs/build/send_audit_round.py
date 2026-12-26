@@ -52,13 +52,12 @@ Repointed for round 9 (Amazon Ergo 1.0, pinned to Amazon Bedrock) on 24 December
     built by build_audit_package.py;
   * the model is asked for by its dated checkpoint, and the provider's record
     must name that checkpoint: a reply from any other is reported, and Part 7
-    is not sent after one. The dated name was taken for Xiaomi's model on
-    17 October and for OpenAI's on 21 December; for Ergo it is not yet tried,
-    and the probe is the first request to use it;
+    is not sent after one. OpenRouter took Ergo's dated name on 26 December, for
+    the probe;
   * one provider and no order after it, as ruled, so --provider is gone;
   * the two replies have caps of their own (THE TWO REPLIES' CAPS, below);
-  * the kinds of reasoning the provider returned are recorded, with any part
-    of it that is not plain text (THE FIRST REPLY'S REASONING, below).
+  * the reasoning comes back in blocks, one of them sealed, and goes back in
+    them (THE FIRST REPLY'S REASONING, below).
 
 Six failures in this project's audit history are what this script exists to
 make impossible (until 29 September this line said three and listed four; it
@@ -125,9 +124,9 @@ script assembles both messages, hashes them, runs the token check when given the
 tokenizer folder, prints the sizes, the cost and the runs on record, and
 stops. --send makes a probe of its own; the dry run makes none.
 
-    --probe       sends the reasoning probe and stops. It is a question with
-                  nothing of the project in it, needs no package, and is paid
-                  (under three cents). What came back goes whole to
+    --probe       sends the reasoning probe and stops: three short requests
+                  with nothing of the project in them. It needs no package, and
+                  is paid (under eight cents). What came back goes whole to
                   .run_tests_cache/round9_probe.json, which git does not see
                   (THE PROBE ON ITS OWN, below).
     --send        sends the first message (the instruction and Parts 1-6's
@@ -136,12 +135,14 @@ stops. --send makes a probe of its own; the dry run makes none.
                   and round9_ergo-1.0_run<N>_<date>/ for run N after it.
                   Refused once the round has had MAX_RUNS runs, when the
                   first message is not the bytes every earlier run sent, and
-                  when its own probe shows no reasoning or was not served by
-                  the pinned provider and checkpoint.
+                  when its own probe shows no reasoning, was not served by the
+                  pinned provider and checkpoint, or shows that the reasoning
+                  sent back is not read.
     --send-part7  sends the second request: the first message again, the
                   first reply as written, and the Part 7 material. Refused
-                  unless turn1_report.md, turn1_reasoning.txt and
-                  turn1_run_metadata.json are committed and unchanged, the
+                  unless turn1_report.md, turn1_reasoning.txt,
+                  turn1_reasoning_details.jsonl and turn1_run_metadata.json
+                  are committed and unchanged, the
                   reply finished with finish_reason=stop, the provider and
                   the checkpoint reported were the pinned ones, the report is
                   not empty, the first message rebuilds to the same bytes it
@@ -176,16 +177,29 @@ provider's count decides afterwards which one reached the model. It did: the
 count of round 8's one Part 7 request was, to the token, the one with the
 reasoning in it (658,197; round8_mimo-v2.6-pro_run2_2026-10-04).
 
-Ergo's template (at 6c3135e) reads it from `reasoning_content` alone too, read
-from the file on 24 December 2026. OpenRouter's guide calls `reasoning_content`
-an alias of `reasoning`, so the field stays as it was. What is open is what
-Bedrock returns. Its model card lists summarised reasoning, and one user of its
-own API got encrypted blocks with no text to read. So the text this script
-saves and sends back may be a summary, or empty, and an empty one is not sent.
-The probe shows which before the audit goes out: it prints the kinds of
-`reasoning_details` that came back. A part that is not plain text is kept in
-turn1_reasoning_details.jsonl, since it cannot be asked for again; sending it
-back is not built, because nothing seen yet says what form it has.
+For round 9 the reasoning is not text. The probe of 26 December 2026
+(docs/audit_reports/round9-probe_ergo-1.0_2026-12-26/) brought back two blocks in
+`reasoning_details`: a summary of it, which is also all that the `reasoning`
+string holds, and the reasoning itself, sealed, which only Amazon can open. Sent
+back as before, the summary would have stood in for the reasoning. OpenRouter's
+guide has blocks like these sent back in `reasoning_details`, unchanged and in
+their order, and the string only for a model that returns its reasoning as plain
+text (its reasoning-tokens guide, a copy of 5 November 2026). So:
+
+  * every block is kept as it came, in turn1_reasoning_details.jsonl, since it
+    cannot be asked for again; its hash is on record, and it is committed before
+    Part 7 like the report;
+  * the pieces a stream brings are put together as OpenRouter's own client does
+    it (join_reasoning_details), and go back with the reply (reply_message). The
+    string is sent only when no block came;
+  * one endpoint is pinned, not the slug that covers both of Bedrock's
+    (PROVIDER_SLUG). The sealed block ends in the name of the endpoint that wrote
+    it, and by the report of another program that sends such blocks back,
+    OpenRouter refuses one at any other endpoint;
+  * the token check cannot read a sealed block. It takes the reasoning tokens
+    the provider counted when the block was written.
+
+Whether Amazon reads the block again is what the probe's second question shows.
 
 ROUND 7'S SECOND RUN
 
@@ -224,13 +238,18 @@ runs in all. The design below is Claude's under the delegation of
 THE PROBE ON ITS OWN
 
 Added 25 December 2026 (PHASE7_DECISIONS.md, "Decision, 25 December 2026 --
-round 9's package ..."). Three things are not known until Ergo is asked
-something: whether OpenRouter takes its dated name, whether Bedrock's endpoint
-takes data_collection "deny", and in what form its reasoning comes back. The
-last can need code before the audit goes out, since sending back a part that is
-not plain text is not built. As a part of --send the probe would show it with the
-audit on its way a moment later. The two scripts written after this one read who
-served their probe before they sent anything, and now this one does too.
+round 9's package ..."), because the form in which Ergo's reasoning comes back
+could need code before the audit goes out. It did. The first probe, of 26
+December, was one question: the dated name was taken, data_collection "deny" was
+taken, and the reasoning came back sealed.
+
+Since then it is three requests (PHASE7_DECISIONS.md, "Decision, 26 December 2026
+-- Ergo's reasoning comes back sealed ..."). The first is that question. The
+second follows on its answer, and is asked twice: with the answer's reasoning
+sent back as --send-part7 sends it, and without. The provider's own count of what
+went in has to be higher with it, by the reasoning's length. A block that is
+refused, or taken and dropped, is found out here for a cent and not after the
+first of the round's two runs. --send makes the same probe.
 
 NO SEARCHING
 
@@ -240,6 +259,21 @@ plugins page, a copy of 5 November 2026), and Bedrock's endpoints give Ergo a we
 search of their own (its endpoints API, 25 December). The repository is public
 and its documents name the four held-back defects and hold every earlier report.
 No request names a tool.
+
+NOTHING LOST WITHOUT A WORD
+
+Added 26 December 2026, to how a reply is read off the connection:
+
+  * its lines are split where they end and nowhere else (event_lines). Until then
+    they were split at U+2028, U+2029 and U+0085 too, which JSON leaves as they
+    are inside a text, and the piece of the reply that held one was dropped;
+  * what still cannot be read is counted, and an error the provider sends in the
+    middle of a reply is kept, or the connection's own when it breaks. Each is a
+    warning, and so is any end but "stop";
+  * a send that broke off before any of the reply came is not a run (Viktor's
+    answer of 30 September), and is no longer recorded as one;
+  * a sealed reasoning is silent while it is written, so the progress line comes
+    every half minute whether or not anything has arrived.
 
 Usage (from the repository root):
 
@@ -276,11 +310,14 @@ ROUND = "round9"
 # OpenRouter resolves it to on the day (`amazon/ergo-1.0`, resolved to this on
 # 24 December 2026, its models API).
 MODEL = "amazon/ergo-1.0-20261201"
-# The provider: OpenRouter's slug, and the name its generation record reports.
-# One, with no order after it (PHASE7_DECISIONS.md, "Ruling, 24 December 2026 --
-# Amazon's audit sends Ergo 1.0 ..."): of the twelve endpoints that serve Ergo
-# only Bedrock's two are Amazon's own, and the slug covers both.
-PROVIDER_SLUG = "amazon-bedrock"
+# The endpoint, by OpenRouter's full slug, and the name its generation record gives
+# the provider. One, with no order after it (PHASE7_DECISIONS.md, "Ruling, 24
+# December 2026 -- Amazon's audit sends Ergo 1.0 ..."): of the twelve endpoints that
+# serve Ergo only Bedrock's two are Amazon's own. Until 26 December the slug was
+# "amazon-bedrock", which covers both, and either could answer; a sealed block of
+# reasoning belongs to the one that wrote it (THE FIRST REPLY'S REASONING, the
+# docstring). This is the one that answered that day's probe, and the cheaper.
+PROVIDER_SLUG = "amazon-bedrock/global"
 PROVIDER_NAME = "Amazon Bedrock"
 # The entry in package_token_check.MODELS that is this model: its tokenizer,
 # its chat template, its context and its maximum output.
@@ -295,9 +332,9 @@ TOKEN_CHECK_MODEL = "ergo-1.0"
 # 20:45, and the same. To be read again at the send.
 #
 # data_collection stays "deny". AWS's model card says that prompts to Ergo on
-# Bedrock are not kept and train nothing; whether OpenRouter classes the endpoint
-# so is what the probe shows. A refusal is a 404 (see send()), and the answer to
-# one is not to drop "deny".
+# Bedrock are not kept and train nothing, and the endpoint answered the probe of
+# 26 December under it. A refusal is a 404 (see send()), and the answer to one is
+# not to drop "deny".
 #
 # THE CAPS (the docstring). Reasoning counts against the output cap: AWS's page
 # says so of max_completion_tokens. Before it, the longest first reply on record
@@ -311,10 +348,10 @@ COUNT_SLACK_TOKENS = 2_048
 # 24 December this named Kimi K3's 41,861 of round 4.
 LARGEST_PRIOR_RESPONSE = 80_023
 
-# USD per token: the dearer of the two endpoints, so that the estimate holds
-# whichever answers.
-PRICE_IN = 1.10 / 1_000_000
-PRICE_OUT = 3.30 / 1_000_000
+# USD per token at that endpoint; the probe of 26 December was billed at exactly
+# these.
+PRICE_IN = 1.00 / 1_000_000
+PRICE_OUT = 3.00 / 1_000_000
 
 # The first message: the instruction first, then the files it goes with. The
 # set is asserted exactly: an extra or missing file aborts the run, because
@@ -393,11 +430,13 @@ CLOSED_RUNS = {
 # much it reasons, and OpenRouter's models API gives it mandatory reasoning and no
 # list of efforts (both read on 24 December 2026).
 REASONING = {"enabled": True}
-# The probe: a question with nothing from the package in it, and a small
-# ceiling. 8,192 is the least AWS's page says to give Ergo, since it reasons
-# before it answers; at the prices above it costs under three cents. A reply
-# cut off at the ceiling still shows whether reasoning happened.
+# The probe: two questions with nothing from the package in them, the second asked
+# twice, and a small ceiling. 8,192 is the least AWS's page says to give Ergo, since
+# it reasons before it answers; at the prices above the three requests cost under
+# eight cents, and the one of 26 December cost 0.0002 USD. A reply cut off at the
+# ceiling still shows whether reasoning happened.
 PROBE_PROMPT = "What is 17 multiplied by 24? Reply with the number only."
+PROBE_SECOND = "Add 5 to that number. Reply with the number only."
 PROBE_MAX_TOKENS = 8_192
 # Where --probe writes what came back: a folder git ignores, so that it does not
 # stand in the way of a delivery (land.py), and a later session can read it.
@@ -523,15 +562,47 @@ def build_request_body(payload: str, allow_data_collection: bool) -> dict:
     return _request([{"role": "user", "content": payload}], allow_data_collection)
 
 
-def build_part7_request_body(payload: str, reply_reasoning: str, reply_answer: str,
-                             part7_payload: str, allow_data_collection: bool,
-                             max_tokens: int) -> dict:
-    """The second request: the first message again, the first reply as it was
-    written -- its answer, and its reasoning when any text of it came back --
-    and the Part 7 material, with the cap check_part7_send found room for."""
-    reply = {"role": "assistant", "content": reply_answer}
-    if reply_reasoning:
-        reply["reasoning"] = reply_reasoning
+def join_reasoning_details(pieces: list[dict]) -> list[dict]:
+    """The blocks that a stream's pieces make up, in their order. A summary, like
+    plain text, comes in many pieces: those that follow each other are one block,
+    and a signature ends a block of text. Any other piece, a sealed block above
+    all, is whole as it comes. This is what OpenRouter's own client does
+    (github.com/OpenRouterTeam/ai-sdk-provider at 89cf032, src/chat/index.ts). By
+    its comments, pieces sent back unjoined break the next request, and their
+    `index` does not say which belong together."""
+    text_of = {"reasoning.summary": "summary", "reasoning.text": "text"}
+    blocks: list[dict] = []
+    for piece in pieces:
+        kind = piece.get("type")
+        last = blocks[-1] if blocks else {}
+        if kind in text_of and last.get("type") == kind and not last.get("signature"):
+            field = text_of[kind]
+            last[field] = (last.get(field) or "") + (piece.get(field) or "")
+            for key in ("signature", "format"):
+                if piece.get(key) and not last.get(key):
+                    last[key] = piece[key]
+        else:
+            blocks.append(dict(piece))
+    return blocks
+
+
+def reply_message(answer: str, reasoning: str, blocks: list[dict]) -> dict:
+    """An earlier reply as it goes back: its answer, and its reasoning in the form
+    it came in -- the blocks when there are any, the text when only text came, and
+    neither when nothing did."""
+    message = {"role": "assistant", "content": answer}
+    if blocks:
+        message["reasoning_details"] = blocks
+    elif reasoning:
+        message["reasoning"] = reasoning
+    return message
+
+
+def build_part7_request_body(payload: str, reply: dict, part7_payload: str,
+                             allow_data_collection: bool, max_tokens: int) -> dict:
+    """The second request: the first message again, the first reply as
+    reply_message() makes it, and the Part 7 material, with the cap
+    check_part7_send found room for."""
     return _request(
         [{"role": "user", "content": payload}, reply,
          {"role": "user", "content": part7_payload}],
@@ -539,10 +610,24 @@ def build_part7_request_body(payload: str, reply_reasoning: str, reply_answer: s
 
 
 def build_probe_body(allow_data_collection: bool) -> dict:
-    """The reasoning probe: one short question, with the same model, pins and
-    reasoning request as a real send, and a small output ceiling."""
+    """The probe's first question, with the same model, pins and reasoning request
+    as a real send, and a small output ceiling."""
     return _request([{"role": "user", "content": PROBE_PROMPT}], allow_data_collection,
                     PROBE_MAX_TOKENS)
+
+
+def build_probe_second_body(first: dict, with_reasoning: bool,
+                            allow_data_collection: bool) -> dict:
+    """The probe's second question, after the first one's answer as it came, which
+    goes back with its reasoning, as Part 7's request sends it, or without."""
+    answer = first.get("answer") or ""
+    reply = reply_message(answer, "", [])
+    if with_reasoning:
+        reply = reply_message(answer, first.get("reasoning") or "",
+                              join_reasoning_details(first.get("reasoning_details") or []))
+    return _request([{"role": "user", "content": PROBE_PROMPT}, reply,
+                     {"role": "user", "content": PROBE_SECOND}],
+                    allow_data_collection, PROBE_MAX_TOKENS)
 
 
 # --- the token check ---------------------------------------------------------
@@ -595,27 +680,34 @@ def check_first_send(tokenizer_dir, payload, part7_payload, models=None,
 
 
 def check_part7_send(tokenizer_dir, payload, reply_reasoning, reply_answer,
-                     part7_payload, models=None, counter_factory=None) -> dict:
-    """The second request, counted exactly with the first reply as written.
-    Counted both with its reasoning (what is sent) and without (for comparison
-    with the provider's own count afterwards). The reply gets the room that is
-    left, up to MAX_OUTPUT_TOKENS; raises SystemExit when that is less than
-    PART7_MIN_OUTPUT_TOKENS."""
+                     part7_payload, sealed_tokens=None, models=None,
+                     counter_factory=None) -> dict:
+    """The second request, counted with the first reply as written. Counted both
+    with its reasoning (what is sent) and without (for comparison with the
+    provider's own count afterwards). Reasoning that came back as text is counted;
+    `sealed_tokens` stands for reasoning that came back sealed, which cannot be.
+    The reply gets the room that is left, up to MAX_OUTPUT_TOKENS; raises
+    SystemExit when that is less than PART7_MIN_OUTPUT_TOKENS."""
     spec = _token_spec(models)
     factory = counter_factory or token_check.load_counter
     texts = [payload, part7_payload]
     try:
         token_check.verify_tokenizer_dir(spec, tokenizer_dir)
         count = factory(spec, tokenizer_dir)
-        with_reasoning = count(spec.render(texts, replies=[(reply_reasoning, reply_answer)]))
         answer_only = count(spec.render(texts, replies=[("", reply_answer)]))
+        if sealed_tokens is None:
+            with_reasoning = count(spec.render(texts, replies=[(reply_reasoning,
+                                                                reply_answer)]))
+        else:
+            with_reasoning = answer_only + sealed_tokens
     except token_check.CheckError as exc:
         raise SystemExit(f"CHECK NOT MADE: {exc}\nNothing was sent.")
     room = spec.context_tokens - COUNT_SLACK_TOKENS - with_reasoning
     cap = min(MAX_OUTPUT_TOKENS, room)
     print(f"model          {spec.name}  ({spec.hf_repo} @ {spec.hf_revision[:7]})")
     print(f"request 2      {with_reasoning:>11,} tokens with the first reply's reasoning "
-          f"(sent); {answer_only:,} with its answer only")
+          f"(sent{'' if sealed_tokens is None else ', sealed: the provider counted it'}); "
+          f"{answer_only:,} with its answer only")
     print(f"left alone     {COUNT_SLACK_TOKENS:>11,} tokens of {spec.context_tokens:,}")
     if cap < PART7_MIN_OUTPUT_TOKENS:
         raise SystemExit(f"VERDICT        DOES NOT FIT -- {room:,} tokens are left for the "
@@ -667,12 +759,15 @@ def _uncommitted(repo_root: Path, paths: list[Path]) -> list[str]:
     return problems
 
 
-def verify_first_reply(run_dir: Path, repo_root: Path, payload_sha256: str) -> tuple[str, str, dict]:
+def verify_first_reply(run_dir: Path, repo_root: Path,
+                       payload_sha256: str) -> tuple[str, str, list[dict], dict]:
     """Everything that must hold before Part 7 may be sent. Returns (reasoning,
-    answer, turn-1 metadata); raises SystemExit, sending nothing, otherwise."""
+    answer, reasoning blocks, turn-1 metadata); raises SystemExit, sending
+    nothing, otherwise."""
     meta_path = run_dir / f"{TURN1}run_metadata.json"
     report_path = run_dir / f"{TURN1}report.md"
     reasoning_path = run_dir / f"{TURN1}reasoning.txt"
+    details_path = run_dir / f"{TURN1}reasoning_details.jsonl"
     if not meta_path.is_file():
         raise SystemExit(f"no first reply recorded in {run_dir} ({meta_path.name} is "
                          "missing). Send the first message with --send.")
@@ -698,7 +793,8 @@ def verify_first_reply(run_dir: Path, repo_root: Path, payload_sha256: str) -> t
         problems.append("the first message does not rebuild to the bytes it was sent "
                         "as: the package changed after the first send")
     texts = {}
-    for path, key in ((report_path, "report_sha256"), (reasoning_path, "reasoning_sha256")):
+    for path, key in ((report_path, "report_sha256"), (reasoning_path, "reasoning_sha256"),
+                      (details_path, "reasoning_details_sha256")):
         if not path.is_file():
             problems.append(f"{path.name} is missing")
             continue
@@ -707,11 +803,13 @@ def verify_first_reply(run_dir: Path, repo_root: Path, payload_sha256: str) -> t
             problems.append(f"{path.name} is not the file the first send wrote "
                             "(its SHA-256 differs from the one recorded)")
         texts[path] = raw.decode("utf-8")
-    problems += _uncommitted(repo_root, [report_path, reasoning_path, meta_path])
+    problems += _uncommitted(repo_root, [report_path, reasoning_path, details_path, meta_path])
     if problems:
         raise SystemExit("Refusing to send Part 7. Nothing was sent.\n  "
                          + "\n  ".join(problems))
-    return texts[reasoning_path], texts[report_path], meta
+    blocks = join_reasoning_details(
+        [json.loads(line) for line in texts[details_path].split("\n") if line])
+    return texts[reasoning_path], texts[report_path], blocks, meta
 
 
 def _holds_a_run(run_dir: Path) -> bool:
@@ -829,28 +927,54 @@ def reasoning_tokens(usage) -> int | None:
     return value if isinstance(value, int) and not isinstance(value, bool) else None
 
 
+def event_lines(resp):
+    """A reply's lines as text, split where the connection ends them and nowhere
+    else. Bytes split at line feeds and carriage returns alone, and JSON holds
+    neither inside a text. Split as text, which iter_lines(decode_unicode=True)
+    does, a line also ends at U+2028, U+2029 and U+0085, which JSON leaves as they
+    are. A byte that is not UTF-8 becomes U+FFFD and stops nothing."""
+    for line in resp.iter_lines():
+        yield line.decode("utf-8", errors="replace")
+
+
+def stream_events(lines, unread: list, each_line=None):
+    """The events of a stream of server-sent lines, up to its [DONE]. A line that
+    should hold one and cannot be read goes to `unread`. `each_line` is called at
+    every line, the keep-alives (": OPENROUTER PROCESSING") among them."""
+    for line in lines:
+        if each_line is not None:
+            each_line()
+        if line.startswith("data:"):
+            data = line[5:].strip()
+            if data == "[DONE]":
+                return
+            try:
+                event = json.loads(data)
+            except json.JSONDecodeError:
+                event = None
+            if isinstance(event, dict):
+                yield event
+                continue
+        elif not line or line.startswith((":", "event:", "id:", "retry:")):
+            continue
+        unread.append(line[:300])
+
+
 def read_stream(lines) -> dict:
     """What a streamed reply carried, from its server-sent-event lines: the
     generation id, the finish reason, the usage block, the answer and the
-    reasoning as text, and the reasoning_details there were, with their kinds.
-    Used by the probe; send() keeps its own loop, which writes to disk as it
-    reads."""
+    reasoning as text, the reasoning_details there were, with their kinds, and
+    any error or line that could not be read. Used by the probe; send() keeps its
+    own loop, which writes to disk as it reads."""
     got = {"generation_id": None, "finish_reason": None, "usage": None,
            "content": "", "reasoning": "", "reasoning_details": [],
-           "reasoning_detail_types": []}
-    for raw_line in lines:
-        if not raw_line or not raw_line.startswith("data: "):
-            continue  # blank lines and OPENROUTER PROCESSING keep-alives
-        data = raw_line[6:].strip()
-        if data == "[DONE]":
-            break
-        try:
-            event = json.loads(data)
-        except json.JSONDecodeError:
-            continue
+           "reasoning_detail_types": [], "stream_errors": [], "unread_lines": []}
+    for event in stream_events(lines, got["unread_lines"]):
         got["generation_id"] = event.get("id") or got["generation_id"]
         if event.get("usage"):
             got["usage"] = event["usage"]
+        if event.get("error"):
+            got["stream_errors"].append(event["error"])
         for choice in event.get("choices") or []:
             delta = choice.get("delta") or {}
             got["content"] += delta.get("content") or ""
@@ -864,8 +988,8 @@ def read_stream(lines) -> dict:
 
 
 def probe_reasoning(body: dict, api_key: str) -> dict:
-    """Sends the probe and reports what came back, for the record, with who
-    served it by OpenRouter's own record. Decides nothing: probe_problems()
+    """Sends one request of the probe and reports what came back, for the record,
+    with who served it by OpenRouter's own record. Decides nothing: run_probe()
     does."""
     import requests  # pinned at 2.32.5 in requirements.txt
 
@@ -878,11 +1002,11 @@ def probe_reasoning(body: dict, api_key: str) -> dict:
         stream=True,
         timeout=(30, 300),
     )
-    resp.encoding = "utf-8"  # as in send(): the header names no charset
+    resp.encoding = "utf-8"  # for resp.text, as in send(): the header names no charset
     if resp.status_code != 200:
         return {"http_status": resp.status_code, "error": resp.text[:2000],
                 "reasoning_tokens": None}
-    got = read_stream(resp.iter_lines(decode_unicode=True))
+    got = read_stream(event_lines(resp))
     gen_id = got["generation_id"]
     record = _fetch_generation(requests.Session(), api_key, gen_id) if gen_id else None
     row = (record or {}).get("data", record or {})
@@ -893,34 +1017,88 @@ def probe_reasoning(body: dict, api_key: str) -> dict:
         "model_reported": row.get("model"),
         "finish_reason": got["finish_reason"],
         "usage": got["usage"],
-        "answer": got["content"][:200],
+        "answer": got["content"],
         "reasoning_chars": len(got["reasoning"]),
-        "reasoning": got["reasoning"][:2000],
+        "reasoning": got["reasoning"],
         "reasoning_details": got["reasoning_details"],
         "reasoning_detail_types": got["reasoning_detail_types"],
         "reasoning_tokens": reasoning_tokens(got["usage"]),
+        "stream_errors": got["stream_errors"],
+        "unread_lines": got["unread_lines"],
     }
 
 
-def probe_problems(probe: dict) -> list[str]:
-    """What stands in the way of the audit after this probe; empty when nothing
-    does. The provider's record must name the pinned provider and checkpoint, as
-    it must for the reply itself: found out here it costs three cents, and there
-    one of the round's two runs."""
+def answer_problems(probe: dict) -> list[str]:
+    """What is wrong with one answer of the probe, whatever it was asked. The
+    provider's record must name the pinned provider and checkpoint, as it must for
+    the reply itself: found out here it costs a cent, and there one of the round's
+    two runs."""
     if probe.get("http_status") != 200:
         return [f"OpenRouter refused the probe: HTTP {probe.get('http_status')}, "
                 f"{(probe.get('error') or 'no text')[:300]}"]
-    problems = []
-    if not (probe.get("reasoning_tokens") or 0) > 0:
-        problems.append("the reasoning probe shows no reasoning. Every run is sent with "
-                        "reasoning requested (ruling of 30 September 2026); why it did not "
-                        "come back is to be found out first")
+    problems = [f"the probe's answer carried an error: {json.dumps(error)[:300]}"
+                for error in probe.get("stream_errors") or []]
     for what, key, expected in (("provider", "provider_reported", PROVIDER_NAME),
                                 ("checkpoint", "model_reported", MODEL)):
         if probe.get(key) != expected:
             problems.append(f"the {what} that served the probe is "
                             f"{probe.get(key) or 'not on record'}, not {expected}")
     return problems
+
+
+def probe_problems(probe: dict) -> list[str]:
+    """What stands in the way of the audit after the probe's first answer; empty
+    when nothing does."""
+    problems = answer_problems(probe)
+    if probe.get("http_status") == 200 and not (probe.get("reasoning_tokens") or 0) > 0:
+        problems.insert(0, "the reasoning probe shows no reasoning. Every run is sent with "
+                           "reasoning requested (ruling of 30 September 2026); why it did "
+                           "not come back is to be found out first")
+    return problems
+
+
+def prompt_tokens(probe: dict) -> int | None:
+    """The tokens that went in, by the provider's count, or None when it gave none."""
+    value = (probe.get("usage") or {}).get("prompt_tokens")
+    return value if isinstance(value, int) and not isinstance(value, bool) else None
+
+
+def run_probe(record: dict, api_key: str, probe_fn, allow_data_collection: bool) -> list[str]:
+    """The whole probe (THE PROBE ON ITS OWN, the docstring). Puts what comes back
+    into `record` as it comes, and returns what stands in the way of the audit:
+    empty when nothing does. A request that has no use after the one before it is
+    not made."""
+    def ask(body):
+        return {"request": body, **probe_fn(body, api_key)}
+
+    record.update(ask(build_probe_body(allow_data_collection)))
+    show_probe(record)
+    problems = probe_problems(record)
+    if problems:
+        return problems
+    counted = []
+    for key, with_reasoning, what in (
+            ("second_with_reasoning", True, "with the first answer's reasoning sent back"),
+            ("second_without_reasoning", False, "without it, to compare")):
+        record[key] = answer = ask(build_probe_second_body(record, with_reasoning,
+                                                           allow_data_collection))
+        problems = answer_problems(answer)
+        if not problems and prompt_tokens(answer) is None:
+            problems = ["the provider gave no count of what went in"]
+        if problems:
+            return [f"the second question, {what}: {problem}" for problem in problems]
+        counted.append(prompt_tokens(answer))
+    written, read_again = record["reasoning_tokens"], counted[0] - counted[1]
+    record["reasoning_tokens_read_again"] = read_again
+    print(f"sent back       {read_again} of its {written} reasoning tokens were read again: "
+          f"{counted[0]} tokens went in with them, {counted[1]} without")
+    # The block's own marks can move the count by a token or two.
+    if read_again < written - max(3, written // 10):
+        return [f"the first answer had {written} reasoning tokens, and {read_again} of them "
+                "were read when it was sent back. Part 7 is sent with the first reply's "
+                "reasoning (ruling of 29 September 2026); why it does not arrive is to be "
+                "found out first"]
+    return []
 
 
 def show_probe(probe: dict) -> None:
@@ -934,15 +1112,15 @@ def show_probe(probe: dict) -> None:
 
 
 def probe_alone(repo_root: Path, api_key: str, probe_fn, allow_data_collection: bool) -> int:
-    """--probe: the probe, its record, and nothing after it."""
-    body = build_probe_body(allow_data_collection)
-    probe = probe_fn(body, api_key)
-    show_probe(probe)
-    path = repo_root / PROBE_RECORD
-    path.parent.mkdir(parents=True, exist_ok=True)
-    path.write_text(json.dumps({"written_utc": _utc_now().isoformat(), "request": body,
-                                **probe}, indent=2) + "\n", encoding="utf-8")
-    problems = probe_problems(probe)
+    """--probe: the probe, its record, and nothing after it. The record is written
+    whatever happens on the way: a request that was answered is paid for."""
+    record = {"written_utc": _utc_now().isoformat()}
+    try:
+        problems = run_probe(record, api_key, probe_fn, allow_data_collection)
+    finally:
+        path = repo_root / PROBE_RECORD
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text(json.dumps(record, indent=2) + "\n", encoding="utf-8")
     for problem in problems:
         print(f"\nWARNING: {problem}", file=sys.stderr)
     print(f"\nOnly the probe was sent, and nothing of the project. What came back is in "
@@ -974,10 +1152,10 @@ def send(body: dict, api_key: str, run_dir: Path, metadata: dict, prefix: str) -
     )
 
     # OpenRouter's response carries no explicit charset, so `requests` would
-    # otherwise fall back to Latin-1 (the old HTTP default) for resp.text and
-    # for iter_lines(decode_unicode=True) below -- silently mis-decoding every
-    # non-ASCII character. This is what corrupted round 6's report.md; force
-    # the encoding the API actually uses instead of trusting the header.
+    # otherwise fall back to Latin-1 (the old HTTP default) for resp.text --
+    # silently mis-decoding every non-ASCII character. This is what corrupted
+    # round 6's report.md, when the stream below was read the same way. Now
+    # event_lines() decodes the stream, and this is for an error's text.
     resp.encoding = "utf-8"
 
     if resp.status_code != 200:
@@ -991,9 +1169,10 @@ def send(body: dict, api_key: str, run_dir: Path, metadata: dict, prefix: str) -
             print(
                 "A 404 with no endpoints means the pinned provider cannot serve this\n"
                 "request under the constraints set here -- most likely the data_collection\n"
-                '"deny" policy, or max_tokens above that endpoint\'s ceiling. That is a\n'
-                "decision to make deliberately, not a flag to flip. Do not switch to Auto\n"
-                "Router.",
+                '"deny" policy, or max_tokens above that endpoint\'s ceiling, or with\n'
+                "--send-part7 a sealed block of reasoning that this endpoint did not write.\n"
+                "That is a decision to make deliberately, not a flag to flip. Do not switch\n"
+                "to Auto Router.",
                 file=sys.stderr,
             )
         return 2
@@ -1004,56 +1183,52 @@ def send(body: dict, api_key: str, run_dir: Path, metadata: dict, prefix: str) -
     content_chars = 0
     reasoning_chars = 0
     detail_types = set()
+    errors = []
+    unread = []
     last_report = time.time()
 
-    with open(report_path, "w", encoding="utf-8", newline="") as report_f, \
-         open(reasoning_path, "w", encoding="utf-8", newline="") as reasoning_f:
-        for raw_line in resp.iter_lines(decode_unicode=True):
-            if not raw_line:
-                continue
-            if raw_line.startswith(":"):  # OPENROUTER PROCESSING keep-alive
-                continue
-            if not raw_line.startswith("data: "):
-                continue
-            data = raw_line[6:].strip()
-            if data == "[DONE]":
-                break
-            try:
-                event = json.loads(data)
-            except json.JSONDecodeError:
-                continue
+    def progress():
+        nonlocal last_report
+        if time.time() - last_report >= 30:
+            elapsed = int((_utc_now() - started).total_seconds())
+            print(f"  {elapsed:>5}s  reasoning {reasoning_chars:>9,} chars  "
+                  f"report {content_chars:>9,} chars", flush=True)
+            last_report = time.time()
 
-            gen_id = event.get("id") or gen_id
-            if event.get("usage"):
-                usage = event["usage"]
-            for choice in event.get("choices") or []:
-                delta = choice.get("delta") or {}
-                text = delta.get("content")
-                if text:
-                    report_f.write(text)
-                    report_f.flush()
-                    content_chars += len(text)
-                thought = delta.get("reasoning")
-                if thought:
-                    reasoning_f.write(thought)
-                    reasoning_f.flush()
-                    reasoning_chars += len(thought)
-                for detail in delta.get("reasoning_details") or []:
-                    kind = detail.get("type") or "unnamed"
-                    detail_types.add(kind)
-                    # Plain text is in reasoning.txt already. Anything else -- a
-                    # summary, an encrypted block -- is kept as it came.
-                    if kind != "reasoning.text":
-                        with open(details_path, "a", encoding="utf-8", newline="") as f:
-                            f.write(json.dumps(detail, ensure_ascii=False) + "\n")
-                if choice.get("finish_reason"):
-                    finish_reason = choice["finish_reason"]
-
-            if time.time() - last_report >= 30:
-                elapsed = int((_utc_now() - started).total_seconds())
-                print(f"  {elapsed:>5}s  reasoning {reasoning_chars:>9,} chars  "
-                      f"report {content_chars:>9,} chars", flush=True)
-                last_report = time.time()
+    # A character that UTF-8 cannot hold is written as its escape, not raised on:
+    # half of a paid reply would be lost with it.
+    how = {"encoding": "utf-8", "errors": "backslashreplace", "newline": ""}
+    with open(report_path, "w", **how) as report_f, \
+         open(reasoning_path, "w", **how) as reasoning_f, \
+         open(details_path, "w", **how) as details_f:
+        try:
+            for event in stream_events(event_lines(resp), unread, progress):
+                gen_id = event.get("id") or gen_id
+                if event.get("usage"):
+                    usage = event["usage"]
+                if event.get("error"):
+                    errors.append(event["error"])
+                for choice in event.get("choices") or []:
+                    delta = choice.get("delta") or {}
+                    text = delta.get("content")
+                    if text:
+                        report_f.write(text)
+                        report_f.flush()
+                        content_chars += len(text)
+                    thought = delta.get("reasoning")
+                    if thought:
+                        reasoning_f.write(thought)
+                        reasoning_f.flush()
+                        reasoning_chars += len(thought)
+                    for detail in delta.get("reasoning_details") or []:
+                        # Every kind, a line each, as it came: they go back together.
+                        detail_types.add(detail.get("type") or "unnamed")
+                        details_f.write(json.dumps(detail) + "\n")
+                        details_f.flush()
+                    if choice.get("finish_reason"):
+                        finish_reason = choice["finish_reason"]
+        except requests.exceptions.RequestException as exc:
+            errors.append(f"the connection broke: {exc}")
 
     finished = _utc_now()
     metadata.update(
@@ -1071,6 +1246,9 @@ def send(body: dict, api_key: str, run_dir: Path, metadata: dict, prefix: str) -
             # them back.
             "report_sha256": _sha256(report_path.read_bytes()),
             "reasoning_sha256": _sha256(reasoning_path.read_bytes()),
+            "reasoning_details_sha256": _sha256(details_path.read_bytes()),
+            "stream_errors": errors,
+            "unread_lines": unread,
         }
     )
 
@@ -1085,6 +1263,16 @@ def send(body: dict, api_key: str, run_dir: Path, metadata: dict, prefix: str) -
         metadata["native_tokens_prompt"] = row.get("native_tokens_prompt")
         metadata["native_tokens_completion"] = row.get("native_tokens_completion")
         metadata["total_cost_usd"] = row.get("total_cost")
+
+    if not content_chars and finish_reason not in ("stop", "length"):
+        # Point 5 of the ruling of 30 September 2026: a send that fails before any
+        # reply comes back is not a run. Under this name it does not count as one.
+        broke_off = run_dir / f"{prefix}stream_error.json"
+        broke_off.write_text(json.dumps(metadata, indent=2), encoding="utf-8")
+        print(f"\nThe reply broke off before any of the report came: finish_reason "
+              f"{finish_reason!r}, {json.dumps(errors)[:600] if errors else 'no error named'}. "
+              f"It is not a run, and what came is in {broke_off}", file=sys.stderr)
+        return 2
 
     (run_dir / f"{prefix}run_metadata.json").write_text(
         json.dumps(metadata, indent=2), encoding="utf-8"
@@ -1118,6 +1306,14 @@ def send(body: dict, api_key: str, run_dir: Path, metadata: dict, prefix: str) -
             "TRUNCATED. This is the failure mode of 27 August. Do not treat the "
             "report as complete."
         )
+    elif finish_reason != "stop":
+        problems.append(f"finish_reason={finish_reason} -- the reply broke off, so the "
+                        "report is not complete.")
+    if errors:
+        problems.append(f"an error came with the reply: {json.dumps(errors)[:600]}")
+    if unread:
+        problems.append(f"{len(unread)} line(s) of the reply could not be read, so a piece of "
+                        f"the report may be missing. The first: {unread[0]!r}")
     for reported, expected in ((provider_reported, PROVIDER_NAME), (model_reported, MODEL)):
         if reported and reported != expected:
             problems.append(
@@ -1134,6 +1330,13 @@ def send(body: dict, api_key: str, run_dir: Path, metadata: dict, prefix: str) -
             "reasoning was requested and the reply carries none (no reasoning tokens, "
             "no reasoning text). The probe had shown reasoning; this reply did not. "
             "It is still a run (ruling of 30 September): score it as it stands."
+        )
+    elif prefix == TURN1 and detail_types and not detail_types & {"reasoning.encrypted",
+                                                                  "reasoning.text"}:
+        problems.append(
+            f"of the reply's reasoning only this came back: {', '.join(sorted(detail_types))}. "
+            "Part 7 would go out without the reasoning itself, which the ruling of "
+            "29 September has go back with the reply."
         )
     for problem in problems:
         print(f"\nWARNING: {problem}", file=sys.stderr)
@@ -1230,9 +1433,15 @@ def main(argv: list[str] | None = None, repo_root: Path | None = None, models=No
         if report2.exists() and report2.stat().st_size > 0 and not args.force:
             raise SystemExit(f"{report2} already holds a response. Refusing to overwrite "
                              "a paid run. Nothing was sent.")
-        reasoning1, answer1, meta1 = verify_first_reply(run_dir, repo_root, payload_sha256)
+        reasoning1, answer1, blocks1, meta1 = verify_first_reply(run_dir, repo_root,
+                                                                 payload_sha256)
+        kinds1 = [block.get("type") for block in blocks1]
+        # A sealed block is counted as what the provider counted, and at the first
+        # reply's whole cap if it gave no count.
+        sealed = ((reasoning_tokens(meta1.get("usage")) or MAX_OUTPUT_TOKENS)
+                  if "reasoning.encrypted" in kinds1 else None)
         counted = check_part7_send(args.tokenizer_dir, payload, reasoning1, answer1,
-                                   part7_payload, models, counter_factory)
+                                   part7_payload, sealed, models, counter_factory)
         commit = _git(repo_root, "log", "-1", "--format=%H", "--",
                       (run_dir / f"{TURN1}report.md").resolve()
                       .relative_to(repo_root.resolve()).as_posix()).stdout.strip()
@@ -1244,12 +1453,15 @@ def main(argv: list[str] | None = None, repo_root: Path | None = None, models=No
             "part7_payload_sha256": _sha256(part7_payload.encode("utf-8")),
             "turn1_report_sha256": meta1["report_sha256"],
             "turn1_reasoning_sha256": meta1["reasoning_sha256"],
+            "turn1_reasoning_details_sha256": meta1["reasoning_details_sha256"],
             "turn1_committed_in": commit,
-            "reasoning_carried": bool(reasoning1),
+            "reasoning_carried": bool(blocks1 or reasoning1),
+            "reasoning_carried_as": kinds1 or (["text"] if reasoning1 else []),
             "token_check": counted,
         })
-        body = build_part7_request_body(payload, reasoning1, answer1, part7_payload,
-                                        args.allow_data_collection, counted["reserve"])
+        body = build_part7_request_body(payload, reply_message(answer1, reasoning1, blocks1),
+                                        part7_payload, args.allow_data_collection,
+                                        counted["reserve"])
         prefix = TURN2
     else:
         counted = None
@@ -1288,10 +1500,9 @@ def main(argv: list[str] | None = None, repo_root: Path | None = None, models=No
         run_dir = _next_run_dir(repo_root)
     api_key = (key_fn or ask_key)()
     if prefix == TURN1:
-        probe = probe_fn(build_probe_body(args.allow_data_collection), api_key)
-        metadata["reasoning_probe"] = probe
-        show_probe(probe)
-        problems = probe_problems(probe)
+        metadata["reasoning_probe"] = {}
+        problems = run_probe(metadata["reasoning_probe"], api_key, probe_fn,
+                             args.allow_data_collection)
         if problems:
             raise SystemExit("Refusing to send. The audit was not sent; only the probe was.\n  "
                              + "\n  ".join(problems))

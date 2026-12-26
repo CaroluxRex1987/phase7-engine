@@ -13776,6 +13776,52 @@ audit request since name no model of Amazon's; Amazon Bedrock hosted two of Anth
 - The ledger's export ends on 14 September. Both times the list of clean labs was wrong, it was such an
   export that showed it. A new one before the send is Viktor's to fetch.
 
+## Decision, 26 December 2026 — Ergo's reasoning comes back sealed, so it goes back sealed, and a second probe shows before the audit whether it is read
+
+*Claude's, each point Viktor's to reverse before Ergo's send. He said yes to the probe alone that day, and
+ran it at 18:01. This entry sends and pays nothing.*
+
+**What the probe brought back** (`docs/audit_reports/round9-probe_ergo-1.0_2026-12-26/probe.json`;
+0.000188 USD). The right answer, from the pinned checkpoint at Amazon Bedrock, under `data_collection:
+deny`. Its 32 reasoning tokens came in two blocks: a summary of one sentence, and the reasoning itself,
+sealed, which only Amazon can open. The sealed block ends in the name of the endpoint that wrote it,
+`amazon-bedrock/global`, and the bill is at that endpoint's prices. 83 tokens went in where our own check
+counts 65; the check leaves 2,048 alone for what Bedrock adds.
+
+**What it showed to be missing.** The first reply's reasoning goes back with it when Part 7 is sent (ruling
+of 29 September). The script could send back text only, and would have sent the summary as if it were the
+reasoning.
+
+1. **The blocks go back whole,** which is what OpenRouter's guide asks for blocks like these, put together
+   as its own client does it. They are kept, hashed and committed like the report, and Part 7 is refused
+   without them.
+2. **One endpoint is pinned,** `amazon-bedrock/global`, and no longer both of Bedrock's. By the report of
+   another program that sends such blocks back (Hermes Agent's; seen in a search result, its page could not
+   be opened), OpenRouter refuses one at any endpoint but its own. It is the one that answered, and the
+   cheaper: a run costs at most 2.49 USD, where it was 2.74.
+3. **The probe asks a second question,** once with the first answer's reasoning sent back and once without.
+   Amazon's own count of what went in has to be higher with it, by the reasoning's length. `--send` makes
+   the same probe, and refuses when it is not.
+4. **A reply is read so that nothing is lost without a word.** Its lines were split at three rare characters
+   too, which JSON leaves as they are inside a text, and the piece that held one was dropped. An error in
+   the middle of a reply was not recorded. And a send that broke off before any reply came would have
+   counted as one of the round's two runs, against point 5 of the ruling of 30 September.
+
+**What it weakens.**
+
+- With one endpoint pinned, nothing can go out on a day when it is down, though the other might answer.
+- Part 7's request is no longer counted exactly before it is sent. For the sealed part the check takes the
+  number of tokens Amazon counted when it was written.
+- Why Ergo rated as it did can be read in its summary and nowhere else. The ruling of 24 December said so.
+
+**Not known yet.** Whether Bedrock, through OpenRouter, reads a sealed block again: the second probe shows
+it, three short requests for under 0.08 USD, on Viktor's yes. And whether it takes one as long as a whole
+audit's reasoning, which only Part 7's own request can show. A refusal there costs nothing, and the run
+stands.
+
+**Viktor's answer, the same day,** to what PHASE7_NEXT.md had left with him: no Amazon model has seen
+anything of the project since 17 October.
+
 ## Working practice
 
 - **Deliver as a `.patch`, never a zip.** `git apply --check <file>.patch` first, then

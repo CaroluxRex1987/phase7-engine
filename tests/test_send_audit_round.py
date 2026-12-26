@@ -126,6 +126,21 @@ package ..."). Added:
     checkpoint, or by none on record, or was refused itself;
   * every request turns OpenRouter's web search off.
 
+From 26 December 2026 (PHASE7_DECISIONS.md, "Decision, 26 December 2026 -- Ergo's
+reasoning comes back sealed ..."). Added:
+
+  * the reasoning goes back in the blocks it came in, joined as OpenRouter's own client
+    joins them, and a summary never in its place; the blocks are held to the bytes that
+    came and to a commit, like the report; and one endpoint is pinned;
+  * a sealed block is counted as the provider counted it;
+  * the probe asks a second question with the reasoning sent back and without, and the
+    audit is refused when the provider read less of it than it had written;
+  * a reply's lines are split where they end and nowhere else, what is lost on the way is
+    said, and a send that broke off before any reply came is not a run.
+
+The block in the first of these is the one Amazon sent on 26 December, from
+docs/audit_reports/round9-probe_ergo-1.0_2026-12-26/probe.json.
+
 WHAT THESE TESTS DO NOT COVER
 
 Nothing here touches the network: the function that would POST is replaced by a
@@ -138,6 +153,7 @@ arithmetic, the refusals and what is sent are what is asserted. No test takes a
 fixture, so `run_tests.py` runs every one.
 """
 
+import base64
 import contextlib
 import getpass
 import hashlib
@@ -225,20 +241,39 @@ class _Spy:
         return 0
 
 
+def _sealed_probe():
+    """The answer of the first probe, as Amazon and OpenRouter sent it."""
+    with open(os.path.join(REPO_ROOT, "docs", "audit_reports",
+                           "round9-probe_ergo-1.0_2026-12-26", "probe.json"),
+              encoding="utf-8") as fh:
+        return json.load(fh)
+
+
 class _Probe:
     """Stands in for probe_reasoning(): records the body, sends nothing, and
     reports the reasoning tokens it was given, served by the pinned checkpoint
-    unless told otherwise."""
+    unless told otherwise. It counts what goes in by its words, and reasoning sent
+    back as `read_again` tokens, all of them unless told otherwise. What `second`
+    holds is reported in place of the rest once a reply is sent back."""
 
-    def __init__(self, reasoning_tokens=7, **reported):
+    def __init__(self, reasoning_tokens=7, read_again=None, second=None, **reported):
         self.reported = {"http_status": 200, "reasoning_tokens": reasoning_tokens,
                          "provider_reported": sar.PROVIDER_NAME,
-                         "model_reported": sar.MODEL, **reported}
+                         "model_reported": sar.MODEL, "answer": "408",
+                         "reasoning": "Multiplied.", "reasoning_details": [
+                             {"type": "reasoning.summary", "summary": "Multiplied."},
+                             {"type": "reasoning.encrypted", "data": "AAAA"}], **reported}
+        self.read_again = reasoning_tokens if read_again is None else read_again
+        self.second = second or {}
         self.calls = []
 
     def __call__(self, body, api_key):
         self.calls.append(body)
-        return dict(self.reported)
+        went_in = sum(len(message["content"].split()) for message in body["messages"])
+        if any("reasoning_details" in message for message in body["messages"]):
+            went_in += self.read_again
+        return {**self.reported, "usage": {"prompt_tokens": went_in},
+                **(self.second if len(body["messages"]) > 1 else {})}
 
 
 class _Repo:
@@ -277,9 +312,12 @@ class _Repo:
         return hashlib.sha256(sar.build_payload(texts).encode("utf-8")).hexdigest()
 
     def first_reply(self, answer="## Part 1\r\nA finding.\n", reasoning="I read it.\nAll of it.",
-                    **overrides):
+                    pieces=(), **overrides):
+        """`pieces` are the reasoning_details as they came: none, unless given."""
+        details = "".join(json.dumps(piece) + "\n" for piece in pieces)
         _write(str(self.run_dir / "turn1_report.md"), answer)
         _write(str(self.run_dir / "turn1_reasoning.txt"), reasoning)
+        _write(str(self.run_dir / "turn1_reasoning_details.jsonl"), details)
         meta = {
             "model": sar.MODEL,
             "provider_pinned": sar.PROVIDER_SLUG,
@@ -290,6 +328,7 @@ class _Repo:
             "report_chars": len(answer),
             "report_sha256": hashlib.sha256(answer.encode("utf-8")).hexdigest(),
             "reasoning_sha256": hashlib.sha256(reasoning.encode("utf-8")).hexdigest(),
+            "reasoning_details_sha256": hashlib.sha256(details.encode("utf-8")).hexdigest(),
         }
         meta.update(overrides)
         _write(str(self.run_dir / "turn1_run_metadata.json"), json.dumps(meta, indent=2))
@@ -319,15 +358,15 @@ class _Repo:
                             send_fn=spy, probe_fn=probe, key_fn=key)
         return code, spy
 
-    def refused(self, argv, context=10_000_000, probe=None, probed=False):
-        """The refusal's text. Nothing is sent; the probe is sent only when
-        `probed` says the refusal comes after it."""
+    def refused(self, argv, context=10_000_000, probe=None, probed=0):
+        """The refusal's text. Nothing is sent but `probed` of the probe's requests:
+        none, unless the refusal comes after it."""
         spy = _Spy()
         probe = probe if probe is not None else _Probe()
         with pytest.raises(SystemExit) as info:
             self.main(argv, context=context, spy=spy, probe=probe)
         assert spy.calls == [], "a refusal sent something"
-        assert len(probe.calls) == (1 if probed else 0), "the probe went out when it should not"
+        assert len(probe.calls) == probed, "the probe went out when it should not"
         assert self.asked == (1 if probed else 0), "the key was asked for before a refusal"
         return str(info.value)
 
@@ -355,8 +394,9 @@ def test_the_first_request_is_the_first_message_alone():
 def test_the_second_request_carries_the_first_message_the_reply_and_part7():
     payload = sar.build_payload(_texts(sar.MESSAGE1_FILES, "one"))
     part7 = sar.build_part7_payload(_texts(sar.MESSAGE2_FILES, "seven"))
-    body = sar.build_part7_request_body(payload, "my reasoning", "my answer", part7,
-                                        allow_data_collection=False, max_tokens=50_000)
+    body = sar.build_part7_request_body(
+        payload, sar.reply_message("my answer", "my reasoning", []), part7,
+        allow_data_collection=False, max_tokens=50_000)
     first = sar.build_request_body(payload, allow_data_collection=False)
     assert body["messages"][0] == first["messages"][0]
     assert body["messages"][1] == {"role": "assistant", "content": "my answer",
@@ -367,19 +407,57 @@ def test_the_second_request_carries_the_first_message_the_reply_and_part7():
     positions = [part7.index(f"BEGIN FILE: {name} =====") for name in sar.MESSAGE2_FILES]
     assert positions == sorted(positions)
     # No text of the reasoning came back: the field is left out, not sent empty.
-    body = sar.build_part7_request_body(payload, "", "my answer", part7,
-                                        allow_data_collection=False, max_tokens=50_000)
-    assert body["messages"][1] == {"role": "assistant", "content": "my answer"}
+    assert sar.reply_message("my answer", "", []) == {"role": "assistant",
+                                                      "content": "my answer"}
+
+
+def test_reasoning_goes_back_in_the_blocks_it_came_in_and_never_as_its_summary():
+    seen = _sealed_probe()
+    blocks = seen["reasoning_details"]
+    assert [block["type"] for block in blocks] == ["reasoning.summary", "reasoning.encrypted"]
+    # The string holds the summary and nothing of what is sealed. Sent back alone, as
+    # until 26 December, it would have passed for the reasoning.
+    assert seen["reasoning"] == blocks[0]["summary"]
+    reply = sar.reply_message(seen["answer"], seen["reasoning"],
+                              sar.join_reasoning_details(blocks))
+    assert reply == {"role": "assistant", "content": "408", "reasoning_details": blocks}
+    # The sealed block ends in the endpoint that wrote it: the one that is pinned.
+    tail = blocks[1]["data"].rsplit(".", 1)[1]
+    written_by = json.loads(base64.urlsafe_b64decode(tail + "=" * (-len(tail) % 4)))
+    assert written_by == {"endpoint_slug": f"{sar.MODEL}|{sar.PROVIDER_SLUG}"}
+
+
+def test_the_pieces_of_a_stream_are_joined_as_openrouters_client_joins_them():
+    summary, sealed = _sealed_probe()["reasoning_details"]
+    words = summary["summary"].split(" ")
+    pieces = [dict(summary, summary=words[0])]
+    pieces += [{"type": "reasoning.summary", "summary": " " + word, "index": 0}
+               for word in words[1:]]
+    kept = json.dumps(pieces + [sealed])
+    assert sar.join_reasoning_details(pieces + [sealed]) == [summary, sealed]
+    assert json.dumps(pieces + [sealed]) == kept, "the pieces themselves were changed"
+    # A sealed block is whole as it comes, however many there are, and what follows
+    # one starts a block of its own.
+    assert sar.join_reasoning_details(pieces + [sealed, sealed, summary]) == [
+        summary, sealed, sealed, summary]
+    # Plain text is joined up to the signature that closes it.
+    text = {"type": "reasoning.text"}
+    assert sar.join_reasoning_details([
+        dict(text, text="One "), dict(text, text="two."), dict(text, signature="s1", format="f"),
+        dict(text, text="Three."), {"type": "reasoning.new", "x": 1}, {"data": "?"}]) == [
+            dict(text, text="One two.", signature="s1", format="f"), dict(text, text="Three."),
+            {"type": "reasoning.new", "x": 1}, {"data": "?"}]
+    assert sar.join_reasoning_details([]) == []
 
 
 def test_both_requests_pin_the_provider_and_turn_compression_and_searching_off():
     payload = sar.build_payload(_texts(sar.MESSAGE1_FILES, "one"))
     part7 = sar.build_part7_payload(_texts(sar.MESSAGE2_FILES, "seven"))
     for body in (sar.build_request_body(payload, False),
-                 sar.build_part7_request_body(payload, "r", "a", part7, False,
-                                              sar.MAX_OUTPUT_TOKENS)):
+                 sar.build_part7_request_body(payload, sar.reply_message("a", "r", []), part7,
+                                              False, sar.MAX_OUTPUT_TOKENS)):
         assert body["model"] == "amazon/ergo-1.0-20261201"
-        assert body["provider"]["only"] == ["amazon-bedrock"]
+        assert body["provider"]["only"] == ["amazon-bedrock/global"]
         assert body["provider"]["allow_fallbacks"] is False
         assert body["provider"]["data_collection"] == "deny"
         assert body["plugins"] == [{"id": "context-compression", "enabled": False},
@@ -841,9 +919,10 @@ def test_send_sends_the_first_message_alone_once_it_is_measured():
                 > counted["request1_prompt_tokens"] + sar.MAX_OUTPUT_TOKENS)
         assert call["metadata"]["payload_sha256"] == repo.payload_sha256()
         assert call["run_dir"].name.startswith("round9_ergo-1.0_2")
-        assert call["metadata"]["provider_pinned"] == "amazon-bedrock"
+        assert call["metadata"]["provider_pinned"] == "amazon-bedrock/global"
         assert call["body"]["max_tokens"] == sar.MAX_OUTPUT_TOKENS
         assert call["metadata"]["reasoning_probe"]["reasoning_tokens"] == 7
+        assert call["metadata"]["reasoning_probe"]["reasoning_tokens_read_again"] == 7
         assert call["metadata"]["reasoning_requested"] == {"enabled": True}
     finally:
         repo.close()
@@ -856,18 +935,29 @@ def test_every_request_and_the_probe_ask_for_reasoning():
     payload = sar.build_payload(_texts(sar.MESSAGE1_FILES, "one"))
     part7 = sar.build_part7_payload(_texts(sar.MESSAGE2_FILES, "seven"))
     probe = sar.build_probe_body(allow_data_collection=False)
+    seen = _sealed_probe()
+    seconds = [sar.build_probe_second_body(seen, with_reasoning, False)
+               for with_reasoning in (True, False)]
     for body in (sar.build_request_body(payload, False),
-                 sar.build_part7_request_body(payload, "r", "a", part7, False, 50_000),
-                 probe):
+                 sar.build_part7_request_body(payload, sar.reply_message("a", "r", []), part7,
+                                              False, 50_000),
+                 probe, *seconds):
         assert body["reasoning"] == {"enabled": True}
         assert body["model"] == "amazon/ergo-1.0-20261201"
-        assert body["provider"]["only"] == ["amazon-bedrock"]
+        assert body["provider"]["only"] == ["amazon-bedrock/global"]
         assert body["provider"]["allow_fallbacks"] is False
         assert body["provider"]["data_collection"] == "deny"
-    # The probe carries one short question and nothing from the package.
+    # The probe carries two short questions and nothing from the package.
     assert probe["messages"] == [{"role": "user", "content": sar.PROBE_PROMPT}]
-    assert probe["max_tokens"] == sar.PROBE_MAX_TOKENS < sar.MAX_OUTPUT_TOKENS
-    assert "BEGIN FILE" not in json.dumps(probe)
+    for body, reply in zip(seconds, (
+            {"role": "assistant", "content": "408",
+             "reasoning_details": seen["reasoning_details"]},
+            {"role": "assistant", "content": "408"})):
+        assert body["messages"] == [*probe["messages"], reply,
+                                    {"role": "user", "content": sar.PROBE_SECOND}]
+    for body in (probe, *seconds):
+        assert body["max_tokens"] == sar.PROBE_MAX_TOKENS < sar.MAX_OUTPUT_TOKENS
+        assert "BEGIN FILE" not in json.dumps(body)
 
 
 def _sse(*events):
@@ -875,6 +965,19 @@ def _sse(*events):
     for event in events:
         lines += ["data: " + json.dumps(event), ""]
     return lines + ["data: [DONE]", ""]
+
+
+def _response(events, status=200, text="", breaks=None):
+    """Stands in for a streamed response. Its lines come as bytes, as `requests`
+    gives them when it is not asked to decode, and the connection breaks after
+    them when `breaks` is an exception."""
+    def iter_lines(_self):
+        for line in events:
+            yield line.encode("utf-8")
+        if breaks is not None:
+            raise breaks
+    return type("Resp", (), {"status_code": status, "encoding": None, "text": text,
+                             "iter_lines": iter_lines})()
 
 
 def test_the_probe_reads_reasoning_tokens_from_the_stream():
@@ -915,19 +1018,25 @@ def test_the_probe_reads_reasoning_tokens_from_the_stream():
                                         {"data": "?"}]
 
 
+def _probe_bodies(probe):
+    """The probe's three requests, in their order, after `probe`'s first answer."""
+    return [sar.build_probe_body(False), sar.build_probe_second_body(probe.reported, True, False),
+            sar.build_probe_second_body(probe.reported, False, False)]
+
+
 def test_send_is_refused_when_the_probe_shows_no_reasoning():
     repo = _Repo()
     try:
         argv = ["--tokenizer-dir", str(repo.tok), "--send"]
         for shown in (0, None):
-            text = repo.refused(argv, probe=_Probe(reasoning_tokens=shown), probed=True)
+            text = repo.refused(argv, probe=_Probe(reasoning_tokens=shown), probed=1)
             assert "the reasoning probe shows no reasoning" in text
         # Nothing is left behind that would count as a run.
         assert sar.recorded_runs(repo.root) == []
         probe = _Probe(reasoning_tokens=1)
         code, spy = repo.main(argv, probe=probe)
         assert code == 0 and len(spy.calls) == 1
-        assert probe.calls == [sar.build_probe_body(False)]
+        assert probe.calls == _probe_bodies(probe)
     finally:
         repo.close()
 
@@ -942,8 +1051,42 @@ def test_send_is_refused_when_the_probe_was_not_served_by_the_pinned_checkpoint(
                 ({"model_reported": None, "provider_reported": None}, "is not on record, not"),
                 ({"http_status": 402, "error": "Insufficient credits"},
                  "HTTP 402, Insufficient credits")):
-            text = repo.refused(argv, probe=_Probe(**reported), probed=True)
+            text = repo.refused(argv, probe=_Probe(**reported), probed=1)
             assert said in text and "only the probe was" in text, text
+            # And the same of who served the second question.
+            text = repo.refused(argv, probe=_Probe(second=reported), probed=2)
+            assert said in text and "with the first answer's reasoning sent back" in text, text
+        assert sar.recorded_runs(repo.root) == []
+    finally:
+        repo.close()
+
+
+def test_send_is_refused_when_the_reasoning_sent_back_is_not_read():
+    repo = _Repo()
+    try:
+        argv = ["--tokenizer-dir", str(repo.tok), "--send"]
+        # Dropped without a word; its summary read in its place; all but a token or
+        # two of it read, which the block's own marks can make; and all of it.
+        for read_again, refused in ((0, True), (11, True), (28, True), (29, False), (32, False)):
+            probe = _Probe(reasoning_tokens=32, read_again=read_again)
+            if refused:
+                text = repo.refused(argv, probe=probe, probed=3)
+                assert f"had 32 reasoning tokens, and {read_again} of them were read" in text
+            else:
+                _, spy = repo.main(argv, probe=probe)
+                got = spy.calls[0]["metadata"]["reasoning_probe"]
+                assert got["reasoning_tokens_read_again"] == read_again
+                assert got["second_with_reasoning"]["request"] == probe.calls[1]
+                assert got["second_without_reasoning"]["request"] == probe.calls[2]
+        # Refused by OpenRouter, broken off, or not counted: said, and no third request.
+        for second, said in (
+                ({"http_status": 404, "error": "Encrypted payloads can only be"},
+                 "HTTP 404, Encrypted payloads can only be"),
+                ({"stream_errors": [{"code": 502, "message": "Provider disconnected"}]},
+                 "Provider disconnected"),
+                ({"usage": None}, "gave no count of what went in")):
+            text = repo.refused(argv, probe=_Probe(second=second), probed=2)
+            assert said in text, text
         assert sar.recorded_runs(repo.root) == []
     finally:
         repo.close()
@@ -957,16 +1100,31 @@ def test_the_probe_goes_alone_and_leaves_its_record_out_of_gits_sight():
         _write(str(repo.root / ".gitignore"), ".run_tests_cache/\n")
         repo.commit("no package")
         details = [{"type": "reasoning.encrypted", "data": "\u00e5AAA"}]
-        for probe, code in ((_Probe(reasoning_details=details), 0),
-                            (_Probe(reasoning_tokens=0), 1),
-                            (_Probe(model_reported="amazon/ergo-1.0-20270115"), 1)):
+        for probe, code, sent in (
+                (_Probe(reasoning_details=details), 0, 3),
+                (_Probe(reasoning_tokens=0), 1, 1),
+                (_Probe(model_reported="amazon/ergo-1.0-20270115"), 1, 1),
+                (_Probe(read_again=0), 1, 3)):
             with contextlib.redirect_stderr(io.StringIO()):
                 got, spy = repo.main(["--probe"], probe=probe)
             assert got == code and spy.calls == [] and repo.asked == 1
-            assert probe.calls == [sar.build_probe_body(False)]
+            assert probe.calls == _probe_bodies(probe)[:sent]
             kept = json.loads((repo.root / sar.PROBE_RECORD).read_text(encoding="utf-8"))
             assert kept["request"] == probe.calls[0]
             assert {k: kept[k] for k in probe.reported} == probe.reported
+            assert ("second_without_reasoning" in kept) is (sent == 3)
+        # A request that fails on the way leaves what came before it on record.
+        probe = _Probe()
+
+        def breaks(body, api_key):
+            if probe.calls:
+                raise OSError("the connection broke")
+            return probe(body, api_key)
+
+        with pytest.raises(OSError):
+            repo.main(["--probe"], probe=breaks)
+        kept = json.loads((repo.root / sar.PROBE_RECORD).read_text(encoding="utf-8"))
+        assert kept["answer"] == "408" and "second_with_reasoning" not in kept
         assert _git(repo.root, "status", "--porcelain") == ""
     finally:
         repo.close()
@@ -988,8 +1146,7 @@ def test_the_probe_names_who_served_it():
     status = [200]
 
     def post(url, headers, json, stream, timeout):
-        return type("Resp", (), {"status_code": status[0], "encoding": None, "text": "no credits",
-                                 "iter_lines": lambda _s, decode_unicode: iter(events)})()
+        return _response(events, status[0], "no credits")
 
     requests.post = post
     try:
@@ -1214,6 +1371,61 @@ def test_part7_is_sent_with_the_first_reply_as_written():
         repo.close()
 
 
+def test_part7_carries_a_sealed_reasoning_and_counts_it_as_the_provider_did():
+    repo = _Repo()
+    try:
+        summary, sealed = _sealed_probe()["reasoning_details"]
+        # As a stream brings it: the summary in two pieces, one with a character that
+        # splitlines() splits at, and the sealed block whole.
+        pieces = [dict(summary, summary="Read all\u2028of "),
+                  {"type": "reasoning.summary", "summary": "it.", "index": 0}, sealed]
+        blocks = [dict(summary, summary="Read all\u2028of it."), sealed]
+        argv = ["--tokenizer-dir", str(repo.tok), "--send-part7"]
+        for written, counts_as in ((61_000, 61_000), (None, sar.MAX_OUTPUT_TOKENS)):
+            repo.first_reply(reasoning="Read all\u2028of it.", pieces=pieces, usage={
+                "completion_tokens_details": {"reasoning_tokens": written}})
+            repo.commit(f"a reply of {written}")
+            _, spy = repo.main(argv)
+            [call] = spy.calls
+            assert call["body"]["messages"][1] == {
+                "role": "assistant", "content": "## Part 1\r\nA finding.\n",
+                "reasoning_details": blocks}
+            counted, meta = call["metadata"]["token_check"], call["metadata"]
+            assert (counted["request2_prompt_tokens_with_reasoning"]
+                    == counted["request2_prompt_tokens_answer_only"] + counts_as)
+            assert meta["reasoning_carried"] is True
+            assert meta["reasoning_carried_as"] == ["reasoning.summary", "reasoning.encrypted"]
+    finally:
+        repo.close()
+
+
+def test_part7_is_refused_when_the_blocks_are_not_the_ones_that_came():
+    repo = _Repo()
+    try:
+        argv = ["--tokenizer-dir", str(repo.tok), "--send-part7"]
+        pieces = _sealed_probe()["reasoning_details"]
+        path = repo.run_dir / "turn1_reasoning_details.jsonl"
+        repo.first_reply(pieces=pieces)
+        repo.commit("the first reply")
+        assert repo.main(argv)[0] == 0
+        kept = path.read_text(encoding="utf-8")
+        _write(str(path), kept.splitlines()[0] + "\n")
+        assert "turn1_reasoning_details.jsonl has changed since" in repo.refused(argv)
+        repo.commit("a block fewer")
+        text = repo.refused(argv)
+        assert "turn1_reasoning_details.jsonl is not the file the first send wrote" in text
+        os.remove(path)
+        repo.commit("no blocks")
+        text = repo.refused(argv)
+        assert "turn1_reasoning_details.jsonl is missing" in text
+        _write(str(path), kept)
+        assert "turn1_reasoning_details.jsonl is not committed" in repo.refused(argv)
+        repo.commit("as they came")
+        assert repo.main(argv)[0] == 0
+    finally:
+        repo.close()
+
+
 def test_part7_is_refused_until_the_first_reply_is_committed():
     repo = _Repo()
     try:
@@ -1343,51 +1555,143 @@ def test_part7_is_refused_when_the_first_reply_was_not_the_pinned_ones():
         repo.close()
 
 
-def test_the_send_keeps_what_reasoning_came_back_and_names_a_wrong_checkpoint():
-    # send() itself, with a stand-in for the connection: it had only ever been
-    # checked by a real send.
-    events = _sse(
-        {"id": "gen-3", "choices": [{"delta": {"reasoning": "Read it.", "reasoning_details": [
-            {"type": "reasoning.text", "text": "Read it."}]}}]},
-        {"id": "gen-3", "choices": [{"delta": {"reasoning_details": [
-            {"type": "reasoning.encrypted", "data": "\u00e5AAA"}]}}]},
-        {"id": "gen-3", "choices": [{"delta": {"content": "Part 1."}, "finish_reason": "stop"}]},
-        {"id": "gen-3", "choices": [], "usage": {"prompt_tokens": 9, "completion_tokens": 5}})
-    posted = []
+class _Sent:
+    """Runs send() itself on a stand-in for the connection, once for each set of
+    lines, always into the same folder: it had only ever been checked by a real send."""
 
-    class _Http:
-        def post(self, url, headers, json, stream, timeout):
-            posted.append(json)
-            return type("Resp", (), {"status_code": 200, "encoding": None, "text": "",
-                                     "iter_lines": lambda _s, decode_unicode: iter(events)})()
+    def __init__(self):
+        self.run_dir = Path(tempfile.mkdtemp(prefix="phase7_send_"))
+        self.posted = []
 
-    for served, code in ((sar.MODEL, 0), ("amazon/ergo-1.0-20270115", 1)):
-        run_dir = Path(tempfile.mkdtemp(prefix="phase7_send_"))
-        saved = sar._fetch_generation
+    def __call__(self, lines, served=sar.MODEL, breaks=None, prefix="turn1_"):
         import requests
-        saved_session = requests.Session
+        sent = self
+
+        class _Http:
+            def post(self, url, headers, json, stream, timeout):
+                sent.posted.append(json)
+                return _response(lines, breaks=breaks)
+
+        saved = sar._fetch_generation, requests.Session
         sar._fetch_generation = lambda *args: {"data": {
             "provider_name": "Amazon Bedrock", "model": served}}
         requests.Session = _Http
-        err = io.StringIO()
+        out, err = io.StringIO(), io.StringIO()
         try:
-            with contextlib.redirect_stdout(io.StringIO()), contextlib.redirect_stderr(err):
-                got = sar.send(sar.build_request_body("p", False), "k", run_dir,
-                               {"provider_pinned": sar.PROVIDER_SLUG}, "turn1_")
+            with contextlib.redirect_stdout(out), contextlib.redirect_stderr(err):
+                code = sar.send(sar.build_request_body("p", False), "k", self.run_dir,
+                                {"provider_pinned": sar.PROVIDER_SLUG}, prefix)
+        finally:
+            sar._fetch_generation, requests.Session = saved
+        return code, err.getvalue()
+
+    def read(self, name):
+        return (self.run_dir / name).read_bytes().decode("utf-8")
+
+    def close(self):
+        shutil.rmtree(self.run_dir, ignore_errors=True)
+
+
+def test_the_send_keeps_what_reasoning_came_back_and_names_a_wrong_checkpoint():
+    pieces = [{"type": "reasoning.text", "text": "Read it."},
+              {"type": "reasoning.encrypted", "data": "\u00e5AAA"}]
+    lines = _sse(
+        {"id": "gen-3", "choices": [{"delta": {"reasoning": "Read it.",
+                                               "reasoning_details": pieces[:1]}}]},
+        {"id": "gen-3", "choices": [{"delta": {"reasoning_details": pieces[1:]}}]},
+        {"id": "gen-3", "choices": [{"delta": {"content": "Part 1."}, "finish_reason": "stop"}]},
+        {"id": "gen-3", "choices": [], "usage": {"prompt_tokens": 9, "completion_tokens": 5}})
+    sent = _Sent()
+    try:
+        # What an earlier send left in the folder is not kept with this one's.
+        _write(str(sent.run_dir / "turn1_reasoning_details.jsonl"), '{"data": "old"}\n')
+        for served, code in ((sar.MODEL, 0), ("amazon/ergo-1.0-20270115", 1)):
+            got, err = sent(lines, served)
             assert got == code
-            assert ("20270115" in err.getvalue()) is (code == 1)
-            meta = json.loads((run_dir / "turn1_run_metadata.json").read_text("utf-8"))
+            assert ("20270115" in err) is (code == 1)
+            meta = json.loads(sent.read("turn1_run_metadata.json"))
             assert meta["model_reported"] == served
             assert meta["reasoning_detail_types"] == ["reasoning.encrypted", "reasoning.text"]
-            assert (run_dir / "turn1_reasoning.txt").read_text("utf-8") == "Read it."
-            kept = (run_dir / "turn1_reasoning_details.jsonl").read_text("utf-8")
-            assert [json.loads(line) for line in kept.splitlines()] == [
-                {"type": "reasoning.encrypted", "data": "\u00e5AAA"}]
-        finally:
-            sar._fetch_generation = saved
-            requests.Session = saved_session
-            shutil.rmtree(run_dir, ignore_errors=True)
-    assert [body["max_tokens"] for body in posted] == [sar.MAX_OUTPUT_TOKENS] * 2
+            assert sent.read("turn1_reasoning.txt") == "Read it."
+            # Every kind, as it came: together they are what goes back.
+            kept = sent.read("turn1_reasoning_details.jsonl")
+            assert [json.loads(line) for line in kept.splitlines()] == pieces
+            assert meta["reasoning_details_sha256"] == hashlib.sha256(
+                kept.encode("utf-8")).hexdigest()
+            assert meta["stream_errors"] == meta["unread_lines"] == []
+        assert [body["max_tokens"] for body in sent.posted] == [sar.MAX_OUTPUT_TOKENS] * 2
+        # A summary alone is not the reasoning, and Part 7 would go out without it.
+        got, err = sent(_sse(
+            {"id": "g", "choices": [{"delta": {"reasoning": "Read.", "reasoning_details": [
+                {"type": "reasoning.summary", "summary": "Read."}]}}]},
+            {"id": "g", "choices": [{"delta": {"content": "Part 1."}, "finish_reason": "stop"}]}))
+        assert got == 1 and "only this came back: reasoning.summary" in err
+    finally:
+        sent.close()
+
+
+def test_a_replys_lines_are_split_where_they_end_and_nowhere_else():
+    from requests.models import Response
+
+    # U+2028, U+2029 and U+0085, which JSON leaves as they are inside a text.
+    text = "one\u2028two\u2029three\u0085four \u00e5"
+    event = {"id": "g", "choices": [{"delta": {"content": text}, "finish_reason": "stop"}]}
+    resp = Response()
+    resp.raw = io.BytesIO((": OPENROUTER PROCESSING\n\ndata: " + json.dumps(
+        event, ensure_ascii=False) + "\r\n\r\ndata: [DONE]\n\n").encode("utf-8"))
+    got = sar.read_stream(sar.event_lines(resp))
+    assert (got["content"], got["finish_reason"], got["unread_lines"]) == (text, "stop", [])
+    # A byte that is not UTF-8 is shown and stops nothing.
+    resp = Response()
+    resp.raw = io.BytesIO(b'data: {"choices": [{"delta": {"content": "a\xff"}}]}\n')
+    assert sar.read_stream(sar.event_lines(resp))["content"] == "a\ufffd"
+    # What should hold an event and cannot be read is kept, and nothing else is; every
+    # line is a sign of life, a keep-alive's too; and nothing is read after [DONE].
+    unread, lines = [], []
+    events = list(sar.stream_events(
+        [": OPENROUTER PROCESSING", "", "event: x", 'data:{"a": 1}', 'data: {"a": ', "data: 3",
+         '{"error": "not a stream"}', "data: [DONE]", "data: x"], unread, lambda: lines.append(1)))
+    assert events == [{"a": 1}] and len(lines) == 8
+    assert unread == ['data: {"a": ', "data: 3", '{"error": "not a stream"}']
+
+
+def test_a_reply_that_breaks_off_says_so_and_is_no_run_when_nothing_came():
+    import requests
+    repo = _Repo()
+    sent = _Sent()
+    try:
+        sent.close()
+        sent.run_dir = repo.run_dir
+        repo.run_dir.mkdir(parents=True)
+        start = {"id": "g", "choices": [{"delta": {"content": "Part 1. \ud83d"}}]}
+        error = {"id": "g", "error": {"code": 502, "message": "Provider disconnected"},
+                 "choices": [{"delta": {"content": ""}, "finish_reason": "error"}]}
+        broken = requests.exceptions.ChunkedEncodingError("ended early")
+        # Before any of the reply: said, on record, and not one of the round's two runs.
+        for lines, breaks, said in (
+                (_sse(error), None, "Provider disconnected"),
+                ([": OPENROUTER PROCESSING"], broken, "the connection broke: ended early"),
+                (_sse(), None, "no error named")):
+            code, err = sent(lines, breaks=breaks)
+            assert code == 2 and said in err and "It is not a run" in err, err
+            assert json.loads(sent.read("turn1_stream_error.json"))["report_chars"] == 0
+            assert sar.recorded_runs(repo.root) == []
+        # After it had started: a run, with the half that came and a warning. The half of
+        # a character that ends it is written as its escape, and does not stop the reply.
+        for lines, breaks, said in (
+                (_sse(start, error), None, "finish_reason=error -- the reply broke off"),
+                (_sse(start)[:-2], broken, "the connection broke: ended early"),
+                (_sse(start, {"choices": [{"delta": {}, "finish_reason": "content_filter"}]}),
+                 None, "finish_reason=content_filter -- the reply broke off"),
+                (["data: {"] + _sse(start, {"choices": [{"delta": {}, "finish_reason": "stop"}]}),
+                 None, "1 line(s) of the reply could not be read")):
+            code, err = sent(lines, breaks=breaks)
+            assert code == 1 and said in err and "It is not a run" not in err, err
+            assert sent.read("turn1_report.md") == "Part 1. \\ud83d"
+            assert sar.recorded_runs(repo.root) == [repo.run_dir]
+    finally:
+        sent.close()
+        repo.close()
 
 
 def test_part7_is_refused_for_a_folder_that_is_not_this_rounds():

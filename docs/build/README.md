@@ -127,6 +127,13 @@ what came back to `.run_tests_cache/round9_probe.json`; `--send` refuses unless 
 and checkpoint served its own probe; and every request turns web search off.
 `check_audit_instruction.py` also holds the instruction's list of changed files to git.
 
+From 26 December 2026 (PHASE7_DECISIONS.md, "Decision, 26 December 2026 — Ergo's reasoning comes back
+sealed …") the first reply's reasoning goes back with Part 7 in the blocks it came in,
+`turn1_reasoning_details.jsonl`, which is committed like the report, and one endpoint is pinned,
+`amazon-bedrock/global`. The probe is three short requests: a question, and a second one with the first
+answer's reasoning sent back and without it. `--send` refuses when Amazon's count shows that it was not
+read. The first probe's answer is in `docs/audit_reports/round9-probe_ergo-1.0_2026-12-26/`.
+
 From 21 December 2026 the outside review before that audit has a send of its own,
 `send_outside_review.py` (PHASE7_DECISIONS.md, "Decision, 21 December 2026 — the outside
 review's request …"): one request to GPT-6 Astra on OpenAI's endpoint, built from git at the
