@@ -120,18 +120,24 @@ puts around a request that this script cannot count.
 
 TWO COMMANDS, AND A COMMIT BETWEEN THEM
 
-Nothing is sent without --send or --send-part7. Without either the script
-assembles both messages, hashes them, runs the token check when given the
+Nothing is sent without --probe, --send or --send-part7. Without any of them the
+script assembles both messages, hashes them, runs the token check when given the
 tokenizer folder, prints the sizes, the cost and the runs on record, and
-stops. The probe is part of --send, not of the dry run.
+stops. --send makes a probe of its own; the dry run makes none.
 
+    --probe       sends the reasoning probe and stops. It is a question with
+                  nothing of the project in it, needs no package, and is paid
+                  (under three cents). What came back goes whole to
+                  .run_tests_cache/round9_probe.json, which git does not see
+                  (THE PROBE ON ITS OWN, below).
     --send        sends the first message (the instruction and Parts 1-6's
                   material) and writes the reply as turn1_* under
                   docs/audit_reports/round9_ergo-1.0_<date>/ for run 1,
                   and round9_ergo-1.0_run<N>_<date>/ for run N after it.
                   Refused once the round has had MAX_RUNS runs, when the
                   first message is not the bytes every earlier run sent, and
-                  when the reasoning probe shows no reasoning.
+                  when its own probe shows no reasoning or was not served by
+                  the pinned provider and checkpoint.
     --send-part7  sends the second request: the first message again, the
                   first reply as written, and the Part 7 material. Refused
                   unless turn1_report.md, turn1_reasoning.txt and
@@ -215,15 +221,36 @@ runs in all. The design below is Claude's under the delegation of
     of tries, which is why its turn1_run_metadata.json names no provider.
     Why the record was late was not found.
 
+THE PROBE ON ITS OWN
+
+Added 25 December 2026 (PHASE7_DECISIONS.md, "Decision, 25 December 2026 --
+round 9's package ..."). Three things are not known until Ergo is asked
+something: whether OpenRouter takes its dated name, whether Bedrock's endpoint
+takes data_collection "deny", and in what form its reasoning comes back. The
+last can need code before the audit goes out, since sending back a part that is
+not plain text is not built. As a part of --send the probe would show it with the
+audit on its way a moment later. The two scripts written after this one read who
+served their probe before they sent anything, and now this one does too.
+
+NO SEARCHING
+
+The same day: every request turns OpenRouter's web plugin off. An account can
+switch a plugin on for all its requests, and a request can turn it off (its
+plugins page, a copy of 5 November 2026), and Bedrock's endpoints give Ergo a web
+search of their own (its endpoints API, 25 December). The repository is public
+and its documents name the four held-back defects and hold every earlier report.
+No request names a tool.
+
 Usage (from the repository root):
 
     python docs/build/build_audit_package.py
+    python docs/build/send_audit_round.py --probe
     python docs/build/send_audit_round.py --tokenizer-dir <folder>
     python docs/build/send_audit_round.py --tokenizer-dir <folder> --send
     python docs/build/send_audit_round.py --tokenizer-dir <folder> --send-part7
 
-Both sends ask for the OpenRouter key themselves, once every check that costs nothing
-has passed, and do not show it (_openrouter_key.py).
+The probe and both sends ask for the OpenRouter key themselves, once every check that
+costs nothing has passed, and do not show it (_openrouter_key.py).
 
 The tokenizer folder is Ergo's:
 /home/msi/Phase_7_Engine_Random_Files/Docs/04_Data/Ergo-1.0_tokenizer_6c3135e
@@ -264,7 +291,8 @@ TOKEN_CHECK_MODEL = "ergo-1.0"
 #   amazon-bedrock/global  context 1,048,568  output 131,072  $1.00 / $3.00
 #   amazon-bedrock/us      context 1,048,568  output 131,072  $1.10 / $3.30
 # Both list `reasoning`, `include_reasoning` and `max_tokens` among their
-# parameters, and neither lists `reasoning_effort`. To be read again at the send.
+# parameters, and neither lists `reasoning_effort`. Read again on 25 December, about
+# 20:45, and the same. To be read again at the send.
 #
 # data_collection stays "deny". AWS's model card says that prompts to Ergo on
 # Bedrock are not kept and train nothing; whether OpenRouter classes the endpoint
@@ -371,6 +399,9 @@ REASONING = {"enabled": True}
 # cut off at the ceiling still shows whether reasoning happened.
 PROBE_PROMPT = "What is 17 multiplied by 24? Reply with the number only."
 PROBE_MAX_TOKENS = 8_192
+# Where --probe writes what came back: a folder git ignores, so that it does not
+# stand in the way of a delivery (land.py), and a later session can read it.
+PROBE_RECORD = Path(".run_tests_cache") / "round9_probe.json"
 # Seconds to wait before each try of the generation lookup: about five
 # minutes in all. Until 30 September it was eight tries after 2-9 seconds
 # each, about 44 seconds, and run 1's lookup ran out inside it.
@@ -467,7 +498,10 @@ def _request(messages: list[dict], allow_data_collection: bool,
         # off anyway, so that a prompt that does not fit is refused rather than
         # quietly shortened (OpenRouter's context-compression page, read
         # 29 September 2026; the older name for this was `transforms`).
-        "plugins": [{"id": "context-compression", "enabled": False}],
+        # The web plugin is pinned off so that the auditor cannot search (NO
+        # SEARCHING, the docstring).
+        "plugins": [{"id": "context-compression", "enabled": False},
+                    {"id": "web", "enabled": False}],
         # Ruled 30 September 2026: round 7's run 1 did not ask for reasoning
         # and got none (0 reasoning tokens in Poolside's own record). Whether
         # the endpoint acts on it is what the probe checks.
@@ -798,10 +832,12 @@ def reasoning_tokens(usage) -> int | None:
 def read_stream(lines) -> dict:
     """What a streamed reply carried, from its server-sent-event lines: the
     generation id, the finish reason, the usage block, the answer and the
-    reasoning as text, and the kinds of reasoning_details there were. Used by
-    the probe; send() keeps its own loop, which writes to disk as it reads."""
+    reasoning as text, and the reasoning_details there were, with their kinds.
+    Used by the probe; send() keeps its own loop, which writes to disk as it
+    reads."""
     got = {"generation_id": None, "finish_reason": None, "usage": None,
-           "content": "", "reasoning": "", "reasoning_detail_types": []}
+           "content": "", "reasoning": "", "reasoning_details": [],
+           "reasoning_detail_types": []}
     for raw_line in lines:
         if not raw_line or not raw_line.startswith("data: "):
             continue  # blank lines and OPENROUTER PROCESSING keep-alives
@@ -819,17 +855,18 @@ def read_stream(lines) -> dict:
             delta = choice.get("delta") or {}
             got["content"] += delta.get("content") or ""
             got["reasoning"] += delta.get("reasoning") or ""
+            got["reasoning_details"] += delta.get("reasoning_details") or []
             got["reasoning_detail_types"] = sorted(
-                {*got["reasoning_detail_types"],
-                 *(d.get("type") or "unnamed" for d in delta.get("reasoning_details") or [])})
+                {d.get("type") or "unnamed" for d in got["reasoning_details"]})
             if choice.get("finish_reason"):
                 got["finish_reason"] = choice["finish_reason"]
     return got
 
 
 def probe_reasoning(body: dict, api_key: str) -> dict:
-    """Sends the probe and reports what came back, for the record. Decides
-    nothing: main() refuses the real send unless reasoning_tokens is above 0."""
+    """Sends the probe and reports what came back, for the record, with who
+    served it by OpenRouter's own record. Decides nothing: probe_problems()
+    does."""
     import requests  # pinned at 2.32.5 in requirements.txt
 
     print(f"POST {API_URL}  probe  model={MODEL}  provider={body['provider']['only']}  "
@@ -846,16 +883,71 @@ def probe_reasoning(body: dict, api_key: str) -> dict:
         return {"http_status": resp.status_code, "error": resp.text[:2000],
                 "reasoning_tokens": None}
     got = read_stream(resp.iter_lines(decode_unicode=True))
+    gen_id = got["generation_id"]
+    record = _fetch_generation(requests.Session(), api_key, gen_id) if gen_id else None
+    row = (record or {}).get("data", record or {})
     return {
         "http_status": 200,
-        "generation_id": got["generation_id"],
+        "generation_id": gen_id,
+        "provider_reported": row.get("provider_name"),
+        "model_reported": row.get("model"),
         "finish_reason": got["finish_reason"],
         "usage": got["usage"],
         "answer": got["content"][:200],
         "reasoning_chars": len(got["reasoning"]),
+        "reasoning": got["reasoning"][:2000],
+        "reasoning_details": got["reasoning_details"],
         "reasoning_detail_types": got["reasoning_detail_types"],
         "reasoning_tokens": reasoning_tokens(got["usage"]),
     }
+
+
+def probe_problems(probe: dict) -> list[str]:
+    """What stands in the way of the audit after this probe; empty when nothing
+    does. The provider's record must name the pinned provider and checkpoint, as
+    it must for the reply itself: found out here it costs three cents, and there
+    one of the round's two runs."""
+    if probe.get("http_status") != 200:
+        return [f"OpenRouter refused the probe: HTTP {probe.get('http_status')}, "
+                f"{(probe.get('error') or 'no text')[:300]}"]
+    problems = []
+    if not (probe.get("reasoning_tokens") or 0) > 0:
+        problems.append("the reasoning probe shows no reasoning. Every run is sent with "
+                        "reasoning requested (ruling of 30 September 2026); why it did not "
+                        "come back is to be found out first")
+    for what, key, expected in (("provider", "provider_reported", PROVIDER_NAME),
+                                ("checkpoint", "model_reported", MODEL)):
+        if probe.get(key) != expected:
+            problems.append(f"the {what} that served the probe is "
+                            f"{probe.get(key) or 'not on record'}, not {expected}")
+    return problems
+
+
+def show_probe(probe: dict) -> None:
+    shown = probe.get("reasoning_tokens")
+    print(f"reasoning probe {shown if shown is not None else 'none reported'} reasoning "
+          f"tokens, {probe.get('reasoning_chars', 0):,} characters returned, kinds: "
+          f"{', '.join(probe.get('reasoning_detail_types') or []) or 'none named'} "
+          f"(HTTP {probe.get('http_status')})")
+    print(f"served by       {probe.get('model_reported') or 'unavailable'}, "
+          f"{probe.get('provider_reported') or 'unavailable'}")
+
+
+def probe_alone(repo_root: Path, api_key: str, probe_fn, allow_data_collection: bool) -> int:
+    """--probe: the probe, its record, and nothing after it."""
+    body = build_probe_body(allow_data_collection)
+    probe = probe_fn(body, api_key)
+    show_probe(probe)
+    path = repo_root / PROBE_RECORD
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(json.dumps({"written_utc": _utc_now().isoformat(), "request": body,
+                                **probe}, indent=2) + "\n", encoding="utf-8")
+    problems = probe_problems(probe)
+    for problem in problems:
+        print(f"\nWARNING: {problem}", file=sys.stderr)
+    print(f"\nOnly the probe was sent, and nothing of the project. What came back is in "
+          f"{PROBE_RECORD.as_posix()}, for Claude to read before the audit is sent.")
+    return 1 if problems else 0
 
 
 def send(body: dict, api_key: str, run_dir: Path, metadata: dict, prefix: str) -> int:
@@ -1069,8 +1161,11 @@ def main(argv: list[str] | None = None, repo_root: Path | None = None, models=No
                         help="with --send-part7 only: the run folder to continue (default: "
                              "the one run waiting for Part 7)")
     mode = parser.add_mutually_exclusive_group()
+    mode.add_argument("--probe", action="store_true",
+                      help="send the reasoning probe alone, with nothing of the project in it")
     mode.add_argument("--send", action="store_true",
-                      help="send the first message; without --send or --send-part7 this is a dry run")
+                      help="send the first message; without --probe, --send or --send-part7 "
+                           "this is a dry run")
     mode.add_argument("--send-part7", action="store_true",
                       help="send the Part 7 material, once the first reply is committed")
     parser.add_argument("--force", action="store_true",
@@ -1081,6 +1176,10 @@ def main(argv: list[str] | None = None, repo_root: Path | None = None, models=No
 
     if MAX_OUTPUT_TOKENS <= LARGEST_PRIOR_RESPONSE:
         raise SystemExit("MAX_OUTPUT_TOKENS is not above the largest prior response.")
+
+    if args.probe:
+        return probe_alone(repo_root, (key_fn or ask_key)(), probe_fn,
+                           args.allow_data_collection)
 
     records, texts = read_package(args.package_dir)
     part7_records, part7_texts = read_part7(args.part7_dir)
@@ -1098,7 +1197,7 @@ def main(argv: list[str] | None = None, repo_root: Path | None = None, models=No
         print(f"  payload {len(raw):,} bytes, {len(text):,} chars, sha256 {_sha256(raw)}")
     print(f"model          {MODEL}")
     print(f"provider       {PROVIDER_SLUG} only, fallbacks off, context compression off, "
-          f"data_collection {'allow' if args.allow_data_collection else 'deny'}")
+          f"web search off, data_collection {'allow' if args.allow_data_collection else 'deny'}")
     print(f"max output     {MAX_OUTPUT_TOKENS:,} tokens for the first reply; what is left for "
           f"the second, at least {PART7_MIN_OUTPUT_TOKENS:,} "
           f"(largest prior response {LARGEST_PRIOR_RESPONSE:,})")
@@ -1191,17 +1290,11 @@ def main(argv: list[str] | None = None, repo_root: Path | None = None, models=No
     if prefix == TURN1:
         probe = probe_fn(build_probe_body(args.allow_data_collection), api_key)
         metadata["reasoning_probe"] = probe
-        shown = probe.get("reasoning_tokens")
-        print(f"reasoning probe {shown if shown is not None else 'none reported'} reasoning "
-              f"tokens, {probe.get('reasoning_chars', 0):,} characters returned, kinds: "
-              f"{', '.join(probe.get('reasoning_detail_types') or []) or 'none named'} "
-              f"(HTTP {probe.get('http_status')})")
-        if not (shown or 0) > 0:
-            raise SystemExit(
-                "Refusing to send: the reasoning probe shows no reasoning. The audit was "
-                "not sent; only the probe was. Every run is sent with reasoning requested "
-                "(ruling of 30 September 2026) -- why it did not come back is to be "
-                "found out first.")
+        show_probe(probe)
+        problems = probe_problems(probe)
+        if problems:
+            raise SystemExit("Refusing to send. The audit was not sent; only the probe was.\n  "
+                             + "\n  ".join(problems))
     run_dir.mkdir(parents=True, exist_ok=True)
     return send_fn(body, api_key, run_dir, metadata, prefix)
 

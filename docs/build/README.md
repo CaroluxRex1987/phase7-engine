@@ -120,6 +120,13 @@ tokens. `--last-reserve` gives `package_token_check.py` the same smaller reserve
 reply. The package is cut to fit: `version_control_history.md` counts the documents each commit
 touched instead of naming them, and the commit messages start at the redesign's first stage.
 
+From 25 December 2026 (PHASE7_DECISIONS.md, "Decision, 25 December 2026 — round 9's package …")
+the package leaves out the tests of the scripts in this folder, which the auditor is not given.
+`send_audit_round.py --probe` sends the probe alone, with nothing of the project in it, and writes
+what came back to `.run_tests_cache/round9_probe.json`; `--send` refuses unless the pinned provider
+and checkpoint served its own probe; and every request turns web search off.
+`check_audit_instruction.py` also holds the instruction's list of changed files to git.
+
 From 21 December 2026 the outside review before that audit has a send of its own,
 `send_outside_review.py` (PHASE7_DECISIONS.md, "Decision, 21 December 2026 — the outside
 review's request …"): one request to GPT-6 Astra on OpenAI's endpoint, built from git at the

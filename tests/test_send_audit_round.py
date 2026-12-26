@@ -117,13 +117,22 @@ The same day, the second outside look at v1.1 of the Constitution
   * it builds from its one dated tag, not the working tree, and is capped and pinned;
   * once a reply is on record it is not sent again.
 
+From 25 December 2026 (PHASE7_DECISIONS.md, "Decision, 25 December 2026 -- round 9's
+package ..."). Added:
+
+  * --probe sends the probe alone, with no package there, and writes what came back
+    where git does not see it;
+  * the audit is refused when its probe was served by another provider or
+    checkpoint, or by none on record, or was refused itself;
+  * every request turns OpenRouter's web search off.
+
 WHAT THESE TESTS DO NOT COVER
 
 Nothing here touches the network: the function that would POST is replaced by a
-spy, and the probe by a stand-in. The streaming loop in send(), the probe's own
-POST and the provider's answers are checked only by a real send; the stream
-reader the probe uses is fed recorded lines, and the generation lookup a
-stand-in session. As in test_package_token_check.py, no real
+spy, and the probe by a stand-in. send() and the probe's own POST are run on a
+stand-in for the connection, fed written-out lines; what the provider really
+answers is seen only by a real send. The generation lookup is fed a stand-in
+session. As in test_package_token_check.py, no real
 tokenizer is loaded: a counter of whitespace-separated words stands in, so the
 arithmetic, the refusals and what is sent are what is asserted. No test takes a
 fixture, so `run_tests.py` runs every one.
@@ -218,15 +227,18 @@ class _Spy:
 
 class _Probe:
     """Stands in for probe_reasoning(): records the body, sends nothing, and
-    reports the reasoning tokens it was given."""
+    reports the reasoning tokens it was given, served by the pinned checkpoint
+    unless told otherwise."""
 
-    def __init__(self, reasoning_tokens=7):
-        self.reasoning_tokens = reasoning_tokens
+    def __init__(self, reasoning_tokens=7, **reported):
+        self.reported = {"http_status": 200, "reasoning_tokens": reasoning_tokens,
+                         "provider_reported": sar.PROVIDER_NAME,
+                         "model_reported": sar.MODEL, **reported}
         self.calls = []
 
     def __call__(self, body, api_key):
         self.calls.append(body)
-        return {"http_status": 200, "reasoning_tokens": self.reasoning_tokens}
+        return dict(self.reported)
 
 
 class _Repo:
@@ -360,7 +372,7 @@ def test_the_second_request_carries_the_first_message_the_reply_and_part7():
     assert body["messages"][1] == {"role": "assistant", "content": "my answer"}
 
 
-def test_both_requests_pin_the_provider_and_turn_compression_off():
+def test_both_requests_pin_the_provider_and_turn_compression_and_searching_off():
     payload = sar.build_payload(_texts(sar.MESSAGE1_FILES, "one"))
     part7 = sar.build_part7_payload(_texts(sar.MESSAGE2_FILES, "seven"))
     for body in (sar.build_request_body(payload, False),
@@ -370,7 +382,9 @@ def test_both_requests_pin_the_provider_and_turn_compression_off():
         assert body["provider"]["only"] == ["amazon-bedrock"]
         assert body["provider"]["allow_fallbacks"] is False
         assert body["provider"]["data_collection"] == "deny"
-        assert body["plugins"] == [{"id": "context-compression", "enabled": False}]
+        assert body["plugins"] == [{"id": "context-compression", "enabled": False},
+                                   {"id": "web", "enabled": False}]
+        assert "tools" not in body
         assert body["max_tokens"] == sar.MAX_OUTPUT_TOKENS
     assert sar.MAX_OUTPUT_TOKENS > sar.LARGEST_PRIOR_RESPONSE
     assert 0 < sar.PART7_MIN_OUTPUT_TOKENS < sar.MAX_OUTPUT_TOKENS
@@ -895,6 +909,10 @@ def test_the_probe_reads_reasoning_tokens_from_the_stream():
     assert got["reasoning"] == ""
     assert got["reasoning_detail_types"] == ["reasoning.encrypted", "reasoning.summary",
                                              "unnamed"]
+    # Kept as they came: their form is what the probe is sent to find out.
+    assert got["reasoning_details"] == [{"type": "reasoning.encrypted", "data": "AAAA"},
+                                        {"type": "reasoning.summary", "summary": "Multiplied."},
+                                        {"data": "?"}]
 
 
 def test_send_is_refused_when_the_probe_shows_no_reasoning():
@@ -912,6 +930,84 @@ def test_send_is_refused_when_the_probe_shows_no_reasoning():
         assert probe.calls == [sar.build_probe_body(False)]
     finally:
         repo.close()
+
+
+def test_send_is_refused_when_the_probe_was_not_served_by_the_pinned_checkpoint():
+    repo = _Repo()
+    try:
+        argv = ["--tokenizer-dir", str(repo.tok), "--send"]
+        for reported, said in (
+                ({"model_reported": "amazon/ergo-1.0-20270115"}, "20270115, not " + sar.MODEL),
+                ({"provider_reported": "Reka"}, "is Reka, not Amazon Bedrock"),
+                ({"model_reported": None, "provider_reported": None}, "is not on record, not"),
+                ({"http_status": 402, "error": "Insufficient credits"},
+                 "HTTP 402, Insufficient credits")):
+            text = repo.refused(argv, probe=_Probe(**reported), probed=True)
+            assert said in text and "only the probe was" in text, text
+        assert sar.recorded_runs(repo.root) == []
+    finally:
+        repo.close()
+
+
+def test_the_probe_goes_alone_and_leaves_its_record_out_of_gits_sight():
+    repo = _Repo()
+    try:
+        # No package is there, and none is needed.
+        shutil.rmtree(repo.root / "docs")
+        _write(str(repo.root / ".gitignore"), ".run_tests_cache/\n")
+        repo.commit("no package")
+        details = [{"type": "reasoning.encrypted", "data": "\u00e5AAA"}]
+        for probe, code in ((_Probe(reasoning_details=details), 0),
+                            (_Probe(reasoning_tokens=0), 1),
+                            (_Probe(model_reported="amazon/ergo-1.0-20270115"), 1)):
+            with contextlib.redirect_stderr(io.StringIO()):
+                got, spy = repo.main(["--probe"], probe=probe)
+            assert got == code and spy.calls == [] and repo.asked == 1
+            assert probe.calls == [sar.build_probe_body(False)]
+            kept = json.loads((repo.root / sar.PROBE_RECORD).read_text(encoding="utf-8"))
+            assert kept["request"] == probe.calls[0]
+            assert {k: kept[k] for k in probe.reported} == probe.reported
+        assert _git(repo.root, "status", "--porcelain") == ""
+    finally:
+        repo.close()
+    # The repository itself ignores that folder.
+    with open(os.path.join(REPO_ROOT, ".gitignore"), encoding="utf-8") as fh:
+        assert f"{sar.PROBE_RECORD.parts[0]}/" in fh.read().split()
+
+
+def test_the_probe_names_who_served_it():
+    # probe_reasoning() itself, on a stand-in for the connection.
+    events = _sse(
+        {"id": "gen-4", "choices": [{"delta": {"reasoning_details": [
+            {"type": "reasoning.summary", "summary": "Multiplied."}]}}]},
+        {"id": "gen-4", "choices": [{"delta": {"content": "408"}, "finish_reason": "stop"}]},
+        {"id": "gen-4", "choices": [], "usage": {
+            "completion_tokens_details": {"reasoning_tokens": 5}}})
+    import requests
+    asked, saved = [], (requests.post, sar._fetch_generation)
+    status = [200]
+
+    def post(url, headers, json, stream, timeout):
+        return type("Resp", (), {"status_code": status[0], "encoding": None, "text": "no credits",
+                                 "iter_lines": lambda _s, decode_unicode: iter(events)})()
+
+    requests.post = post
+    try:
+        with contextlib.redirect_stdout(io.StringIO()):
+            for record, problems in (
+                    ({"data": {"provider_name": "Amazon Bedrock", "model": sar.MODEL}}, 0),
+                    (None, 2)):
+                sar._fetch_generation = lambda *args, r=record: asked.append(args[2]) or r
+                got = sar.probe_reasoning(sar.build_probe_body(False), "k")
+                assert got["reasoning_tokens"] == 5 and got["answer"] == "408"
+                assert got["reasoning_details"] == [{"type": "reasoning.summary",
+                                                     "summary": "Multiplied."}]
+                assert len(sar.probe_problems(got)) == problems
+            status[0] = 402
+            [said] = sar.probe_problems(sar.probe_reasoning(sar.build_probe_body(False), "k"))
+        assert "HTTP 402, no credits" in said and asked == ["gen-4", "gen-4"]
+    finally:
+        requests.post, sar._fetch_generation = saved
 
 
 def test_a_round_has_two_runs_at_most_and_a_run_is_any_reply_on_record():

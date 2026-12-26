@@ -1,11 +1,10 @@
 # Independent Audit, Round 9 — Instructions for the Reviewer
 
-> ⟦DRAFT — rev 10, all three pieces written, 21 December 2026. Not sendable while any ⟦…⟧
-> mark remains in this file; `build_audit_package.py` refuses to build the round while one
-> does. Every ⟦SEND: …⟧ mark waits for something that does not exist until the send: the
-> build commit, the provider's endpoint, or the date. The marks that waited for the
-> Constitution were filled on 24 December, when version 1.1 was ratified. What could be read from the package as built at `37330fa` with piece 3's changes is
-> filled in. This block is removed with the last mark.⟧
+> ⟦DRAFT — rev 10. Not sendable while any ⟦…⟧ mark remains in this file;
+> `build_audit_package.py` refuses to build the round while one does. Each ⟦SEND …⟧ mark
+> holds its words ready, as they were true on 25 December 2026, and says what is read or
+> counted again before the brackets come off. What the rest of this document says of the
+> package was read from a draft built that day. This block is removed with the last mark.⟧
 
 **Read this document in full before opening any other file.**
 
@@ -230,11 +229,11 @@ This round reaches you in two messages. **The first** carries these files and no
 3. `phase7_engine_source.md` — every module the engine runs, complete, plus the files that
    decide how it is built and pinned (`pytest.ini`, `requirements.txt`,
    `requirements-dev.txt`, `.gitattributes`, `.gitignore`).
-4. `phase7_test_suite.md` — the test modules and the runners, each complete. Three modules
-   are left out, and named in the bundle's header and in the manifest:
-   `tests/test_package_token_check.py`, `tests/test_send_audit_round.py` and
-   `tests/test_send_round8_fix_verification.py`. They test the scripts the project measures
-   and sends audits with, which are under `docs/` and not in your package either, and they
+4. `phase7_test_suite.md` — the test modules and the runners, each complete. Fourteen modules
+   are left out, and named in the bundle's header and in the manifest. What they test is the
+   project's own scripts under `docs/build/`, which are not in your package either: those that
+   measure, build, check, land and send. Three of the fourteen, `tests/test_package_token_check.py`,
+   `tests/test_send_audit_round.py` and `tests/test_send_round8_fix_verification.py`, also
    describe earlier rounds' sends and results.
 5. `MANIFEST.md` — file counts, and the first sixteen hex digits of a SHA-256 for every file in
    the two bundles.
@@ -245,7 +244,8 @@ This round reaches you in two messages. **The first** carries these files and no
    check it against the code and the tests, and report a part it leaves out or a comparison that
    does not show what the list says.
 
-The manifest reads `Round: round9`. ⟦SEND: the build commit the manifest reads.⟧
+The manifest reads `Round: round9`, and gives the commit the package was built from as its
+repository HEAD. This document is part of that commit, so it cannot give the hash itself.
 
 **The second message** is sent only after your reply to the first — Parts 1 to 6 — has been
 saved and committed to the project's repository; the tool that sends it refuses to until
@@ -330,8 +330,9 @@ it (the requirements below cite the code that now stands):
 The last full audit read the package built from commit `e186423` (30 September 2026): round
 8, on 4 October. The project does not rely on its ratings. On 17 October the same reviewer
 checked the fixes made after it, and the project accepted that report on one answer alone,
-the stop's. ⟦SEND: the number of commits since `e186423`, and how many changed engine code;
-at `37330fa`, 166 and 47.⟧ **No one has audited the engine since it was rebuilt.** In
+the stop's. ⟦SEND, counted again at the build commit by
+`check_audit_instruction.py`: Since `e186423` the project has made 194 commits, and 50 of them
+changed the engine's code.⟧ **No one has audited the engine since it was rebuilt.** In
 December a reviewer from another lab read much of its source to check this document against
 it, not to grade the engine (Section 5).
 
@@ -426,8 +427,9 @@ contradictory, unsafe, or at odds with the Constitution — and not only whether
 meets it. A requirement is a claim by the party under audit about what it wants, and it can
 be mistaken.
 
-⟦SEND: run `docs/build/check_audit_instruction.py` at the build commit; every citation in
-this document, line and quotation both, last held with the patch after `dbce477` applied.⟧
+⟦SEND: run `docs/build/check_audit_instruction.py` at the build commit. With the commit after
+`bb19b51` every citation in this document held, line and quotation both, and so did its list of
+changed files. This mark leaves no words behind.⟧
 
 *The candles*
 
@@ -753,51 +755,45 @@ Against `e186423`, by `git diff`. A file listed as changed may have changed in i
 only.
 
 **Source, 2 new:** `core/threshold_text.py`, `indicators/trend_readings.py`.
-**1 deleted:** `indicators/trend_health.py`. `indicators/trend_readings.py` took its place.
-**24 changed:**
+**1 deleted:** `indicators/trend_health.py`, whose place the second took.
+**25 changed:**
 `.gitattributes`, `.gitignore`, `core/code_fingerprint.py`, `core/config.py`,
 `core/decision_contract.py`, `core/decision_log.py`, `core/engine_core.py`,
 `core/panel_render.py`, `data/data_fetcher.py`, `data/validation.py`,
-`indicators/indicators.py`, `indicators/volume_profile.py`, `live_trading.py`,
-`main.py`, `models/bias_engine.py`, `models/btc_context.py`, `models/decision_model.py`,
+`indicators/indicators.py`, `indicators/volume_profile.py`, `live_trading.py`, `main.py`,
+`models/bias_engine.py`, `models/btc_context.py`, `models/decision_model.py`,
 `models/entry_model.py`, `models/exit_model.py`, `models/risk_model.py`,
-`models/signal_router.py`, `structure/structure.py`, `utils/decision_log_backup.py`,
-`utils/plotting.py`.
+`models/signal_router.py`, `requirements-dev.txt`, `structure/structure.py`,
+`utils/decision_log_backup.py`, `utils/plotting.py`.
 
-**Tests, 63 new,** under `tests/`:
+**Tests, 55 new,** under `tests/`:
 `suite_guard/sitecustomize.py`, `test_a_failed_4h_supertrend_refuses_nothing.py`,
-`test_a_fallback_gives_pandas_tas_number.py`,
-`test_a_failed_run_is_recorded.py`, `test_a_neutral_chart_draws_no_plan.py`,
-`test_a_reading_no_gate_uses_refuses_nothing.py`, `test_a_record_names_its_own_pair.py`,
-`test_an_absent_value_is_not_a_reading.py`, `test_an_infinite_slope_is_not_flat.py`,
+`test_a_failed_run_is_recorded.py`, `test_a_fallback_gives_pandas_tas_number.py`,
+`test_a_neutral_chart_draws_no_plan.py`, `test_a_reading_no_gate_uses_refuses_nothing.py`,
+`test_a_record_names_its_own_pair.py`, `test_an_absent_value_is_not_a_reading.py`,
+`test_an_infinite_slope_is_not_flat.py`,
 `test_an_unmeasured_direction_keeps_the_last_measured_bias.py`,
 `test_b10_outputs_agree_with_finding_4_and_the_action.py`,
-`test_b4_labels_say_what_is_measured.py`,
-`test_b7_distance_limits_record_the_regime.py`,
+`test_b4_labels_say_what_is_measured.py`, `test_b7_distance_limits_record_the_regime.py`,
 `test_b9_btc_supertrend_is_read_directly.py`,
 `test_band_distance_is_from_the_midpoint.py`, `test_btc_is_reference_only.py`,
 `test_btc_section_names_what_it_lacked.py`,
-`test_candle_bodies_are_as_wide_as_their_spacing.py`, `test_check_audit_instruction.py`,
-`test_clean_series_methods.py`, `test_commit_msg_hook.py`,
-`test_compared_value_text.py`, `test_count_forward_measurement.py`,
+`test_candle_bodies_are_as_wide_as_their_spacing.py`, `test_clean_series_methods.py`,
+`test_commit_msg_hook.py`, `test_compared_value_text.py`,
 `test_direction_is_the_slow_trends_side.py`,
 `test_each_deciding_part_changes_an_outcome.py`, `test_each_reading_is_printed_once.py`,
-`test_engine_refuses_other_timeframes.py`,
-`test_fallback_leftovers_are_not_readings.py`, `test_flat_candle_goes_to_its_bin.py`,
-`test_gates_6_to_8.py`, `test_macro_reads_200_closed_daily_candles.py`,
-`test_main_takes_pairs.py`, `test_measure_draft_gaps.py`,
-`test_measure_entries_16_25.py`, `test_measure_entries_4_6.py`,
-`test_measure_entry_3.py`, `test_names_say_what_they_measure.py`,
-`test_no_format_spec_ends_in_a_field.py`, `test_no_regime_has_one_word.py`,
-`test_no_trend_no_trade.py`, `test_one_name_one_meaning.py`,
-`test_panel_price_decimals_follow_the_price.py`,
+`test_engine_refuses_other_timeframes.py`, `test_fallback_leftovers_are_not_readings.py`,
+`test_flat_candle_goes_to_its_bin.py`, `test_gates_6_to_8.py`,
+`test_macro_reads_200_closed_daily_candles.py`, `test_main_takes_pairs.py`,
+`test_names_say_what_they_measure.py`, `test_no_format_spec_ends_in_a_field.py`,
+`test_no_regime_has_one_word.py`, `test_no_trend_no_trade.py`,
+`test_one_name_one_meaning.py`, `test_panel_price_decimals_follow_the_price.py`,
 `test_pinned_runs_keep_their_own_records.py`, `test_process_log_is_utf8.py`,
 `test_quote_volume_reaches_the_frame.py`, `test_regime_from_volatility_alone.py`,
 `test_round8_f9_claims_match_the_code.py`,
 `test_run_tests_counts_argument_tests_apart.py`, `test_run_tests_leaves_a_record.py`,
-`test_second_pinned_decision.py`, `test_session_handover_check_backup.py`,
-`test_stop_ignores_conviction.py`, `test_stop_volatility_state_is_named.py`,
-`test_the_current_price_is_shown.py`,
+`test_second_pinned_decision.py`, `test_stop_ignores_conviction.py`,
+`test_stop_volatility_state_is_named.py`, `test_the_current_price_is_shown.py`,
 `test_the_daily_frame_is_read_for_its_close_and_ema50.py`,
 `test_the_engine_names_the_asset_it_runs.py`, `test_the_floor_under_target_1.py`,
 `test_the_hvn_in_the_way_refuses_the_side.py`,
@@ -809,19 +805,17 @@ only.
 `test_trend_direction_source.py`, `test_trend_score_has_a_denominator.py`,
 `test_validation_score_has_a_denominator.py`, `test_volume_agreement.py`.
 
-**57 changed,** under `tests/` except `run_tests.py`:
-`run_tests.py`, `conftest.py`, `test_bias_label.py`,
-`test_btc_correlation_alignment.py`, `test_btc_degradation_stays_informational.py`,
-`test_closed_candles.py`, `test_code_fingerprint.py`, `test_decision_bar_integrity.py`,
-`test_decision_contract.py`, `test_decision_log_backup.py`,
-`test_decision_log_record_format.py`, `test_degraded_state.py`,
-`test_direction_source.py`, `test_docs_build_writes_into_the_repository.py`,
-`test_engine_state_atomic_write.py`, `test_entry_zone_is_measured.py`,
-`test_execution_surface.py`, `test_explicit_configuration.py`,
-`test_fetch_and_import_hygiene.py`, `test_fetch_reports_exchange_error.py`,
-`test_fingerprint_names_every_constant.py`, `test_frame_ownership.py`,
-`test_golden_path.py`, `test_imports.py`, `test_lineage.py`, `test_macro_agreement.py`,
-`test_macro_counts_once.py`, `test_minimum_bias_strength.py`,
+**56 changed,** under `tests/` except `run_tests.py`:
+`run_tests.py`, `conftest.py`, `test_bias_label.py`, `test_btc_correlation_alignment.py`,
+`test_btc_degradation_stays_informational.py`, `test_closed_candles.py`,
+`test_code_fingerprint.py`, `test_decision_bar_integrity.py`, `test_decision_contract.py`,
+`test_decision_log_backup.py`, `test_decision_log_record_format.py`,
+`test_degraded_state.py`, `test_direction_source.py`, `test_engine_state_atomic_write.py`,
+`test_entry_zone_is_measured.py`, `test_execution_surface.py`,
+`test_explicit_configuration.py`, `test_fetch_and_import_hygiene.py`,
+`test_fetch_reports_exchange_error.py`, `test_fingerprint_names_every_constant.py`,
+`test_frame_ownership.py`, `test_golden_path.py`, `test_imports.py`, `test_lineage.py`,
+`test_macro_agreement.py`, `test_macro_counts_once.py`, `test_minimum_bias_strength.py`,
 `test_neutral_bias_prints_no_plan.py`, `test_no_circular_reasoning.py`,
 `test_no_dead_columns.py`, `test_no_fabricated_defaults_remain.py`,
 `test_no_fabricated_fallbacks.py`, `test_no_lookahead.py`,
@@ -837,10 +831,12 @@ only.
 `test_summary_names_the_action_reason.py`, `test_swing_structure_is_not_invented.py`,
 `test_timeframe_disagreement.py`, `test_traceability.py`.
 
-**Changed or added, and not in your package:** the three test modules Section 4 names; the
-test data under `tests/fixtures/`, among it a second pinned series and the decision recorded
-for it; the git hook `githooks/commit-msg`; two README files; the engine's decision-log
-backups under `decision_log_backups/`; and documents and scripts under `docs/`.
+**Changed or added, and not in your package:** the test modules Section 4 says are left out;
+the test data under `tests/fixtures/`, among it a second pinned series and the decision recorded
+for it; the git hook `githooks/commit-msg`; the two files under `systemd/` that schedule the
+project's runs, and the two under `.github/workflows/` that have GitHub run the tests; two README
+files; the engine's decision-log backups under `decision_log_backups/`; and documents and scripts
+under `docs/`.
 
 ---
 
@@ -860,8 +856,15 @@ the principle that a model which has read the standard is no longer independent 
 grading against it. Independence is tracked by laboratory, not by checkpoint.
 
 **The lab this round is addressed to has, as far as the ledger records, had no exposure to
-any part of this project.** ⟦SEND: the ledger's evidence and the date of its last
-reconciliation; the model's knowledge cutoff, if published, and where it was read.⟧ You
+any part of this project.** ⟦SEND, reconciled again that week: The evidence is
+the provider's own: its export of every request the project made through it from 22 August to
+14 September 2026, 727 of them, and its record of each request an audit script has sent since.
+Neither names a model of this lab. On 17 October the project's owner stated that none had been
+sent anything from the project. A hosting service of the same company ran two of another lab's
+models for 198 requests on 24 August, while the engine was being built; hosting is not counted
+as exposure. Last reconciled on 25 December 2026. The lab says that its web data for the model was
+collected up to May 2026 and its latest training data in November 2026 (its published summary
+of the training content, read on 24 December 2026).⟧ You
 were selected for that independence, **not for being the strongest model available.**
 Grade accordingly: do not compensate by being either generous or harsh.
 
@@ -945,9 +948,9 @@ the severity.
 
 ## 6a. Your output is limited — spend it on findings
 
-Your reply to the first message can hold at most ⟦SEND: the served model's completion cap,
-read from the provider's endpoint at the send⟧ tokens, and your reasoning is taken from the
-same limit: the provider's documentation says so. A reply cut off before it ends counts as a
+Your reply to the first message can hold at most ⟦SEND, read again at the provider's
+endpoint: 131,072⟧ tokens, and your reasoning is taken from the same limit: the provider's
+documentation says so. A reply cut off before it ends counts as a
 failed run. So:
 
 - **Part 1 is one line per rule.** No reasons in the table; its last column names the place

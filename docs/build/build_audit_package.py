@@ -259,15 +259,31 @@ TEST_ROOT_FILES = {"run_tests.py", "test_live.py"}
 
 # Left out of the test bundle, by name, and said so in the bundle's header, in
 # the manifest and in the instruction's Section 4 (21 December 2026, Claude's,
-# Viktor's to reverse). These test the scripts that measure and send an audit,
-# which are under docs/ and so not in the package either; and their docstrings
-# say which model each earlier round went to and how its report fared, which
-# is an earlier audit's outcome, the thing this script exists to keep out.
-# send_round8_fix_verification.py left its own test out for the same reason.
+# Viktor's to reverse). Each tests a script under docs/build, which is not in the
+# package either, so an auditor could hold none of them against what it tests.
+#
+# The first three were alone until 25 December 2026: their docstrings also say
+# which model each earlier round went to and how its report fared, which is an
+# earlier audit's outcome, the thing this script exists to keep out.
+# send_round8_fix_verification.py left its own test out for the same reason. The
+# other eleven are about 36,700 tokens by Ergo's tokenizer, and the package had
+# 1,534 to spare (PHASE7_DECISIONS.md, "Decision, 25 December 2026 -- round 9's
+# package ...").
 WITHHELD_TESTS = (
     "tests/test_package_token_check.py",
     "tests/test_send_audit_round.py",
     "tests/test_send_round8_fix_verification.py",
+    "tests/test_check_audit_instruction.py",
+    "tests/test_count_forward_measurement.py",
+    "tests/test_docs_build_writes_into_the_repository.py",
+    "tests/test_goal_b_measurements.py",
+    "tests/test_land.py",
+    "tests/test_measure_draft_gaps.py",
+    "tests/test_measure_entries_16_25.py",
+    "tests/test_measure_entries_4_6.py",
+    "tests/test_measure_entry_3.py",
+    "tests/test_session_handover_check_backup.py",
+    "tests/test_session_handover_check_ignored_filter.py",
 )
 
 # Not source, but the auditor needs them: Tier 3 asks about controlled changes
@@ -759,9 +775,9 @@ def main(argv=()):
         then=project_present)
     test_text, test_entries = _bundle(
         test_files,
-        "Phase-7 Structural Quant Engine — complete test suite",
+        "Phase-7 Structural Quant Engine — test suite",
         "Every test module and the runner, less the "
-        f"{len(WITHHELD_TESTS)} that test the scripts the project sends audits with "
+        f"{len(WITHHELD_TESTS)} that test scripts you are not given "
         f"({', '.join(WITHHELD_TESTS)}), which Section 4 of your instructions explains. "
         "These were written by the same party that "
         "wrote the fixes they check, which is what Section 7.3 of your instructions "

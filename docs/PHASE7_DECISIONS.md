@@ -13738,6 +13738,44 @@ prints no panel and still ends as a success: the engine's name holds a hyphen, U
 not got. Simulated in the sandbox, not seen on Windows. The record is written as always. The page's
 `-X utf8` goes round it; the fix rides in the next patch that moves `code_hash` for a reason of its own.
 
+## Decision, 25 December 2026 — round 9's package: eleven tests of scripts the auditor is not given are left out, no request can search the web, and the probe can go on its own
+
+*Claude's, each point Viktor's to reverse before Ergo's send. Made that evening, preparing what comes
+before it. Nothing was sent and nothing was paid.*
+
+1. **The cut.** At `bb19b51` the package had 1,534 tokens to spare; it had about 6,200 a day earlier. The
+   next cut named in "Decision, 24 December 2026 — round 9's send …" was the file lists of the 298
+   commits up to `e186423`, about 9,000 tokens. Another goes first: eleven more test modules, about
+   36,700. Each tests a script under `docs/build/`, and the auditor is given none of those scripts, so it
+   could hold none of the eleven against what it tests. The file lists are evidence for the rules on
+   version control, and stay; they are the next cut. **About 38,000 tokens are to spare** (Ergo's
+   tokenizer, a draft with this commit's changes, Linux cloud sandbox), to last until the send.
+2. **No request can search the web.** An OpenRouter account can switch a plugin on for all its requests,
+   and Bedrock offers one for Ergo. This repository is public, names the four held-back defects and holds
+   every earlier report. Each request now turns it off. By OpenRouter's record, none of the twelve
+   requests since 5 September that carried project material searched.
+3. **The probe can go on its own,** `send_audit_round.py --probe`, on Viktor's yes and before the day of
+   the send. The form in which Ergo's reasoning comes back can need code first, and as a part of
+   `--send` the probe is followed by the audit at once. And `--send` now refuses unless the pinned provider
+   and checkpoint served its probe, as the two scripts written after it already did.
+4. **Rev 10's marks hold their words ready** and stay until the send, so that nothing is sent on an old
+   reading. The one for the build commit is gone: a document cannot give the hash of the commit it is
+   part of. Its list of changed files had gone wrong by three files and a number since 24 December, and
+   `check_audit_instruction.py` now holds it to git.
+
+**What was read or run, 25 December.** Bedrock's two endpoints for Ergo, as they were on the 24th. Every
+citation of rev 10 and the Part 7 document, which hold. The four held-back defects, which are as
+described. The ledger's evidence on Amazon: OpenRouter's export of 727 requests and its record of each
+audit request since name no model of Amazon's; Amazon Bedrock hosted two of Anthropic's for 198 requests on
+24 August, and rev 10 will say so without the names.
+
+**What it weakens.**
+
+- The auditor does not see that the project's own tools are tested, the forward measurement's counter
+  among them. It did not see the tools before either.
+- The ledger's export ends on 14 September. Both times the list of clean labs was wrong, it was such an
+  export that showed it. A new one before the send is Viktor's to fetch.
+
 ## Working practice
 
 - **Deliver as a `.patch`, never a zip.** `git apply --check <file>.patch` first, then

@@ -78,11 +78,25 @@ uv venv --python 3.12.10
 uv pip install -r requirements.txt -r requirements-dev.txt
 ```
 
-**7. The tests,** a few minutes. The last line must say `passed`, and not `failed`:
+**7. The tests,** a few minutes. The last line must say `passed`, and not `failed`. On a Mac it says
+`failed`; what that means there stands under the command:
 
 ```
 uv run pytest -q -n 4
 ```
+
+> **On a Mac some tests fail, and that is known.** The run on made-up candles, below, gives the right
+> answer there all the same.
+>
+> - **With an Intel processor, one:** `test_importing_main_does_not_change_folder`. It compares a
+>   folder's name with itself, and a Mac has two names for that folder.
+> - **With an Apple processor, that one and two more:** `test_decision_object_matches_snapshot` and
+>   `test_the_trade_decision_matches_its_snapshot`. They compare a whole run with a stored one. Some of
+>   their made-up Bitcoin prices are 16 or 17 digits long, and pandas, the library that reads them
+>   from a file, gets another last digit there. The decision is the same; the fingerprint of those
+>   prices is not. MEXC's real prices are far shorter.
+>
+> Any other test that fails is news: send Viktor its name.
 
 Take the clone and not GitHub's ZIP file: some of the tests read the project's history, which a ZIP
 does not have, and they fail without it.

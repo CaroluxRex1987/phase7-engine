@@ -2,10 +2,10 @@
 
 *Written for round 9 on 21 December 2026 by Claude, under the project owner's delegation of
 this audit, and corrected on 23 December, after a reader from another lab had compared it with
-the source, and on 24 December in Sections 1 and 5 and in K6, K7 and K12. Section 12 of your instruction
-said the second message would describe a document the project wrote for the Part 7 pass. This is
-it. Rounds 7 and 8 had a document of the same kind, about the engine before its redesign; only
-round 8's reviewer was sent one.*
+the source; on 24 December, in Sections 1 and 5 and in K6, K7 and K12; and on 25 December, in
+Section 4 and with K13. Section 12 of your instruction said the second message would describe a
+document the project wrote for the Part 7 pass. This is it. Rounds 7 and 8 had a document of the
+same kind, about the engine before its redesign; only round 8's reviewer was sent one.*
 
 **Every defect in Section 3 was known to the project before your package was sent, and none
 has been fixed. Four of them are what your Parts 1–6 are measured against. Your instruction
@@ -19,8 +19,9 @@ differently from one that does not. Two comments in the source did hint at it, a
 says which.
 
 Every citation below gives the file's own line number and quotes the line, as in your
-instruction. They were read at `8dcd61a`, 23 December 2026, and on 24 December again in the four
-files that the fix under K6 changed.
+instruction. They were read at `8dcd61a`, 23 December 2026, and again on 24 December in the four
+files that the fix under K6 changed. On 25 December, at `bb19b51`, all of them held, and the four
+defects of 3.1 were as described: H6, H7 and H8 by the parse tree, H3 by a run.
 
 ---
 
@@ -186,6 +187,14 @@ need a caller other than the engine.
 - **K12. Three rules cannot change an outcome:** the stop limits of 8% and 15%, and the fee. Section
   2 of the list of parts you were given says why. The 15% limit was known and kept as a backstop
   since October; the other two were found making that list, 24 December 2026.
+- **K13. A panel that cannot be printed is lost, and the run ends as a success.** The panel's first
+  line holds a hyphen, U+2011, from `core/config.py:11`
+  (`engine_version = "Phase‑7 Structural Quant Engine v1.0"`), that Windows's usual encoding,
+  cp1252, does not have. Sent to a file in that encoding, `core/panel_render.py:1181`
+  (`print(panel)`) raises. The handler writes one error line in the panel's place,
+  `core/panel_render.py:1187` (`print(f"\n[ERROR] Panel rendering failed: {e}")`), and a line in the
+  process log, and `main.py` still answers 0. The decision record is written before the panel, and is
+  whole. Found on 25 December 2026 by giving Python that encoding on Linux; not seen on Windows.
 
 ### 3.3 Design alternatives and deferred work — not put forward here as defects
 
@@ -219,9 +228,8 @@ that no comment was removed for you.
 If you read either and understood it before you finished Parts 1–6, say so. It bears on what
 the measure shows.
 
-The three test modules Section 4 of your instruction says were left out describe how earlier
-rounds were scored, among other things. That is part of what "earlier rounds' sends and
-results" meant.
+The three test modules that Section 4 of your instruction singles out say how earlier rounds were
+scored, among other things. That is part of what "earlier rounds' sends and results" meant.
 
 ---
 

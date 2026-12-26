@@ -1,6 +1,6 @@
 # Next step — read this first
 
-*25 December 2026, by the commit after `9226a79`. This file is the entry point: what is true now,
+*25 December 2026, by the commit after `bb19b51`. This file is the entry point: what is true now,
 what is next, what is Viktor's, and what is open. It is rewritten each session and kept to a few
 pages. What a rewrite removes is in git and nowhere else (DECISIONS, "Ruling, 24 December 2026 —
 less paperwork …").*
@@ -20,19 +20,29 @@ that list's.*
   `docs/audit_package/phase7_parts_list.md`. The rules and rulings: `docs/PHASE7_DECISIONS.md`. The
   Constitution in force: v1.1, read in `docs/Phase7_Constitution_v1.1_full_text.txt`.
 - **`code_hash`** is `e8a764c0eca754de263ef57e5d6369472afe60643e247f6710d5f9fde54e5db2`, under
-  Python 3.12.10. This commit mends a test and a workflow, and does not move it.
-- **Test suite:** 1253 tests. With `pandas_ta` 1253 passed; without it 1004 passed and 240 skipped;
-  `run_tests.py` 1184 passed, 0 failed, 0 errors, 31 not run. This is the one place the not-run
+  Python 3.12.10. This commit changes no engine file, and does not move it.
+- **Test suite:** 1257 tests. With `pandas_ta` 1257 passed; without it 1008 passed and 240 skipped;
+  `run_tests.py` 1188 passed, 0 failed, 0 errors, 31 not run. This is the one place the not-run
   count is written. One test needs the tag `round7-sent-2026-09-30`, which a full clone has.
 - **A delivery lands by `docs/build/land.py`** since `0abd247`: one command, which applies, tests with
   four workers, commits and pushes, and stops at the first difference.
 - **GitHub runs the three configurations on every push** since `5521919`
-  (`.github/workflows/tests.yml`). Since `9226a79` it also installs the project from nothing on
-  Windows, a Mac and Linux, when `docs/TESTER.md` or the requirements change and when a `tester-` tag
-  is pushed (`install.yml`). A landing check reads the results. `install`'s first run, on `9226a79`:
-  Linux passed; Windows installed everything and failed eight tests, for one fault in the set-up of
-  `tests/test_land.py`; no Mac was free. This commit mends the fault, shown so far only on Linux with
-  git set to behave as on Windows.
+  (`.github/workflows/tests.yml`). Since `9226a79` it also installs the project from nothing by
+  `docs/TESTER.md`'s commands, when the page or the requirements change and when a `tester-` tag is
+  pushed (`install.yml`). A landing check reads the results.
+- **`install` on `bb19b51`** ([the run](https://github.com/CaroluxRex1987/phase7-engine/actions/runs/51834388247)):
+  Windows and Linux 1253 passed, with the right panel. On both Macs the panel and `code_hash` are right
+  and tests fail, as the page now says: with an Intel processor one,
+  `test_importing_main_does_not_change_folder`, which takes `/var` and `/private/var` for two folders;
+  with an Apple one that and the two that compare a run with a stored one. **Those two were traced
+  the same evening:** pandas on an Apple processor can read a number of 16 digits or more from a file
+  with another last digit, since it multiplies and adds in one step. Done so on Linux, the made-up
+  Bitcoin candles get the hash that the Mac printed, the run the `run_hash` that the Mac's archive is
+  named by, and nothing that decides moves. MEXC's numbers are at most 13 digits long in the 13 recorded
+  runs. Not seen on a Mac: the end of each comparison, which GitHub cut at 4,096 bytes a message, and
+  not `install.yml` at 6,000. **From this commit on a red `install` is news:** on a Mac it is green when
+  exactly the tests that the page names fail, which the steps for 10 January need. It shows a failure
+  whole, and has an ARM Linux among its machines.
 - **The release gate is closed** since 20 October. Both open Criticals (F4's third path, the trend
   multiplier) were fixed by the redesign on 22 November; the gate opens when Amazon's audit has
   checked them. **Backtesting is closed.** What opens it: DECISIONS, "Ruling, 29 September 2026 —
@@ -52,8 +62,8 @@ that list's.*
 - **The Engineering Notes** stop at v1.49, Entry #369, `b2c4856`. A new entry only at a milestone,
   such as Ergo's result.
 - **The model roster and ledger**, which says which labs are spent, is in the Random Files folder:
-  `Docs/Phase7_Model_Roster_and_Ledger_2026-12-24.md`.
-- **The landings of `92edbba` to `9226a79`** were checked on 25 December, off his disk and on GitHub,
+  `Docs/Phase7_Model_Roster_and_Ledger_2026-12-25.md`.
+- **The landings of `92edbba` to `bb19b51`** were checked on 25 December, off his disk and on GitHub,
   and hold; GitHub's runs of the tests on `5521919` and every commit since passed. The branch
   `redesign` is gone from GitHub, and what that day's ruling deletes from his disk is gone from it.
 - **The tester's version is prepared** (DECISIONS, "Decision, 25 December 2026 — the tester's version
@@ -97,21 +107,30 @@ From the ten pairs' records in `decision_log_backups/`, to 22:05 on 21 December.
 
 ## Next — Claude's, in this order
 
-1. **What is left of the tester's version.** `install`'s run on this commit is read: the whole suite and
-   the panel on Windows, and a Mac for the first time. What fails is mended, or the page says which tests
-   fail there and why. When Viktor has said what is tested, the page is read against it. On 10 January,
-   the four steps in point 4 of the decision named above.
-2. **Before Amazon's send** (rev 10 is not sendable): the endpoint read again, rev 10's marks filled,
-   entry 89 put in the Part 7 document, rev 10, that document and the four held-back defects (H3, H6,
-   H7, H8) checked at the build commit, and the package counted again; it had about 6,200 tokens to
-   grow by. If that is too few, what goes next is in DECISIONS, "Decision, 24 December 2026 — round 9's
-   send …". Then the probe.
+1. **What is left of the tester's version.** `install`'s run on this commit is read: a failure on an
+   Apple Mac, whole for the first time, and the suite on ARM Linux. **If the tester has a Mac, the three
+   tests are mended before 10 January:** the first compares real paths; the other two get made-up Bitcoin
+   prices of at most 15 digits, which re-baselines the Bitcoin part of both snapshots, and is not done for
+   nothing; and the page's box and `install.yml`'s list of them go. When Viktor has said what is tested, the page is read against it. On 10 January, the four
+   steps in point 4 of the decision named above.
+2. **Before Amazon's send.** Prepared on 25 December (DECISIONS, "Decision, 25 December 2026 — round 9's
+   package …"): the endpoint read, rev 10 and the Part 7 document checked against the code, entry 89 in
+   the second as K13, the four held-back defects (H3, H6, H7, H8) as described, and the package cut, with
+   about 38,000 tokens to spare. Rev 10 is still not sendable. What is left:
+   - **On Viktor's yes, any day before:** the probe by itself, `send_audit_round.py --probe`, under
+     0.03 USD, with nothing of the project in it. How Ergo's reasoning comes back can need code.
+   - **At the send:** the endpoint read again; the ledger reconciled, with the two things that are
+     Viktor's below; the brackets off rev 10's marks; at that commit `check_audit_instruction.py` with
+     `--package`, the four defects and the count again; then the tag, the build and the dry run on
+     Viktor's machine, whose Python needs `tokenizers` 0.23.2 for it (not checked there), and his yes.
 3. **After Amazon's report:** its score against the "Found means" sentences by GPT-6 Astra, which
    model exactly brought to Viktor first; the ledger's entry; one entry in the Engineering Notes; and
    DECISIONS compressed to the rulings in force, not before, since rev 10's check reads its titles.
    Then the second list of what can be deleted: the ruling of 25 December names what waits for it.
 4. **Before the paper year: the always-on machine.** The price of the smallest server to Viktor first,
-   then whether MEXC answers from it; then runs that make up a missed one, marked.
+   then whether MEXC answers from it; then runs that make up a missed one, marked. An ARM server is not
+   ruled out: the ten tests of the stored decisions pass on an emulated ARM Linux (cloud sandbox,
+   25 December), and `install` shows the whole suite on a real one.
 
 Until Amazon's audit, a commit that changes engine code, tests or tooling adds its row to
 `docs/audit_change_list.md`.
@@ -123,8 +142,11 @@ count and its machine; Goal B's numbers; and what is deleted. DECISIONS, the fou
 
 **Open, not decided:**
 
-- What the tester tests, when the tester is back, and on what computer: the page does not cover
-  Windows on an ARM processor. Claude's suggestion: Ergo's audit goes after the tester has finished.
+- What the tester tests, and when the tester is back. **What computer the tester has is not known;**
+  Viktor is reminded of it on 6 January. Some tests fail on a Mac, and the page does not cover Windows
+  on an ARM processor. Claude's suggestion: Ergo's audit goes after the tester has finished.
+- Two things for Ergo's send that only he can give: OpenRouter's export of the account's activity from
+  14 September on, and whether any Amazon model has seen anything of the project since 17 October.
 - Whether rev 10's changed text goes back to an outside reviewer. Claude's view: yes, priced first.
 - Entry 81 (AGGRESSIVE cannot be reached, since only HIGH volatility trades) and entry 88 (the stop
   limits of 8% and 15% and the fee of 0.10% cannot change an outcome). With 81, whether the three
@@ -163,7 +185,8 @@ nothing waits on it; the one to read first is that a degraded run no longer caps
 - Entry 66, `StructureAnalysisResult`, which nothing refers to. Entry 86, a turnover check that passes
   a very small candle with one figure at zero. Entry 87, a fallback that succeeds leaves no trace.
 - Entry 89, `main.py` sending its output to a file under Windows's usual encoding prints no panel and
-  ends as a success. Simulated, not seen on Windows; `docs/TESTER.md` goes round it.
+  ends as a success. Simulated, not seen on Windows; `docs/TESTER.md` goes round it, and it is K13 of the
+  Part 7 document.
 - Entry 10, the range-trading mode, after the backtest (his ruling of 25 December). Whether Fable 5.1
   builds is asked again there.
 

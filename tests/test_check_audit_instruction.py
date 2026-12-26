@@ -71,3 +71,32 @@ def test_a_name_broken_over_two_comment_lines_is_counted_and_a_folder_is_not():
     bundle = tool.prose("x = 1  # per Ada\n    # Bee's report\nSKIP = 'Cyd outputs'\n")
     assert tool.count(bundle, "Ada Bee") == 1
     assert tool.count(bundle, "Cyd") == 0
+
+
+def test_the_list_of_changed_files_is_held_to_git_by_name_and_by_number():
+    tool = _tool()
+    status = ("A\tcore/new.py\nM\tcore/thing.py\nM\trequirements.txt\nD\ttests/test_old.py\n"
+              "A\ttests/sub/test_new.py\nM\trun_tests.py\n"
+              # In neither bundle: a withheld test, a document's script, data, a document.
+              "M\ttests/test_send_audit_round.py\nA\tdocs/build/tool.py\n"
+              "A\ttests/fixtures/x.csv\nM\tREADME.md\n")
+    groups = tool.changed_files(status, tool._builder())
+    assert groups == {("Source", "new"): {"core/new.py"}, ("Source", "deleted"): set(),
+                      ("Source", "changed"): {"core/thing.py", "requirements.txt"},
+                      ("Tests", "new"): {"sub/test_new.py"},
+                      ("Tests", "deleted"): {"test_old.py"},
+                      ("Tests", "changed"): {"run_tests.py"}}
+    good = (f"{tool.LIST}\n\n**Source, 1 new:** `core/new.py`. **2 changed:**\n"
+            "`core/thing.py`, `requirements.txt`.\n\n**Tests, 1 new,** under `tests/`:\n"
+            "`sub/test_new.py`.\n\n**1 deleted,** under `tests/`:\n`test_old.py`.\n\n"
+            "**1 changed,** under `tests/` except `run_tests.py`:\n`run_tests.py`.\n\n"
+            f"{tool.LIST_END} `tests/fixtures/`.\n")
+    assert tool.list_problems(good, groups) == []
+    for bad, said in (
+            (good.replace(", `requirements.txt`", ""),
+             "Source, changed: requirements.txt is not in the list"),
+            (good.replace("`test_old.py`", "`test_old.py`, `test_older.py`"),
+             "Tests, deleted: test_older.py is in the list and is not deleted"),
+            (good.replace("2 changed", "3 changed"),
+             "Source, changed: the list says 3, and there are 2")):
+        assert tool.list_problems(bad, groups) == [said]

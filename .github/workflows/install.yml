@@ -35,7 +35,18 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        machine: [windows-2025, macos-15, macos-15-intel, ubuntu-24.04]
+        # The ARM Linux is no tester's: it says whether a rented server may be one.
+        machine: [windows-2025, macos-15, macos-15-intel, ubuntu-24.04, ubuntu-24.04-arm]
+        # The tests that the page says fail on a Mac, in alphabetical order. Exactly
+        # these may fail, and the run is green; a run that is red says something new.
+        include:
+          - machine: macos-15-intel
+            known: test_importing_main_does_not_change_folder
+          - machine: macos-15
+            known: >-
+              test_decision_object_matches_snapshot
+              test_importing_main_does_not_change_folder
+              test_the_trade_decision_matches_its_snapshot
     steps:
       - name: uv, on Windows
         if: runner.os == 'Windows'
@@ -52,32 +63,70 @@ jobs:
       # fails does not stop the ones after it, so one run shows all there is to see.
       - name: The page's own commands
         working-directory: phase7-engine
+        env:
+          KNOWN: ${{ matrix.known }}
         run: |
           tr -d '\r' < docs/TESTER.md > ../page.md
           awk '/^```/ { box = !box; next } box && /^uv / { print; if (/--env-file/) exit }' ../page.md > ../commands.txt
           cat ../commands.txt
           test "$(wc -l < ../commands.txt)" -eq 4 || { echo "::error::the page has not four uv commands down to that run"; exit 1; }
           failed=0
+          for name in $KNOWN; do
+            grep -qF "\`$name\`" ../page.md || { echo "::error::the page does not name $name"; failed=1; }
+          done
+          fell=""
           while read -r command; do
             echo "== $command"
-            $command < /dev/null 2>&1 | tee ../output.txt || { echo "::error::failed: $command"; failed=1; }
+            ended=0
+            $command < /dev/null 2>&1 | tee ../output.txt || ended=1
             tr -d '\r' < ../output.txt >> ../all.txt
+            test "$ended" -eq 1 || continue
+            these="$(tr -d '\r' < ../output.txt | sed -n 's/^FAILED [^ ]*::\([^ ]*\).*/\1/p' | LC_ALL=C sort | xargs)"
+            if test -n "$KNOWN" && test "$these" = "$KNOWN" && ! grep -q '^ERROR ' ../output.txt; then
+              fell="$these"
+              echo "::notice::failed as the page says: $these"
+            else
+              echo "::error::failed: $command"; failed=1
+            fi
           done < ../commands.txt
+          test "$fell" = "$KNOWN" || { echo "::error::the page says that these fail here, and they are not what failed: $KNOWN"; failed=1; }
           answer="$(grep -o 'DECISION      : [^`]*' ../page.md)"
           grep -F "$answer" ../output.txt || { echo "::error::the panel does not say: $answer"; failed=1; }
+          test "$failed" -eq 1 || echo notice > ../level.txt
           exit "$failed"
 
-      # As notices and errors: the run's page shows those to a reader who is not signed
-      # in, and neither the log nor a job summary (seen on the first run).
+      # As notices, and as errors when the step above is red: the run's page shows those
+      # to a reader who is not signed in, and neither the log nor a job summary (seen on
+      # the first run).
       - name: What came out
         if: always()
         working-directory: phase7-engine
         run: |
           test -f ../all.txt || exit 0
+          level="$(cat ../level.txt 2> /dev/null || echo error)"
           {
             grep -E '[0-9]+ (passed|failed).* in |^DECISION  ' ../all.txt
             grep -ho '"code_hash": "[^"]*"' logs/pinned/phase7_decision_log_aerousdt.jsonl
           } | sort -u | sed 's/^/::notice::/' || true
-          grep -E '^(FAILED|ERROR) ' ../all.txt | cut -c1-300 | head -9 | sed 's/^/::error::/' || true
-          text="$(sed -n '/= FAILURES =/,$p' ../all.txt | head -c 6000 | sed 's/%/%25/g' | awk '{ printf "%s%%0A", $0 }')"
-          test -z "$text" || echo "::error title=How it failed::$text"
+          grep -E '^(FAILED|ERROR) ' ../all.txt | cut -c1-300 | head -5 | sed "s/^/::$level::/" || true
+
+      # GitHub cuts a message at 4,096 bytes (seen on the run on bb19b51) and shows ten
+      # of a kind from one step, so this has a step of its own and goes in parts of
+      # whole lines.
+      - name: How it failed
+        if: always()
+        working-directory: phase7-engine
+        run: |
+          test -f ../all.txt || exit 0
+          level="$(cat ../level.txt 2> /dev/null || echo error)"
+          sed -n '/= FAILURES =/,/= short test summary info =/p' ../all.txt | LC_ALL=C awk -v level="$level" '
+            function put() {
+              if (part == "" || parts == 10) return
+              parts++; gsub(/%/, "%25", part); gsub(/\n/, "%0A", part)
+              print "::" level " title=How it failed, part " parts "::" part; part = ""
+            }
+            { line = $0 "\n"
+              if (length(part) + length(line) > 4000) put()
+              while (length(line) > 4000) { part = substr(line, 1, 4000); line = substr(line, 4001); put() }
+              part = part line }
+            END { put() }'
