@@ -13822,6 +13822,52 @@ stands.
 **Viktor's answer, the same day,** to what PHASE7_NEXT.md had left with him: no Amazon model has seen
 anything of the project since 17 October.
 
+## Ruling, 26 December 2026 — the engine's prices come from OKX Europe and no longer from MEXC; it is built before Ergo's audit
+
+*Viktor's, 20:40 on 26 December, by agreeing to Claude's suggestion: as a price source only, with no account
+and no money there. Nothing is built yet, and until it is every run reads MEXC as before.*
+
+**Why.** MEXC has no licence under the EU's crypto law (MiCA), which an exchange has needed since 1 July
+2026 to serve the EEA. It has left the Netherlands and is leaving France, where withdrawals close on 5 March
+2027 (its own notice of 28 October). The US Treasury has found it a money-laundering concern (Federal
+Register, 10 November, 2026-22962), and from 9 January American institutions may not move funds to or from
+it. The paper year would rest on it for twelve months, and be read against prices and a fee that a
+licensed exchange does not have. The move is cheapest now: Ergo's audit is not sent, and neither the paper
+year nor the backtest has begun.
+
+1. **The source is OKX's European exchange,** OKX Europe Limited, licensed in Malta for the whole EEA (read in
+   copies of the EU's register): its public candles at `eea.okx.com`, which need no key. This replaces "MEXC
+   stays the only source of candles" in point 4 of "Ruling, 25 December 2026 — the paper year's count
+   continues …". There is still one source, and a run that cannot read it fails as it does today.
+2. **What follows from it** (Claude's reading, his to reverse). The pairs are against USDC, since licensed
+   exchanges in the EEA no longer trade USDT. The fee is OKX Europe's, 0.40% for the round trip where it was
+   0.10% (20 December), so Target 1 must lie 3.4% away where it was 3.1%; Goal B's costs follow it. The
+   liquidity floor stays 10,000, in USDC.
+3. **Three things are measured before anything is built:** how many of the archived signals are left at that
+   fee; how each pair's candles there stand against the floor; and how far back they go, for the backtest. OKX's
+   own page of fees is read first: 0.20% an order is from three guides to it.
+4. **It is built before Ergo's audit,** since it changes files that Ergo reads.
+5. **AERO cannot stay among the ten pairs, and perhaps not AVAX.** What takes their place is Viktor's, after
+   the measurement.
+
+**What was read on 26 December,** about 20:30, in a browser with an address in the United States. The
+average turnover of a 4h candle over 24 hours, a quiet holiday Saturday, in USDC: ETH 1,674,000, SOL 272,000,
+XRP 194,000, DOGE 97,000, ADA 45,000, SUI 43,000, BNB 31,000, LINK 26,000, AVAX 8,700, AERO 1,300. A candle
+carries its exact turnover, and a mark that says whether it has closed. It need not open at the last close
+(ETH: 1,574.41, then 1,574.49), which a live run refuses today (entry 2), so that check has to be made anew.
+
+**Compared,** for an ordinary customer's round trip: Bitvavo and Bybit EU 0.50%, Kraken 1.60%, Coinbase 2.40%.
+Bitvavo's candles carry no turnover, and Bybit EU refused that address.
+
+**What it weakens.**
+
+- Trading costs four times as much. Fewer trades pass, and the 100 closed trades take longer to reach.
+- Its books are far thinner than the turnover that MEXC reports.
+- Every record so far, and Goal B's years, are read from MEXC's candles. What they say about the new source is
+  an assumption until it is measured, and the forward measurement's count starts over.
+- OKX has a record of its own: a guilty plea in the United States in February 2025, for running there
+  without a licence, and a fine in Malta that April.
+
 ## Working practice
 
 - **Deliver as a `.patch`, never a zip.** `git apply --check <file>.patch` first, then

@@ -1,6 +1,6 @@
 # Next step — read this first
 
-*26 December 2026, by the commit after `f289a4e`. This file is the entry point: what is true now,
+*26 December 2026, by the commit after `b81c2d2`. This file is the entry point: what is true now,
 what is next, what is Viktor's, and what is open. It is rewritten each session and kept to a few
 pages. What a rewrite removes is in git and nowhere else (DECISIONS, "Ruling, 24 December 2026 —
 less paperwork …").*
@@ -19,6 +19,8 @@ that list's.*
   decides on closed 4h candles, spot only, and never places an order. What each part is for:
   `docs/audit_package/phase7_parts_list.md`. The rules and rulings: `docs/PHASE7_DECISIONS.md`. The
   Constitution in force: v1.1, read in `docs/Phase7_Constitution_v1.1_full_text.txt`.
+- **It reads MEXC's candles, and is to read OKX Europe's** (DECISIONS, "Ruling, 26 December 2026 — the
+  engine's prices come from OKX Europe …"). Nothing of that is built yet: the first item under "Next".
 - **`code_hash`** is `e8a764c0eca754de263ef57e5d6369472afe60643e247f6710d5f9fde54e5db2`, under
   Python 3.12.10. This commit changes no engine file, and does not move it.
 - **Test suite:** 1264 tests. With `pandas_ta` 1264 passed; without it 1015 passed and 240 skipped;
@@ -35,7 +37,7 @@ that list's.*
   `docs/TESTER.md` names fail, one with an Intel processor and three with an Apple one; why is on that page.
   The panel and `code_hash` are right on all five. The Apple Mac's two comparisons were read whole for the
   first time: the made-up Bitcoin candles' hash differs, and what is made from it, and nothing that decides.
-  **A red `install` is news.**
+  **A red `install` is news.** It did not run on `b81c2d2`, which changes nothing that it follows.
 - **The release gate is closed** since 20 October. Both open Criticals (F4's third path, the trend
   multiplier) were fixed by the redesign on 22 November; the gate opens when Amazon's audit has
   checked them. **Backtesting is closed.** What opens it: DECISIONS, "Ruling, 29 September 2026 —
@@ -57,8 +59,8 @@ that list's.*
 - **The model roster and ledger**, which says which labs are spent, is in the Random Files folder:
   `Docs/Phase7_Model_Roster_and_Ledger_2026-12-25.md`. Viktor's answer of 26 December (below) goes into it
   with the export.
-- **The landings of `92edbba` to `f289a4e`** were checked on 25 and 26 December, off his disk and on GitHub,
-  and hold; GitHub's runs of the tests on `5521919` and every commit since passed. The branch
+- **The landings of `92edbba` to `b81c2d2`** were checked on 25 and 26 December, off his disk and on GitHub,
+  and hold; GitHub's runs of the tests on `5521919` and every commit since passed, the last run #7. The branch
   `redesign` is gone from GitHub, and what that day's ruling deletes from his disk is gone from it.
 - **The tester's version is prepared** (DECISIONS, "Decision, 25 December 2026 — the tester's version
   …"): the page `docs/TESTER.md`, and the tag `tester-2027-01-10-not-yet-re-audited`, not made yet.
@@ -101,32 +103,42 @@ From the ten pairs' records in `decision_log_backups/`, to 22:05 on 21 December.
 
 ## Next — Claude's, in this order
 
-1. **What is left of the tester's version.** **If the tester has a Mac, the three tests are mended before
+1. **The move from MEXC to OKX Europe,** before Ergo's audit. First the three measurements in point 3 of the
+   ruling, brought to Viktor with the pairs that fall away. Then the building: how the candles are fetched and
+   checked, the pairs' names, the fee, the tests and their candles, and `docs/TESTER.md`, which names MEXC. It
+   moves `code_hash`. If MEXC stops answering before that, the forward measurement's runs fail and are
+   counted as failed.
+2. **What is left of the tester's version.** The tester gets the version that stands on 10 January, whichever
+   source it reads; the move is not hurried for it. **If the tester has a Mac, the three tests are mended before
    10 January:** the first compares real paths; the other two get made-up Bitcoin prices of at most 15
    digits, which re-baselines the Bitcoin part of both snapshots, and is not done for nothing; and the
    page's box and `install.yml`'s list of them go. When Viktor has said what is tested, the page is read
    against it. On 10 January, the four steps in point 4 of the decision named above.
-2. **Before Amazon's send.** Prepared on 25 December (DECISIONS, "Decision, 25 December 2026 — round 9's
+3. **Before Amazon's send.** Prepared on 25 December (DECISIONS, "Decision, 25 December 2026 — round 9's
    package …"): the endpoint read, rev 10 and the Part 7 document checked against the code, entry 89 in
    the second as K13, the four held-back defects (H3, H6, H7, H8) as described, and the package cut, with
-   about 38,000 tokens to spare. **The probe went on 26 December,** and showed that Ergo's reasoning comes
-   back sealed; the script now sends it back that way (DECISIONS, "Decision, 26 December 2026 — Ergo's
-   reasoning comes back sealed …"). Rev 10 is still not sendable. What is left:
-   - **On Viktor's yes, any day before:** the probe again, `send_audit_round.py --probe`, now three short
-     requests for under 0.08 USD, with nothing of the project in them. It shows whether Amazon reads the
-     sealed reasoning when it is sent back. If not, that is decided before the audit goes out.
-   - **At the send:** the endpoint read again; the ledger reconciled, with Viktor's answer of 26 December
-     and the export that is his below; the brackets off rev 10's marks; at that commit
-     `check_audit_instruction.py` with `--package`, the four defects and the count again; then the tag, the
-     build and the dry run on Viktor's machine, whose Python needs `tokenizers` 0.23.2 for it (not checked
-     there), and his yes.
-3. **After Amazon's report:** its score against the "Found means" sentences by GPT-6 Astra, which
+   about 38,000 tokens to spare. The move above changes files that Ergo reads, so all of that is checked again
+   after it. **Both probes went on 26 December,** and nothing more has to be built for the send: Ergo's reasoning
+   comes back sealed, and Amazon reads it when it is sent back, 37 of its 38 tokens (146 went in with it, 109
+   without). `amazon-bedrock/global` is accepted as the one endpoint. Amazon counts 18 tokens more than our own
+   check, on one message and on three alike. The records are in
+   `docs/audit_reports/round9-probe_ergo-1.0_2026-12-26/`; the second cost 0.000767 USD. Rev 10 is still not
+   sendable. What is left, at the send: the endpoint read again; the ledger reconciled, with Viktor's answer of
+   26 December and the export that is his below; the brackets off rev 10's marks; at that commit
+   `check_audit_instruction.py` with `--package`, the four defects and the count again; then the tag, the build
+   and the dry run on Viktor's machine, whose Python needs `tokenizers` 0.23.2 for it (not checked there), and
+   his yes.
+4. **After Amazon's report:** its score against the "Found means" sentences by GPT-6 Astra, which
    model exactly brought to Viktor first; the ledger's entry; one entry in the Engineering Notes; and
    DECISIONS compressed to the rulings in force, not before, since rev 10's check reads its titles.
    Then the second list of what can be deleted: the ruling of 25 December names what waits for it.
-4. **Before the paper year: the always-on machine.** The price of the smallest server to Viktor first,
-   then whether MEXC answers from it; then runs that make up a missed one, marked. An ARM server can run
-   it: the whole suite passes on GitHub's ARM Linux.
+5. **Before the paper year: the always-on machine.** The price was read on 26 December: UpCloud's smallest
+   server, 3.00 EUR a month before tax, paid by the hour, with one x86 core, 1 GB of memory and 10 GB of disk. A
+   run of the ten pairs took about 250 MB of memory (cloud sandbox, made-up candles), and the project with a
+   year of records takes about 1 GB of disk. Its help pages give a new customer seven free days, which is enough
+   to see whether the new source answers from there. Cheaper and not taken: netcup, 2.21 EUR, bound for a year;
+   GitHub's own schedule, free, which starts late or drops a run when it is busy. **Nothing is ordered; Viktor's
+   yes to the price is asked for when the move is built.** Then runs that make up a missed one, marked.
 
 Until Amazon's audit, a commit that changes engine code, tests or tooling adds its row to
 `docs/audit_change_list.md`.
@@ -135,9 +147,11 @@ Until Amazon's audit, a commit that changes engine code, tests or tooling adds i
 
 **Ruled 25 December:** the backtest first, on ten pairs, with three versions compared; the paper year's
 count and its machine; Goal B's numbers; and what is deleted. DECISIONS, the four rulings of that date.
+**Ruled 26 December:** the prices come from OKX Europe.
 
 **Open, not decided:**
 
+- What takes AERO's place among the ten pairs, and perhaps AVAX's, once OKX Europe's candles are measured.
 - What the tester tests, and when the tester is back. **What computer the tester has is not known;**
   Viktor is reminded of it on 6 January. Some tests fail on a Mac, and the page does not cover Windows
   on an ARM processor. Claude's suggestion: Ergo's audit goes after the tester has finished.
