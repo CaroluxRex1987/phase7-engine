@@ -229,10 +229,10 @@ This round reaches you in two messages. **The first** carries these files and no
 3. `phase7_engine_source.md` — every module the engine runs, complete, plus the files that
    decide how it is built and pinned (`pytest.ini`, `requirements.txt`,
    `requirements-dev.txt`, `.gitattributes`, `.gitignore`).
-4. `phase7_test_suite.md` — the test modules and the runners, each complete. Fourteen modules
+4. `phase7_test_suite.md` — the test modules and the runners, each complete. Fifteen modules
    are left out, and named in the bundle's header and in the manifest. What they test is the
    project's own scripts under `docs/build/`, which are not in your package either: those that
-   measure, build, check, land and send. Three of the fourteen, `tests/test_package_token_check.py`,
+   measure, build, check, land and send. Three of the fifteen, `tests/test_package_token_check.py`,
    `tests/test_send_audit_round.py` and `tests/test_send_round8_fix_verification.py`, also
    describe earlier rounds' sends and results.
 5. `MANIFEST.md` — file counts, and the first sixteen hex digits of a SHA-256 for every file in

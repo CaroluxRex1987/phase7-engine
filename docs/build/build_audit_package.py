@@ -268,7 +268,7 @@ TEST_ROOT_FILES = {"run_tests.py", "test_live.py"}
 # send_round8_fix_verification.py left its own test out for the same reason. The
 # other eleven are about 36,700 tokens by Ergo's tokenizer, and the package had
 # 1,534 to spare (PHASE7_DECISIONS.md, "Decision, 25 December 2026 -- round 9's
-# package ...").
+# package ..."). test_measure_okx.py joined them on 26 December.
 WITHHELD_TESTS = (
     "tests/test_package_token_check.py",
     "tests/test_send_audit_round.py",
@@ -282,6 +282,7 @@ WITHHELD_TESTS = (
     "tests/test_measure_entries_16_25.py",
     "tests/test_measure_entries_4_6.py",
     "tests/test_measure_entry_3.py",
+    "tests/test_measure_okx.py",
     "tests/test_session_handover_check_backup.py",
     "tests/test_session_handover_check_ignored_filter.py",
 )

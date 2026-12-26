@@ -1,0 +1,206 @@
+"""
+The two scripts behind "Ruling, 26 December 2026 -- NEAR, UNI and PEPE take the places of AERO,
+AVAX and BNB ..." in PHASE7_DECISIONS.md. docs/build/measure_okx_candles.py is held to counts made
+another way, on an exchange made up here, and docs/build/measure_replay.py to a decision the engine
+is known to make and to trades counted by hand. No test asks OKX.
+
+No fixtures: run_tests.py calls every test with no arguments.
+"""
+
+import argparse
+import contextlib
+import gzip
+import importlib.util
+import io
+import json
+import os
+import statistics
+import sys
+import tempfile
+from unittest.mock import patch
+
+import numpy as np
+import pandas as pd
+import pytest
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+REPO = os.path.dirname(HERE)
+BUILD = os.path.join(REPO, "docs", "build")
+if REPO not in sys.path:
+    sys.path.insert(0, REPO)
+
+H4, DAY = 4 * 3600 * 1000, 24 * 3600 * 1000
+
+
+@contextlib.contextmanager
+def _tool(name):
+    """A script of docs/build, with that folder in the path as when it is run."""
+    before = list(sys.path)
+    sys.path.insert(0, BUILD)
+    try:
+        spec = importlib.util.spec_from_file_location("phase7_" + name, os.path.join(BUILD, name + ".py"))
+        module = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(module)
+        yield module
+    finally:
+        sys.path[:] = before
+
+
+def _ms(text):
+    return int(pd.Timestamp(text, tz="UTC").timestamp() * 1000)
+
+
+def _made_up(first, step, until, volume, seed):
+    """Candles in OKX's own shape, oldest first; the last one has not closed."""
+    rng = np.random.default_rng(seed)
+    opens = np.arange(first, until, step)
+    close = 100 * np.exp(np.cumsum(rng.normal(0, 0.01, len(opens))))
+    start = np.concatenate([[100.0], close[:-1]]) * (1 + rng.normal(0, 0.0002, len(opens)))
+    high = np.maximum(start, close) * (1 + rng.uniform(0, 0.01, len(opens)))
+    low = np.minimum(start, close) * (1 - rng.uniform(0, 0.01, len(opens)))
+    amount = np.exp(rng.normal(np.log(volume), 1.1, len(opens)))
+    turnover = amount * (start + high + low + close) / 4
+    return [[str(t), f"{o:.6f}", f"{h:.6f}", f"{l:.6f}", f"{c:.6f}", f"{v:.6f}", f"{q:.6f}", f"{q:.6f}",
+             "1" if t + step <= until else "0"]
+            for t, o, h, l, c, v, q in zip(opens.tolist(), start, high, low, close, amount, turnover)]
+
+
+class _Reply:
+    def __init__(self, status, body):
+        self.status_code, self._body = status, body
+
+    def json(self):
+        return self._body
+
+
+def _exchange(tool, series, refused=()):
+    """A made-up OKX: newest first, before `after`; the calls numbered in `refused` get its refusal."""
+    calls = []
+
+    def get(url, timeout, params):
+        calls.append(params)
+        if len(calls) in refused:
+            return _Reply(429, {"code": "50011", "msg": "Too Many Requests", "data": []})
+        rows = series.get((params["instId"], params["bar"]))
+        if rows is None:
+            return _Reply(200, {"code": "51001", "msg": "Instrument ID doesn't exist", "data": []})
+        older = [r for r in rows if int(r[0]) < params["after"]]
+        return _Reply(200, {"code": "0", "msg": "", "data": older[::-1][:params["limit"]]})
+
+    return calls, patch.multiple(tool.requests, get=get), patch.object(tool.time, "sleep", lambda s: None)
+
+
+def test_every_closed_candle_is_read_once_and_a_missing_pair_is_said():
+    pytest.importorskip("pandas_ta")
+    with _tool("measure_okx_candles") as tool:
+        now = _ms("2024-06-01 10:00")
+        rows = _made_up(_ms("2024-01-10 08:00"), H4, now, 150, 1)
+        assert rows[-1][8] == "0" and len(rows) > 2 * tool.PAGE
+        calls, web, clock = _exchange(tool, {("ETH-USDC", "4H"): rows}, refused={2, 3})
+        with web, clock:
+            errors = []
+            assert tool.fetch("ETH-USDC", "4h", errors, now) == rows[:-1] and errors == []
+            assert {c["bar"] for c in calls} == {"4H"}
+            asked = len(calls)
+            assert tool.fetch("XMR-USDC", "4h", errors, now) == []
+        assert len(calls) == asked + 1 and len(errors) == 1 and "51001" in errors[0]["said"]
+
+
+def test_the_counts_are_those_of_a_plain_count():
+    pytest.importorskip("pandas_ta")
+    with _tool("measure_okx_candles") as tool:
+        now = _ms("2026-06-01 02:00")
+        four = _made_up(_ms("2025-03-10 08:00"), H4, now, 150, 2)
+        daily = _made_up(_ms("2025-03-10"), DAY, now, 900, 3)
+        at = {int(r[0]): r for r in four}
+        gone = {_ms("2025-12-30 04:00"), _ms("2025-12-30 08:00")}
+        at[_ms("2026-04-02 00:00")][2] = "1.0"                                   # a high under its low
+        quiet = at[_ms("2026-05-20 04:00")]
+        quiet[2:8] = [quiet[1]] * 3 + ["0"] * 3                                  # nothing traded
+        four = [r for r in four if int(r[0]) not in gone]
+        calls, web, clock = _exchange(tool, {("ETH-USDT", "4H"): four, ("ETH-USDT", "1Dutc"): daily})
+        with web, clock:
+            series = {n: tool.fetch("ETH-USDT", n, [], now) for n in ("4h", "1d")}
+        four, daily = four[:-1], daily[:-1]
+        whole, last = tool.whole_history(series["4h"], "4h"), tool.last_days(series["4h"])
+        assert (whole["candles"], whole["missing"], whole["first"]) == (len(four), 2, "2025-03-10 08:00")
+        assert whole["holes"] == [["2025-12-30 00:00", "2025-12-30 12:00"]]
+        assert sum(y["nothing_traded"] for y in whole["years"].values()) == 1
+        assert sum(y["under_floor"] for y in whole["years"].values()) == sum(float(r[7]) < 10000 for r in four)
+
+        volume, turnover = [float(r[5]) for r in four], [float(r[7]) for r in four]
+        ends = range(len(four) - 540, len(four))
+        assert last["under_floor_pct"] == round(100 * sum(turnover[i] < 10000 for i in ends) / 540, 1)
+        assert last["median_turnover"] == round(statistics.median(turnover[-540:]))
+        assert last["volume_guard_pct"] == round(100 * sum(
+            max(volume[i - 19:i + 1]) > 10 * statistics.median(volume[i - 19:i + 1]) for i in ends) / 540, 1) > 0
+        assert last["fail_a_check"] == 1
+
+        # Goal B: from the first 4h close with 449 candles and 200 days behind it; refused are the 449
+        # closes that read the bad candle and the 450 that read one of the two missing ones.
+        goal = tool.goal_b("ETH-USDT", series)
+        assert goal["first_decision"] == "2025-09-26 00:00"
+        closes = range(_ms("2025-09-26"), _ms("2026-06-01"), H4)
+        hit = {t + k * H4 for t in gone | {_ms("2026-04-02 00:00")} for k in range(1, 450)}
+        assert sum(y["decisions"] for y in goal["years"].values()) == len(closes)
+        assert sum(y["refused"] for y in goal["years"].values()) == sum(t in hit for t in closes) > 449
+
+
+def test_a_day_is_built_from_its_six_candles_or_not_at_all():
+    pytest.importorskip("pandas_ta")
+    with _tool("measure_okx_candles") as tool:
+        rows = _made_up(_ms("2024-01-10 08:00"), H4, _ms("2024-01-13 21:00"), 150, 4)[:-1]
+        built = tool.built_days(rows)
+        assert [int(r[0]) for r in built] == [_ms("2024-01-11"), _ms("2024-01-12")]
+        six = [r for r in rows if _ms("2024-01-11") <= int(r[0]) < _ms("2024-01-12")]
+        assert built[0][1] == six[0][1] and built[0][4] == six[-1][4] and len(six) == 6
+        assert float(built[0][2]) == max(float(r[2]) for r in six)
+        assert float(built[0][3]) == min(float(r[3]) for r in six)
+        assert float(built[0][7]) == sum(float(r[7]) for r in six)
+
+
+def test_trades_are_the_signals_taken_while_none_is_open():
+    with _tool("measure_replay") as tool:
+        times = pd.date_range("2026-12-01", periods=9, freq="4h")
+        #            0    1    2    3    4    5    6    7    8
+        high = [105, 101, 101, 101, 105, 101, 101, 101, 101]
+        low = [99, 99, 99, 99, 99, 99, 95, 99, 99]
+        candles = {"ETH": pd.DataFrame({"high": high, "low": low}, index=times)}
+        short = [{"pair": "ETH", "open": str(times[i]), "stop": 104.0, "t1": 96.0} for i in (0, 2, 4, 5, 6, 7)]
+        # Taken at 0, whose own candle does not count, and open until 4 touches the stop; at 5, open until
+        # 6 touches Target 1; at 7.
+        assert [r["open"] for r in tool.trades(short, candles)] == [str(times[i]) for i in (0, 5, 7)]
+        assert tool.is_trade("CONSERVATIVE SHORT") and not tool.is_trade("NO-TRADE (THIN MARKET)")
+
+
+def test_the_replay_decides_a_recorded_run_as_the_engine_did_and_the_fee_reaches_the_floor():
+    pytest.importorskip("pandas_ta")
+    from core import lineage
+    stored = lineage.read_archive(os.path.join(
+        HERE, "fixtures", "recorded_runs", "avaxusdt_4h_91b7385c1738e1d9.json.gz"))
+    rows = {}
+    for key, pair, bar in (("struct", "AVAX-USDT", "4H"), ("macro", "AVAX-USDT", "1Dutc"), ("btc", "BTC-USDT", "4H")):
+        df = lineage.rebuild_frame(stored["frames"][key]["canonical"])
+        rows.setdefault(pair, {})[bar] = [[_ms(t), *(float(x) for x in r)] for t, r in zip(df.index, df[
+            ["open", "high", "low", "close", "volume", "quote_volume"]].to_numpy())]
+    with tempfile.TemporaryDirectory() as folder, _tool("measure_replay") as tool:
+        candles, results = os.path.join(folder, "candles.json.gz"), os.path.join(folder, "rows.jsonl")
+        with gzip.open(candles, "wt", encoding="utf-8") as fh:
+            json.dump({"candles": rows}, fh)
+        args = argparse.Namespace(candles=candles, quote="USDT", results=results, fees="0.10,0.40,0.70",
+                                  pairs=None, part="0/1", seconds=1e9, **{"from": "2026-12-01"})
+        with contextlib.redirect_stdout(io.StringIO()) as said:
+            tool.run(args)
+            tool.run(args)          # nothing is decided twice
+            tool.report(args)
+        with open(results, encoding="utf-8") as fh:
+            (row,) = map(json.loads, fh)
+    # The live record of this run (23 December, 18:05): CONSERVATIVE SHORT at 5.651, with these two levels.
+    # Its Target 1 is 3.42% away.
+    assert (row["pair"], row["open"], row["days"]) == ("AVAX", "2026-12-23 12:00:00", 200)
+    assert row["action"] == {"0.10": "CONSERVATIVE SHORT", "0.40": "CONSERVATIVE SHORT",
+                             "0.70": "NO-TRADE (TARGET TOO CLOSE)"}
+    assert row["close"] == 5.651
+    assert row["stop"] == pytest.approx(5.844311536824422, rel=1e-12)
+    assert row["t1"] == pytest.approx(5.457688463175578, rel=1e-12)
+    assert "0 new, 0 left" in said.getvalue() and "fee 0.40: 1 signals, 0 of them LONG; 1 trades" in said.getvalue()

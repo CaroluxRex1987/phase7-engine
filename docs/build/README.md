@@ -297,6 +297,13 @@ for MEXC's candles, and keeps no price; `measure_candle_checks.json` is its run 
 (PHASE7_DECISIONS.md, "Ruling, 25 December 2026 — Goal B for ten pairs …"). Neither runs the engine.
 `tests/test_goal_b_measurements.py` checks both and never asks MEXC.
 
+`measure_okx_candles.py` asks OKX for its candles and counts how far back they go, what is missing, and
+how they stand against the floor and the guards; `measure_okx_candles.json` is Viktor's run of
+26 December 2026, with no price in it. `measure_replay.py` runs today's engine on every candle of a file
+of candles, at one or more fees, and counts signals and trades, never who won. What they found is in
+PHASE7_DECISIONS.md, "Ruling, 26 December 2026 — NEAR, UNI and PEPE …". `tests/test_measure_okx.py`
+checks both and never asks OKX.
+
 ## House style
 
 All scripts share the same visual system, and changes to one should be mirrored rather

@@ -264,6 +264,8 @@ The order is deliberate: cheapest information first.
   1d series, and `BTCUSDT_4h`.* "Ruling, 25 December 2026 — the backtest comes first …"
   states it with what it weakens. *A pair is decided on from the first 4h close that has 449
   closed 4h candles and 200 closed daily ones behind it, what a live run reads.*
+  *Amended 26 December 2026: the ten pairs of "Ruling, 26 December 2026 — NEAR, UNI and PEPE …",
+  on OKX's candles of its USDT pairs, Bitcoin's too, which set the quarters below.*
 - Fixed multi-regime historical range — bull, bear, chop — never a rolling relative
   window. **Regime boundaries are set independently of the engine's own indicators**
   (external criteria, not `classify_risk_regime` or its ADX thresholds), and are locked
@@ -291,7 +293,8 @@ The order is deliberate: cheapest information first.
   one pair with BTC context over these windows. It is not evidence that the engine
   generalises across coins, and nothing downstream may present it as such. *From 25 December
   2026: ten pairs, chosen in October 2026, all alive then, and moving mostly together. It is not
-  evidence about coins that were not chosen or did not survive.*
+  evidence about coins that were not chosen or did not survive. Three of the ten were chosen on
+  26 December 2026.*
 
 ### Lookahead — what already exists, and what does not
 
@@ -353,7 +356,8 @@ control (precondition 2) is what covers it.
   a quarter is sold at T2 and a quarter at T3, and a candle that reaches both the entry and T2,
   or the entry and T3, counts as the entry.
 - **Costs** *(added 25 December 2026)*: 0.10% a round trip, the engine's own figure. The result
-  at 0.30% is reported beside it, not graded.
+  at 0.30% is reported beside it, not graded. *From 26 December 2026: 0.40%, OKX Europe's fee, with
+  the result at 0.70% beside it.*
 - **A candle that does not open at the last close** *(added 25 December 2026)*: a live run
   refuses on it; a pinned file is not held to that, and the backtest reads pinned files. The
   trades decided on a frame with such a candle are counted and shown beside the result.
@@ -13867,6 +13871,60 @@ Bitvavo's candles carry no turnover, and Bybit EU refused that address.
   an assumption until it is measured, and the forward measurement's count starts over.
 - OKX has a record of its own: a guilty plea in the United States in February 2025, for running there
   without a licence, and a fine in Malta that April.
+
+## Ruling, 26 December 2026 — NEAR, UNI and PEPE take the places of AERO, AVAX and BNB; the engine reads the candles of OKX's USDT pairs, and the floor from its USDC pairs
+
+*Viktor's, 22:36 on 26 December, by agreeing to Claude's suggestions ("You will suggest the best alternatives
+and i will agree"; "Yes"), after the measurements that point 3 of the ruling above asked for. Nothing is built
+yet, and until it is every run reads MEXC, on the ten pairs of 17 October.*
+
+1. **The ten pairs are ETH, SOL, XRP, DOGE, ADA, LINK, SUI, NEAR, UNI and PEPE,** for the forward measurement, the
+   backtest and the paper year. This replaces the list in point 1 of "Ruling, 17 October 2026 — the forward
+   measurement …", and its wish for a price well above $0.01: 30 frames at PEPE's price, about $0.000004, gave the
+   same action, stop and targets as at DOGE's.
+2. **The engine reads the candles of OKX's USDT pairs,** 4h, daily and Bitcoin's 4h, at the same address,
+   `eea.okx.com`. That the pairs are against USDC, in point 2 of the ruling above, was Claude's reading, made
+   before anything was measured. The backtest has to read the USDT candles, since the USDC ones begin on
+   21 August 2025 at the earliest, and so the live run and the backtest read one series.
+3. **The liquidity floor of 10,000 is read from the decision candle of the USDC pair,** the one a customer in the EEA
+   can trade. The backtest reads it from the USDT pair, as there was no other (Claude's reading).
+4. **Goal B** (Claude's, his to reverse) reads OKX's USDT candles and no longer MEXC's. LINK stays the trial coin; its
+   first decision is on 19 July 2020. Costs are 0.40% a round trip, with the result at 0.70% beside it. OKX's daily
+   candles of XRP, ADA and LINK begin on 1 January 2020, and no earlier day is built from the 4h ones.
+
+**What was measured** on 26 December, by `docs/build/measure_okx_candles.py`, run by Viktor at 22:10 (counts, no
+prices), and `docs/build/measure_replay.py`. The rows and the candles are in his folder outside the repository,
+`okx_measurements_2026-12-26`.
+
+- **The fee holds:** 0.20% an order for a spot-only account, 0.40% a round trip, on OKX Europe's own page of fees, read
+  from his computer. A help article of OKX's, updated on 3 September, still says 0.35% an order; it sends the
+  reader to that page.
+- **At that fee 31 of 33 signals are left** of those on MEXC's archived candles, 17 October to 26 December, and 23 of
+  24 trades; of the scheduled runs', all 13. At 0.70% it is 25 and 19.
+- **Against the floor,** over 90 days of USDC candles, by the line it was set by on 11 November, no pair with more
+  than 5% of its candles under it: AERO has 82% under it, AVAX 15% and BNB 9%. The seven that stay have at most
+  2.6%, NEAR none, PEPE 1.5% and UNI 3.1%. No other USDC pair at OKX is liquid enough and also reaches back over
+  the verdict's years.
+- **How far back:** the USDT candles of the ten begin between 2018 and 2023, and none is missing. Goal B has 58,020
+  decisions on the older data, 2,292 of them refused, and 52,920 on the verdict data, none refused. MEXC's ten had
+  63,156, 5,315 and 49,638.
+- **Today's engine on the same ten weeks, at 0.40%:** 24 trades on the new ten's USDT candles and 19 on their USDC
+  ones; 23 on the old ten's at MEXC. Who won was not looked at.
+
+**What it weakens.**
+
+- The engine reads a market that a customer in the EEA cannot trade. Over 90 days the two closes are 0.1% apart in the
+  middle and 0.65% at most, so a stop or a target can be touched in one and not in the other. OKX does not say
+  that it will go on giving these candles to an address in Europe. If it stops, the USDC candles are what is left.
+- **Which signals come depends on the source.** Of MEXC's 30 on the nine pairs that both have, 11 come on OKX's USDC
+  candle of the same hours, and 13 on its USDT one. The records so far say roughly how often the engine trades,
+  and not which trades it takes.
+- The three are picked for being traded much today, which flatters a backtest more than the old ten did, and PEPE's
+  most. SUI and PEPE have six weeks in the older data.
+- Whether UNI can be bought in the EEA is not known. OKX's public pages do not tell.
+
+**Found on the way, and Viktor's:** OKX trades neither BLESS nor POWER, so the engine's default pair changes with the
+move. The ruling above did not say so: Claude's miss.
 
 ## Working practice
 

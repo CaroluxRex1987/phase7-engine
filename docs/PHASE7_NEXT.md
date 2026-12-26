@@ -1,6 +1,6 @@
 # Next step — read this first
 
-*26 December 2026, by the commit after `b81c2d2`. This file is the entry point: what is true now,
+*26 December 2026, by the commit after `b544795`. This file is the entry point: what is true now,
 what is next, what is Viktor's, and what is open. It is rewritten each session and kept to a few
 pages. What a rewrite removes is in git and nowhere else (DECISIONS, "Ruling, 24 December 2026 —
 less paperwork …").*
@@ -19,12 +19,13 @@ that list's.*
   decides on closed 4h candles, spot only, and never places an order. What each part is for:
   `docs/audit_package/phase7_parts_list.md`. The rules and rulings: `docs/PHASE7_DECISIONS.md`. The
   Constitution in force: v1.1, read in `docs/Phase7_Constitution_v1.1_full_text.txt`.
-- **It reads MEXC's candles, and is to read OKX Europe's** (DECISIONS, "Ruling, 26 December 2026 — the
-  engine's prices come from OKX Europe …"). Nothing of that is built yet: the first item under "Next".
+- **It reads MEXC's candles, and is to read OKX's** (DECISIONS, the two rulings of 26 December 2026): those of
+  its USDT pairs, with the floor from its USDC pairs, on ETH, SOL, XRP, DOGE, ADA, LINK, SUI, NEAR, UNI and
+  PEPE. It is measured, and nothing of it is built: the first item under "Next".
 - **`code_hash`** is `e8a764c0eca754de263ef57e5d6369472afe60643e247f6710d5f9fde54e5db2`, under
   Python 3.12.10. This commit changes no engine file, and does not move it.
-- **Test suite:** 1264 tests. With `pandas_ta` 1264 passed; without it 1015 passed and 240 skipped;
-  `run_tests.py` 1195 passed, 0 failed, 0 errors, 31 not run. This is the one place the not-run
+- **Test suite:** 1269 tests. With `pandas_ta` 1269 passed; without it 1016 passed and 244 skipped;
+  `run_tests.py` 1200 passed, 0 failed, 0 errors, 31 not run. This is the one place the not-run
   count is written. One test needs the tag `round7-sent-2026-09-30`, which a full clone has.
 - **A delivery lands by `docs/build/land.py`** since `0abd247`: one command, which applies, tests with
   four workers, commits and pushes, and stops at the first difference.
@@ -37,7 +38,7 @@ that list's.*
   `docs/TESTER.md` names fail, one with an Intel processor and three with an Apple one; why is on that page.
   The panel and `code_hash` are right on all five. The Apple Mac's two comparisons were read whole for the
   first time: the made-up Bitcoin candles' hash differs, and what is made from it, and nothing that decides.
-  **A red `install` is news.** It did not run on `b81c2d2`, which changes nothing that it follows.
+  **A red `install` is news.** It has not run since, and no commit since changes anything that it follows.
 - **The release gate is closed** since 20 October. Both open Criticals (F4's third path, the trend
   multiplier) were fixed by the redesign on 22 November; the gate opens when Amazon's audit has
   checked them. **Backtesting is closed.** What opens it: DECISIONS, "Ruling, 29 September 2026 —
@@ -48,9 +49,10 @@ that list's.*
   names E:, G: or D: means these folders before a move.
 - **The forward measurement:** ten pairs, by `phase7-forward.timer`, at 02:05, 06:05, 10:05, 14:05,
   18:05 and 22:05 Swedish time, logging only. A missed run is not made up and means that the PC was
-  off. `e8a764c0…`'s count starts at 18:05 on 24 December. Read at 18:20 on 26 December: 4 of the
-  13 runs since then happened, at that `code_hash` in all ten pairs. Counted by
-  `docs/build/count_forward_measurement.py`; how is in DECISIONS, 17 October.
+  off. `e8a764c0…`'s count starts at 18:05 on 24 December. Read at 22:50 on 26 December: 5 of the
+  14 runs since then happened, at that `code_hash` in all ten pairs. Counted by
+  `docs/build/count_forward_measurement.py`; how is in DECISIONS, 17 October. It runs the old ten pairs
+  until the move to OKX is built, and then counts from zero.
 - **The backup** (`decision_log_backups/`) holds the records written before 02:00 on 22 December. From
   02:05 on 29 December a push is stopped until the backup is taken; it comes first, and a patch is
   built on top of it.
@@ -59,14 +61,15 @@ that list's.*
 - **The model roster and ledger**, which says which labs are spent, is in the Random Files folder:
   `Docs/Phase7_Model_Roster_and_Ledger_2026-12-25.md`. Viktor's answer of 26 December (below) goes into it
   with the export.
-- **The landings of `92edbba` to `b81c2d2`** were checked on 25 and 26 December, off his disk and on GitHub,
-  and hold; GitHub's runs of the tests on `5521919` and every commit since passed, the last run #7. The branch
+- **The landings of `92edbba` to `b544795`** were checked on 25 and 26 December, off his disk and on GitHub,
+  and hold; GitHub's runs of the tests on `5521919` and every commit since passed, the last run #8. The branch
   `redesign` is gone from GitHub, and what that day's ruling deletes from his disk is gone from it.
 - **The tester's version is prepared** (DECISIONS, "Decision, 25 December 2026 — the tester's version
   …"): the page `docs/TESTER.md`, and the tag `tester-2027-01-10-not-yet-re-audited`, not made yet.
 - **Goal B is written for ten pairs** (DECISIONS, "Ruling, 25 December 2026 — Goal B for ten pairs …"):
-  the years, the comparison with buy-and-hold, "clearly better" in numbers and the replay. Nothing of
-  it is built; building waits for what opens backtesting, above.
+  the years, the comparison with buy-and-hold, "clearly better" in numbers and the replay; the pairs, the
+  candles and the costs are those of 26 December. Nothing of it is built; building waits for what opens
+  backtesting, above.
 
 ## What the records show (found 24 December, checked again 25 December)
 
@@ -100,14 +103,22 @@ From the ten pairs' records in `decision_log_backups/`, to 22:05 on 21 December.
   candles' quote volume is volume times close. Viktor's machine's Linux shell, Python 3.12.10.
 - **Same decisions across versions:** today's code gives the logged action on all 100 scheduled
   records since 20 December, made by six versions.
+- **On OKX's candles the engine trades about as often, and not on the same candles** (26 December; 17 October
+  to 26 December, a fee of 0.40%, every candle). 24 trades on the USDT candles of the new ten, 19 on their USDC
+  ones, 23 on MEXC's of the old ten; but of MEXC's 30 signals on the nine pairs both have, 11 come on OKX's
+  USDC candle of the same hours and 13 on its USDT one. Two of the USDT signals are LONG, both PEPE's. So these
+  records say roughly how often the engine trades, and little about which trades it takes elsewhere.
 
 ## Next — Claude's, in this order
 
-1. **The move from MEXC to OKX Europe,** before Ergo's audit. First the three measurements in point 3 of the
-   ruling, brought to Viktor with the pairs that fall away. Then the building: how the candles are fetched and
-   checked, the pairs' names, the fee, the tests and their candles, and `docs/TESTER.md`, which names MEXC. It
-   moves `code_hash`. If MEXC stops answering before that, the forward measurement's runs fail and are
-   counted as failed.
+1. **The move from MEXC to OKX,** before Ergo's audit. The measurements are done (DECISIONS, "Ruling,
+   26 December 2026 — NEAR, UNI and PEPE …"), and the building comes: how the candles are fetched, Bitcoin's too,
+   and which one is final; the check that each opens at the last close, which OKX's do not; the floor from a
+   second candle, the USDC pair's; the fee, 0.40%; the ten pairs, in `systemd/` too; the default pair, when Viktor
+   has named it; the tests and their candles; and `docs/TESTER.md`, which names MEXC. It moves `code_hash`. What it
+   is held to first is `replay_on_okx_USDT.jsonl` in `okx_measurements_2026-12-26`, in the Random Files folder: today's
+   decisions on the same candles. The cloud sandbox cannot reach OKX, and Viktor's Python can. If MEXC stops
+   answering before that, the forward measurement's runs fail and are counted as failed.
 2. **What is left of the tester's version.** The tester gets the version that stands on 10 January, whichever
    source it reads; the move is not hurried for it. **If the tester has a Mac, the three tests are mended before
    10 January:** the first compares real paths; the other two get made-up Bitcoin prices of at most 15
@@ -147,11 +158,13 @@ Until Amazon's audit, a commit that changes engine code, tests or tooling adds i
 
 **Ruled 25 December:** the backtest first, on ten pairs, with three versions compared; the paper year's
 count and its machine; Goal B's numbers; and what is deleted. DECISIONS, the four rulings of that date.
-**Ruled 26 December:** the prices come from OKX Europe.
+**Ruled 26 December:** the prices come from OKX, its USDT pairs', with the floor from its USDC pairs; and NEAR,
+UNI and PEPE take the places of AERO, AVAX and BNB.
 
 **Open, not decided:**
 
-- What takes AERO's place among the ten pairs, and perhaps AVAX's, once OKX Europe's candles are measured.
+- **The default pair,** what a run reads when no pair is named. OKX trades neither BLESS nor POWER, so it changes
+  with the move. Claude's suggestion: SUIUSDT, which gave the most signals over the three sources measured.
 - What the tester tests, and when the tester is back. **What computer the tester has is not known;**
   Viktor is reminded of it on 6 January. Some tests fail on a Mac, and the page does not cover Windows
   on an ARM processor. Claude's suggestion: Ergo's audit goes after the tester has finished.
@@ -160,12 +173,13 @@ count and its machine; Goal B's numbers; and what is deleted. DECISIONS, the fou
   (Viktor, 26 December).
 - Whether rev 10's changed text goes back to an outside reviewer. Claude's view: yes, priced first.
 - Entry 81 (AGGRESSIVE cannot be reached, since only HIGH volatility trades) and entry 88 (the stop
-  limits of 8% and 15% and the fee of 0.10% cannot change an outcome). With 81, whether the three
-  tier labels are kept. Claude's view: leave them until the paper year.
+  limits of 8% and 15% cannot change an outcome; the fee, its third, can at 0.40%). With 81, whether the
+  three tier labels are kept. Claude's view: leave them until the paper year.
 - Whether Tencent's Hy4 takes the scoped round's place if Amazon fails the check twice.
 - Entry 76: `bias.detailed` is `bias.raw` under a second name. Before the audit only if he says so.
 - When the paper year starts, on which pairs and with what account. With its size: F, the liquidity
-  floor of 10,000 USDT, against his slice.
+  floor of 10,000, against his slice. A book's own cost too: buying for 1,000 USDC and selling at once lost 0.01%
+  (ETH) to 0.22% (PEPE) on one quiet Saturday, on top of the fee.
 - What joins Goal B's harness from the Freqtrade comparison of 5 October: a warm-up check with
   exactly the live windows, and report figures beside the verdict, never instead of it. Ideas only:
   Freqtrade is GPL-3 and this repository is MIT.
