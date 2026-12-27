@@ -208,20 +208,12 @@ def _run(move):
     import core.engine_core as engine_core
     import test_wrong_candles_are_read_for as entry2
 
-    def reply(rows):
-        last = list(rows[-1])
-        last[4] = last[1] * move
-        last[2], last[3] = max(last[1], last[4]), min(last[1], last[4])
-        return original_reply(rows[:-1] + [last])
-
     given = []
-    original_reply, original_chart = entry2._Reply, engine_core.plot_engine_chart
-    entry2._Reply = reply
+    original_chart = engine_core.plot_engine_chart
     engine_core.plot_engine_chart = lambda **kwargs: given.append(kwargs)
     try:
-        decision = entry2._route(entry2._trade_set())
+        decision = entry2._route(entry2._trade_set(), move=move)
     finally:
-        entry2._Reply = original_reply
         engine_core.plot_engine_chart = original_chart
     assert "error" not in decision, decision
     assert len(given) == 1, given

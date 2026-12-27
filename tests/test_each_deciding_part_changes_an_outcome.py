@@ -100,7 +100,9 @@ def _any_candle():
     with patch.object(data_fetcher, "validate_ohlcv",
                       lambda df, timeframe=None, now=None: real(df, timeframe=timeframe)), \
             patch.object(data_fetcher.DataFetcher, "_split_forming", staticmethod(
-                lambda df, timeframe, now: (df, df.iloc[:0]))):
+                lambda df, timeframe, now: (df, df.iloc[:0]))), \
+            patch.object(data_fetcher.DataFetcher, "_unconfirmed", staticmethod(
+                lambda *a: None)):
         yield
 
 
@@ -123,7 +125,7 @@ def _impossible(df):
 
 
 def _broken_open(df):
-    df.loc[df.index[-10], "open"] = df.loc[df.index[-10], ["high", "low"]].mean()
+    df.loc[df.index[-9], "open"] = df["low"].iloc[-9]       # 2.2% under the close before it
 
 
 def _calm(share):
@@ -238,6 +240,13 @@ def test_the_4h_guard_taken_out_lets_a_daily_run_decide():
                       lambda self, symbol, timeframe: self.route_and_execute(symbol, "1d")):
         assert _outcome(_frames(TRADE))[0] == NONE
         assert _outcome(_frames(TRADE), _set(engine_core, "DECISION_TIMEFRAME", "1d"))[0] != NONE
+
+
+def test_the_exchanges_mark_taken_out_lets_an_unmarked_candle_decide():
+    frames = dict(_frames(TRADE), unmarked=("TESTUSDT",))
+    assert _outcome(frames)[0] == NONE
+    assert _outcome(frames, _set(data_fetcher.DataFetcher, "_unconfirmed",
+                                 staticmethod(lambda *a: None)))[0] == SHORT
 
 
 def test_what_the_list_says_cannot_change_an_outcome_cannot():

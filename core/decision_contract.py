@@ -371,7 +371,7 @@ class ProvenanceBlock(TypedDict):
     fetch: Dict[str, Any]         # requested vs effective parameters
     # FINDING 16, 26 September 2026 (Viktor's ruling, point 4). Per series --
     # struct, macro, btc -- the candle the series decided on: open_time,
-    # close_time, exchange_close_time, forming_candles_dropped, live_price,
+    # close_time, exchange_marked_closed, forming_candles_dropped, live_price,
     # basis. A series that never became usable is None. See
     # Phase7Engine._decision_candle in core/engine_core.py.
     decision_candles: Dict[str, Any]

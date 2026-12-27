@@ -67,7 +67,7 @@
   },
   "lineage": {
     "archive": {
-      "path": "logs/pinned/archive/testusdt_4h_88e5d1b49ccd58cb.json.gz",
+      "path": "logs/pinned/archive/testusdt_4h_097252ed285bff20.json.gz",
       "pruned_this_run": 0,
       "retention_days": 90
     },
@@ -146,19 +146,19 @@
       "side": "LONG",
       "volatility_state": "MEDIUM VOLATILITY"
     },
-    "run_hash": "88e5d1b49ccd58cb34703466aa8ffa712e1d3a6d2f0d71b0456653ea129b4bd1",
+    "run_hash": "097252ed285bff20e7e62ebfe36603813f36f3e6cf78c55bc51d45505858a540",
     "struct_unread": []
   },
   "macro_bias": "BULLISH",
   "macro_note": "The higher timeframe agrees with this bias.",
   "provenance": {
-    "archive_path": "logs/pinned/archive/testusdt_4h_88e5d1b49ccd58cb.json.gz",
+    "archive_path": "logs/pinned/archive/testusdt_4h_097252ed285bff20.json.gz",
     "canonical_format": 1,
     "decision_candles": {
       "btc": {
         "basis": "pinned",
         "close_time": "2025-03-17 00:00:00",
-        "exchange_close_time": null,
+        "exchange_marked_closed": null,
         "forming_candles_dropped": null,
         "live_price": null,
         "open_time": "2025-03-16 20:00:00"
@@ -166,7 +166,7 @@
       "macro": {
         "basis": "pinned",
         "close_time": "2025-03-17 00:00:00",
-        "exchange_close_time": null,
+        "exchange_marked_closed": null,
         "forming_candles_dropped": null,
         "live_price": null,
         "open_time": "2025-03-16 00:00:00"
@@ -174,7 +174,7 @@
       "struct": {
         "basis": "pinned",
         "close_time": "2025-03-17 00:00:00",
-        "exchange_close_time": null,
+        "exchange_marked_closed": null,
         "forming_candles_dropped": null,
         "live_price": null,
         "open_time": "2025-03-16 20:00:00"
@@ -240,7 +240,7 @@
     },
     "prior_state": {},
     "row_count": 450,
-    "run_hash": "88e5d1b49ccd58cb34703466aa8ffa712e1d3a6d2f0d71b0456653ea129b4bd1",
+    "run_hash": "097252ed285bff20e7e62ebfe36603813f36f3e6cf78c55bc51d45505858a540",
     "source": "pinned"
   },
   "risk": {

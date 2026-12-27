@@ -13926,6 +13926,55 @@ prices), and `docs/build/measure_replay.py`. The rows and the candles are in his
 **Found on the way, and Viktor's:** OKX trades neither BLESS nor POWER, so the engine's default pair changes with the
 move. The ruling above did not say so: Claude's miss.
 
+## Ruling, 26 December 2026 — the engine as it was before the move is kept for BLESS alone, and SUIUSDT becomes the default pair
+
+*Viktor's, 23:22 on 26 December, by agreeing to Claude's suggestions. It answers what the ruling above found on the
+way: OKX trades neither BLESS nor POWER.*
+
+1. **A copy of the engine as it was just before the move, `1b0c54f`, is kept in a folder of its own, for BLESS and
+   nothing else,** and goes on reading MEXC. The engine itself reads OKX alone. The copy gets none of the later
+   changes, and it works for as long as MEXC answers.
+2. **SUIUSDT takes BLESSUSDT's place as the default pair,** the one a run reads when none is named, with the move. This
+   replaces point 1 of "Ruling, 20 December 2026 — BLESSUSDT is the default pair again …".
+
+**What it weakens.** A fault found later stays in the copy, whose fee, floor and checks are those of `1b0c54f`. Its
+records lie in its own `logs/`, are in no backup, and count toward nothing.
+
+## Decision, 27 December 2026 — how OKX's candles are read: the exchange's mark is asked beside the clock, a candle opens within 1% of the last close, and the move comes in two commits
+
+*Claude's, his to reverse, under the two rulings of 26 December on OKX.*
+
+1. **Two commits.** The first moves the source: every candle, Bitcoin's too, the ten pairs and the default pair. The
+   second moves the floor to the USDC pair's candle and the fee to 0.40%. Apart, the first can be held to the replay of
+   26 December, which must not move by one decision. Until the second lands, the floor is read from the USDT candle and
+   the fee is 0.10%, so a signal can pass that will not pass after it. The forward measurement's count starts again at
+   each of them.
+2. **Which candle is final.** The clock decides which candles have ended, with its 60 seconds of grace, as before. OKX
+   also marks each candle as closed or still forming, which MEXC did not, and the two have to agree. A last candle that
+   has ended and has no mark is refused as "not yet final", however long ago it ended, and is counted as that refusal. An
+   exchange more than 60 seconds ahead of this clock is refused too. The record says `exchange_marked_closed` where it
+   said `exchange_close_time`. A refused run is not asked again, as before.
+3. **A candle opens within 1% of the last close.** MEXC wrote the two as one number, so the check of 17 December was
+   exact. On OKX most candles open a little off: at most 0.30% on 13,783 4h candles of the ten pairs and Bitcoin since
+   1 June, and 0.20% on 2,288 daily ones. Of 3,000 errors of 2, 5 or 20% planted one at a time in those candles, the three
+   checks of 17 December see 83%; on MEXC's candles, with the exact rule, they saw 84%. A wrong close nearer than 1%
+   passes.
+4. **Names, days and parts.** A pair keeps its name here, so `SUIUSDT` is asked for as `SUI-USDT` and the logs go on in the
+   same files. The daily candle is OKX's `1Dutc`, since its plain day opens at midnight in Hong Kong. OKX sends 300
+   candles at most, so the 4h frame's 450 are asked for in two parts, and an error in either fails the fetch.
+
+**Held to the replay of 26 December** (`replay_on_okx_USDT.jsonl`, twelve pairs, 17 October to 26 December), with OKX
+played on the real candles in the cloud sandbox: all 5,076 decisions come out the same when each is made as a whole live
+run, by action, close, stop and Target 1, and their 15,228 frames are the same to the last bit.
+
+**Measured and not built:** a daily candle is exactly what its six 4h candles add up to, on every whole day since 1 June
+of all fifteen pairs measured. Asked as well, that sees 96% of the planted errors. But no wrong candle has been found on
+either exchange, and one day that did not add up would refuse its pair for the 75 days that the 4h frame holds.
+
+**What it weakens, and what is not known.** The check of a candle's open is weaker than it was, by what is wrong by less
+than 1%. How soon after its end OKX marks a candle is not measured: if it is later than five minutes, the scheduled runs
+are refused.
+
 ## Working practice
 
 - **Deliver as a `.patch`, never a zip.** `git apply --check <file>.patch` first, then

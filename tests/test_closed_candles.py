@@ -17,21 +17,27 @@ September 2026 -- decisions are made on closed candles (finding 16)"):
   4. The decision log records, for each series, the decision candle's open
      time and whether a forming candle was dropped.
 
-Before the fix, data/data_fetcher.py read MEXC's close_time, threw it away and
-kept every row, so the close, the volume and every indicator at the decision
-bar came from the candle still forming.
+Before the fix, data/data_fetcher.py kept every row, so the close, the volume
+and every indicator at the decision bar came from the candle still forming.
 
-Fixture-free on purpose: run_tests.py calls every test_* with no arguments, so
-requests.get is replaced by hand and restored in a finally block, and every
-fetch passes its own `now`. Nothing touches the network or logs/.
+THE MOVE TO OKX, 27 December 2026 (DECISIONS, "Decision, 27 December 2026 --
+how OKX's candles are read ..."). OKX marks a candle as closed or still
+forming, where MEXC sent the time it ends. So the clock's answer is held to
+the exchange's: a candle that has ended and has no mark is not yet final, and
+the run is refused as it is inside the grace. The replies are
+tests/made_up_okx.py's.
+
+Fixture-free on purpose: run_tests.py calls every test_* with no arguments, and
+every fetch passes its own `now`. Nothing touches the network or logs/.
 """
 
 import json
 import os
+import re
 
 import pandas as pd
 
-import data.data_fetcher as fetcher_module
+import made_up_okx as okx
 from data import validation
 from data.data_fetcher import DataFetcher
 
@@ -48,47 +54,30 @@ CLOSED_CLOSE = "1.05"
 FORMING_CLOSE = "1.20"
 
 
-class _Reply:
-    def __init__(self, payload):
-        self._payload = payload
-        self.status_code = 200
-        self.text = ""
-
-    def raise_for_status(self):
-        return None
-
-    def json(self):
-        return self._payload
-
-
-def _rows(last_open_ms, n=30, close_offset_ms=0, forming_open_ms=None):
+def _rows(last_open_ms, n=30, forming_open_ms=None, unmarked=()):
     """
-    n regular 4h candles, the last opening at last_open_ms, each with MEXC's
-    close_time = open + one bar + close_offset_ms. MEXC's own convention was
-    not read from its documentation; both 0 and -1 ms are exercised below.
+    n regular 4h candles, oldest first, the last opening at last_open_ms.
     Every candle closes at CLOSED_CLOSE, except the one opening at
-    forming_open_ms, which closes at FORMING_CLOSE -- so a test can tell which
-    candle a price came from. Each opens at the close before it, as MEXC's do
-    (entry 2, 17 December 2026; until then they all opened at 1.00).
+    forming_open_ms, which closes at FORMING_CLOSE and has no mark -- so a
+    test can tell which candle a price came from. Each opens at the close
+    before it. `unmarked` takes the mark off the candles that open at the
+    times it names.
     """
     out = []
     previous_close = CLOSED_CLOSE
     for i in range(n):
         open_ms = last_open_ms - (n - 1 - i) * STEP_MS
-        close = FORMING_CLOSE if open_ms == forming_open_ms else CLOSED_CLOSE
-        out.append([open_ms, previous_close, "1.30", "0.90", close, "100",
-                    open_ms + STEP_MS + close_offset_ms, "105"])
+        forming = open_ms == forming_open_ms
+        close = FORMING_CLOSE if forming else CLOSED_CLOSE
+        out.append(okx.candle(open_ms, previous_close, "1.30", "0.90", close,
+                              "100", "105", closed=not (forming or open_ms in unmarked)))
         previous_close = close
     return out
 
 
-def _fetch(rows, now, timeframe="4h"):
-    original = fetcher_module.requests.get
-    fetcher_module.requests.get = lambda *a, **k: _Reply(rows)
-    try:
-        return DataFetcher().fetch_ohlc("TESTUSDT", timeframe, limit=len(rows), now=now)
-    finally:
-        fetcher_module.requests.get = original
+def _fetch(rows, now, limit=None):
+    with okx.serving({("TEST-USDT", "4H"): rows}):
+        return DataFetcher().fetch_ohlc("TESTUSDT", "4h", limit=limit or len(rows), now=now)
 
 
 # --- 1. the forming candle leaves the frame ----------------------------------
@@ -109,7 +98,7 @@ def test_the_forming_candle_is_dropped_and_its_close_is_not_the_decision_close()
     assert candles["live_price"] == float(FORMING_CLOSE)
     assert list(out.columns) == ["open", "high", "low", "close", "volume",
                                  "quote_volume"], (
-        "close_time must not leave the fetcher; quote_volume does, since "
+        "the mark must not leave the fetcher; quote_volume does, since "
         "stage 1 of the redesign"
     )
 
@@ -127,8 +116,9 @@ def test_no_candle_is_dropped_when_the_exchange_has_not_opened_one():
 def test_two_candles_are_dropped_when_this_clock_is_a_little_behind():
     """
     Three seconds before the boundary by this machine's clock, the exchange has
-    already opened the next candle: the candle closing at the boundary and the
-    one opening at it are both still forming here.
+    already opened the next candle: the candle closing at the boundary, which
+    the exchange has marked as closed, and the one opening at it are both still
+    forming here.
     """
     now = BOUNDARY - pd.Timedelta(seconds=3)
     rows = _rows(BOUNDARY_MS, forming_open_ms=BOUNDARY_MS)
@@ -183,40 +173,59 @@ def test_the_grace_is_sixty_seconds():
     )
 
 
-# --- the exchange's close_time -----------------------------------------------
+# --- the exchange's own mark ---------------------------------------------------
 
-def test_both_close_time_conventions_are_accepted():
-    now = BOUNDARY + pd.Timedelta(hours=1)
-    for offset in (0, -1):
-        rows = _rows(BOUNDARY_MS, close_offset_ms=offset, forming_open_ms=BOUNDARY_MS)
-        out = _fetch(rows, now)
-        assert not isinstance(out, dict), (offset, out)
-        expected = BOUNDARY + pd.Timedelta(milliseconds=offset)
-        assert out.attrs["candles"]["exchange_close_time"] == str(expected), (
-            offset, out.attrs["candles"])
-
-
-def test_an_exchange_close_time_that_disagrees_is_a_malformed_reply():
-    now = BOUNDARY + pd.Timedelta(hours=1)
-    rows = _rows(BOUNDARY_MS, close_offset_ms=5 * 60 * 1000, forming_open_ms=BOUNDARY_MS)
-    out = _fetch(rows, now)
-    assert isinstance(out, dict) and "close_time" in out["error"], out
-
-
-def test_an_unlisted_timeframe_is_split_by_the_exchange_close_time():
-    """MEXC's month has no fixed length; its own close_time decides."""
-    opens = pd.date_range("2024-01-01", periods=24, freq="MS")
-    rows = []
-    for i, o in enumerate(opens):
-        end = opens[i + 1] if i + 1 < len(opens) else o + pd.DateOffset(months=1)
-        close = FORMING_CLOSE if i == len(opens) - 1 else CLOSED_CLOSE
-        rows.append([int(o.value // 1_000_000), CLOSED_CLOSE, "1.30", "0.90", close, "100",
-                     int(pd.Timestamp(end).value // 1_000_000), "105"])
-    now = opens[-1] + pd.Timedelta(days=3)
-    out = _fetch(rows, now, timeframe="1M")
+def test_a_candle_that_has_ended_and_has_no_mark_is_refused_as_not_yet_final():
+    """
+    Ten minutes after the close, long past the grace, and OKX has not closed
+    the candle. The clock alone would decide on it. The refusal is in the
+    grace's words, so docs/build/count_forward_measurement.py counts it as one
+    and reads the candle's close from it.
+    """
+    now = BOUNDARY + pd.Timedelta(minutes=10)
+    last_closed = BOUNDARY_MS - STEP_MS
+    out = _fetch(_rows(BOUNDARY_MS, forming_open_ms=BOUNDARY_MS, unmarked={last_closed}), now)
+    assert isinstance(out, dict), "decided on a candle the exchange had not closed"
+    assert "not yet final" in out["error"], out["error"]
+    assert "has not marked it as closed" in out["error"], out["error"]
+    assert re.search(r"the last candle closed at 2026-09-26 16:00:00 \(UTC\)", out["error"]), (
+        out["error"])
+    # The control: the same reply with the mark on.
+    out = _fetch(_rows(BOUNDARY_MS, forming_open_ms=BOUNDARY_MS), now)
     assert not isinstance(out, dict), out
-    assert len(out) == 23
-    assert out.attrs["candles"]["forming_candles_dropped"] == 1
+    assert out.attrs["candles"]["exchange_marked_closed"] is True
+
+
+def test_an_unmarked_candle_further_back_is_a_broken_reply():
+    now = BOUNDARY + pd.Timedelta(hours=1)
+    out = _fetch(_rows(BOUNDARY_MS, forming_open_ms=BOUNDARY_MS,
+                       unmarked={BOUNDARY_MS - 5 * STEP_MS}), now)
+    assert isinstance(out, dict), out
+    assert "cannot be decided from this reply" in out["error"], out["error"]
+    assert "2026-09-25 20:00:00" in out["error"], out["error"]
+    assert "not yet final" not in out["error"], "counted as a refusal, and it is not one"
+
+
+def test_a_clock_behind_the_exchange_by_more_than_the_grace_is_refused():
+    """
+    The exchange has closed a candle that by this clock has minutes left. Until
+    the move the engine would have decided on the candle before it and called
+    it the last one.
+    """
+    rows = _rows(BOUNDARY_MS, forming_open_ms=BOUNDARY_MS)
+    out = _fetch(rows, BOUNDARY - pd.Timedelta(seconds=validation.FINALITY_GRACE_SECONDS + 1))
+    assert isinstance(out, dict) and "The clock is behind" in out["error"], out
+    out = _fetch(rows, BOUNDARY - pd.Timedelta(seconds=validation.FINALITY_GRACE_SECONDS))
+    assert not isinstance(out, dict), out
+
+
+def test_a_mark_that_is_neither_is_a_malformed_reply():
+    now = BOUNDARY + pd.Timedelta(hours=1)
+    for mark in ("2", "", None, 1):
+        rows = _rows(BOUNDARY_MS, forming_open_ms=BOUNDARY_MS)
+        rows[7][8] = mark
+        out = _fetch(rows, now)
+        assert isinstance(out, dict) and "neither '0' nor '1'" in out["error"], (mark, out)
 
 
 # --- pinned data --------------------------------------------------------------
@@ -234,6 +243,7 @@ def test_pinned_data_records_that_the_question_cannot_be_asked():
         "a pinned file carries no fetch time: 'dropped none' would be a claim"
     )
     assert candles["live_price"] is None
+    assert candles["exchange_marked_closed"] is None
     assert len(df) == 450
 
 
@@ -252,7 +262,7 @@ def test_the_decision_candle_is_read_from_the_frame_the_fetcher_returned():
     assert rec == {
         "open_time": str(BOUNDARY - pd.Timedelta(hours=4)),
         "close_time": str(BOUNDARY),
-        "exchange_close_time": str(BOUNDARY),
+        "exchange_marked_closed": True,
         "forming_candles_dropped": 1,
         "live_price": float(FORMING_CLOSE),
         "basis": "live",

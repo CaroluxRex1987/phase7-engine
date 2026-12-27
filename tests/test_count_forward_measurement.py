@@ -60,12 +60,12 @@ def _record(pair, opened, action="WAIT", after=dt.timedelta(minutes=5, seconds=1
             "degradation": {"degraded": degraded,
                             "missing_inputs": ["volume: synthetic"] if degraded else []},
             "provenance": {
-                "source": "pinned" if pinned else "https://api.mexc.com",
+                "source": "pinned" if pinned else "https://eea.okx.com",
                 "fetch": {"pinned": pinned},
                 "code_hash": code_hash, "row_count": rows,
                 "decision_candles": {"struct": {
                     "open_time": o.strftime(fmt), "close_time": close.strftime(fmt),
-                    "exchange_close_time": close.strftime(fmt),
+                    "exchange_marked_closed": True,
                     "forming_candles_dropped": 1}},
             },
         },
@@ -370,7 +370,55 @@ def test_a_missing_process_log_is_said_not_counted_as_nothing_failed():
     assert "Process log: not found" in tool.report(res)
 
 
+# ---------------------------------------------------------------- the move to OKX
+
+def test_the_exchanges_word_is_counted_in_either_exchanges_form():
+    """OKX's mark; before 27 December 2026, MEXC's own end of the candle, which has to fit."""
+    opens = ["2026-10-17 08:00:00", "2026-10-17 12:00:00", "2026-10-17 16:00:00"]
+    recs = [_record("AEROUSDT", o) for o in opens] + [_record("ETHUSDT", opens[0])]
+    for rec, ends in zip(recs[1:], ("2026-10-17 16:00:00", "2026-10-17 19:59:59", None)):
+        candle = rec["decision"]["provenance"]["decision_candles"]["struct"]
+        del candle["exchange_marked_closed"]
+        candle["exchange_close_time"] = ends
+    res = _count(recs)
+    assert res["records"] == 4 and res["closed_by_the_exchanges_word"] == 2
+    assert "closed by the exchange's own word on 2" in _tool().report(res)
+
+
+def test_the_ten_pairs_are_the_rulings_and_the_timers():
+    """
+    Counted and run: the script's default, and what the timer's unit hands to
+    main.py. The unit that runs is a copy of this file, made by hand.
+    """
+    tool = _tool()
+    assert tool.PAIRS == tuple(f"{coin}USDT" for coin in (
+        "ETH", "SOL", "XRP", "DOGE", "ADA", "LINK", "SUI", "NEAR", "UNI", "PEPE"))
+    with open(os.path.join(REPO, "systemd", "phase7-forward.service"), encoding="utf-8") as f:
+        started = [line for line in f if line.startswith("ExecStart=")]
+    assert len(started) == 1
+    assert tuple(started[0].split("main.py ")[1].split()) == tool.PAIRS
+
+
 # ---------------------------------------------------------------- the command
+
+def test_the_command_counts_the_pairs_it_is_given():
+    """A window from before the move is read with the ten pairs of its time."""
+    tool = _tool()
+    logs = _Logs()
+    try:
+        d = logs.write([_record(p, "2026-10-17 08:00:00") for p in tool.OLD_PAIRS])
+        said = {}
+        for name, extra in (("old", ["--pairs", *tool.OLD_PAIRS]), ("new", [])):
+            buf = io.StringIO()
+            with redirect_stdout(buf):
+                assert tool.main([d, "--last-open", "2026-10-17 08:00", *extra]) == 0
+            said[name] = buf.getvalue()
+    finally:
+        logs.close()
+    assert "Read: 10 records; per pair AEROUSDT 1" in said["old"], said["old"][:400]
+    assert "Read: 7 records; per pair ETHUSDT 1" in said["new"], said["new"][:400]
+    assert "PEPEUSDT 0" in said["new"], said["new"][:400]
+
 
 def test_the_command_prints_the_report_writes_json_and_changes_no_log():
     tool = _tool()

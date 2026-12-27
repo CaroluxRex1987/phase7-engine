@@ -8,9 +8,9 @@ impossible candles, and nothing else: a wrong price that still made a possible
 candle reached every indicator unaltered, and since finding 7 nothing
 downstream erased it either. Three checks, and what each may claim:
 
-  1. every candle opens at the close before it (data/data_fetcher.py). Exact,
-     live data only, because it is how MEXC writes a candle. The candle still
-     forming confirms the decision candle's close;
+  1. every candle opens at the close before it (data/data_fetcher.py), live
+     data only, because how close the two lie is the exchange's. The candle
+     still forming confirms the decision candle's close;
   2. turnover divided by volume lies between the low and the high
      (data/validation.py). True of any market, to the rounding of the two;
   3. a range over 5 times the usual on under 2 times the usual volume, in the
@@ -20,6 +20,13 @@ downstream erased it either. Three checks, and what each may claim:
 The numbers they were ruled on, and what they refused of the real candles
 (none), are in the ruling's entry. The candles themselves are not in the
 repository, so nothing here repeats that measurement.
+
+THE MOVE TO OKX, 27 December 2026 (DECISIONS, "Decision, 27 December 2026 --
+how OKX's candles are read ..."). The first check was exact while the candles
+were MEXC's, which wrote the open and the close before it as one number. OKX's
+candles open up to 0.3% off, so it allows one percent, and a wrong close nearer
+than that is no longer seen by it. The other two are as they were. The replies
+are tests/made_up_okx.py's.
 
 No fixtures, per run_tests.py. The tests of the third check and of the engine
 path need pandas_ta.
@@ -38,9 +45,9 @@ import pytest
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
-import data.data_fetcher as fetcher_module
+import made_up_okx as okx
 from data import validation
-from data.data_fetcher import DataFetcher
+from data.data_fetcher import CHAIN_TOLERANCE_PCT, DataFetcher
 from data.validation import validate_ohlcv
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -51,46 +58,24 @@ BOUNDARY = pd.Timestamp("2026-12-17 16:00:00")
 NOW = BOUNDARY + pd.Timedelta(minutes=5)
 
 
-class _Reply:
-    def __init__(self, payload):
-        self._payload = payload
-        self.status_code = 200
-        self.text = ""
-
-    def raise_for_status(self):
-        return None
-
-    def json(self):
-        return self._payload
-
-
-def _ms(t):
-    return int(pd.Timestamp(t).value // 1_000_000)
-
-
 def _replies(n=30, forming=True):
     """
-    n closed 4h candles, the last closing at BOUNDARY, and the one forming.
-    Prices walk 1.00, 1.01, 1.02 ... and each opens at the close before it.
-    Returned as MEXC sends them, in lists of strings.
+    n closed 4h candles, the last closing at BOUNDARY, and the one forming,
+    oldest first. Prices walk 1.00, 1.01, 1.02 ... and each opens at the close
+    before it.
     """
     rows = []
     for i in range(n + (1 if forming else 0)):
-        open_time = BOUNDARY - (n - i) * STEP
         low, high = 1.00 + 0.01 * i, 1.01 + 0.01 * i
-        rows.append([_ms(open_time), f"{low:.2f}", f"{high + 0.01:.2f}",
-                     f"{low - 0.01:.2f}", f"{high:.2f}", "100.00",
-                     _ms(open_time + STEP), f"{100 * (low + high) / 2:.4f}"])
+        rows.append(okx.candle(BOUNDARY - (n - i) * STEP, f"{low:.2f}", f"{high + 0.01:.2f}",
+                               f"{low - 0.01:.2f}", f"{high:.2f}", "100.00",
+                               f"{100 * (low + high) / 2:.4f}", closed=i < n))
     return rows
 
 
 def _fetch(rows):
-    original = fetcher_module.requests.get
-    fetcher_module.requests.get = lambda *a, **k: _Reply(rows)
-    try:
+    with okx.serving({("TEST-USDT", "4H"): rows}):
         return DataFetcher().fetch_ohlc("TESTUSDT", "4h", limit=len(rows), now=NOW)
-    finally:
-        fetcher_module.requests.get = original
 
 
 def _error(rows):
@@ -108,36 +93,57 @@ def test_candles_that_open_where_the_one_before_closed_are_accepted():
     assert len(out) == 30
 
 
-def test_a_candle_that_does_not_open_at_the_close_before_it_is_refused():
+def test_a_candle_that_opens_away_from_the_close_before_it_is_refused():
     """
     A close that is wrong and still inside its candle. Everything the engine
     checked before entry 2 accepts this candle.
     """
     rows = _replies()
-    rows[12][4] = "1.12"                       # recorded 1.13; its high is 1.14
+    rows[12][4] = "1.115"                      # recorded 1.13; its low is 1.11
     error = _error(rows)
-    assert "do not open where the candle before closed" in error, error
+    assert "open more than 1% from where the candle before closed" in error, error
     assert str(BOUNDARY - 17 * STEP) in error, error
-    assert "at 1.13, after a close of 1.12" in error, error
+    assert "at 1.13, after a close of 1.115" in error, error
     assert "still forming" not in error, error
 
 
-def test_one_unit_in_the_last_place_is_enough():
-    """The two are one number on MEXC, so the comparison has no tolerance."""
+def test_a_wrong_close_nearer_than_that_is_no_longer_seen():
+    """
+    What the move cost: on MEXC this one was refused, by an exact comparison.
+    Written as a test so that the limit is stated where the check is held.
+    """
     rows = _replies()
-    rows[12][4] = "1.1300001"
-    assert "do not open where" in _error(rows)
+    rows[12][4] = "1.12"                       # recorded 1.13, 0.9% away
+    out = _fetch(rows)
+    assert not isinstance(out, dict), out
+    assert 1.12 in set(out["close"])
+
+
+def test_the_line_is_over_one_percent_and_not_at_it():
+    """Above and below the last close, on candles whose own prices allow it."""
+    def fetched(open_):
+        rows = [okx.candle(BOUNDARY - (30 - i) * STEP, 100, 105, 95, 100, 10, 1000,
+                           closed=i < 30) for i in range(31)]
+        rows[13][1] = repr(float(open_))
+        return _fetch(rows)
+
+    assert CHAIN_TOLERANCE_PCT == 1.0
+    for open_ in (101, 99, 100.31):            # the last: as far as OKX's own have been
+        assert not isinstance(fetched(open_), dict), open_
+    for open_ in (101.01, 98.99):
+        out = fetched(open_)
+        assert isinstance(out, dict) and "open more than 1% from" in out["error"], (open_, out)
 
 
 def test_the_forming_candle_confirms_the_decision_candles_close():
     """
     The decision close has no later closed candle to confirm it. The candle
-    forming now opened at it, so a wrong one is seen, and said to be that.
+    forming now opened near it, so a wrong one is seen, and said to be that.
     """
     rows = _replies()
-    rows[29][4] = "1.29"                       # recorded 1.30
+    rows[29][4] = "1.285"                      # recorded 1.30; its low is 1.28
     error = _error(rows)
-    assert "at 1.3, after a close of 1.29" in error, error
+    assert "at 1.3, after a close of 1.285" in error, error
     assert "the close in doubt is the decision candle's" in error, error
 
 
@@ -147,7 +153,7 @@ def test_a_decision_close_nothing_confirms_is_still_decided_on():
     record's forming_candles_dropped, 0, is what says so.
     """
     rows = _replies(forming=False)
-    rows[29][4] = "1.29"
+    rows[29][4] = "1.285"
     out = _fetch(rows)
     assert not isinstance(out, dict), out
     assert out.attrs["candles"]["forming_candles_dropped"] == 0
@@ -159,17 +165,17 @@ def test_a_missing_candle_is_named_as_missing_and_not_as_a_broken_chain():
     del rows[12]
     error = _error(rows)
     assert "irregular interval" in error, error
-    assert "do not open where" not in error, error
+    assert "from where the candle before closed" not in error, error
 
 
-def test_a_pinned_file_is_not_held_to_how_mexc_writes_a_candle():
+def test_a_pinned_file_is_not_held_to_how_okx_writes_a_candle():
     """
-    The rule is MEXC's, not the market's, and a pinned file need not be MEXC's.
+    How close the two lie was read on OKX, and a pinned file need not be OKX's.
     The golden test's own BTC series does not follow it.
     """
     tmp = tempfile.mkdtemp(prefix="phase7_entry2_")
     try:
-        rows = [[_ms(BOUNDARY + i * STEP), 1.00, 1.30, 0.90, 1.05, 100]
+        rows = [[okx.ms(BOUNDARY + i * STEP), 1.00, 1.30, 0.90, 1.05, 100]
                 for i in range(30)]
         pd.DataFrame(rows, columns=["timestamp", "open", "high", "low", "close",
                                     "volume"]).to_csv(
@@ -366,51 +372,50 @@ def _trade_set():
     return read
 
 
-def _route(frames):
+def _route(frames, move=1.0):
     """
-    One run on `frames` through the LIVE path: fetch_ohlc reads replies built
-    from them, each with its forming candle, five minutes after the last 4h
-    candle closed. Nothing reaches the network, and the records go to a
-    temporary folder.
+    One run on `frames` through the LIVE path: fetch_ohlc reads OKX's replies
+    made from them, each with its forming candle, five minutes after the last
+    4h candle closed. The forming candle opens at the last close, or where
+    frames["forming_open"] puts it, and stands at `move` times that. A pair
+    named in frames["unmarked"] has no mark on its last closed candles. Nothing
+    reaches the network, and the records go to a temporary folder.
     """
     from core import config
-    from data.data_fetcher import data_fetcher
+    from data.data_fetcher import OKX_BARS, data_fetcher
     from models.signal_router import SignalRouter
 
-    bars = {"4h": 4 * 3_600_000, "1d": 24 * 3_600_000}
-    end = int(frames["TESTUSDT_4h"]["timestamp"].iloc[-1]) + bars["4h"]
-
-    def reply(url, params=None, timeout=None):
-        bar = bars[params["interval"]]
-        df = frames[f"{params['symbol']}_{params['interval']}"]
-        rows = []
-        for r in df.to_dict("records"):
-            turnover = r.get("quote_volume", r["volume"] * r["close"])
-            rows.append([int(r["timestamp"]), r["open"], r["high"], r["low"],
-                         r["close"], r["volume"], int(r["timestamp"]) + bar,
-                         turnover])
-        close = frames.get("forming_open", {}).get(params["symbol"], rows[-1][4])
-        rows.append([rows[-1][0] + bar, close, close, close, close, 1.0,
-                     rows[-1][0] + 2 * bar, close])
-        return _Reply(rows)
+    series = {}
+    for name in ("TESTUSDT_4h", "TESTUSDT_1d", "BTCUSDT_4h"):
+        symbol, timeframe = name.split("_")
+        df, bar = frames[name], OKX_BARS[timeframe]
+        rows = [okx.candle(int(r["timestamp"]), r["open"], r["high"], r["low"], r["close"],
+                           r["volume"], r.get("quote_volume", r["volume"] * r["close"]))
+                for r in df.to_dict("records")]
+        if symbol in frames.get("unmarked", ()):
+            rows[-1][8] = "0"
+        opened = frames.get("forming_open", {}).get(symbol, df["close"].iloc[-1])
+        stands = opened * move
+        rows.append(okx.candle(int(df["timestamp"].iloc[-1]) + okx.BAR[bar], opened,
+                               max(opened, stands), min(opened, stands), stands, 1.0, stands,
+                               closed=False))
+        series[(f"{symbol[:-4]}-USDT", bar)] = rows
 
     work = tempfile.mkdtemp(prefix="phase7_entry2_run_")
-    original_get = fetcher_module.requests.get
     original_fetch = DataFetcher.fetch_ohlc
     original_log, original_chart = config.LOG_DIR, config.CHART_DIR
-    now = pd.Timestamp(end, unit="ms") + pd.Timedelta(minutes=5)
+    closed_at = int(frames["TESTUSDT_4h"]["timestamp"].iloc[-1]) + okx.H4
+    now = pd.Timestamp(closed_at, unit="ms") + pd.Timedelta(minutes=5)
     try:
         config.LOG_DIR = os.path.join(work, "logs")
         config.CHART_DIR = os.path.join(work, "logs", "charts")
-        fetcher_module.requests.get = reply
         data_fetcher.fetch_ohlc = (
             lambda symbol, timeframe, limit=300:
             original_fetch(data_fetcher, symbol, timeframe, limit, now=now))
-        with contextlib.redirect_stdout(io.StringIO()):
+        with okx.serving(series), contextlib.redirect_stdout(io.StringIO()):
             return SignalRouter().route(symbol="TESTUSDT", timeframe="4h")
     finally:
         del data_fetcher.fetch_ohlc
-        fetcher_module.requests.get = original_get
         config.LOG_DIR, config.CHART_DIR = original_log, original_chart
         shutil.rmtree(work, ignore_errors=True)
 
@@ -466,6 +471,15 @@ def test_on_the_engine_path_a_broken_chain_stops_the_run_on_the_assets_candles()
         decision.get("error") or ""), decision
 
 
+def test_on_the_engine_path_an_unmarked_btc_candle_costs_only_btcs_section():
+    """OKX slow to close Bitcoin's candle and not the pair's: named, and the trade stands."""
+    pytest.importorskip("pandas_ta")
+    decision = _route(dict(_trade_set(), unmarked=("BTCUSDT",)))
+    assert decision["btc_context"]["available"] is False
+    assert decision["degradation"]["degraded"] is False, decision["degradation"]
+    assert decision["exit"]["action"] == "CONSERVATIVE LONG"
+
+
 def test_on_the_engine_path_a_broken_daily_chain_degrades_the_run():
     """As a failed daily fetch has done since item 8/13: named, and no trade."""
     pytest.importorskip("pandas_ta")
@@ -476,7 +490,7 @@ def test_on_the_engine_path_a_broken_daily_chain_degrades_the_run():
     assert not decision.get("error"), decision.get("error")
     assert [m for m in decision["degradation"]["missing_inputs"]
             if m.startswith("macro timeframe fetch failed")
-            and "do not open where" in m], decision["degradation"]
+            and "from where the candle before closed" in m], decision["degradation"]
     assert decision["exit"]["action"] == "NO-TRADE (DEGRADED INPUT)"
 
 
@@ -485,7 +499,7 @@ def test_on_the_engine_path_a_broken_btc_chain_costs_only_btcs_section():
     pytest.importorskip("pandas_ta")
     frames = _trade_set()
     btc = frames["BTCUSDT_4h"]
-    btc.loc[btc.index[200], "close"] = btc.loc[btc.index[200], "low"]
+    btc.loc[btc.index[296], "close"] = btc.loc[btc.index[296], "low"]   # 3% under
     decision = _route(frames)
     assert decision["btc_context"]["available"] is False
     assert decision["degradation"]["degraded"] is False, decision["degradation"]

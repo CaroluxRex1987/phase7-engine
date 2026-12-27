@@ -143,8 +143,8 @@ need a caller other than the engine.
 - **K4. An absent degradation list reads as a complete run.** `models/decision_model.py:153`
   (`degradation = list(degradation) if degradation else []`). The engine always passes the
   list; only a direct caller, such as a test, can leave it out.
-- **K5. One value recorded under two names.** `core/engine_core.py:1015`
-  (`detailed_bias = raw_bias`), and Bitcoin's, `core/engine_core.py:1181`
+- **K5. One value recorded under two names.** `core/engine_core.py:1018`
+  (`detailed_bias = raw_bias`), and Bitcoin's, `core/engine_core.py:1184`
   (`btc_detailed_bias = btc_raw_bias`). The two differed until the redesign.
 - **K6. One log line names an action and does not say that it is untested.** Given a bias, an
   entry or a risk that is not a dictionary, `evaluate()` answers WAIT and logs
@@ -169,7 +169,7 @@ need a caller other than the engine.
   ends the run before there is a plan, and a Target 1 that cannot be read is refused by R16's
   floor.
 - **K9. The turnover check lets a very small one-sided candle through.** R3 allows each figure
-  0.01 of rounding, `data/validation.py:391`
+  0.01 of rounding, `data/validation.py:399`
   (`least = prices["low"] * (volume - ROUNDING_STEP)`), so a candle with a turnover and no
   volume, or the reverse, passes when the other figure is worth no more than about a hundredth
   of one coin and a cent: 1,000 USDT for a coin at 100,000. The comment above it says that neither passes without
@@ -180,7 +180,7 @@ need a caller other than the engine.
   nothing in the record says so. The number is the same; on which runs it happened cannot be
   told afterwards.
 - **K11. Live and pinned runs share three outputs.** The chart has one name for both,
-  `core/engine_core.py:1717` (`config.CHART_DIR, f"chart_{symbol}_{timeframe}.png"),`), so a
+  `core/engine_core.py:1720` (`config.CHART_DIR, f"chart_{symbol}_{timeframe}.png"),`), so a
   pinned run overwrites the pair's live chart. The process log and the simulator's folder are
   shared too. The decision log, the failure log, the archive and Exit Watch's saved state are
   not. Nothing in the engine reads the three back.

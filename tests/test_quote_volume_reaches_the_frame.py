@@ -3,10 +3,10 @@ quote_volume, the candle's turnover in USDT, reaches the frame, the record and
 the pinned fixtures -- and nothing decides on it yet.
 
 STAGE 1 OF THE REDESIGN, 14 November 2026 (docs/redesign_entry53_draft.md,
-section 5). MEXC sends the turnover as the eighth kline field.
-data/data_fetcher.py read it and dropped it, so the liquidity floor ruled on
-31 October had nothing to measure. This stage carries the column from the
-fetch to the record:
+section 5). The exchange sends the turnover with every candle, OKX as the
+eighth field and MEXC before it as the eighth too. data/data_fetcher.py read
+it and dropped it, so the liquidity floor ruled on 31 October had nothing to
+measure. This stage carries the column from the fetch to the record:
 
   - fetch_ohlc keeps it, as a float, on closed candles only;
   - the pinned loader keeps it when the file has it and does not compute it
@@ -35,7 +35,7 @@ sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
 import pandas as pd
 
-import data.data_fetcher as fetcher_module
+import made_up_okx as okx
 from core import lineage
 from data.data_fetcher import DataFetcher
 from data.validation import validate_ohlcv
@@ -52,47 +52,27 @@ BOUNDARY = pd.Timestamp("2026-09-26 16:00:00")
 BOUNDARY_MS = int(BOUNDARY.value // 1_000_000)
 
 
-class _Reply:
-    def __init__(self, payload):
-        self._payload = payload
-        self.status_code = 200
-        self.text = ""
-
-    def raise_for_status(self):
-        return None
-
-    def json(self):
-        return self._payload
-
-
 def _rows(n=30, quote=None):
     """
     n closed 4h candles and one forming, the forming one opening at BOUNDARY.
-    Candle i's quote_volume is 95 + i, as MEXC sends it: a string. `quote`
+    Candle i's quote_volume is 95 + i, as OKX sends it: a string. `quote`
     replaces the cell of the candle whose position it names. (Entry 2,
     17 December 2026: it was 1000 + i, an average price of 10 and more on
     candles between 0.90 and 1.30, and each candle opened at 1.00 after a
-    close of 1.05. Neither is a candle MEXC would send.)
+    close of 1.05. Neither is a candle an exchange would send.)
     """
-    out = []
-    for i in range(n + 1):
-        open_ms = BOUNDARY_MS - (n - i) * STEP_MS
-        out.append([open_ms, "1.05", "1.30", "0.90", "1.05", "100",
-                    open_ms + STEP_MS, str(95 + i)])
+    out = [okx.candle(BOUNDARY_MS - (n - i) * STEP_MS, "1.05", "1.30", "0.90", "1.05",
+                      "100", str(95 + i), closed=i < n) for i in range(n + 1)]
     for position, cell in (quote or {}).items():
         out[position][7] = cell
     return out
 
 
 def _fetch(rows):
-    original = fetcher_module.requests.get
-    fetcher_module.requests.get = lambda *a, **k: _Reply(rows)
-    try:
+    with okx.serving({("TEST-USDT", "4H"): rows}):
         return DataFetcher().fetch_ohlc(
             "TESTUSDT", "4h", limit=len(rows),
             now=BOUNDARY + pd.Timedelta(hours=1))
-    finally:
-        fetcher_module.requests.get = original
 
 
 def _clean_frame():
@@ -116,6 +96,18 @@ def test_the_live_fetch_keeps_quote_volume_as_the_exchange_sent_it():
     assert out["quote_volume"].dtype.kind == "f", out["quote_volume"].dtype
     # Each closed candle keeps its own cell: 95 + its position.
     assert list(out["quote_volume"]) == [float(95 + i) for i in range(30)]
+
+
+def test_the_turnover_read_is_the_one_in_the_quote_coin():
+    """
+    OKX sends it twice for a spot pair, volCcy and volCcyQuote, and the two are
+    equal. The second is documented as the quote coin's; the first is the
+    base coin's on other kinds of pair.
+    """
+    rows = _rows()
+    for row in rows:
+        row[6] = "7"
+    assert list(_fetch(rows)["quote_volume"]) == [float(95 + i) for i in range(30)]
 
 
 def test_the_forming_candles_quote_volume_does_not_reach_the_frame():

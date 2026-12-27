@@ -3,6 +3,8 @@ The two scripts behind "Ruling, 25 December 2026 -- Goal B for ten pairs ..." in
 PHASE7_DECISIONS.md: docs/build/measure_candle_checks.py, held to the engine's own
 functions on made-up candles, and docs/build/measure_goal_b_rules.py, whose trade and luck
 test are worked by hand from the ruling. No test asks MEXC, and none reads a real price.
+The first script read MEXC's candles, and the engine reads OKX's since 27 December 2026, so
+its chain count is held to the exact rule of that time, written out below.
 
 No fixtures: run_tests.py calls every test with no arguments.
 """
@@ -22,7 +24,6 @@ REPO = os.path.dirname(HERE)
 if REPO not in sys.path:
     sys.path.insert(0, REPO)
 
-from data.data_fetcher import DataFetcher
 from data.validation import ROUNDING_STEP, validate_ohlcv
 
 COLUMNS = ["open", "high", "low", "close", "volume", "quote_volume"]
@@ -97,8 +98,10 @@ def test_the_candle_check_refuses_what_the_engine_refuses():
         guard = (indicators.unbacked_candle(frames["4h"]) is not None
                  or bool((last > indicators.SPIKE_RATIO * last.median()).any()))
         want["guard_only" if guard else "accepted"] += 1
+        # As the engine asked it of MEXC's candles, whose open was the last close to the digit.
         want["would_break_the_chain_check"] += any(
-            DataFetcher._broken_chain(f, f.iloc[:0]) is not None for f in frames.values())
+            bool((f["open"].to_numpy()[1:] != f["close"].to_numpy()[:-1]).any())
+            for f in frames.values())
     assert {k: got[k] for k in want} == want
     assert min(want.values()) > 0, want         # every kind of fault was met
 

@@ -73,7 +73,7 @@ def _record(pinned):
         "symbol": "TESTUSDT",
         "timeframe": "4h",
         "provenance": {
-            "source": "pinned" if pinned else "https://api.mexc.com",
+            "source": "pinned" if pinned else "https://eea.okx.com",
             "fetch": {"pinned": pinned},
         },
     }
@@ -164,7 +164,7 @@ def test_only_a_record_that_says_it_was_fetched_live_is_live():
 
     # Each shape below is a live record with one thing wrong, so each guard
     # is tested on its own and none can be passed for another's reason.
-    live = "https://api.mexc.com"
+    live = "https://eea.okx.com"
     not_live = [
         _record(pinned=True),
         {"symbol": "TESTUSDT"},                                     # no provenance at all

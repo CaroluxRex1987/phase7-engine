@@ -208,6 +208,9 @@ in its docstring.
 python docs/build/count_forward_measurement.py logs --last-open "2026-11-14 04:00"
 ```
 
+The ten pairs are those read from OKX since the end of December 2026. A window from before that needs
+its own, by `--pairs`; the script's `--help` names them.
+
 `tests/test_count_forward_measurement.py` checks it on synthetic records and process logs
 only, built in a temporary folder, and never reads the live logs.
 

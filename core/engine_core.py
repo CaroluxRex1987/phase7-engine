@@ -418,8 +418,12 @@ class Phase7Engine:
           open_time                the decision candle's open time (UTC)
           close_time               open_time plus one bar; None for a
                                    timeframe the bar-length table does not list
-          exchange_close_time      MEXC's own close_time for that candle;
-                                   None when the series was not fetched live
+          exchange_marked_closed   True on a live fetch: OKX had marked that
+                                   candle as closed, and a run without its
+                                   mark is refused (27 December 2026; until
+                                   then this was exchange_close_time, MEXC's
+                                   own end of the candle). None for pinned
+                                   data
           forming_candles_dropped  0, 1 or (at a boundary, clocks apart) 2 on
                                    a live fetch; None for pinned data, where
                                    the question cannot be asked
@@ -438,7 +442,7 @@ class Phase7Engine:
         return {
             "open_time": str(open_time),
             "close_time": str(open_time + bar) if bar is not None else None,
-            "exchange_close_time": info.get("exchange_close_time"),
+            "exchange_marked_closed": info.get("exchange_marked_closed"),
             "forming_candles_dropped": info.get("forming_candles_dropped"),
             "live_price": info.get("live_price"),
             "basis": info.get("basis"),
@@ -654,9 +658,8 @@ class Phase7Engine:
             # from the mean of the first 50 closes, and over 99 that mean
             # still made up about 14% of the average's last value; over 200,
             # about 0.25%. A pair with fewer daily candles gets the ones
-            # there are, and EMA_50 still needs 50. The 4h frame asks for
-            # 450 candles on every live run, so 201 is within what MEXC
-            # serves one request.
+            # there are, and EMA_50 still needs 50. 201 is within one of the
+            # exchange's replies (data/data_fetcher.py, OKX_PAGE).
             macro_limit = 201
             df_macro = data_fetcher.get_tf(symbol, macro_tf, limit=macro_limit)
             macro_bias = "NEUTRAL"

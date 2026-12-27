@@ -15,12 +15,13 @@ it on a computer that has none of it, and how to run it.
   goes on being changed after it. Viktor makes the tag on 10 January 2027; before that, step 3 below
   finds nothing.
 - **An engine that reads and reports.** It reads the closed 4-hour candles of one crypto pair from the
-  exchange MEXC and prints a panel: LONG, SHORT, WAIT or NO-TRADE, the entry, the stop, three targets,
+  exchange OKX and prints a panel: LONG, SHORT, WAIT or NO-TRADE, the entry, the stop, three targets,
   and the reasons. It is for the spot market, where SHORT means sell and wait.
 - **It cannot trade.** It needs no account and no key, and nothing in it can place an order. It reads
-  public prices from `api.mexc.com` and connects to nothing else.
+  public prices from `eea.okx.com` and connects to nothing else.
 - **Its tests, and its record:** what it has decided on ten pairs since October, one line a run, in
-  [`decision_log_backups/`](../decision_log_backups/).
+  [`decision_log_backups/`](../decision_log_backups/). Until the end of December 2026 it read another
+  exchange, MEXC.
 
 Worth reading first: the [README](../README.md) for the state of the project, and
 [what each part is for](audit_package/phase7_parts_list.md). Behind them are
@@ -94,7 +95,7 @@ uv run pytest -q -n 4
 >   `test_the_trade_decision_matches_its_snapshot`. They compare a whole run with a stored one. Some of
 >   their made-up Bitcoin prices are 16 or 17 digits long, and pandas, the library that reads them
 >   from a file, gets another last digit there. The decision is the same; the fingerprint of those
->   prices is not. MEXC's real prices are far shorter.
+>   prices is not. OKX's real prices are far shorter.
 >
 > Any other test that fails is news: send Viktor its name.
 
@@ -110,13 +111,13 @@ The panel must say `DECISION      : NO-TRADE (TARGET TOO CLOSE)`:
 uv run --env-file tests/fixtures/pinned.env python -X utf8 main.py AEROUSDT
 ```
 
-**Then on the market as it is now,** on BLESSUSDT, the pair it runs when none is named:
+**Then on the market as it is now,** on SUIUSDT, the pair it runs when none is named:
 
 ```
 uv run python -X utf8 main.py
 ```
 
-**Or on other pairs,** any that MEXC trades on the spot market against USDT, in capital letters:
+**Or on other pairs,** any that OKX trades on the spot market against USDT, in capital letters:
 
 ```
 uv run python -X utf8 main.py ETHUSDT SOLUSDT

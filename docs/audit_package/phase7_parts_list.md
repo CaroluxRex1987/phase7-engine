@@ -10,8 +10,9 @@ The whole engine decided twice on the same candles, with the part and without it
 changed. The comparison is `tests/test_each_deciding_part_changes_an_outcome.py`, which also holds
 these rows to its own. "AVAX 23 Dec 12:00" is a run of the project's scheduled task on AVAXUSDT, by
 the opening time of the candle it decided on (UTC, 2026). Each run archived its candles. The archives
-used are in the repository, `tests/fixtures/recorded_runs/`, and not in your package. "Altered" is
-that AVAX run with some of its candles changed, a test, where no recorded run showed the part.
+used are in the repository, `tests/fixtures/recorded_runs/`, and not in your package. They hold MEXC's
+candles, which the engine read until 27 December 2026; it reads OKX's now. "Altered" is that AVAX run
+with some of its candles changed, a test, where no recorded run showed the part.
 
 First the engine's action with the part, then without it. Where the two are the same, the stop or
 the targets differ.
@@ -20,7 +21,8 @@ the targets differ.
 |---|---|---|
 | Closed candles only | A candle still forming changes after the decision (R2) | AVAX 23 Dec 12:00: CONSERVATIVE SHORT → NO-TRADE (THIN MARKET) |
 | Series checks | No decision on missing, repeated, stale or impossible candles (R2, R3) | altered: no decision → CONSERVATIVE SHORT |
-| Chain of candles | No decision when a candle does not open where the last one closed (R3) | altered: no decision → CONSERVATIVE SHORT |
+| The exchange's mark | No decision on a candle that the exchange has not marked as closed (R2) | altered, the last candle's mark taken off: no decision → CONSERVATIVE SHORT |
+| Chain of candles | No decision when a candle opens more than 1% from where the last one closed (R3) | altered: no decision → CONSERVATIVE SHORT |
 | 4h only | The engine's numbers were chosen for 4h candles (R1) | altered, daily candles asked for: no decision → a decision |
 | Unbacked candle | A wide move on ordinary volume may be a wrong price (R3) | altered: NO-TRADE (DEGRADED INPUT) → SHORT |
 | Volume-spike guard | One candle's volume can outweigh the rest of the volume profile (R4) | altered: NO-TRADE (DEGRADED INPUT) → CONSERVATIVE SHORT |

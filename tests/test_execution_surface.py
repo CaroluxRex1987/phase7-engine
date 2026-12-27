@@ -76,9 +76,13 @@ EXECUTION_DISTRIBUTIONS = ["python-binance", "binance-connector"]
 
 MANIFESTS = ["requirements.txt", "requirements-dev.txt"]
 
-# Endpoint paths that only exist to trade. The engine's read-only endpoint is
-# /api/v3/klines; anything under /order or /account is a different animal.
-EXECUTION_ENDPOINTS = ["/api/v3/order", "/api/v3/account", "/api/v3/openOrders"]
+# Endpoint paths that need an account: OKX's, whose public candles are the one
+# thing the engine reads (27 December 2026), and MEXC's, which it read before.
+EXECUTION_ENDPOINTS = ["/api/v5/trade/", "/api/v5/account/", "/api/v5/asset/",
+                       "/api/v5/tradingBot/", "/api/v5/copytrading/", "/api/v5/finance/",
+                       "/api/v3/order", "/api/v3/account", "/api/v3/openOrders"]
+PUBLIC_CANDLES = "/api/v5/market/candles"
+ANY_ENDPOINT = re.compile(r"/api/v\d+/[\w/-]*")
 
 
 def _engine_sources():
@@ -263,11 +267,27 @@ def test_execution_libraries_are_not_declared_as_dependencies():
     )
 
 
+def endpoints_in(source):
+    """[(line, path)] for each endpoint path on a line that is not a comment."""
+    return [(lineno, path) for lineno, line in enumerate(source.splitlines(), 1)
+            if not line.strip().startswith("#") for path in ANY_ENDPOINT.findall(line)]
+
+
+def test_the_engine_names_one_endpoint_and_it_is_the_public_candles():
+    """
+    The list of what may not be there, below, holds the paths somebody thought
+    of. This holds the one that may, which needs no account and no key.
+    """
+    named = [(rel.replace("\\", "/"), path) for rel in _engine_sources()
+             for _, path in endpoints_in(_read(rel))]
+    assert named == [("data/data_fetcher.py", PUBLIC_CANDLES)], named
+
+
 def test_no_trading_endpoints_referenced():
     """
-    The engine talks to exactly one endpoint: /api/v3/klines, which is public
-    market data and requires no authentication. Anything under /order or
-    /account requires a key and does something.
+    The engine talks to exactly one endpoint, PUBLIC_CANDLES, which is public
+    market data and requires no authentication. Anything under /trade, /order
+    or /account requires a key and does something.
     """
     hits = [f"{rel}:{lineno}  {text}"
             for rel in _engine_sources()
@@ -397,8 +417,11 @@ def test_the_endpoint_scan_can_report_a_violation():
     and a comment naming one, are not."""
     for endpoint in EXECUTION_ENDPOINTS:
         assert len(trading_endpoints_in(f'url = BASE_URL + "{endpoint}"\n')) == 1, endpoint
-    assert trading_endpoints_in('url = BASE_URL + "/api/v3/klines"\n') == []
+    assert trading_endpoints_in(f'url = BASE_URL + "{PUBLIC_CANDLES}"\n') == []
     assert trading_endpoints_in('# never "/api/v3/order"\n') == []
+    assert endpoints_in('url = "/api/v5/market/candles"\n# "/api/v5/trade/order"\n'
+                        'post(BASE + "/api/v5/public/time")\n') == [
+        (1, "/api/v5/market/candles"), (3, "/api/v5/public/time")]
 
 
 def test_the_credential_scan_can_report_a_violation():

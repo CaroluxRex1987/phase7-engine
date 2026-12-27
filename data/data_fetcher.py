@@ -14,9 +14,9 @@ PINNED_ENV_VAR = "PHASE7_PINNED_DATA"
 _OHLCV_COLUMNS = ["open", "high", "low", "close", "volume"]
 
 # REDESIGN, STAGE 1, 14 November 2026 (draft section 5). The candle's turnover
-# in the quote asset (USDT), MEXC's eighth kline field. fetch_ohlc() read it
-# and dropped it until this stage; it is kept now because the liquidity floor
-# (gate 7, stage 3) is measured on it. Nothing reads it for a decision yet.
+# in the quote asset (USDT). fetch_ohlc() read it and dropped it until this
+# stage; it is kept now because the liquidity floor (gate 7, stage 3) is
+# measured on it.
 #
 # A live frame always carries it. A pinned file carries it or does not: the
 # column is kept when the file has it and is not computed when it does not
@@ -24,29 +24,51 @@ _OHLCV_COLUMNS = ["open", "high", "low", "close", "volume"]
 # What an absent quote_volume means for a run is gate 7's to say, in stage 3.
 QUOTE_VOLUME_COLUMN = validation.QUOTE_VOLUME
 
+# THE MOVE TO OKX, 27 December 2026 (DECISIONS, the two rulings of 26 December
+# 2026 and "Decision, 27 December 2026 -- how OKX's candles are read ...").
+# Until then the live half of this file asked MEXC:
+# `git show 1b0c54f:data/data_fetcher.py`.
+#
+# OKX's public candles, which need no key, and OKX's own names. A bar is asked
+# for by name, and only the two the engine reads are here. "1Dutc" and not
+# "1D": OKX's plain day opens at midnight in Hong Kong, 16:00 UTC, so the daily
+# trend would be read on other days than the 4h candles add up to.
+OKX_CANDLES = "/api/v5/market/candles"
+OKX_BARS = {"4h": "4H", "1d": "1Dutc"}
+
+# The most candles OKX puts in one reply. The 4h frame, 450, takes two.
+OKX_PAGE = 300
+
+# One candle, field by field. For a spot pair OKX sends the turnover twice,
+# as volCcy and as volCcyQuote; the second is read. `confirm` is "1" for a
+# candle OKX has closed and "0" for the one still forming.
+OKX_FIELDS = ["timestamp", "open", "high", "low", "close", "volume", "volCcy",
+              QUOTE_VOLUME_COLUMN, "confirm"]
+
 # FINDING 27, 21 September 2026. How much of the exchange's own reply an error
-# message carries. Enough for MEXC's {"code": ..., "msg": ...} and for most
+# message carries. Enough for OKX's {"code": ..., "msg": ...} and for most
 # plain-text error pages; bounded so an HTML error page cannot flood the panel.
 EXCHANGE_TEXT_LIMIT = 300
 
-# FINDING 16, 26 September 2026. How far MEXC's own close_time may sit from a
-# kept candle's open time plus the bar length before the reply is treated as
-# malformed. The forming candle is identified from the open time and the bar
-# length, not from close_time (see _split_forming), so this is the check that
-# the exchange agrees on what a candle is. Whether MEXC stamps a candle's
-# close at the boundary or one millisecond before it was NOT read from its
-# documentation (the fetch was not possible from the sandbox); one second
-# covers either, and the first live run confirms it or fails loudly.
-CLOSE_TIME_TOLERANCE_SECONDS = 1
+# ENTRY 2 AFTER THE MOVE TO OKX. How far from the close before it a candle may
+# open, in percent of that close. MEXC wrote the two as one number, so the
+# check could ask for equality. OKX writes the first trade's price and the
+# last one's, and most of its candles open a little off the last close. Read
+# on 13,783 4h candles and 2,288 daily ones of the ten pairs and BTC against
+# USDT, 1 June to 26 December 2026: never more than 0.31%. One percent is
+# three times that. Like FINALITY_GRACE_SECONDS in validation.py, it decides
+# whether a run happens at all, not what it decides, so it is not in the
+# fingerprint.
+CHAIN_TOLERANCE_PCT = 1.0
 
 # The record's `candles` attribute for a series served from pinned files. A
-# pinned file carries no fetch time and no close_time, so whether its last
-# row was still forming when it was saved cannot be known: None, not 0.
+# pinned file carries no fetch time and no mark, so whether its last row was
+# still forming when it was saved cannot be known: None, not 0 or False.
 PINNED_CANDLES = {
     "basis": "pinned",
     "forming_candles_dropped": None,
     "live_price": None,
-    "exchange_close_time": None,
+    "exchange_marked_closed": None,
 }
 
 
@@ -54,13 +76,16 @@ def _exchange_said(payload):
     """
     The exchange's own words, for an error message. FINDING 27.
 
-    fetch_ohlc used to answer every non-list reply with "Empty or invalid API
-    response.", so MEXC's explanation -- {"code": -1121, "msg": "Invalid
-    symbol."}, say -- was read and thrown away, and the operator was left to
-    guess. A dict carrying MEXC's code/msg pair is quoted as that pair;
-    anything else as its repr. Truncated to EXCHANGE_TEXT_LIMIT characters.
+    fetch_ohlc used to answer every reply it could not use with "Empty or
+    invalid API response.", so the exchange's explanation -- {"code": "51001",
+    "msg": "Instrument ID doesn't exist."}, say -- was read and thrown away,
+    and the operator was left to guess. A dict carrying a code/msg pair is
+    quoted as that pair; anything else as its repr, and so is a reply whose
+    code is "0", OKX's word for no error: its pair explains nothing.
+    Truncated to EXCHANGE_TEXT_LIMIT characters.
     """
-    if isinstance(payload, dict) and ("code" in payload or "msg" in payload):
+    if (isinstance(payload, dict) and ("code" in payload or "msg" in payload)
+            and payload.get("code") != "0"):
         text = f"code {payload.get('code')!r}, msg {payload.get('msg')!r}"
     else:
         text = repr(payload)
@@ -72,9 +97,8 @@ def _exchange_said(payload):
 def _http_error_body(response):
     """
     The body of a reply that failed raise_for_status(), as _exchange_said
-    quotes it, or None when there is none to quote. MEXC documents 4XX for a
-    malformed request, so this is where its code/msg pair usually arrives --
-    requests' HTTPError text holds only the status line and the URL.
+    quotes it, or None when there is none to quote. requests' HTTPError text
+    holds only the status line and the URL; the code/msg pair is in the body.
     """
     if response is None:
         return None
@@ -94,7 +118,7 @@ class DataFetcher:
     Phase‑7 Data Fetcher
     Supports:
         - Local CSV OHLC loading
-        - MEXC API OHLC fetching
+        - OKX's public candles, over the network
         - A pinned data source, for reproducible runs (sequence item 3)
 
     ------------------------------------------------------------------
@@ -311,16 +335,74 @@ class DataFetcher:
         return df
 
     # ============================================================
-    # MEXC API OHLC FETCHER
+    # OKX'S CANDLES
     # ============================================================
+
+    @staticmethod
+    def _instrument(symbol):
+        """
+        A pair by OKX's name for it: "SUIUSDT" is "SUI-USDT". None for a name
+        that is not a coin against USDT, the only kind the engine asks for.
+        """
+        coin, against = str(symbol)[:-4], str(symbol)[-4:]
+        return f"{coin}-{against}" if coin and against == "USDT" else None
+
+    def _page(self, instrument, bar, count, opened_before):
+        """
+        One reply: up to `count` candles, newest first, of those that opened
+        before `opened_before` (the newest there are, when None). Returns
+        (rows, None), or (None, what went wrong).
+        """
+        params = {"instId": instrument, "bar": bar, "limit": count}
+        if opened_before is not None:
+            params["after"] = opened_before     # OKX's "after" goes back in time
+
+        try:
+            # AUDIT FINDING (c), 5 September 2026. This call had no timeout.
+            # requests' default is None, which means wait forever: a server
+            # that accepts the connection and then never answers hangs the run
+            # indefinitely, with no error and no log line. See
+            # config.API_TIMEOUT_SECONDS for the value and why it is not
+            # fingerprinted.
+            response = requests.get(f"{self.base_url}{OKX_CANDLES}", params=params,
+                                    timeout=config.API_TIMEOUT_SECONDS)
+            response.raise_for_status()
+            reply = response.json()
+
+        except requests.exceptions.HTTPError as e:
+            # FINDING 27: the status line alone does not say what was wrong
+            # with the request; the body does.
+            body = _http_error_body(e.response)
+            said = f" The exchange said: {body}" if body else ""
+            return None, f"API request failed: {e}.{said}"
+
+        except Exception as e:
+            return None, f"API request failed: {e}"
+
+        # OKX answers a request it cannot serve with status 200 and a code
+        # other than "0": a pair it does not trade, for one (51001). FINDING
+        # 27: the reply is quoted, not discarded.
+        if (not isinstance(reply, dict) or reply.get("code") != "0"
+                or not isinstance(reply.get("data"), list)):
+            return None, (f"API response for {instrument} {bar} was not a list "
+                          f"of candles. The exchange said: {_exchange_said(reply)}")
+        rows = reply["data"]
+        misshapen = [r for r in rows
+                     if not isinstance(r, list) or len(r) != len(OKX_FIELDS)]
+        if misshapen:
+            return None, (f"API response for {instrument} {bar} was correctly "
+                          f"shaped at the top level and malformed inside it: "
+                          f"{len(misshapen)} of {len(rows)} candles are not the "
+                          f"{len(OKX_FIELDS)} fields OKX sends, the first "
+                          f"{_exchange_said(misshapen[0])}")
+        return rows, None
 
     @staticmethod
     def _split_forming(df, timeframe, now_ts):
         """
         FINDING 16, 26 September 2026: remove the candle still forming.
 
-        `df` is indexed by open time and still carries MEXC's `close_time`.
-        Returns (closed_frame, dropped_frame).
+        `df` is indexed by open time. Returns (closed_frame, dropped_frame).
 
         A candle is forming when it has not closed at `now_ts`: its open time
         plus the bar length is later than now. Only trailing rows are
@@ -333,186 +415,181 @@ class DataFetcher:
         validate_ohlcv rejects the series as future-dated rather than the
         defect being dropped out of sight.
 
-        For a timeframe the bar-length table does not list (MEXC's "1M"), the
-        exchange's own close_time decides instead, since there is no other
-        way to know where the candle ends; validate_ohlcv checks nothing
-        about the time axis of such a series, as before.
+        This is the clock's answer alone. The exchange's own is asked in
+        _unconfirmed, and a series is used only when the two agree.
         """
         bar = validation.bar_length(timeframe)
-        opens = df.index
-        if bar is not None:
-            closes = opens + bar
-            ahead_limit = bar * validation.FUTURE_TOLERANCE_BARS
-        else:
-            closes = pd.DatetimeIndex(df["close_time"])
-            ahead_limit = None
+        ahead_limit = bar * validation.FUTURE_TOLERANCE_BARS
 
         keep = len(df)
         while keep > 0:
-            i = keep - 1
-            if not closes[i] > now_ts:
+            opened = df.index[keep - 1]
+            if not opened + bar > now_ts:
                 break
-            if ahead_limit is not None and opens[i] - now_ts > ahead_limit:
+            if opened - now_ts > ahead_limit:
                 break
             keep -= 1
         return df.iloc[:keep], df.iloc[keep:]
 
     @staticmethod
+    def _unconfirmed(closed, dropped, timeframe, now_ts):
+        """
+        THE MOVE TO OKX, 27 December 2026: where the exchange's own mark does
+        not bear out _split_forming, as a one-line reason, or None.
+
+        OKX marks every candle as closed or still forming. MEXC did not: it
+        sent the time a candle ends, and a candle was final because this
+        machine's clock was a minute past that. Now both are asked.
+
+          - Ended by the clock and not marked closed. The last candle is not
+            yet final, however long ago it ended, and the run fails as it does
+            inside the grace (validation.py), in the same words, so that it is
+            counted as the same refusal. Deciding on the candle before it
+            instead is what the ruling of 26 September 2026 rules out. An
+            earlier candle without its mark is a broken reply.
+          - Marked closed and not ended by the clock. This clock is behind the
+            exchange's. Up to the grace that is two clocks, and the candle is
+            dropped as before; past it, the engine would decide on a candle
+            that has already been followed by another.
+
+        How soon after its end OKX marks a candle was not measured when this
+        was written. If it takes longer than the grace, the runs in between
+        are refused.
+        """
+        bar = validation.bar_length(timeframe)
+
+        unmarked = closed.index[closed["confirm"] != "1"]
+        if len(unmarked) == 1 and unmarked[0] == closed.index[-1]:
+            ended = unmarked[0] + bar
+            return (f"not yet final: the last candle closed at {ended} (UTC), "
+                    f"{now_ts - ended} before the reference time, and the "
+                    f"exchange has not marked it as closed. Run again in a "
+                    f"minute.")
+        if len(unmarked):
+            return (f"{len(unmarked)} candle(s) that ended before the reference "
+                    f"time {now_ts} (UTC) and that the exchange has not marked "
+                    f"as closed, the first opened {unmarked[0]}. Which candles "
+                    f"are closed cannot be decided from this reply.")
+
+        marked = dropped.index[dropped["confirm"] == "1"]
+        if len(marked):
+            early = marked[-1] + bar - now_ts
+            if early > pd.Timedelta(seconds=validation.FINALITY_GRACE_SECONDS):
+                return (f"the exchange has marked the candle opened {marked[-1]} "
+                        f"as closed, and by this machine's clock, {now_ts} "
+                        f"(UTC), it closes in {early}. The clock is behind, or "
+                        f"the mark is wrong; either way which candle is the "
+                        f"last closed one cannot be decided.")
+        return None
+
+    @staticmethod
     def _broken_chain(closed, dropped):
         """
-        ENTRY 2, 17 December 2026: the first candle that does not open at the
+        ENTRY 2, 17 December 2026: the first candle that opens away from the
         close of the candle before it, as a one-line reason, or None.
 
-        MEXC writes a candle's open as the previous candle's close. Read on
-        11,651 consecutive candles of eleven pairs and BTC, 4h and 1d, June to
-        December 2026 (archived runs): equal on every one, to the last digit.
-        So the comparison is exact, and a break means one of the two numbers
-        is not the one MEXC recorded.
+        On MEXC, where the two were one number, the comparison was exact.
+        After the move to OKX it allows CHAIN_TOLERANCE_PCT, whose comment has
+        what that was read on. What it still sees is a close or an open that
+        is wrong by more than that, in a candle whose four prices are possible
+        and agree with its turnover.
 
         The candle still forming is read for its open and nothing else: it is
         what confirms the DECISION candle's close, the one close with no later
-        closed candle to confirm it. Equal on the 48 forming candles kept in
-        archives from before finding 16, the only ones there are. When the
-        exchange has sent no forming candle that close goes unconfirmed, and
-        the record already says so: forming_candles_dropped is 0.
+        closed candle to confirm it, and the price the plan is measured from.
+        When the exchange has sent no forming candle that close goes
+        unconfirmed, and the record already says so: forming_candles_dropped
+        is 0.
 
-        A fact about MEXC and not about markets, so it is checked here, where
-        MEXC's replies are read, and not in validation.py: a pinned file is
-        not held to it. If MEXC ever changes how it builds a candle, every
-        live run fails with this message.
+        Asked of live candles alone, here where OKX's replies are read and not
+        in validation.py: how close is close enough was read on OKX, and a
+        pinned file need not be OKX's.
         """
         chain = pd.concat([closed, dropped.iloc[:1]])
         opens = chain["open"].to_numpy()
         closes = chain["close"].to_numpy()
-        apart = opens[1:] != closes[:-1]
+        off = abs(opens[1:] - closes[:-1]) / closes[:-1] * 100.0
+        apart = off > CHAIN_TOLERANCE_PCT
         if not apart.any():
             return None
         i = int(apart.argmax()) + 1
         forming = (" It is the candle still forming, so the close in doubt is "
                    "the decision candle's." if i == len(closed) else "")
-        return (f"{int(apart.sum())} candle(s) that do not open where the "
-                f"candle before closed; first the one opened "
-                f"{chain.index[i]}, at {opens[i]}, after a close of "
-                f"{closes[i - 1]}.{forming} MEXC writes the two as one "
-                f"number, so one of them is not what it recorded.")
+        return (f"{int(apart.sum())} candle(s) that open more than "
+                f"{CHAIN_TOLERANCE_PCT:g}% from where the candle before closed; "
+                f"first the one opened {chain.index[i]}, at {opens[i]}, after a "
+                f"close of {closes[i - 1]}.{forming} One of the two prices is "
+                f"wrong, or the market jumped while nothing traded.")
 
     def fetch_ohlc(self, symbol, timeframe, limit=300, now=None):
         """
-        Fetch OHLCV candles from MEXC API.
-        MEXC returns **8 fields**, not 12.
+        The last `limit` candles of a pair from OKX, the one still forming
+        among them, oldest first and in the shape the engine reads.
 
         FINDING 16, 26 September 2026: returns CLOSED candles only. The candle
         still forming is removed (see _split_forming), and what was removed is
         recorded at `.attrs["candles"]`: how many forming candles were dropped,
         the latest one's close as the live price (information only; nothing
-        that decides reads it), and MEXC's close_time for the last closed
-        candle. `now` is the reference time, the wall clock in UTC when
-        omitted; tests pass it so that "now" is not the day the suite runs.
+        that decides reads it), and that the exchange had marked the last
+        closed candle as closed. `now` is the reference time, the wall clock
+        in UTC when omitted; tests pass it so that "now" is not the day the
+        suite runs.
         """
-
-        url = f"{self.base_url}/api/v3/klines"
-        params = {
-            "symbol": symbol,
-            "interval": timeframe,
-            "limit": limit
-        }
-
-        try:
-            # AUDIT FINDING (c), 5 September 2026. This call had no timeout.
-            # requests' default is None, which means wait forever: a server
-            # that accepts the connection and then never answers hangs the run
-            # indefinitely, with no error and no log line. See
-            # config.API_TIMEOUT_SECONDS for the value and why it is not
-            # fingerprinted.
-            response = requests.get(url, params=params,
-                                    timeout=config.API_TIMEOUT_SECONDS)
-            response.raise_for_status()
-            data = response.json()
-
-        except requests.exceptions.HTTPError as e:
-            # FINDING 27: the status line alone does not say what was wrong
-            # with the request; the body does.
-            body = _http_error_body(e.response)
-            said = f" The exchange said: {body}" if body else ""
-            return {"error": f"API request failed: {e}.{said}"}
-
-        except Exception as e:
-            return {"error": f"API request failed: {e}"}
-
-        # FINDING 27: two cases, reported apart, and the reply quoted rather
-        # than discarded. They used to share one message, "Empty or invalid
-        # API response.", which named neither.
-        if not isinstance(data, list):
+        instrument, bar = self._instrument(symbol), OKX_BARS.get(timeframe)
+        if instrument is None or bar is None:
             return {"error": (
-                f"API response for {symbol} {timeframe} was not a list of "
-                f"candles. The exchange said: {_exchange_said(data)}"
+                f"no candles asked for: {symbol!r} {timeframe!r}. The engine "
+                f"reads OKX's pairs against USDT, on "
+                f"{' and '.join(OKX_BARS)} candles."
             )}
-        if len(data) == 0:
+
+        # OKX sends the newest candles first, OKX_PAGE at most, so a longer
+        # frame is asked for back in time, each reply from where the last one
+        # ended. An empty reply is the pair's whole history, and nothing else
+        # ends the loop early: a short reply that did would hand over a short
+        # frame without a word.
+        rows = []
+        while len(rows) < limit:
+            page, problem = self._page(instrument, bar,
+                                       min(limit - len(rows), OKX_PAGE),
+                                       rows[-1][0] if rows else None)
+            if problem:
+                return {"error": problem}
+            if not page:
+                break
+            rows.extend(page)
+        if not rows:
             return {"error": (
-                f"API response for {symbol} {timeframe} was an empty list: "
+                f"API response for {instrument} {bar} was an empty list: "
                 f"no candles."
             )}
 
-        # ============================================================
-        # CORRECT MEXC FORMAT (8 fields)
-        # ============================================================
-        #
-        # AUDIT FINDING (c), second half. Everything from here to
-        # set_index used to sit OUTSIDE the try above, so the handler covered
-        # only the network call. The shape check two lines up rejects a
-        # response that is not a non-empty list, and nothing else.
-        #
-        # A response that IS a list and is wrong in any other way raised out of
-        # this method uncaught: 8 columns declared against a different number
-        # of fields (ValueError), a null where a price should be, a string
-        # that is not a number (both from .astype(float)), a timestamp out of
-        # range (pd.to_datetime). Every other failure in this class returns
-        # {"error": ...}, which get_tf and the engine know how to report; these
-        # ones escaped that contract and surfaced as an unhandled exception
-        # attributed to whatever stage happened to be running.
-        #
-        # A malformed API response is a data defect, and data defects are
-        # reported, not raised.
+        # AUDIT FINDING (c), second half. Everything from here to the float
+        # conversion used to sit OUTSIDE the try above, so the handler covered
+        # only the network call, and a null where a price should be, a string
+        # that is not a number or a timestamp out of range raised out of this
+        # method uncaught. A malformed API response is a data defect, and data
+        # defects are reported, not raised.
         try:
-            df = pd.DataFrame(data, columns=[
-                "timestamp",        # open time (ms)
-                "open",
-                "high",
-                "low",
-                "close",
-                "volume",
-                "close_time",       # close time (ms)
-                "quote_volume"
-            ])
-
-            # Keep OHLCV, and -- FINDING 16 -- close_time, which this line
-            # used to throw away. It is read below and dropped before the
-            # frame is returned. quote_volume is kept too, since stage 1 of
-            # the redesign: see QUOTE_VOLUME_COLUMN.
-            df = df[["timestamp", "open", "high", "low", "close", "volume",
-                     "close_time", QUOTE_VOLUME_COLUMN]]
-
-            # Convert types
-            df["timestamp"] = pd.to_datetime(df["timestamp"], unit="ms")
-            df["close_time"] = pd.to_datetime(df["close_time"].astype("int64"),
-                                              unit="ms")
-            df["open"] = df["open"].astype(float)
-            df["high"] = df["high"].astype(float)
-            df["low"] = df["low"].astype(float)
-            df["close"] = df["close"].astype(float)
-            df["volume"] = df["volume"].astype(float)
-            df[QUOTE_VOLUME_COLUMN] = df[QUOTE_VOLUME_COLUMN].astype(float)
-
+            df = pd.DataFrame(rows[::-1], columns=OKX_FIELDS)
+            df["timestamp"] = pd.to_datetime(df["timestamp"].astype("int64"),
+                                             unit="ms")
+            numbers = _OHLCV_COLUMNS + [QUOTE_VOLUME_COLUMN]
+            df[numbers] = df[numbers].astype(float)
+            unknown = sorted(set(df["confirm"]) - {"0", "1"}, key=str)
+            if unknown:
+                raise ValueError(f"a mark that is neither '0' nor '1': "
+                                 f"{unknown[0]!r}")
             df.set_index("timestamp", inplace=True)
 
         except Exception as e:
             return {"error": (
-                f"API response for {symbol} {timeframe} was correctly shaped "
+                f"API response for {instrument} {bar} was correctly shaped "
                 f"at the top level and malformed inside it: "
                 f"{type(e).__name__}: {e}"
             )}
 
-        # MEXC timestamps are UTC epoch ms, so the reference must be UTC too.
+        # OKX's timestamps are UTC epoch ms, so the reference must be UTC too.
         # Timestamp.now(tz="UTC") rather than the deprecated utcnow().
         now_ts = validation.as_naive_utc(
             pd.Timestamp.now(tz="UTC") if now is None else now)
@@ -520,43 +597,15 @@ class DataFetcher:
         # FINDING 16, 26 September 2026: decisions are made on closed candles
         # only. The candle still forming leaves the frame here, before
         # validation and before anything that decides can read it.
-        try:
-            closed, dropped = self._split_forming(df, timeframe, now_ts)
-        except Exception as e:
-            return {"error": (
-                f"API response for {symbol} {timeframe} could not be split into "
-                f"closed and forming candles: {type(e).__name__}: {e}"
-            )}
-
-        # FINDING 16: the exchange must agree on where each kept candle ends.
-        # A close_time more than CLOSE_TIME_TOLERANCE_SECONDS from open time
-        # plus the bar length means the candles are not what the drop above
-        # assumed, and the drop cannot be trusted.
-        bar = validation.bar_length(timeframe)
-        if bar is not None and len(closed):
-            off = (closed["close_time"] - (closed.index + bar)).abs()
-            tolerance = pd.Timedelta(seconds=CLOSE_TIME_TOLERANCE_SECONDS)
-            if (off > tolerance).any():
-                i = int((off > tolerance).to_numpy().argmax())
-                return {"error": (
-                    f"API response for {symbol} {timeframe}: the exchange's "
-                    f"close_time {closed['close_time'].iloc[i]} for the candle "
-                    f"opened {closed.index[i]} is not that open time plus one "
-                    f"{timeframe} bar (tolerance "
-                    f"{CLOSE_TIME_TOLERANCE_SECONDS} s). Which candles are "
-                    f"closed cannot be decided from this reply."
-                )}
-
-        exchange_close = (str(closed["close_time"].iloc[-1])
-                          if len(closed) else None)
+        closed, dropped = self._split_forming(df, timeframe, now_ts)
         candles = {
             "basis": "live",
             "forming_candles_dropped": int(len(dropped)),
             "live_price": (float(dropped["close"].iloc[-1])
                            if len(dropped) else None),
-            "exchange_close_time": exchange_close,
+            "exchange_marked_closed": True,
         }
-        df = closed[_OHLCV_COLUMNS + [QUOTE_VOLUME_COLUMN]].copy()
+        df = closed[numbers].copy()
 
         # SEQUENCE ITEM 8: live data is validated too, and this is the one
         # path that DOES claim to be current — so it is the one that passes a
@@ -569,16 +618,16 @@ class DataFetcher:
         #
         # FINDING 16: validated AFTER the forming candle has gone, so the
         # staleness check measures the candle the engine decides on.
-        problem = validate_ohlcv(df, timeframe=timeframe, now=now_ts)
+        #
+        # In this order, so that a missing, repeated or misplaced candle is
+        # named as that, and not by the mark or the chain it also breaks. A
+        # frame past the second check holds no candle without its mark, which
+        # is what `exchange_marked_closed` above says of it.
+        problem = (validate_ohlcv(df, timeframe=timeframe, now=now_ts)
+                   or self._unconfirmed(closed, dropped, timeframe, now_ts)
+                   or self._broken_chain(closed, dropped))
         if problem:
-            return {"error": f"API data for {symbol} {timeframe} failed validation: {problem}"}
-
-        # ENTRY 2, 17 December 2026: after validate_ohlcv, so that a missing,
-        # repeated or misplaced candle is named as that and not as a broken
-        # chain, which each of them also is.
-        problem = self._broken_chain(closed, dropped)
-        if problem:
-            return {"error": f"API data for {symbol} {timeframe} failed validation: {problem}"}
+            return {"error": f"API data for {instrument} {bar} failed validation: {problem}"}
 
         df.attrs["candles"] = candles
         return df

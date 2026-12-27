@@ -37,7 +37,9 @@ READINGS -- where the decision leaves a choice, this is the one made:
  2. One version at a time. If the window holds live 4h task-shaped records at
     more than one `code_hash`, the script stops and names them; each version's
     count starts from zero, so its window is the caller's to give
-    (--code-hash and --first-open).
+    (--code-hash and --first-open), and so are the pairs of a window that
+    began before 27 December 2026 (--pairs): the ten changed with the move to
+    OKX.
  3. A record the population would count but whose degradation verdict is
     neither true nor false stops the script: the decision counts it, and this
     script cannot place it. No such record is on the engine's path.
@@ -112,8 +114,12 @@ UTC = dt.timezone.utc
 BAR = gaps.BAR
 FIRST_OPEN = gaps.FIRST_OPEN
 TASK_WINDOW = gaps.TASK_WINDOW
-PAIRS = ("AEROUSDT", "ETHUSDT", "SOLUSDT", "XRPUSDT", "BNBUSDT",
-         "DOGEUSDT", "ADAUSDT", "LINKUSDT", "AVAXUSDT", "SUIUSDT")   # the ruling's order
+# "Ruling, 26 December 2026 -- NEAR, UNI and PEPE take the places of AERO, AVAX and BNB ...",
+# in its order. Before it: OLD_PAIRS, of "Ruling, 17 October 2026 -- the forward measurement ...".
+PAIRS = ("ETHUSDT", "SOLUSDT", "XRPUSDT", "DOGEUSDT", "ADAUSDT",
+         "LINKUSDT", "SUIUSDT", "NEARUSDT", "UNIUSDT", "PEPEUSDT")
+OLD_PAIRS = ("AEROUSDT", "ETHUSDT", "SOLUSDT", "XRPUSDT", "BNBUSDT",
+             "DOGEUSDT", "ADAUSDT", "LINKUSDT", "AVAXUSDT", "SUIUSDT")
 RUN_GAP = dt.timedelta(seconds=120)                                  # READINGS, 7
 SLOTS = (0, 4, 8, 12, 16, 20)                                        # UTC close hours
 
@@ -386,8 +392,10 @@ def count(logs, process, last_open, first_open=FIRST_OPEN, code_hash=None, pairs
     rows_seen = collections.Counter((r["decision"].get("provenance") or {}).get("row_count")
                                     for r in rows)
     dropped = collections.Counter(struct(r).get("forming_candles_dropped") for r in rows)
+    # OKX marks a candle it has closed; MEXC sent the time a candle ends.
     close_ok = sum(1 for r in rows
-                   if gaps.parse_time(struct(r).get("exchange_close_time")) == r["open"] + BAR)
+                   if struct(r).get("exchange_marked_closed") is True
+                   or gaps.parse_time(struct(r).get("exchange_close_time")) == r["open"] + BAR)
 
     # missed
     missed = {p: [c for c in candles if (p, c) not in counted] for p in pairs}
@@ -458,7 +466,7 @@ def count(logs, process, last_open, first_open=FIRST_OPEN, code_hash=None, pairs
         "records_per_pair": {p: sum(1 for r in rows if r["pair"] == p) for p in pairs},
         "excluded": pop["excluded"], "offsets": offsets,
         "row_count": dict(rows_seen), "forming_candles_dropped": dict(dropped),
-        "exchange_close_is_open_plus_bar": close_ok,
+        "closed_by_the_exchanges_word": close_ok,
         "actions": dict(actions), "labels": dict(labels), "other_labels": other_labels,
         "per_pair": {p: dict(per_pair[p]) for p in pairs},
         "missed_per_pair": {p: len(missed[p]) for p in pairs},
@@ -509,7 +517,7 @@ def report(res):
     ex = {k: v for k, v in res["excluded"].items() if v}
     w("  not counted: " + (", ".join(f"{k} {v}" for k, v in ex.items()) if ex else "none"))
     w(f"  row_count {res['row_count']}; forming_candles_dropped {res['forming_candles_dropped']}; "
-      f"exchange close = open + 4h on {res['exchange_close_is_open_plus_bar']}")
+      f"closed by the exchange's own word on {res['closed_by_the_exchanges_word']}")
     w(f"Candles read by all {len(res['pairs'])} pairs: {res['candles_read_by_all']}, "
       f"by some: {res['candles_read_by_some']}, by none: {res['candles_read_by_none']}.")
     mp = res["missed_per_pair"]
@@ -588,6 +596,9 @@ def main(argv=None):
                     help="open time (UTC) of the last candle counted, e.g. '2026-11-14 04:00'")
     ap.add_argument("--first-open", type=_utc_arg, default=FIRST_OPEN)
     ap.add_argument("--code-hash", default=None, help="a full hash or a prefix naming one")
+    ap.add_argument("--pairs", nargs="+", default=PAIRS, metavar="PAIR",
+                    help="default: the ten since the move to OKX; before it, "
+                         + " ".join(OLD_PAIRS))
     ap.add_argument("--process-log", default=None,
                     help="default: phase7_engine.log in the log folder")
     ap.add_argument("--json", default=None)
@@ -599,7 +610,7 @@ def main(argv=None):
     logs = gaps.read_logs(args.log_dir)
     process = read_process_log(args.process_log or os.path.join(args.log_dir, "phase7_engine.log"))
     res = count(logs, process, args.last_open, first_open=args.first_open,
-                code_hash=args.code_hash)
+                code_hash=args.code_hash, pairs=tuple(args.pairs))
     print(report(res))
     if args.json:
         with open(args.json, "w", encoding="utf-8") as f:

@@ -116,40 +116,42 @@ def test_the_timeout_is_a_declared_setting_not_a_literal():
 # (c) a malformed response is reported, not raised
 # ============================================================
 
-class _FakeResponse:
-    def __init__(self, payload):
-        self._payload = payload
-
-    def raise_for_status(self):
-        return None
-
-    def json(self):
-        return self._payload
+def _five(**changed):
+    """Five candles as OKX sends them, each with the cells named here replaced."""
+    fields = ("opened", "open", "high", "low", "close", "volume", "volCcy", "turnover", "mark")
+    good = ("1700006400000", "1.0", "2.0", "0.5", "1.5", "10", "9", "9", "1")
+    return [[changed.get(f, g) for f, g in zip(fields, good)] for _ in range(5)]
 
 
 MALFORMED = {
     "wrong field count": [[1, 2, 3]] * 5,
-    "null price": [[1700000000000, "1.0", "2.0", None, "1.5", "10", 1700000000001, "9"]] * 5,
-    "price is a word": [[1700000000000, "1.0", "2.0", "0.5", "later", "10", 1700000000001, "9"]] * 5,
-    "timestamp out of range": [["not-a-time", "1.0", "2.0", "0.5", "1.5", "10", 1, "9"]] * 5,
+    "one field short": [row[:-1] for row in _five()],
+    "null price": _five(low=None),
+    "price is a word": _five(close="later"),
+    "timestamp out of range": _five(opened="not-a-time"),
+    "no mark": _five(mark=None),
     "rows are not lists": [1, 2, 3, 4, 5],
 }
 
 
+# Five candles asked for and five sent, and a frame whose next part is asked for
+# by the time in the last candle of this one.
+@pytest.mark.parametrize("limit", (5, 450))
 @pytest.mark.parametrize("label", sorted(MALFORMED))
-def test_a_malformed_response_returns_an_error_rather_than_raising(label, monkeypatch):
+def test_a_malformed_response_returns_an_error_rather_than_raising(label, limit, monkeypatch):
     """
     The half of finding (c) that IS behavioural. Each payload is a non-empty
-    list, so it survives the shape check, and is wrong in a different way
-    underneath it.
+    list, so it survives the shape check, which the last assertion holds, and
+    is wrong in a different way underneath it.
     """
     import data.data_fetcher as fetcher_module
+    import made_up_okx as okx
 
     monkeypatch.setattr(fetcher_module.requests, "get",
-                        lambda *a, **k: _FakeResponse(MALFORMED[label]))
+                        lambda *a, **k: okx.candles(MALFORMED[label]))
 
     try:
-        out = fetcher_module.DataFetcher().fetch_ohlc("TESTUSDT", "4h", limit=5)
+        out = fetcher_module.DataFetcher().fetch_ohlc("TESTUSDT", "4h", limit=limit)
     except Exception as e:
         pytest.fail(
             f"a {label} response raised out of fetch_ohlc: "
@@ -163,6 +165,7 @@ def test_a_malformed_response_returns_an_error_rather_than_raising(label, monkey
         f"a {label} response returned {type(out).__name__} rather than an "
         f"error dict — it was accepted as market data."
     )
+    assert "was not a list of candles" not in out["error"], (label, out["error"])
 
 
 def test_a_well_formed_response_still_becomes_a_frame(monkeypatch):
@@ -174,14 +177,13 @@ def test_a_well_formed_response_still_becomes_a_frame(monkeypatch):
     import pandas as pd
 
     import data.data_fetcher as fetcher_module
+    import made_up_okx as okx
 
-    base = 1700000000000
-    step = 4 * 60 * 60 * 1000
-    rows = [[base + i * step, "1.05", "1.10", "0.90", "1.05", "100",
-             base + (i + 1) * step - 1, "105"] for i in range(60)]
+    rows = [okx.candle(1700006400000 + i * okx.H4, "1.05", "1.10", "0.90", "1.05", "100",
+                       "105") for i in range(60)]
 
     monkeypatch.setattr(fetcher_module.requests, "get",
-                        lambda *a, **k: _FakeResponse(rows))
+                        lambda *a, **k: okx.candles(rows[::-1]))
     # validate_ohlcv checks staleness against a reference clock, and these
     # candles are fixed in the past. The frame is what this test is about.
     monkeypatch.setattr(fetcher_module, "validate_ohlcv", lambda *a, **k: None)
@@ -190,7 +192,7 @@ def test_a_well_formed_response_still_becomes_a_frame(monkeypatch):
 
     assert isinstance(out, pd.DataFrame), f"got {type(out).__name__}: {out!r}"
     assert len(out) == 60
-    # Stage 1 of the redesign, 14 November 2026: the eighth kline field,
+    # Stage 1 of the redesign, 14 November 2026: the eighth field,
     # quote_volume, is kept. "105" in the rows above.
     assert list(out.columns) == ["open", "high", "low", "close", "volume",
                                  "quote_volume"]

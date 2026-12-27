@@ -3,100 +3,92 @@ Finding 27 (docs/PHASE7_NEXT.md, "Review findings", deferred read of
 21 September 2026) -- data/data_fetcher.py's fetch_ohlc discarded the
 exchange's own error text, and imported `time` without using it.
 
-Fixture-free on purpose: run_tests.py calls every test_* with no arguments,
-so requests.get is replaced by hand and restored in a finally block. Nothing
-touches the network or logs/.
+THE MOVE TO OKX, 27 December 2026. OKX puts a code and a msg in every reply,
+the good ones too: code "0" with the candles, any other code with the reason
+there are none. The replies are tests/made_up_okx.py's.
+
+Fixture-free on purpose: run_tests.py calls every test_* with no arguments.
+Nothing touches the network or logs/.
 """
 
 import ast
 import io
 import os
 
-import requests
-
 import data.data_fetcher as fetcher_module
+import made_up_okx as okx
 
 FETCHER = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))),
                        "data", "data_fetcher.py")
 
-MEXC_ERROR = {"code": -1121, "msg": "Invalid symbol."}
-
-
-class _Reply:
-    """A stand-in for requests.Response: a status, a JSON body or a text body."""
-
-    def __init__(self, status=200, payload=None, text=None):
-        self.status_code = status
-        self._payload = payload
-        self.text = text if text is not None else ""
-
-    def raise_for_status(self):
-        if self.status_code >= 400:
-            raise requests.exceptions.HTTPError(
-                f"{self.status_code} Client Error: Bad Request for url: "
-                f"https://api.mexc.com/api/v3/klines", response=self)
-
-    def json(self):
-        if self._payload is None:
-            raise ValueError("no JSON body")
-        return self._payload
+OKX_ERROR = {"code": "51001", "msg": "Instrument ID doesn't exist.", "data": []}
 
 
 def _fetch_with(reply):
-    original = fetcher_module.requests.get
-    fetcher_module.requests.get = lambda *a, **k: reply
-    try:
+    with okx.answering(lambda *a, **k: reply):
         return fetcher_module.DataFetcher().fetch_ohlc("NOPEUSDT", "4h", limit=5)
-    finally:
-        fetcher_module.requests.get = original
 
 
 def test_a_code_and_msg_in_a_200_reply_reach_the_error():
-    out = _fetch_with(_Reply(200, payload=MEXC_ERROR))
+    """OKX's answer for a pair it does not trade."""
+    out = _fetch_with(okx.Reply(OKX_ERROR))
     assert isinstance(out, dict) and "error" in out, out
-    assert "-1121" in out["error"] and "Invalid symbol." in out["error"], out["error"]
+    assert "51001" in out["error"] and "doesn't exist" in out["error"], out["error"]
+    assert "NOPE-USDT 4H" in out["error"], out["error"]
 
 
 def test_a_code_and_msg_in_a_4xx_reply_reach_the_error():
-    """MEXC documents 4XX for a malformed request: the usual case."""
-    out = _fetch_with(_Reply(400, payload=MEXC_ERROR))
+    """OKX's answer when it is asked too often is a 429 with the pair in it."""
+    out = _fetch_with(okx.Reply({"code": "50011", "msg": "Too Many Requests"}, status=429))
     assert isinstance(out, dict) and "error" in out, out
-    assert out["error"].startswith("API request failed: 400"), out["error"]
-    assert "-1121" in out["error"] and "Invalid symbol." in out["error"], out["error"]
+    assert out["error"].startswith("API request failed: 429"), out["error"]
+    assert "50011" in out["error"] and "Too Many Requests" in out["error"], out["error"]
 
 
 def test_a_plain_text_4xx_body_reaches_the_error():
-    out = _fetch_with(_Reply(403, text="Access denied by WAF rule 17"))
+    out = _fetch_with(okx.Reply(status=403, text="Access denied by WAF rule 17"))
     assert "Access denied by WAF rule 17" in out["error"], out["error"]
 
 
 def test_a_4xx_with_no_body_still_reports_the_status():
-    out = _fetch_with(_Reply(429, text=""))
+    out = _fetch_with(okx.Reply(status=429))
     assert out["error"].startswith("API request failed: 429"), out["error"]
     assert "The exchange said" not in out["error"], out["error"]
 
 
 def test_a_long_reply_is_truncated():
-    out = _fetch_with(_Reply(200, payload={"page": "x" * 5000}))
+    out = _fetch_with(okx.Reply({"page": "x" * 5000}))
     err = out["error"]
     assert "characters)" in err, err[:400]
     assert len(err) < fetcher_module.EXCHANGE_TEXT_LIMIT + 200, len(err)
 
 
 def test_an_empty_list_is_reported_as_no_candles():
-    out = _fetch_with(_Reply(200, payload=[]))
+    out = _fetch_with(okx.candles([]))
     assert "empty list" in out["error"], out["error"]
+
+
+def test_a_reply_of_no_error_and_no_candles_is_quoted_and_not_read():
+    """
+    A code of "0" says that nothing went wrong, so it explains nothing: the
+    whole reply is quoted. A bare list, MEXC's shape, is not OKX's either.
+    """
+    for body in ({"code": "0", "msg": "", "data": {"candles": 7}}, {"code": "0", "msg": ""},
+                 [[1700000000000, "1.05", "1.10", "0.90", "1.05", "100", 1700014400000, "105"]]):
+        out = _fetch_with(okx.Reply(body))
+        assert "was not a list of candles. The exchange said: " + repr(body)[:40] in (
+            out["error"]), out["error"]
 
 
 def test_a_list_of_candles_is_not_an_error():
     """The control: a well-formed reply still becomes a frame."""
-    base, step = 1700000000000, 4 * 60 * 60 * 1000
-    rows = [[base + i * step, "1.05", "1.10", "0.90", "1.05", "100",
-             base + (i + 1) * step - 1, "105"] for i in range(30)]
+    rows = [okx.candle(1700006400000 + i * okx.H4, "1.05", "1.10", "0.90", "1.05", "100", "105")
+            for i in range(30)]
     original_validate = fetcher_module.validate_ohlcv
     fetcher_module.validate_ohlcv = lambda *a, **k: None   # fixed past candles
     try:
-        out = _fetch_with(_Reply(200, payload=rows))
+        with okx.serving({("NOPE-USDT", "4H"): rows}):
+            out = fetcher_module.DataFetcher().fetch_ohlc("NOPEUSDT", "4h", limit=30)
     finally:
         fetcher_module.validate_ohlcv = original_validate
     assert not isinstance(out, dict), out

@@ -16,10 +16,11 @@ engine_version = "Phase‑7 Structural Quant Engine v1.0"
 # ============================================================
 
 # Default trading symbol and timeframe
-# Main trading pair: Viktor's ruling of 20 December 2026, BLESSUSDT again.
-# POWERUSDT from 17 December 2026 until then, BLESSUSDT from 22 November
-# 2026 before that, AEROUSDT before it.
-SYMBOL = "BLESSUSDT"
+# The pair a run reads when none is named: Viktor's ruling of 23:22 on
+# 26 December 2026, with the move to OKX, which trades neither BLESS nor POWER.
+# BLESSUSDT from 20 December until then, and from 22 November to 17 December;
+# POWERUSDT between those; AEROUSDT before them.
+SYMBOL = "SUIUSDT"
 # 4h only (ruling of 20 October 2026, B5): core/engine_core.py's
 # DECISION_TIMEFRAME refuses any other, whatever is set here.
 TIMEFRAME = "4h"            # Execution candle interval
@@ -36,15 +37,17 @@ MACRO_TIMEFRAME = "1d"      # Macro Higher Timeframe for MTF Confluence
 # credential. Two empty credential slots sitting in the config of an engine
 # that must not trade are an invitation, not a setting.
 
-# Base URL for MEXC REST API
-API_BASE_URL = "https://api.mexc.com"
+# OKX Europe's address for its public candles, the engine's one source since
+# 27 December 2026 (DECISIONS, the two rulings of 26 December 2026). It was
+# MEXC's, https://api.mexc.com, until then.
+API_BASE_URL = "https://eea.okx.com"
 
 # AUDIT FINDING (c), 5 September 2026. data_fetcher.fetch_ohlc called
 # requests.get with no timeout at all. requests' default is to wait FOREVER:
 # a server that accepts the connection and then sends nothing hangs the run
 # with no error, no log line and no way to tell it from a slow market.
 #
-# 15 seconds. A 450-candle klines response is well under a second on a normal
+# 15 seconds. A reply of 300 candles is well under a second on a normal
 # link, so this is roughly twenty times the expected worst case -- long enough
 # that a slow connection is not mistaken for a dead one, short enough that a
 # hung socket ends the run instead of owning it.

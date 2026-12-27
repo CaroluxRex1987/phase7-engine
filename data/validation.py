@@ -123,7 +123,9 @@ because they are three different claims:
 
   - here, the turnover against the prices: true of any candle of any market;
   - data_fetcher.fetch_ohlc, each candle's open against the close before it:
-    true of MEXC, which writes the two as one number, and not of every market;
+    how close the two lie is the exchange's, so it is asked where its replies
+    are read. They were one number on MEXC, and lie within 1% on OKX, where the
+    engine reads since 27 December 2026;
   - indicators.unbacked_candle, a range far over the usual with no volume
     behind it: a judgement and not an impossibility, so it degrades the run,
     as the isolated volume spike above does, and rejects nothing.
@@ -153,7 +155,9 @@ QUOTE_VOLUME = "quote_volume"
 # two figures are rounded to, and the check below allows each of them that much
 # and nothing more. 0.01 is the coarsest step seen: volumes come with two to
 # eight decimals and turnovers with two to six, on the 8,254 candles of eleven
-# pairs and BTC it was read on (August to December 2026, archived runs). Like
+# pairs and BTC it was read on (August to December 2026, archived runs, from
+# MEXC). On OKX a volume can be whole coins, for PEPE at $0.000004 each, and no
+# candle of the ten pairs fails the check for that (June to December 2026). Like
 # FINALITY_GRACE_SECONDS below, it decides whether a run happens at all, not
 # what it decides, so it is not in the fingerprint.
 ROUNDING_STEP = 0.01
@@ -168,11 +172,15 @@ ROUNDING_STEP = 0.01
 # The evidence for sixty seconds, and its limit. Viktor measured his machine's
 # clock against time.windows.com on 26 September 2026 (w32tm /stripchart, five
 # samples): +0.198 s to +0.200 s, steady. Sixty seconds is some three hundred
-# times that offset. MEXC's own delay in finalising a candle was NOT measured
-# -- the sandbox cannot reach api.mexc.com -- so the grace is a margin chosen
-# against the one number that was measured, not a measured MEXC delay. The
-# cost is a failed run in the first minute after each close: six minutes a
-# day on 4h.
+# times that offset. The exchange's own delay in finalising a candle was NOT
+# measured, on MEXC or on OKX, so the grace is a margin chosen against the one
+# number that was. The cost is a failed run in the first minute after each
+# close: six minutes a day on 4h.
+#
+# Since 27 December 2026 the exchange is asked too: OKX marks a candle once it
+# has closed, and one without the mark is refused however old it is
+# (data_fetcher.DataFetcher._unconfirmed). The grace stays beside it. Whether a
+# candle can still change in its first seconds with the mark on is not known.
 #
 # Replaces STALE_AFTER_BARS = 3, which measured three bars from the last
 # candle's OPEN. Like it, this decides whether a run happens at all, not what
@@ -244,8 +252,8 @@ def as_naive_utc(now):
     """
     `now` as a naive UTC Timestamp, the form the candles' times are in.
 
-    FINDING 28, 21 September 2026. The candles' times are naive UTC (MEXC sends
-    UTC epoch milliseconds). tz_localize(None) alone drops the zone and KEEPS
+    FINDING 28, 21 September 2026. The candles' times are naive UTC (the exchange
+    sends UTC epoch milliseconds). tz_localize(None) alone drops the zone and KEEPS
     the wall-clock reading, so a `now` of 12:00 in Stockholm was read as 12:00
     UTC, two hours out. Convert to UTC first. A naive `now` is taken to be UTC
     already. Moved here from validate_ohlcv on 26 September 2026 (finding 16),
