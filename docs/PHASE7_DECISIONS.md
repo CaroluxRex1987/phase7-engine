@@ -14008,6 +14008,27 @@ the 152 under it, 42 become NO-TRADE (THIN MARKET), and an earlier gate had refu
 - The second pinned decision had to be another series: at 0.40% the old one's Target 1 nets 2.85%. The new one, seed 5042,
   is a trade by 0.002%, and the next change of the fee will need a new search.
 
+## Correction, 27 December 2026 — the record holds seventeen Criticals and not eleven, Grok has written engine code, and round 5's independence has a gap
+
+*Claude's, found reading README and the AI-Attribution Statement against the record.*
+
+1. **The count.** "Ruling, 7 November 2026 — round 8's F2 is Critical …" counts nine Criticals resolved and two open, as
+   README did. The record holds fifteen resolved and the same two open. README had left out the re-audit of 30 August by
+   GPT-5.6 Luna Pro with its five (`docs/audit_package/luna_pro_audit_report.md`), and the one that a live run showed on
+   2 September (`30408c2`). All six had their fix by 2 September, and rounds 4 and 5 have read the whole engine since.
+   What opens the release gate is unchanged.
+2. **Grok wrote engine code** from 7 to 9 September: `22afea2`, `4d56f2a`, `c3b0d43`, `5e2e9f3` and `ef00765`. None of the
+   five commits names it. PHASE7_HISTORY.md did, and was deleted on 25 December; Entry #91 of the Engineering Notes names it
+   for the first three. So it is written here, and in rev 10 of the auditor's instruction. Who may audit is unchanged:
+   xAI's models were barred before, by "Ruling, 26 September 2026 — any model may build or review; doing so costs it
+   audit eligibility".
+3. **Round 5's independence.** The ruling of 12 September cleared OpenAI on the sessions of GPT-5.6 Luna Pro alone.
+   ChatGPT had read a draft of the Constitution on 25 August, outside OpenRouter, and whether that chat fed training is
+   not on record. By the rule of 2 September what cannot be known counts as permanent. GPT-6 Astra, round 5's auditor,
+   came out on 3 September. Nothing in force rests on it: round 6, by Meta's model, audited round 5's three Criticals
+   again, and OpenAI's models audit no more. Viktor's: whether his ChatGPT let chats train its models that day, and with
+   that how round 5 is described.
+
 ## Working practice
 
 - **Deliver as a `.patch`, never a zip.** `git apply --check <file>.patch` first, then

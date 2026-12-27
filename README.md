@@ -4,13 +4,15 @@ A structural market-analysis engine for crypto, one pair at a time, built as a p
 project, together with the engineering constitution written to govern it.
 
 This is the third build. The first two broke — the second on backtesting, which took
-the live engine down with it. Before starting the third, I wrote a formal 44-rule
-engineering specification and had independent AI models review it adversarially rather
-than agree with it. That document is in [`docs/`](docs/) and is the main reason this
+the live engine down with it. Early in the third I had a formal 44-rule engineering
+specification drafted, and had independent AI models review it adversarially rather than
+agree with it. That document is in [`docs/`](docs/) and is the main reason this
 repository is public.
 
-**All of the work in this repository — three builds and the constitution — was done
-by one person, with heavy AI assistance.**
+**One person made this, with AI. Claude, Anthropic's model, wrote most of this build's
+code and text. I rule on what the engine should do, mostly by taking or refusing what
+Claude suggests, and nothing goes in unless I land it.** Who did what, with the counts, is
+in the [AI-Attribution Statement](docs/Phase7_AI_Attribution.pdf).
 
 ---
 
@@ -18,71 +20,50 @@ by one person, with heavy AI assistance.**
 
 | | |
 |---|---|
-| Constitution | Version 1.1, ratified 24 December 2026; version 1.0 was ratified on 26 August. 44 rules, 21 / 7 / 10 / 6, the same count in both. The scope freeze lifted on 27 August. Version 1.1 amends Items 7 and 16, after a review by a model from another lab, and repairs text that had gone stale. |
-| Independent audit | **The original four-run audit, plus seven further rounds since** (2, 5, 5, 12 and 13 September, 30 September and 4 October). Of the first five, three were both independent and complete: round 2 produced no report, and round 3's reviewer was not independent (see below). Round 7 (Poolside's Laguna S 2.1) found none of the four known defects an auditor is scored on, in either of its two runs, so none of its ratings count. Round 8 (Xiaomi's MiMo-V2.6-Pro) found two of the four in its second run; I sent its findings to triage and decided its ratings do not count toward opening backtesting. The triage ruled one Critical, found by a review I had Claude write beside round 8, not by round 8 itself: the stop's distance depended on how convinced the engine was of its direction, a break of Item 14. The fix landed, round 8's auditor verified it, and I accepted that on 17 October. Every finding ruled Critical up to 17 October has a landed fix verified by an independent auditor. Of the three ruled since, one — round 8's F2, ruled on 7 November — was fixed and verified before it was ruled; the other two are open (see Engine code). The engine has changed since round 8 read it, most of all by the redesign merged on 22 November; each change is listed for the next full round, which Amazon's Ergo 1.0 is to run and which has not been sent. Full record in [`docs/audit_reports/`](docs/audit_reports/). |
-| Engine code | **Two Criticals open**, both in the entry score and both breaking Tier 1 Item 11 by letting a setup move between LONG and CONSERVATIVE LONG: macro's push (round 8's F4, its third path), ruled on 20 October 2026, and a bonus for agreeing with the trend the trade's direction already comes from, rated on 25 October 2026 by Claude under a decision I delegated. Both were fixed in the code by the redesign merged on 22 November 2026, and stay open here until the next independent audit has verified the fixes. Nine are resolved — the original four, three more a later round found (see below), one from round 8's triage, and round 8's F2: the risk regime read ADX, a measure of trend strength, so a weak trend was labelled high risk and kept a setup out of AGGRESSIVE — a break of Item 14, fixed on 6 October, verified on 17 October, and ruled Critical by me on 7 November 2026, though it never decided a live run. All sixteen remediation-sequence items complete. |
+| Constitution | Version 1.1, in force since 24 December 2026; version 1.0 was ratified on 26 August. 44 rules in both, 21 / 7 / 10 / 6. Version 1.1 changes two of them, Items 7 and 16, in the words of a reviewer from another lab, GPT-6 Astra, and repairs text that had gone stale. |
+| Independent audits | **Nine so far.** [The table below](#the-audits) says who made each, what came back and what it counts for. The last was round 8, on 4 October. The engine has changed since, most of all by the redesign merged on 22 November; each change is listed for the next full round, which Amazon's Ergo 1.0 is to run and which has not been sent. |
+| Engine code | **Seventeen Criticals found, fifteen resolved, two open.** [All seventeen](#the-criticals). The redesign fixed both open ones in the code, and they stay open until the next independent audit has checked the fixes. All sixteen items of the first remediation plan are done. |
 | Tests | 1304 pass with `pandas_ta` installed (1044 pass, 250 skip without it). The fixture-free runner (`run_tests.py`) reports 1226 passed, 0 failed, 0 errors and a number not run — the tests written with pytest fixtures or parameters, which that runner deliberately doesn't support and leaves to pytest; see its own docstring. That number is watched, and written in one place only: [`docs/PHASE7_NEXT.md`](docs/PHASE7_NEXT.md), under "Test suite". GitHub runs all three configurations on every push: [the runs](https://github.com/CaroluxRex1987/phase7-engine/actions/workflows/tests.yml). |
-| Release gate | **Closed** since 20 October 2026, when I ruled the first Critical above; it reopens once both fixes, which landed on 22 November, have been independently re-audited. Declared open 15 September 2026 and tagged `portfolio-v1` in this repository. Closed from 5 to 17 October while the Critical from round 8's triage was fixed and verified, then open until 20 October — see below. |
+| Release gate | **Closed** since 20 October 2026, when I ruled the first of the two open Criticals; it opens when an independent audit has checked both fixes. It was open from 15 September, when the project was tagged `portfolio-v1`, to 5 October, and again from 17 to 20 October. |
 | Backtesting | Not yet rebuilt, and closed. What opens it was ruled on 29 September: it may be built only once an independent auditor has rated Items 2, 3, 6 and 18 Compliant (or confirmed the fix of each gap), no Critical or Major finding is open, every other finding is ruled, every fix is confirmed by that auditor, and I declare it; a backtest may be run only once its harness is built and tested and the engine passes a known-good checkpoint. Not met yet: round 8 rated Items 2, 3 and 6 Partially compliant and 18 Compliant, and by my decision of 4 October none of its ratings count toward it. |
 | Live trading | Read-only market access only. The engine cannot place orders — enforced by five guards, each verified by injecting its violation. |
 
-**A release gate is in force, as it always has been:** no output of this engine may be
-relied on for a real trading decision while any Critical Tier 1 finding stands
-unresolved. As of 15 September 2026 that condition is met — every Critical raised
-across the original audit and the five rounds since has a landed,
-independently re-audited fix — and the project
-was declared portfolio-ready and tagged `portfolio-v1` at that commit. It closed again
-on 5 October, when round 8's triage ruled a Critical, and reopened on 17 October, once
-round 8's auditor had verified the fix. It closed again on 20 October, when I ruled a
-second of round 8's findings Critical, and a Critical of the same kind was found on
-25 October. **The gate is closed.**
+**While the gate is closed, no output of this engine may be relied on for a real trading
+decision.** It is closed while any Critical against a first-tier rule stands unresolved,
+and unresolved means that the fix has not been audited again. That is a statement about
+process, not about whether this is a good trading tool. It still hasn't been shown to
+predict anything (see below), and running it to look at is fine — acting on it is not.
 
-That is a statement about process, not about whether this is a good trading tool. It
-still hasn't been shown to predict anything (see below), and running it to look at is
-fine — acting on it is not.
+### The Criticals
 
-The Criticals, stated plainly:
+Every finding that was rated or ruled Critical. *Resolved* means fixed, and that a later
+independent audit has read the code with the fix in it.
 
-- ✅ **Item 3 — Data Integrity.** *Resolved.* Nothing detected missing candles,
-  duplicates, impossible prices, bad timestamp ordering or stale data; defects were
-  filled in by `ffill`/`bfill` rather than caught. A validator now rejects each defect
-  class before it becomes analysis, and names which one it found.
-- ✅ **Item 13 — Fail Safely.** *Resolved.* When an indicator failed, the engine
-  substituted confident-looking constants with no marker — `RSI = 50` (dead centre),
-  `ADX = 25` (the trend/no-trend boundary), `ST_Direction = 1.0` (**bullish**, a
-  direction chosen by whoever wrote the fallback). A failed indicator now drops its
-  column and reports what the engine lost by it; the run continues in an explicitly
-  degraded state, with the missing input named, and **a degraded result cannot
-  authorize a trade.** A failed reading that no gate uses is recorded and, since December,
-  refuses nothing. (Until the redesign, confidence and trade quality were also
-  capped in a degraded run; both quantities are gone, and the cap with them.)
-- ✅ **Item 11 — No Circular Reasoning.** *Resolved.* One quantity (`trend_health`) had
-  been counted at least four times and presented on the panel as four agreeing signals.
-  Every duplicate counting was removed rather than reweighted. The redesign then removed
-  the weighted sum that combined the factors, and trend health and confidence with it:
-  the direction is EMA50's slope and the order of the two EMAs, each other factor is a
-  gate that can only refuse a trade, and the one score left, entry quality, is printed
-  beside the distances it is computed from.
-- ✅ **Item 6 — Traceability.** *Resolved.* The panel used to print "Trade logged to
-  `Logs/phase7_trade_log_<symbol>.csv`" on every run, and no code anywhere wrote that
-  file — the engine reported a safety action that never happened.
-  `core/decision_log.py` now actually writes that record, and `core/lineage.py` hashes
-  each run's validated input and archives the raw candles (pruned at ninety days), so a
-  decision can still be checked against its own evidence even once the archive itself
-  has expired.
+| Found | By | What was wrong | Now |
+|---|---|---|---|
+| 27 August | Kimi K3 | **Item 3, data integrity.** Nothing detected missing candles, duplicates, impossible prices, bad timestamp order or stale data. Gaps were filled in rather than caught. | Resolved |
+| 27 August | Kimi K3 | **Item 11, circular reasoning.** One quantity, trend health, was counted at least four times and shown as four agreeing signals. | Resolved |
+| 27 August | Kimi K3 | **Item 13, failing safely.** A failed indicator was replaced by a confident constant with no mark on the panel: RSI 50, ADX 25, a *bullish* SuperTrend. | Resolved |
+| 27 August | Kimi K3, as a Major; I raised it on 29 August | **Item 6, traceability.** Every run ended by saying that the trade was logged, to a file that nothing wrote. The repair was one line; the consequence was a tool that reported a safety step it had not taken. | Resolved |
+| 30 August | GPT-5.6 Luna Pro | **Five.** Abnormal volume passed as valid (Item 3). A daily reading that had failed was shown as neutral (8 and 13). An indicator with no value on the decision candle passed as measured (13). Confidence rested on evidence that the bias had already counted (11). AGGRESSIVE was chosen with no separate look at risk (14). | Resolved |
+| 2 September | running the engine on live prices | **A LONG printed over a short plan:** the stop above the price, and three falling targets. | Resolved |
+| 12 September | GPT-6 Astra | **Three.** Measured volatility never reached the stop and the targets. Entry quality was scored for the wrong direction. An old indicator value was shown as current. | Resolved |
+| 4 October | MiMo-V2.6-Pro, as a Major; I ruled it Critical on 7 November | **Item 14, risk is not conviction.** The risk regime read ADX, a measure of trend strength. It never decided a live run. | Resolved |
+| 5 October | a review that I had Claude write beside round 8 | **Item 14.** The stop's distance depended on how convinced the engine was of its direction. | Resolved |
+| 4 October | MiMo-V2.6-Pro, as a Major; I ruled it Critical on 20 October | **Item 11.** The daily trend could move a setup between LONG and CONSERVATIVE LONG. | **Open.** Fixed on 22 November |
+| 25 October | Claude, by the precedent of that ruling | **Item 11.** So could a bonus for agreeing with the trend that the direction already comes from. | **Open.** Fixed on 22 November |
 
-Three of these four came from the original ratification audit. Item 6 was raised from
-Major to Critical afterward, on the principle that severity reflects consequence rather
-than how much work a fix takes — the repair was one line, and the consequence was the
-tool asserting a safety action that never occurred.
+Until 27 December 2026 this page counted nine resolved. It had left out the audit of
+30 August with its five, and the one of 2 September.
 
-**A later, independent round (GPT-6 Astra, 12 September) found three more Critical
-Tier 1 defects** after this remediation had already landed: measured volatility never
-reaching the stop/target calculation, entry quality scored for the wrong trade
-direction, and a stale indicator value presented as current at the decision bar. Each
-was fixed as its own independently verified patch, and a further round (Meta Muse Spark
-1.3, 13 September) re-audited all of it and found no Critical Tier 1 defect remaining.
-That is the audit history behind the gate opening two days later.
+**What the engine does now.** A failed indicator drops its column, and the run goes on,
+marked as degraded, with the missing input named. A degraded run cannot authorize a trade;
+a failed reading that no gate uses is recorded and refuses nothing. There is no weighted
+sum any more: the direction is EMA50's slope and the order of the two EMAs, every other
+factor is a gate that can only refuse a trade, and the one score left, entry quality, is
+printed beside the distances it is computed from. Each run records its decision, hashes its
+input and keeps the raw candles for ninety days, so that a decision can be checked against
+its own evidence.
 
 **What the remediation has removed so far**, since the list is more interesting than the
 count: two caches that never once returned a hit in any production path; four modules
@@ -96,10 +77,7 @@ against labels nothing writes — while four modules acted on its result.
 
 The engine has **not** been shown to predict anything: no part of it is empirically
 validated. Under Tier 1, Item 7 of the constitution that status has to be stated
-plainly rather than implied away, so it is stated here. (Until 9 October 2026 this
-paragraph named one component, the BTC-Adjusted Prediction, as correctness-validated
-but empirically unvalidated. It was removed then; the panel keeps its Bitcoin section
-for reference only.)
+plainly rather than implied away, so it is stated here.
 
 Do not use this to trade. It is published as a working record and an engineering
 artifact, not as a tool that works.
@@ -129,116 +107,83 @@ lowering the bar when a result looked good. A few of the load-bearing ones:
   known-good state without ambiguity.
 - **The audit is not self-certified.** The party that co-drafted the rules and helped
   build the engine cannot be the party that declares it compliant. An independent model
-  produces the findings; I answer each of them adversarially, including every finding
-  against my own work; disagreements go to me to adjudicate rather than being resolved
-  inside either party's head.
+  produces the findings; Claude answers each of them adversarially, including every finding
+  against its own work; and where the two disagree, it comes to me to adjudicate rather
+  than being resolved inside either party's head.
 
-There is also an [engineering log](docs/) recording decisions as they were made,
-including the ones I got wrong and corrected. Entries are never rewritten — corrections
-are appended as new entries that reference the old ones by number. The mistakes are
-still in there on purpose.
+There is also an [engineering log](docs/Phase7_Engineering_Notes.pdf) recording decisions
+as they were made, including the ones that were wrong and were corrected. Entries are never
+rewritten — corrections are appended as new entries that reference the old ones by number.
+The mistakes are still in there on purpose. It stops at 24 December 2026, but for
+milestones; decisions since then are in [`PHASE7_DECISIONS.md`](docs/PHASE7_DECISIONS.md).
 
 ---
 
-## The audit, and what it found
+## The audits
 
-Four runs through OpenRouter, roughly a dollar each, made up the original ratification
-audit. Runs A, B and C were on a model with no prior involvement in the build. Run 1's
-independence is weaker than that, for the reason set out under "How this was built"
-below -- DeepSeek's lineage had worked on this codebase through Aider -- and this
-README described all four as having no prior involvement until 20 September 2026:
+| When | Auditor | What came back | Independent? |
+|---|---|---|---|
+| 27 August, run 1 | DeepSeek V4 Pro | From the source alone, not told that a standard existed: ten findings. | Not by the rule below: other DeepSeek models had worked on this code |
+| 27 August, runs A to C | Kimi K3 | On all 44 rules: 21 Compliant, 17 Non-compliant, 6 Unknown. | Yes |
+| 30 August | GPT-5.6 Luna Pro | On all 44 rules: fifteen findings, five of them Critical. | Yes, by the rule below |
+| Round 2, 2 September | Qwen3.8-Max, then Kimi K3 | No report. The constitution never reached them in a form they could read, and they stopped. | — |
+| Round 3, 5 September | GLM 5.3 Flash | Eleven findings, all Minor. A chat left on automatic routing sent it the package by accident. | **No:** its lab had written the plan that the fixes followed |
+| Round 4, 5 September | Kimi K3 | Seven findings, none Critical. | Yes, by the rule below |
+| Round 5, 12 September | GPT-6 Astra | Twelve findings, three of them Critical. | Yes, by the rule below, but for one gap |
+| Round 6, 13 September | Meta's Muse Spark 1.3 | Three findings, none Critical. It checked their fixes the next day. | Yes |
+| Round 7, 30 September | Poolside's Laguna S 2.1 | Two runs. An auditor is scored on four known defects, and it found none of them either time, so none of its ratings count. | Yes |
+| Round 8, 4 October | Xiaomi's MiMo-V2.6-Pro | Two runs: none of the four, then two, with ten findings. I sent those to triage and decided that its ratings do not count toward opening backtesting. On 17 October it verified the fixes. | Yes |
 
-| Run | Auditor | Scope |
-|---|---|---|
-| 1 | DeepSeek V4 Pro | Blind — source only, no constitution, no register |
-| A | Kimi K3 | The Minimum Viable Audit gate: Items 2, 3, 6, 18 |
-| B | Kimi K3 | The remaining 17 Tier 1 invariants |
-| C | Kimi K3 | Tiers 2, 3 and 4 — 23 items |
+**What counts as independent,** since 2 September. A model from a lab that has worked on this
+code never does: independence is tracked at the lab, not the version, because treating a
+version bump as a reset would make the safeguard ceremonial. A model that has only read the
+project in an earlier conversation counts again in a fresh one, where its provider does not
+train on what it is sent (`docs/PHASE7_DECISIONS.md`, "Ruling, 25 December 2026 — what is no
+longer needed is deleted …", point 4). The gap in round 5: ChatGPT had read a draft of the
+constitution in August, and whether OpenAI trains on that chat is not on record. Several of
+these models could not name their own version from the inside, and round 8's called itself
+Claude; which model answered rests on the provider's record, not on the model's word.
 
-The raw output of those four runs is in
-[`docs/audit_reports/round1_deepseek-v4-pro_kimi-k3_2026-08-27/`](docs/audit_reports/round1_deepseek-v4-pro_kimi-k3_2026-08-27/),
-filed on 26 September 2026. It was never committed at the time, and Windows on this
-machine was reinstalled, all drives wiped, on 30 August. On 20 September I searched the git
-history, OpenRouter's request logs and a Claude data export, found nothing, and this
-paragraph said the output "cannot be recovered" and that no copy "has been found anywhere
-else". On 23 September I found it on a USB backup made before the reinstall. The folder's
-README gives the hashes, and what they do and do not prove. This README also used to say
-the output was published verbatim in `docs/Phase7_Audit_Findings_Complete.pdf`; that PDF
-was built from it, never reached the repository, and has not been rebuilt.
-[`docs/Phase7_Remediation_Plan.pdf`](docs/) is GLM 5.3's unedited prioritisation of the
-findings.
+**The raw reports** are in [`docs/audit_reports/`](docs/audit_reports/), unedited, but for
+30 August's, which is
+[`docs/audit_package/luna_pro_audit_report.md`](docs/audit_package/luna_pro_audit_report.md).
+Of round 2 only Kimi's reasoning is left. The first audit's were lost in August and found
+again on a backup in September; that folder's README says what their hashes prove and what
+they do not. [`docs/Phase7_Remediation_Plan.pdf`](docs/Phase7_Remediation_Plan.pdf) is
+GLM 5.3's unedited plan for the first audit's findings.
 
-That was not the last audit. Seven more rounds have run since: five from 2 to
-13 September — 2 September, two on 5 September, 12 September (GPT-6 Astra) and
-13 September (Meta Muse Spark 1.3, plus its own fix-verification pass on the 14th) —
-then 30 September (Poolside's Laguna S 2.1, in two runs) and 4 October (Xiaomi's
-MiMo-V2.6-Pro, in two runs; on 17 October it also verified the fixes that came out of
-round 8's triage). Every raw report that exists is in
-[`docs/audit_reports/`](docs/audit_reports/), unedited -- round 2 produced none, as the
-next paragraph says. This sentence read "every raw report from every round" until
-20 September 2026, which the same paragraph then contradicted. Two of the first five
-need saying plainly. Round 2 (2 September) produced no report: every attempt stopped
-before writing
-one. What survives is Kimi K3's reasoning trace, filed there; a Qwen response from the
-same day was never saved. Round 3 (5 September, GLM 5.3 Flash) was not independent. A
-chat left on OpenRouter's Auto Router sent it the package meant for another model, and
-GLM 5.3 — the same lab — had written this project's Remediation Plan on 28 August, so
-round 3 reviewed work carried out under its own lab's plan. Its findings stand on their
-own evidence; the round does not count as independent. The other three ran on models
-that had never worked on the build. Where a model, or another model from its lab, had
-read the project in an earlier chat session, that exposure is cleared by the project's
-rule on session exposure (`docs/PHASE7_DECISIONS.md`, "Ruling, 25 December 2026 — what
-is no longer needed is deleted …", point 4). A caveat worth stating rather than skipping: several of
-these models
-cannot confirm their own exact checkpoint from the inside, so "no prior exposure" rests
-on the provider's session being genuinely fresh, not on the model itself vouching for
-its own identity. Rounds 7 and 8 ran on labs never used on this project before; what
-they found, and why neither's ratings count toward opening backtesting, is in the status
-table above. Until 27 October 2026 this paragraph said five rounds, which stopped being
-true on 30 September.
-
-**The most useful finding did not come from any of them.** After the original audit
-closed I built a test harness and ran the engine. It found three things four audit
-passes across three models had all missed — including that, as published, the
-repository did not start from a fresh clone. None of those audits ran the code; they
-read it. A different *method* beat a different *model*.
+**The most useful finding did not come from any of them.** After the first audit I had a
+test harness built and the engine run. That found two defects that four audit runs by two
+models had missed, and showed that a third, which run 1 had seen and taken for harmless,
+kept the published repository from starting at all on a fresh clone. None of those audits
+ran the code; they read it. A different *method* beat a different *model*.
 
 That has kept being true. The harness has since caught defects the audits missed and
 defects the remediation itself introduced, usually on the first run after a change — a
 chart renderer drawing charts with no price candles, a `NameError` that killed every run,
 and a test that contradicted the design it was written to check.
 
-The reasoning behind the order of the remediation is in
-[`docs/Phase7_Remediation_Plan.pdf`](docs/). The roadmap built from it was deleted on
-25 December 2026, when its work was long done; git keeps it.
-
 ---
 
 ## How this was built
 
-Drafted with Claude (Anthropic) under my direction. The rules, the judgment calls, and
-the corrections are mine; most of the prose in the documents is not. I have tried to be
-exact about that distinction throughout, because the whole point of the constitution is
-that nobody — including me — gets to overstate what they did.
+Claude wrote most of this build's code, its tests and its text. The first code came out of
+sessions in Aider with five models: Claude Sonnet 4, DeepSeek V3, DeepSeek R1, Mistral Nemo
+and Claude 3 Haiku. From 7 to 9 September Grok wrote a sweep of fourteen small fixes and two
+patches more. So no model of DeepSeek's, Mistral's or xAI's can audit this engine, and none
+of Anthropic's.
 
-Fourteen models have now seen the constitution at various stages: Claude, Copilot,
-Gemini, ChatGPT, a second Claude instance in a dedicated reviewer role, Grok, Kimi K3,
-GPT-5.6 Luna Pro, GLM 5.3, GLM 5.3 Flash, GPT-6 Astra, Meta Muse Spark 1.3, Poolside's
-Laguna S 2.1 and Xiaomi's MiMo-V2.6-Pro. Ten have graded the engine source: Claude,
-Kimi K3, DeepSeek V4 Pro, GPT-5.6 Luna Pro, GLM 5.3, GLM 5.3 Flash, GPT-6 Astra,
-Meta Muse Spark 1.3, Laguna S 2.1 and MiMo-V2.6-Pro — Luna Pro's own independence for
-that round is a separate, weaker claim than the others', for reasons the engineering
-log states plainly rather than smoothing over. Until 27 October 2026 these lists
-stopped at round 6 and left out GLM 5.3 Flash, round 3's auditor.
+The rulings are mine, and how I make them has changed. The order used to be that I wrote my
+position first and Claude criticised it. Since October I have mostly agreed to what Claude
+suggested, and the technical decisions have been Claude's, each marked mine to reverse. The
+entries in [`PHASE7_DECISIONS.md`](docs/PHASE7_DECISIONS.md) have said which it was since the
+end of September. I try to be exact about that, because the whole point of the constitution
+is that nobody — including me — gets to overstate what they did.
 
-One caveat I have to state rather than bury: five models ran through Aider during the
-build itself — Claude Sonnet 4, DeepSeek V3, DeepSeek R1, Mistral Nemo and Claude 3
-Haiku. Until 29 September 2026 this README named only the first three; OpenRouter's
-activity export shows all five. That means DeepSeek's lineage had prior exposure to the
-code it later reviewed blind, so Run 1's independence is weaker than it first appears,
-and Mistral cannot audit this engine either. Independence is tracked at the lab level,
-not the model-version level, because treating a version bump as a reset would make the
-safeguard ceremonial.
+Fourteen models have read the constitution: Claude, a second Claude instance as a reviewer,
+Copilot, Gemini, ChatGPT, Grok, Kimi K3, GPT-5.6 Luna Pro, GLM 5.3, GLM 5.3 Flash,
+GPT-6 Astra, Muse Spark 1.3, Laguna S 2.1 and MiMo-V2.6-Pro. Ten have graded the engine's
+source: the auditors in the table above but for Qwen, with GLM 5.3 and Claude.
 
 ---
 

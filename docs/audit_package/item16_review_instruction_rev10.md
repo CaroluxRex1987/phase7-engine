@@ -906,12 +906,14 @@ ledger:
   in the second message (Section 12). Take them as influence you have been told of, not as
   evidence. If you are one of those models, say so; it is not disqualifying, but a reader
   has to be able to see it.
-- **Claude wrote the engine, its fixes, its tests and this document, and chose which lab
-  audits it.** A test suite written by the author of the code is not independent evidence
-  that the code is right; Section 7.3 says what to do about that. A reviewer from another
-  lab checked this document sentence by sentence against the code in December and found
-  much of it incomplete or wrong. Claude corrected it, in its own words, and the corrected
-  text has not been back to that reviewer. So its accuracy is a claim too.
+- **Claude wrote most of the engine and its fixes, the tests and this document, and chose
+  which lab audits it.** Grok wrote a few small fixes in September, and models of
+  DeepSeek's and Mistral's worked on the first code in August. A test suite written by the
+  author of the code is not independent evidence that the code is right; Section 7.3 says
+  what to do about that. A reviewer from another lab checked this document sentence by
+  sentence against the code in December and found much of it incomplete or wrong. Claude
+  corrected it, in its own words, and the corrected text has not been back to that
+  reviewer. So its accuracy is a claim too.
 
 **So check your own package before you grade anything.** Open the file named as the
 Constitution and confirm it contains the Constitution. Hash a file or two against
@@ -1092,12 +1094,12 @@ complete without it, and Part 7 does not change them.
 
 **Do not be agreeable.** You are not being asked to confirm that the work is good. Earlier
 audits of this project returned seventeen non-compliances; fifteen findings with five rated
-Critical; three more Criticals in round 5, with seven more defects from its follow-up
-checks; three findings in round 6; and ten in round 8, two of them later rated Critical by
-the project. Others were found only by running the program. Since round 8's package the
-engine's decision path has been redesigned and rebuilt (Section 4a), by the same party that
-wrote everything before it. That is history, not a number to match. **The counts are given;
-the content is not all given, and you should not ask for it.**
+Critical; three more Criticals in round 5, with seven more defects from its follow-up checks;
+three findings in round 6; and ten in round 8, two of them later rated Critical by the
+project. Others were found only by running the program. Since round 8's package the engine's
+decision path has been redesigned and rebuilt (Section 4a), by the same party that wrote most
+of what was there before. That is history, not a number to match. **The counts are given; the
+content is not all given, and you should not ask for it.**
 
 **Do not manufacture findings to seem rigorous either.** If a rule is genuinely met, say
 Compliant and move on. A report that finds nothing is an honest one if it shows what was

@@ -1,6 +1,6 @@
 # Next step — read this first
 
-*27 December 2026, by the commit after `cff6214`. This file is the entry point: what is true now,
+*27 December 2026, by the commit after `e3d118a`. This file is the entry point: what is true now,
 what is next, what is Viktor's, and what is open. It is rewritten each session and kept to a few
 pages. What a rewrite removes is in git and nowhere else (DECISIONS, "Ruling, 24 December 2026 —
 less paperwork …").*
@@ -20,18 +20,16 @@ that list's.*
   `docs/audit_package/phase7_parts_list.md`. The rules and rulings: `docs/PHASE7_DECISIONS.md`. The
   Constitution in force: v1.1, read in `docs/Phase7_Constitution_v1.1_full_text.txt`.
 - **It reads OKX's candles,** and MEXC's no longer: those of the USDT pairs of ETH, SOL, XRP, DOGE, ADA, LINK, SUI,
-  NEAR, UNI and PEPE, and SUIUSDT when no pair is named (`cff6214`). **Since this commit the liquidity floor is read from
-  the coin's USDC pair in the same four hours, and the fee is 0.40% a round trip,** so a trade needs a Target 1 at least
-  3.4% away. That is the whole move (DECISIONS, the two rulings of 26 December 2026 and the two decisions of 27 December).
+  NEAR, UNI and PEPE, and SUIUSDT when no pair is named (`cff6214`). The liquidity floor is read from the coin's USDC
+  pair in the same four hours, and the fee is 0.40% a round trip, so a trade needs a Target 1 at least 3.4% away
+  (`c59958e`). That is the whole move (DECISIONS, the two rulings of 26 December 2026 and the two decisions of 27 December).
   Not measured: how soon after its end OKX marks a candle. The scheduled runs, five minutes after it, will show it.
 - **BLESS has an engine of its own** ("Ruling, 26 December 2026 — the engine as it was before the move …"): `1b0c54f`,
   a git worktree in `/home/msi/phase7_bless` since 27 December, which goes on reading MEXC and is not changed again. Its
   records lie in its own `logs/`, in no backup, and count toward nothing. It uses the same Python, so a changed
   requirement reaches it too. Run by hand: `/home/msi/phase7_venv/bin/python /home/msi/phase7_bless/main.py BLESSUSDT`.
 - **`code_hash`** is `972d8d9e03b2e35b001b6e9e910ec1fe18c53fe470e74dd812c716cd43566ead`, under
-  Python 3.12.10. This commit moves it, by `core/engine_core.py`, `core/decision_contract.py`, `core/decision_log.py`,
-  `core/panel_render.py`, `data/data_fetcher.py`, `indicators/indicators.py`, `models/entry_model.py`,
-  `models/risk_model.py` and `models/signal_router.py`; it was `3b7e10c1…`.
+  Python 3.12.10, since `c59958e`.
 - **Test suite:** 1304 tests. With `pandas_ta` 1304 passed; without it 1044 passed and 250 skipped;
   `run_tests.py` 1226 passed, 0 failed, 0 errors, 31 not run. This is the one place the not-run
   count is written. One test needs the tag `round7-sent-2026-09-30`, which a full clone has.
@@ -41,13 +39,11 @@ that list's.*
   (`.github/workflows/tests.yml`). Since `9226a79` it also installs the project from nothing by
   `docs/TESTER.md`'s commands, when the page or the requirements change and when a `tester-` tag is
   pushed (`install.yml`). A landing check reads the results.
-- **`install` on `f289a4e`** ([the run](https://github.com/CaroluxRex1987/phase7-engine/actions/runs/51976510262))
-  is green on its five machines. Windows, Linux and ARM Linux: 1257 passed. On a Mac exactly the tests that
-  `docs/TESTER.md` names fail, one with an Intel processor and three with an Apple one; why is on that page.
-  The panel and `code_hash` are right on all five. The Apple Mac's two comparisons were read whole for the
-  first time: the made-up Bitcoin candles' hash differs, and what is made from it, and nothing that decides.
-  **A red `install` is news.** On `cff6214` it was still in the queue when this was written, and it runs again on this
-  commit, which changes the page.
+- **`install` is green on `c59958e`,** run #5, on its five machines: Windows, Linux, ARM Linux and two Macs. On a Mac
+  exactly the tests that `docs/TESTER.md` names fail, one with an Intel processor and three with an Apple one; why is on
+  that page. **A red `install` is news,** but for one kind: run #4, on `cff6214`, is red because GitHub had no Apple Mac
+  free ("The job was not acquired by Runner"), and its other four machines passed. A run that has waited in the queue
+  installs `master` as it is when it starts, not the commit it is named for; the `code_hash` among its notices says which.
 - **The release gate is closed** since 20 October. Both open Criticals (F4's third path, the trend
   multiplier) were fixed by the redesign on 22 November; the gate opens when Amazon's audit has
   checked them. **Backtesting is closed.** What opens it: DECISIONS, "Ruling, 29 September 2026 —
@@ -61,17 +57,19 @@ that list's.*
   off. The unit that runs is a copy, made with `cff6214`; the first scheduled run after it shows by its pairs whether it
   was. Counted by `docs/build/count_forward_measurement.py`; how is in DECISIONS, 17 October. The count on MEXC's candles
   is over: of `e8a764c0…`'s, 5 of the 14 runs from 18:05 on 24 December to 22:50 on 26 December happened. It starts from
-  zero with this commit.
-- **The backup** (`decision_log_backups/`) holds the records written before 02:00 on 22 December. From
-  02:05 on 29 December a push is stopped until the backup is taken; it comes first, and a patch is
-  built on top of it.
+  zero with `c59958e`.
+- **The backup** (`decision_log_backups/`) holds every record written before 03:17 on 27 December (`e3d118a`). A push is
+  stopped until the next one from seven days after the first record it lacks: 06:05 on 3 January 2027, if the run of
+  06:05 on 27 December happened. The backup comes first then, and a patch is built on top of it.
 - **The Engineering Notes** stop at v1.49, Entry #369, `b2c4856`. A new entry only at a milestone,
   such as Ergo's result.
 - **The model roster and ledger**, which says which labs are spent, is in the Random Files folder:
   `Docs/Phase7_Model_Roster_and_Ledger_2026-12-25.md`. Viktor's answer of 26 December (below) goes into it
-  with the export.
-- **The landings of `92edbba` to `cff6214`** were checked on 25 to 27 December, off his disk and on GitHub,
-  and hold; GitHub's runs of the tests on `5521919` and every commit since passed, the last run #10. The branch
+  with the export, and two corrections: it does not say that Grok wrote engine code (DECISIONS, "Correction,
+  27 December 2026 …"), and it says that Fable has not been used, where twelve commits of 10 to 15 November name
+  Fable 5.2, three stages of the redesign among them. No lab moves.
+- **The landings of `92edbba` to `e3d118a`** were checked on 25 to 27 December, off his disk and on GitHub,
+  and hold; GitHub's runs of the tests on `5521919` and every commit to `c59958e` passed, the last run #11. The branch
   `redesign` is gone from GitHub, and what that day's ruling deletes from his disk is gone from it.
 - **The tester's version is prepared** (DECISIONS, "Decision, 25 December 2026 — the tester's version
   …"): the page `docs/TESTER.md`, and the tag `tester-2027-01-10-not-yet-re-audited`, not made yet.
@@ -124,7 +122,7 @@ From the ten pairs' records in `decision_log_backups/`, to 22:05 on 21 December.
 3, Amazon's report; 4, his yes to the price.*
 
 1. **Before Amazon's send.** Prepared on 25 December (DECISIONS, "Decision, 25 December 2026 — round 9's
-   package …") and checked again on this commit, with the move in: rev 10 and the Part 7 document cite the code as it is
+   package …") and checked again on `c59958e`, with the move in: rev 10 and the Part 7 document cite the code as it is
    and have followed the move (R2, R3, R15, R16, K12), entry 89 is in the second as K13, the four held-back defects (H3,
    H6, H7, H8) are as described, and the package fits with about 23,000 tokens to spare; on 25 December it was 38,000.
    **Both probes went on 26 December,** and nothing more has to be built for the send: Ergo's reasoning
@@ -190,7 +188,8 @@ default pair.
   Claude can answer (where each number came from; whether the panel, the log and the documents say
   what the code does; paths a healthy run never takes). Both lists are in the old version.
 
-**Only if he wants it:** Item 20's gap in the Constitution (a crash reporter could carry a
+**Only if he wants it:** whether his ChatGPT let chats train OpenAI's models on 25 August ("Correction, 27 December
+2026 …", point 3). Item 20's gap in the Constitution (a crash reporter could carry a
 credential; the engine holds none). The log line at `models/decision_model.py:898`, which names WAIT
 and not that it is untested. The two comments that say "held-back defect"
 (`models/decision_model.py:954`, `indicators/trend_readings.py:47`). Pinned and live runs sharing
@@ -215,7 +214,7 @@ nothing waits on it; the one to read first is that a degraded run no longer caps
 - Entry 89, `main.py` sending its output to a file under Windows's usual encoding prints no panel and
   ends as a success. Simulated, not seen on Windows; `docs/TESTER.md` goes round it, and it is K13 of the
   Part 7 document.
-- Entry 10, the range-trading mode, after the backtest (his ruling of 25 December). Whether Fable 5.1
+- Entry 10, the range-trading mode, after the backtest (his ruling of 25 December). Whether Fable
   builds is asked again there.
 
 **On the paper year's records, LONG included:** entry 17, gate 5's price/RSI disagreement; its
@@ -232,28 +231,11 @@ Freqtrade's dry-run as its ledger; thresholds for any timeframe but 4h, which th
 2 to 4 points. A sentence would print a value equal to a line with more than two decimals above it;
 no line has that many. A close that is wrong by less than 1%, inside its candle, passes every check (27 December).
 
-**In the documentation pass:** the AI-Attribution Statement and README's counts of models and rounds
-have not been read against the record since November and October.
+**The documentation pass.** README's audits, Criticals and models, and the AI-Attribution Statement, were read against
+the record with this commit. Left, before 10 January: the Portfolio Document. It names MEXC, BLESSUSDT and a fee of 0.10%,
+gives the audit of 30 August one Critical where it had five, and says nothing of Grok's code.
 
-## Closed by this rewrite
-
-Open in the old version, and named here because they are not carried:
-
-- **Done:** wave 1; the redesign (entry 53), its draft and its readings; the CHOCH count; the
-  indicator document; the worktree; rounds 7 and 8 with their preparation lists and ledger entries;
-  the triage's unruled points (F7 and B4's veto as entries 16 and 17, C1 to C7 as entry 23); the
-  positions of 6 and 7 October; the outside review and the second look; the seven fixes and the stop
-  that the next audit is asked about, which rev 10 has; a held-back defect that can move a reading,
-  looked for twice and not found, the gap recorded; how often the engine trades, degrades and runs
-  unattended, which the forward measurement answers.
-- **Overtaken:** the lists of "Where things stand" that had stopped at old commits; HISTORY's entry
-  for each rewrite; the Notes' regeneration in batches; the moved folders on D:, gone with Windows.
-- **Dropped, nothing waits on them:** the reflog rewritten on 27 November, cause not found, no
-  object lost; Grok's review of 23 September, never triaged, not an audit, and not in the Random
-  Files folder today, and the two test failures it reported and did not explain; README's paragraph
-  rewritten at `6469a67`, which stands; the BLESSUSDT screenshot; a command-line wrapper for
-  `verify_against_record()`; whether the overlap between indicators is measured again, which the
-  backtest's three versions answer in part.
+**When `install.yml` next changes:** it is to check out the commit it is named for ("Where things stand").
 
 ## Rules a session needs from the start
 

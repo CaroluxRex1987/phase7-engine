@@ -3,19 +3,30 @@
 Builds the Phase-7 AI-Attribution Statement -- item 5 of the six
 portfolio-ready criteria in docs/PHASE7_DECISIONS.md ("Two goals, and the order
 they finish in"): "What Viktor designed, decided, tested and ruled on,
-versus what Claude produced... never assembled into one place."
+versus what Claude produced."
 
-This is deliberately a separate document from Phase7_Portfolio_Document.pdf
-(item 4), per that document's own front matter and per Viktor's 14
-September instruction to do the two in order. It does not narrate the
-engine or the project's history -- Phase7_Portfolio_Document.pdf already
-does that -- it accounts for who did what.
+It is a separate document from Phase7_Portfolio_Document.pdf (item 4). That one
+tells the project's story; this one says who did what, and where each claim can
+be checked.
 
-Sources: the Constitution's own "Roles & Authority" section, inline
-"VIKTOR'S RULING" comments in the production code, docs/PHASE7_DECISIONS.md's
-and docs/PHASE7_HISTORY.md's recorded rulings, commit messages, and the tag taxonomy already used by
-docs/build/build_engineering_notes.py's ~118 numbered entries (counted
-directly from that script, not estimated).
+Rewritten on 27 December 2026, read against the record at commit e3d118a. The
+text of 14 September 2026 is kept at the tag `portfolio-v1`; the commit that
+rewrote it says what was wrong with it.
+
+How its numbers were counted, so that they can be counted again:
+
+  lines of code   `git blame --line-porcelain HEAD` at e3d118a on every .py file
+                  in core, data, indicators, models, structure and utils, with
+                  main.py, live_trading.py and test_live.py; comments and blank
+                  lines included. A line belongs to the commit that last changed
+                  it, and the commit to the model on its Co-Authored-By line.
+  Grok's commits  name no model. docs/PHASE7_DECISIONS.md does, "Correction, 27
+                  December 2026"; its source is `git show
+                  8fd6edd:docs/PHASE7_HISTORY.md`, at "CLOSED 7-8 September 2026
+                  (Grok session)" and under Kimi's Finding 2.
+  rulings         every entry in docs/PHASE7_DECISIONS.md headed "Ruling, <a date
+                  from 1 October 2026 on>" was read for how it says it was made.
+  decisions       every entry there headed "Decision, <a date from then on>".
 """
 
 from reportlab.lib.pagesizes import LETTER
@@ -24,8 +35,7 @@ from reportlab.lib import colors
 from reportlab.lib.styles import getSampleStyleSheet, ParagraphStyle
 from reportlab.lib.enums import TA_LEFT
 from reportlab.platypus import (
-    SimpleDocTemplate, Paragraph, Spacer, Table, TableStyle,
-    PageBreak, HRFlowable
+    SimpleDocTemplate, Paragraph, Spacer, Table, TableStyle, HRFlowable
 )
 
 import _output
@@ -37,10 +47,7 @@ styles = getSampleStyleSheet()
 NAVY = colors.HexColor("#1a2b4a")
 STEEL = colors.HexColor("#3d5a80")
 LIGHT_BG = colors.HexColor("#f3f6fa")
-GREEN = colors.HexColor("#1e7d32")
-AMBER = colors.HexColor("#b06f00")
 GREY = colors.HexColor("#5a5a5a")
-MAROON = colors.HexColor("#8a2f2f")
 
 styles.add(ParagraphStyle(name="ReportTitle", fontName="Helvetica-Bold", fontSize=22,
     leading=27, textColor=NAVY, spaceAfter=6, alignment=TA_LEFT))
@@ -48,18 +55,16 @@ styles.add(ParagraphStyle(name="ReportSubtitle", fontName="Helvetica", fontSize=
     leading=17, textColor=STEEL, spaceAfter=4))
 styles.add(ParagraphStyle(name="MetaLine", fontName="Helvetica", fontSize=10,
     leading=14, textColor=GREY, spaceAfter=2))
-styles.add(ParagraphStyle(name="H1", fontName="Helvetica-Bold", fontSize=16,
-    leading=20, textColor=NAVY, spaceBefore=18, spaceAfter=9))
-styles.add(ParagraphStyle(name="H2", fontName="Helvetica-Bold", fontSize=11.8,
-    leading=15, textColor=STEEL, spaceBefore=12, spaceAfter=5))
-styles.add(ParagraphStyle(name="Body", fontName="Helvetica", fontSize=9.7,
+styles.add(ParagraphStyle(name="H1", fontName="Helvetica-Bold", fontSize=15,
+    leading=19, textColor=NAVY, spaceBefore=14, spaceAfter=7, keepWithNext=1))
+styles.add(ParagraphStyle(name="H2", fontName="Helvetica-Bold", fontSize=11.4,
+    leading=15, textColor=STEEL, spaceBefore=8, spaceAfter=4, keepWithNext=1))
+styles.add(ParagraphStyle(name="Body", fontName="Helvetica", fontSize=9.8,
     leading=14, textColor=colors.HexColor("#222222"), spaceAfter=7, alignment=TA_LEFT))
-styles.add(ParagraphStyle(name="Cell", fontName="Helvetica", fontSize=8.2,
-    leading=11.4, textColor=colors.HexColor("#222222")))
-styles.add(ParagraphStyle(name="CellHeader", fontName="Helvetica-Bold", fontSize=8.3,
-    leading=10.5, textColor=colors.white))
-styles.add(ParagraphStyle(name="Callout", fontName="Helvetica-Oblique", fontSize=9.2,
-    leading=13.3, textColor=STEEL, spaceBefore=4, spaceAfter=8, leftIndent=14))
+styles.add(ParagraphStyle(name="Cell", fontName="Helvetica", fontSize=8.6,
+    leading=11.6, textColor=colors.HexColor("#222222")))
+styles.add(ParagraphStyle(name="CellHeader", fontName="Helvetica-Bold", fontSize=8.6,
+    leading=11, textColor=colors.white))
 
 
 def P(text, style="Body"):
@@ -83,254 +88,218 @@ def on_page(canvas_obj, doc):
 
 
 def box(paragraphs, border_color=STEEL, bg=LIGHT_BG):
-    t = Table([[paragraphs]], colWidths=[6.5 * inch])
+    t = Table([[paragraphs]], colWidths=[7.0 * inch])
     t.setStyle(TableStyle([
         ("BOX", (0, 0), (-1, -1), 1.1, border_color),
         ("BACKGROUND", (0, 0), (-1, -1), bg),
-        ("TOPPADDING", (0, 0), (-1, -1), 10), ("BOTTOMPADDING", (0, 0), (-1, -1), 10),
+        ("TOPPADDING", (0, 0), (-1, -1), 8), ("BOTTOMPADDING", (0, 0), (-1, -1), 4),
         ("LEFTPADDING", (0, 0), (-1, -1), 12), ("RIGHTPADDING", (0, 0), (-1, -1), 12),
     ]))
-    return [t, Spacer(1, 10)]
+    return [t, Spacer(1, 8)]
 
 
-def table(rows, col_widths, header=True):
-    data = [[cell(c, header=(header and i == 0)) for c in r] for i, r in enumerate(rows)]
-    t = Table(data, colWidths=col_widths, repeatRows=1 if header else 0)
+def table(rows, col_widths):
+    data = [[cell(c, header=(i == 0)) for c in r] for i, r in enumerate(rows)]
+    t = Table(data, colWidths=[w * inch for w in col_widths], repeatRows=1)
     t.setStyle(TableStyle([
-        ("BACKGROUND", (0, 0), (-1, 0), NAVY) if header else ("BACKGROUND", (0, 0), (-1, -1), colors.white),
+        ("BACKGROUND", (0, 0), (-1, 0), NAVY),
         ("GRID", (0, 0), (-1, -1), 0.5, colors.HexColor("#c7cfda")),
-        ("ROWBACKGROUNDS", (0, 1 if header else 0), (-1, -1), [colors.white, LIGHT_BG]),
-        ("VALIGN", (0, 0), (-1, -1), "MIDDLE"),
-        ("TOPPADDING", (0, 0), (-1, -1), 5), ("BOTTOMPADDING", (0, 0), (-1, -1), 5),
+        ("ROWBACKGROUNDS", (0, 1), (-1, -1), [colors.white, LIGHT_BG]),
+        ("VALIGN", (0, 0), (-1, -1), "TOP"),
+        ("TOPPADDING", (0, 0), (-1, -1), 4), ("BOTTOMPADDING", (0, 0), (-1, -1), 5),
         ("LEFTPADDING", (0, 0), (-1, -1), 6), ("RIGHTPADDING", (0, 0), (-1, -1), 6),
     ]))
-    return [t, Spacer(1, 10)]
+    return [t, Spacer(1, 8)]
 
 
 story = []
 
 # ============================================================
-# COVER
+# TITLE
 # ============================================================
 story.append(P("Phase-7 Structural Quant Engine", "ReportSubtitle"))
 story.append(P("AI-Attribution Statement", "ReportTitle"))
-story.append(P("Prepared 14 September 2026, covering the project from its 26 August 2026 "
-               "ratification of the Engineering Constitution to date.", "MetaLine"))
-story.append(Spacer(1, 12))
+story.append(P("27 December 2026, at commit e3d118a. The text of 14 September is kept at the tag "
+               "portfolio-v1.", "MetaLine"))
+story.append(Spacer(1, 6))
 story.append(HRFlowable(width="100%", thickness=1, color=colors.HexColor("#c7cfda")))
-story.append(Spacer(1, 10))
+story.append(Spacer(1, 8))
 
 story.extend(box([
-    P("<b>What this document is.</b>", "H2"),
-    P("Item 5 of the six criteria docs/PHASE7_DECISIONS.md sets for calling this project "
-      "“portfolio-ready.” Its own words for the job: “What Viktor designed, "
-      "decided, tested and ruled on, versus what Claude produced... never assembled into one "
-      "place.” This is that assembly. It is a separate document from "
-      "Phase7_Portfolio_Document.pdf (item 4), which narrates the engine and its history; this "
-      "document instead accounts for authorship -- who decided, who wrote, who was overruled, "
-      "and by what evidence each of those claims can be checked.", "Body"),
+    P("This says who decided, who wrote and who checked what in this project, and where each "
+      "claim can be checked. In short:", "Body"),
+    P("<b>Viktor Ljungberg</b> started the project and owns it. He rules on what the engine "
+      "should do, and nothing enters the repository unless he lands it.", "Body"),
+    P("<b>Claude</b>, Anthropic's model, wrote most of the code, the tests and the text, this "
+      "text included. Since October it has also made the technical decisions, each of them "
+      "Viktor's to reverse.", "Body"),
+    P("<b>Other companies' models</b> wrote some of the code and the words of two of the "
+      "Constitution's rules, and made every audit.", "Body"),
 ]))
 
-story.append(PageBreak())
-
 # ============================================================
-# 1. METHOD
+# 1. THE CODE
 # ============================================================
-story.append(P("Method", "H1"))
+story.append(P("Who wrote the code", "H1"))
 story.append(P(
-    "Every claim in this document is checkable against something outside it: an inline code "
-    "comment (grep-able by the tag “VIKTOR'S RULING”), a dated entry in the "
-    "engineering log (docs/Phase7_Engineering_Notes.pdf, itself append-only and never "
-    "retroactively edited), a commit message, or the rulings recorded in "
-    "docs/PHASE7_DECISIONS.md and docs/PHASE7_HISTORY.md. "
-    "Nothing here is asserted from memory alone. Where the underlying evidence is a memory of a "
-    "conversation rather than a committed artifact, this document says so rather than presenting "
-    "it with the same weight as a commit hash.", "Body"))
-story.append(P(
-    "The engineering log alone -- docs/build/build_engineering_notes.py, counted directly from "
-    "its own source rather than estimated -- carries 118 numbered entries as of this writing, "
-    "tagged by kind:", "Body"))
+    "Since 2 September every commit that changes code names the model that wrote it, on its "
+    "Co-Authored-By line, but for Grok's. This is where each line of today's engine comes from, "
+    "by the commit that last changed it:", "Body"))
 story.extend(table([
-    ["Tag", "Count", "What it records"],
-    ["DECISION — ADOPTED / ON ICE", "30", "A ruling Viktor made and acted on (or "
-                                              "deliberately deferred)."],
-    ["PROCESS — RECORDED", "20", "A change to how the work itself is done."],
-    ["OBSERVATION — FILED FOR THE RECORD", "17", "Noted, not (yet) acted on."],
-    ["FINDINGS — FIXED / FROM EXECUTION / FROM AN UNFINISHED AUDIT", "22",
-     "A defect: found, and (in 11 of the 22) closed."],
-    ["MILESTONE — RECORDED / PHASE A COMPLETE", "7", "A phase or step completed."],
-    ["AUDIT RUN/STEP — RECORDED or VERIFIED", "7", "An independent model's audit pass, "
-                                                        "logged."],
-    ["EXTERNAL ASSESSMENT", "6", "An outside party's judgment on the project itself (Grok, "
-                                 "Gemini, GPT-6 Astra, Meta Muse Spark)."],
-    ["REFERENCE — FILED FOR THE RECORD", "5", "Background material kept for context."],
-    ["CANDIDATE — NOT ADOPTED", "2", "Proposed, considered, and deliberately not taken."],
-    ["IDEA / KEY INSIGHT", "2", "A single unevaluated idea, and one named structural insight."],
-], col_widths=[2.6 * inch, 0.7 * inch, 3.2 * inch]))
+    ["The engine's 14,683 lines, comments included", "Lines", "Share"],
+    ["<b>Claude, named by the commit.</b> Opus 5: 4,610. Opus 5.5: 3,460. Fable 5.2: 969. "
+     "Sonnet 4, through the tool Aider: 710. Opus 5.6: 701. Sonnet 5: 405. Sonnet 5.5: 49.",
+     "10,904", "74.3%"],
+    ["<b>Claude, by the project's record.</b> The commits of 29 August to 1 September name no "
+     "model. docs/PHASE7_NEXT.md as it stood at c4dfcc7 calls it code that Claude fixed.",
+     "2,037", "13.9%"],
+    ["<b>No model named.</b> The engine as it was first published on 26 August (1,257), most of it "
+     "Claude's by the Constitution's own word, and commits made with Aider on 24 August (393). "
+     "Five models ran through Aider then: Claude Sonnet 4, Claude 3 Haiku, DeepSeek V3, "
+     "DeepSeek R1 and Mistral Nemo.",
+     "1,650", "11.2%"],
+    ["<b>Grok</b> (xAI), 7 to 9 September: a sweep of fourteen small fixes and two patches more. "
+     "Commits 22afea2, 4d56f2a, c3b0d43, 5e2e9f3 and ef00765.",
+     "92", "0.6%"],
+], col_widths=[5.6, 0.7, 0.7]))
 story.append(P(
-    "118 entries, verified by parsing docs/build/build_engineering_notes.py's own source "
-    "(every entry_box()/highlighted_entry_box() call, numbered 1 through 118 with no gap and no "
-    "duplicate) rather than counted by eye.", "Callout"))
+    "Of the tests' 41,784 lines, 88% come from commits that name Claude, and the rest, but for one "
+    "line of Grok's, from those of 29 August to 1 September.", "Body"))
 
 # ============================================================
-# 2. ROLES
+# 2. THE TEXT
 # ============================================================
-story.append(P("Roles, as the Constitution itself defines them", "H1"))
+story.append(P("Who wrote the text", "H1"))
 story.append(P(
-    "The Phase-7 Engineering Constitution states the working relationship directly, in its own "
-    "“Roles &amp; Authority” section: this document assigns Claude the technical and "
-    "architectural judgment calls -- not blind authority. “The working relationship is: "
-    "Claude proposes, reasons, challenges, implements, and tests; Viktor reviews, questions, "
-    "performs QA, and ultimately accepts or rejects the change.” Audit independence is "
-    "structured the same way: “Claude prepares the audit package... the independent auditor "
-    "writes none of the findings” -- a third party, neither Viktor nor Claude, evaluates "
-    "the engine against the register both of them helped write.", "Body"))
-story.append(P(
-    "In practice this produced three distinct roles rather than two: Viktor, who ratifies, "
-    "rules, and accepts or rejects; Claude, who drafts, implements, tests, and researches, "
-    "under review; and a rotating set of independent AI models, commissioned specifically "
-    "because neither Viktor nor Claude can certify Claude's own work as compliant with rules "
-    "Claude helped write.", "Body"))
+    "Claude drafted the Constitution from a discussion of principles between the two of them, and "
+    "revised it eight times before Viktor ratified it on 26 August. It also wrote the entries that "
+    "record his rulings, README, the engineering log, the commit messages and this statement.",
+    "Body"))
 
 # ============================================================
-# 3. DECISIONS VIKTOR MADE HIMSELF
+# 3. THE DECISIONS
 # ============================================================
-story.append(P("Decisions Viktor made himself", "H1"))
+story.append(P("Who decided", "H1"))
 story.append(P(
-    "A representative set, not an exhaustive one -- the engineering log's 29 "
-    "“DECISION — ADOPTED” entries carry the complete record. Each of these below "
-    "is independently checkable where its last column points. Each pointer was read against "
-    "the source at commit 9708a35 on 24 November 2026; where the redesign of November 2026 "
-    "changed what a pointer shows, the cell names the commit.", "Body"))
+    "The rulings are Viktor's. docs/PHASE7_DECISIONS.md holds them, and since the end of September "
+    "it says how each was made. The order used to be that he wrote his position first and Claude "
+    "criticised it. That has become rare. From 1 October to 27 December 2026 the file gained 93 "
+    "rulings: 84 record that he agreed to what Claude suggested, eight are his own words or his own "
+    "position, and one he handed to Claude. In the same time it gained 50 decisions of Claude's.",
+    "Body"))
+
+story.append(P("Some rulings that were his own, or went against Claude's advice", "H2"))
 story.extend(table([
-    ["Date", "Ruling", "Where it is checkable"],
-    ["27 Aug 2026", "Item 6 (Traceability) raised from Major to Critical, on the principle "
-                    "that severity reflects consequence rather than repair effort.",
-                    "docs/PHASE7_HISTORY.md"],
-    ["29 Aug 2026", "“Degrade, don't halt” — a failed input is recorded and "
-                    "confidence capped, rather than the run stopping.",
-                    "models/decision_model.py's _apply_degradation(); the cap went "
-                    "with confidence at commit f6fff24"],
-    ["29 Aug 2026", "The engine must not compute monetary position sizing; a portfolio layer's "
-                    "job, not the engine's.", "core/config.py, SEQUENCE ITEM 13 comment"],
-    ["31 Aug 2026", "Items 3, 11 and 14's re-audit rulings delegated to Claude "
-                    "(“decide items 3, 11, 14 myself”): the delegation and its "
-                    "scope his, the three rulings Claude's.",
-                    "docs/PHASE7_DECISIONS.md, commit c4dfcc7"],
-    ["2 Sep 2026", "Bias is the sole source of trade direction; no other signal may open or "
-                   "override it.", "models/decision_model.py, _determine_final_action()"],
-    ["5 Sep 2026", "“A lean is not a case” — a directional bias below a fixed "
-                   "strength floor (MIN_ACTION_BIAS) waits rather than acting.",
-                   "models/decision_model.py, the 5 September comment; the constant "
-                   "went at commit c012e5b"],
-    ["5 Sep 2026", "trend_health is an unsigned magnitude and may not be read as a directional "
-                   "signal on its own.", "models/decision_model.py at commit f20a084; "
-                   "removed at commit ebd98e5"],
-    ["14 Sep 2026", "The setup's direction (long/short) must be stated in words on the panel, "
-                    "not only inferable from the targets — specified placement (under the "
-                    "DECISION line) himself.", "core/panel_render.py, commit 66f1479"],
-    ["14 Sep 2026", "A NEUTRAL bias prints no direction line at all, overruling Claude's own "
-                    "unrequested “no directional lean” addition.",
-                    "core/panel_render.py, commit 39e0e79"],
-    ["14 Sep 2026", "Closing round 6's findings needs the same auditor confirming its own fixes, "
-                    "not a fresh independent model — a genuinely independent pass is saved "
-                    "for immediately before backtesting.", "docs/PHASE7_HISTORY.md"],
-], col_widths=[0.85 * inch, 4 * inch, 1.65 * inch]))
+    ["Date", "What he ruled", "Where to check it"],
+    ["26 August", "The four rules on credentials, Items 18 to 21 of the Constitution. The engine "
+                  "may never hold a key that can trade.",
+     "The Constitution, Version History, Revision 6"],
+    ["27 August", "He had the Constitution read by a hostile reviewer, on his own, while Claude "
+                  "was not available. The release gate came out of it.",
+     "Engineering Notes, Entry #28"],
+    ["29 August", "Degrade, don't halt. A failed input is recorded and the run goes on, but it "
+                  "cannot authorize a trade. The reviewer and Claude both leaned the other way.",
+     "Commit f8bc825; models/decision_model.py, _apply_degradation()"],
+    ["2 September", "A run whose decision log cannot be written may still authorize a trade, "
+                    "with a warning. Claude advised against it.",
+     "tests/test_unwritable_log_dir.py; commit d26509f"],
+    ["14 September", "A NEUTRAL reading prints no line about direction. Claude had added one "
+                     "that nobody asked for.",
+     "Commit 39e0e79"],
+    ["21 September", "The independent audit waits, and the engine is worked on first.",
+     "PHASE7_DECISIONS.md, that date"],
+    ["28 September", "What the engine claims: a LONG should reach its first target before its "
+                     "stop, and that target must leave at least 3% after fees. Spot only.",
+     "PHASE7_DECISIONS.md, that date"],
+    ["29 September", "What has to be true before backtesting may be built.",
+     "PHASE7_DECISIONS.md, that date"],
+    ["20 December", "The stop and the three targets stay as they are.",
+     "PHASE7_DECISIONS.md, that date"],
+], col_widths=[0.95, 3.95, 2.1]))
 
-story.append(PageBreak())
+story.append(P("What he has handed to Claude", "H2"))
+story.extend(table([
+    ["Date", "What", "Where to check it"],
+    ["31 August", "The three rulings that the second audit asked for, on Items 3, 11 and 14.",
+     "PHASE7_DECISIONS.md, \u201cThree rulings\u201d"],
+    ["2 September", "The rule on what clears a model that has already seen the project.",
+     "The same file, 25 December, point 4"],
+    ["4 October", "Every decision needed to get the next independent audit made. Accepting or "
+                  "refusing its result stays Viktor's.",
+     "The same file, \u201cDelegation\u201d"],
+    ["29 October", "Technical questions. His words: \u201cyou are the engineer and the brain of "
+                   "this project. I am just the manager.\u201d",
+     "The same file, 30 October"],
+    ["1 November", "What to work on next.", "The same file, that date"],
+    ["18 December", "The last entries on the list of work before the audit.",
+     "The same file, that date, entry 17"],
+], col_widths=[0.95, 3.95, 2.1]))
+story.append(P(
+    "What stays his: whether a change goes in, whether an audit's result is accepted, every "
+    "amendment to the Constitution, what opens backtesting, and anything that is paid for or "
+    "sent.", "Body"))
+
+story.append(P("How a change gets in", "H2"))
+story.append(P(
+    "Claude delivers a patch with a message that says what it does, what to expect and what was "
+    "tested. Viktor lands it on his own machine with one command, which applies it, runs the "
+    "tests, commits and pushes, and stops at the first difference. A change to the engine's code "
+    "waits for a run on live prices as well, and Claude reads its record before the commit. So the "
+    "record shows what was put to Viktor and that he accepted it. It does not show that he "
+    "reviewed the code, which the text of September claimed.", "Body"))
 
 # ============================================================
-# 4. WHAT CLAUDE PRODUCED
+# 4. OTHER MODELS
 # ============================================================
-story.append(P("What Claude produced", "H1"))
+story.append(P("What came from other companies' models", "H1"))
+story.extend(table([
+    ["What", "Whose"],
+    ["Code", "Grok's five commits, and what DeepSeek V3, DeepSeek R1 and Mistral Nemo wrote "
+             "through Aider in August. No commit says how much that was."],
+    ["Two rules of the Constitution", "Items 7 and 16 of version 1.1, in force since 24 December, "
+                                      "are in the words of GPT-6 Astra (OpenAI)."],
+    ["The first remediation plan", "GLM 5.3 (Zhipu). docs/Phase7_Remediation_Plan.pdf is its "
+                                   "text, unedited."],
+    ["Reviews of the Constitution", "Copilot, Gemini and ChatGPT read its drafts, and GPT-5.6 Luna "
+                                    "Pro and GPT-6 Astra the ratified text. What each led to is in "
+                                    "its Version History."],
+    ["Every audit", "README.md, \u201cThe audits\u201d: who made each, what came back, and whether "
+                    "it counts as independent."],
+], col_widths=[2.0, 5.0]))
 story.append(P(
-    "Most of the code and most of the prose in this repository, under the review relationship "
-    "described above -- proposed, reasoned about, implemented, and tested, then accepted, "
-    "corrected, or rejected by Viktor. Concretely, across this project: the majority of the "
-    "engine's Python implementation across core/, data/, indicators/, models/, structure/, and "
-    "utils/; the drafting of the Engineering Constitution's prose (from a joint principles "
-    "discussion, then revised across eight revisions in response to outside review); the "
-    "engineering log and its 118 entries; the test suite's design and the golden-path/pinned-data "
-    "reproducibility mechanism; the git archaeology and cross-referencing used to keep documents "
-    "honest against the actual commit history (including, twice, catching this project's own "
-    "documentation going stale); and the mechanics of every patch delivered into this repository "
-    "-- verification against a fresh clone, code_fingerprint and golden-snapshot checks, and the "
-    "commit messages themselves.", "Body"))
-story.append(P(
-    "None of that authorship implies authority. Every one of those outputs reached the "
-    "repository because Viktor reviewed and accepted it, and a meaningful fraction did not reach "
-    "it unchanged -- Section 5 accounts for those.", "Body"))
+    "Neither Viktor nor Claude can declare the engine compliant. Claude prepares what an auditor "
+    "is given and writes none of the findings; the auditor produces them; Claude answers each one; "
+    "and Viktor adjudicates. A lab whose model has worked on the engine's code cannot audit it. "
+    "That rules out Anthropic, DeepSeek, Mistral and xAI.", "Body"))
 
 # ============================================================
 # 5. WHERE CLAUDE WAS WRONG
 # ============================================================
-story.append(P("Where Claude was wrong, and Viktor caught it", "H1"))
-story.append(P(
-    "An attribution statement that only credits Viktor's decisions and Claude's execution would "
-    "misstate the actual working relationship, which included real errors, caught by review, not "
-    "by construction. Recorded here rather than omitted, per this project's own standing "
-    "practice of keeping mistakes in the log rather than quietly correcting them.", "Body"))
+story.append(P("Some places where Claude was wrong", "H1"))
 story.extend(table([
-    ["What happened", "How it was corrected"],
-    ["1 Sep 2026: Claude told Viktor “nine Major and Moderate findings still open,” a "
-     "count taken from an audit report's verdicts rather than checked against the actual code.",
-     "Checking each location the report quoted found three already closed by unrelated work; "
-     "the true count was different. Recorded in docs/PHASE7_NEXT.md (now in "
-     "docs/PHASE7_HISTORY.md) rather than silently "
-     "revised."],
-    ["3 Sep 2026: five separate errors in one session, all the same shape — a conclusion "
-     "stated with the same confidence whether or not it had actually been checked (two "
-     "incomplete change predictions, a shipped defect, three unread-first documentation alarms, "
-     "one vacuous test assertion).",
-     "Viktor named the pattern explicitly and asked for a standing practice: state a claim's "
-     "verification status inside the sentence making the claim, not as a caveat after it. "
-     "Adopted as a working rule, still in force."],
-    ["Some point before 29 Aug 2026: the engine computed monetary position sizing "
-     "(account balance and risk-percent constants, read only by a sizing block in "
-     "engine_core.py).",
-     "Viktor ruled the engine must not size positions — a portfolio layer's job, not an "
-     "analytical tool's. The computation and its constants were removed entirely, not gated "
-     "behind a flag."],
-    ["Constitution drafting: a rationale text drifted toward implying the engine should size "
-     "positions, introduced during an earlier revision.",
-     "Viktor caught the drift on his own reading and it was corrected in Revision 5, before "
-     "ratification — recorded in the Constitution's own revision history rather than "
-     "silently rewritten."],
-    ["14 Sep 2026: Claude added an unrequested “NEUTRAL — no directional lean this "
-     "run” line to the panel, reasoning it matched the style of other “not "
-     "located” messages elsewhere.",
-     "Viktor ruled a NEUTRAL bias is a correct reading, not a failed measurement, and should "
-     "print nothing — overruling the addition. Landed at commit 39e0e79."],
-], col_widths=[3.5 * inch, 3 * inch]))
-
-# ============================================================
-# 6. INDEPENDENT THIRD PARTIES
-# ============================================================
-story.append(P("Independent third parties", "H1"))
-story.append(P(
-    "Neither Viktor nor Claude certifies the engine compliant with the Constitution -- that is "
-    "the audit's entire reason to exist, and it is why this section is neither “Viktor” "
-    "nor “Claude.” Multiple AI models across multiple labs (at various points: "
-    "DeepSeek, Kimi K3, GLM 5.3, GPT-5.6 Luna Pro, GPT-6 Astra, and Meta's Muse Spark, among "
-    "others, per README.md and the engineering log) have reviewed the Constitution, audited the "
-    "engine's source, or verified a specific set of fixes. Which document each model has seen is "
-    "tracked deliberately, because a model that has read the standard it is later asked to audit "
-    "against is no longer independent of it -- a distinction this project treats as load-bearing "
-    "rather than a formality, and checks explicitly before naming an auditor for a given round.",
-    "Body"))
-story.append(P(
-    "One exposure is stated rather than glossed over: five models (Claude Sonnet 4, DeepSeek "
-    "V3, DeepSeek R1, Mistral Nemo, and Claude 3 Haiku) ran through an AI coding tool during the "
-    "build itself, which means a later, nominally blind audit run by a DeepSeek-lineage model "
-    "carried weaker independence than it first appeared, and that Mistral cannot audit this "
-    "engine either. Until 29 September 2026 this statement named only the first three; the "
-    "provider's activity export shows all five. Independence is tracked at the lab level for "
-    "exactly this reason, not at the model-version level, since treating a version bump as a "
-    "reset would make the safeguard ceremonial.", "Body"))
+    ["Date", "What was wrong", "How it came to light"],
+    ["26 August", "In the fourth revision of the Constitution a reason drifted toward the engine "
+                  "sizing positions.",
+     "Viktor caught it on his own reading, before he ratified it."],
+    ["1 September", "Claude told Viktor that nine findings were still open. It had read that in "
+                    "an audit report; three of them were already fixed.",
+     "Claude opened each place that the report quoted."],
+    ["3 September", "Five errors in one session, all of one shape: a conclusion stated with the "
+                    "same confidence whether or not it had been checked.",
+     "Viktor named the pattern. His rule since: a claim that has not been checked says so."],
+    ["14 September", "This statement quoted the Constitution as saying that the auditor writes "
+                     "none of the findings. It says that of Claude. The statement also dated a "
+                     "ruling of 29 August two days early, and did not say that Grok had written "
+                     "code.",
+     "Claude, reading it against the record on 27 December."],
+    ["11 November", "A reading projected 311 trades a year. It rested on eight SHORTs, which open "
+                    "nothing on a spot market, and said nothing about LONGs.",
+     "Claude, in the records, on 24 December."],
+], col_widths=[0.95, 3.75, 2.3]))
 
 doc = SimpleDocTemplate(OUTPUT_PATH, pagesize=LETTER,
     leftMargin=0.75 * inch, rightMargin=0.75 * inch,
     topMargin=0.75 * inch, bottomMargin=0.85 * inch,
-    title="Phase-7 AI-Attribution Statement")
+    title="Phase-7 AI-Attribution Statement", author="Claude, for Viktor Ljungberg")
 doc.build(story, onFirstPage=on_page, onLaterPages=on_page)
 print(f"Built: {OUTPUT_PATH}")
