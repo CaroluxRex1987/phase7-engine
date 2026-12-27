@@ -2,12 +2,13 @@
 """
 Generates the pinned dataset for sequence item 3.
 
-Three series, because the engine fetches three and pinning only one leaves two
-thirds of a run still dependent on the network:
+Four series, because the engine fetches four and pinning only one leaves the
+rest of a run still dependent on the network (core/engine_core.py, run()):
 
-    AEROUSDT_4h.csv   the base series      (engine_core.py:499)
-    AEROUSDT_1d.csv   the macro series     (engine_core.py:524, MACRO_TIMEFRAME)
-    BTCUSDT_4h.csv    the BTC context      (engine_core.py:682)
+    AEROUSDT_4h.csv   the base series
+    AEROUSDT_1d.csv   the macro series, on MACRO_TIMEFRAME
+    BTCUSDT_4h.csv    the BTC context
+    AEROUSDC_4h.csv   the liquidity floor's, since 27 December 2026
 
 SYNTHETIC, NOT CAPTURED — and that is a decision rather than a shortcut.
 
@@ -24,11 +25,16 @@ is why the manifest records origin explicitly rather than assuming.
 
 The base series is the harness's existing ohlcv_clean_4h.csv with one column
 added (stage 1 of the redesign, 14 November 2026; draft section 5):
-quote_volume, the candle's turnover in USDT, which the liquidity floor reads
-from stage 3 on. The pinned candles are synthetic, so the column is too: it is
-volume x close, candle by candle, rounded to four decimals as volume is. The
-five columns the file had are unchanged. The macro and BTC series do not carry
-the column; nothing reads it on them.
+quote_volume, the candle's turnover in USDT. The pinned candles are synthetic,
+so the column is too: it is volume x close, candle by candle, rounded to four
+decimals as volume is. The five columns the file had are unchanged. The macro
+and BTC series do not carry the column; nothing reads it on them.
+
+The floor's series is the coin against USDC, whose turnover the liquidity floor
+reads (27 December 2026; until then it read the base series'). It is the base
+series' last forty candles at the same prices, with a quarter of the volume, so
+that its turnover is another number than the base series' and a reader of the
+wrong one shows.
 """
 
 import csv
@@ -85,6 +91,12 @@ def with_quote_volume(rows):
         r["quote_volume"] = repr(round(float(r["volume"]) * float(r["close"]), 4))
         out.append(r)
     return out
+
+
+def floor_rows(rows):
+    """The last forty rows with a quarter of the volume, as the USDC pair's."""
+    return with_quote_volume([dict(r, volume=repr(round(float(r["volume"]) / 4, 4)))
+                              for r in rows[-40:]])
 
 
 def synth(seed, start_ms, step_ms, count, start_price, drift, vol, vol_base):
@@ -146,9 +158,9 @@ os.makedirs(OUT, exist_ok=True)
 
 # --- the second pinned decision: a base series that reaches a trade -------
 #
-# THE SEED IS 296 since 20 December 2026; it was 32 until then (below). It
-# was searched for rather than chosen (the draft's section 10.1, version 13,
-# for seed 32). Method, stated before the search and run as
+# THE SEED IS 5042 since 27 December 2026; it was 296 from 20 December and 32
+# before that (both below). It was searched for rather than chosen (the draft's
+# section 10.1, version 13, for seed 32). Method, stated before the search and run as
 # stated: seeds from 1 upward, each series run through
 # tests/test_golden_path.py's own harness with its fixture swapped -- so the
 # macro and BTC series are _write_pinned_set's and the path is the
@@ -196,11 +208,29 @@ os.makedirs(OUT, exist_ok=True)
 # change to how entry quality or ADX is computed stops it being a trade, and
 # the seed is then searched again.
 #
+# SEARCHED A THIRD TIME, 27 December 2026, with the fee of 0.40% a round trip
+# ("Ruling, 26 December 2026 -- the engine's prices come from OKX Europe ...").
+# Seed 296's Target 1 nets 2.85% at it. Method as above, unchanged, with one
+# shortcut: from seed 1,601 on, a series whose average true range is under 2%
+# of its last close was passed over without a run, since its Target 1 lies
+# under 3.24% away. SEED 5042 IS THE FIRST. Of seeds 1 to 5,041, 2,976 were
+# passed over so, and the first gate that stops each of the other 2,065 is:
+# gates 3 to 5 in 1,016, the floor under Target 1 in 675, the direction, the
+# trigger or the quality (a WAIT) in 369, gate 6 in 2, the HVN in 2, and the
+# liquidity floor in 1. Linux sandbox, Python 3.12.10. Seed 5042 is a
+# CONSERVATIVE LONG.
+#
+# HOW THIN SEED 5042 IS: Target 1 nets 3.002% after the fee, 0.002 over the
+# floor of 3%; its entry quality is 50.63, 0.63 over the line of 50; its ADX is
+# 20.52, 0.52 over the floor of 20. The candles of these seeds move about 1% a
+# bar, so few of them carry a target 3.4% away. A fee raised by 0.01 stops it
+# being a trade, and the seed is then searched again.
+#
 # The committed file is the source of truth, not this block: random.gauss is
 # not promised to be stable across Python versions, and
 # tests/test_second_pinned_decision.py pins the file's content by hash. This
 # block is how it is reproduced, and the hash is how a drift is caught.
-write_csv(TRADE_4H, synth(seed=296, start_ms=1735689600000,
+write_csv(TRADE_4H, synth(seed=5042, start_ms=1735689600000,
                           step_ms=FOUR_HOURS_MS, count=450,
                           start_price=0.5, drift=0.0011, vol=0.0105,
                           vol_base=145_000.0))
@@ -208,6 +238,8 @@ write_csv(TRADE_4H, synth(seed=296, start_ms=1735689600000,
 # --- base series: the harness fixture, with quote_volume added ------------
 base = read_csv(SOURCE_4H)
 write_csv(os.path.join(OUT, "AEROUSDT_4h.csv"), with_quote_volume(base),
+          extra=["quote_volume"])
+write_csv(os.path.join(OUT, "AEROUSDC_4h.csv"), floor_rows(base),
           extra=["quote_volume"])
 
 base_start = int(base[0]["timestamp"])
@@ -263,10 +295,12 @@ for name in files:
         "first_timestamp_ms": int(rows[0]["timestamp"]),
         "last_timestamp_ms": int(rows[-1]["timestamp"]),
         "sha256": sha256(path),
-        "source": ("tests/fixtures/ohlcv_clean_4h.csv, with quote_volume = "
-                   "volume x close added"
-                   if name == "AEROUSDT_4h.csv"
-                   else "generated by make_pinned.py"),
+        "source": {
+            "AEROUSDT_4h.csv": "tests/fixtures/ohlcv_clean_4h.csv, with quote_volume "
+                               "= volume x close added",
+            "AEROUSDC_4h.csv": "the last forty candles of AEROUSDT_4h.csv, with a "
+                               "quarter of the volume",
+        }.get(name, "generated by make_pinned.py"),
     })
 
 with open(os.path.join(OUT, "MANIFEST.json"), "w") as f:

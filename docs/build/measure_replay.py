@@ -6,6 +6,8 @@ from OKX Europe ..." in PHASE7_DECISIONS.md, point 3: how many of the archived s
 OKX's fee. It decides each candle as a live run would have, on the 449 closed 4h candles and up to
 200 daily ones before it, with the engine's own code. The shortcuts are docs/build/measure_parts.py's:
 the indicators of a frame are computed once, and nothing is hashed, archived, logged or drawn.
+The liquidity floor is read from the coin's USDC candles, as in a live run, when the file has them,
+and from the candles decided on when it has not.
 
 A trade here is a signal taken while no earlier one of the pair is open. It is open until a later
 candle touches its stop or its Target 1, that candle included. WHICH OF THE TWO IS NOT LOOKED AT, and
@@ -96,6 +98,7 @@ def run(args):
         for pair in pairs:
             name = f"{pair}-{args.quote}"
             four, daily = frame(body, name, "4H"), frame(body, name, "1Dutc")
+            floor = frame(body, f"{pair}-USDC", "4H") if f"{pair}-USDC" in body["candles"] else four
             for i in range(len(four)):
                 opened = four.index[i]
                 if opened < first or i + 1 < 449:
@@ -110,6 +113,7 @@ def run(args):
                 mp.MEMO.clear()
                 mp.FRAMES.update(symbol=pair + "USDT", struct=four.iloc[i - 448:i + 1],
                                  btc=btc[btc.index <= opened].iloc[-449:],
+                                 floor=floor[floor.index <= opened].iloc[-30:],
                                  macro=daily[daily.index + DAY <= opened + H4].iloc[-200:])
                 row = {"pair": pair, "open": str(opened), "days": len(mp.FRAMES["macro"]), "action": {}}
                 for fee in fees:

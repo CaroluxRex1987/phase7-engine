@@ -7,15 +7,15 @@
   },
   "btc_context": {
     "available": true,
-    "beta": 0.42853292,
+    "beta": -0.1209619,
     "broad_market_stress": true,
-    "correlation": 0.36386961,
-    "correlation_label": "MODERATE POSITIVE",
+    "correlation": -0.07988048,
+    "correlation_label": "WEAK / NO CLEAR RELATIONSHIP",
     "degraded_inputs": [],
     "detailed": "BEARISH",
     "n_observations": 30,
     "raw": "BEARISH",
-    "regime": "BULLISH TREND",
+    "regime": "NEUTRAL STRUCTURE",
     "volatility": "HIGH VOLATILITY"
   },
   "decision_log_path": "logs/pinned/phase7_decision_log_testusdt.jsonl",
@@ -26,51 +26,52 @@
   },
   "entry": {
     "close_inside_band": false,
-    "distance_atr": 1.05190614,
-    "distance_from_zone": 2.10956037,
-    "distance_pts": 51.94916957,
+    "distance_atr": 1.10131716,
+    "distance_from_zone": 2.31271469,
+    "distance_pts": 50.63154238,
     "entry_status": "ABOVE THE BAND",
+    "floor_pair": "TESTUSDC",
+    "floor_turnover": 47519.9836,
     "hvn_before_t1": false,
-    "hvn_distance_atr": 26.23848008,
+    "hvn_distance_atr": 9.11385466,
     "hvn_pts": 0.0,
     "liquidity_floor": 10000.0,
     "long_signal": true,
     "long_signal_blockers": [],
     "long_signal_refusal": null,
-    "quote_volume": 217799.092,
-    "score": 51.94916957,
+    "score": 50.63154238,
     "short_signal": false,
     "short_signal_blockers": [
       "structure is BULLISH TREND, not BEARISH TREND"
     ],
     "short_signal_refusal": "NO-TRADE (SIGNAL UNCONFIRMED)",
     "trigger": true,
-    "trigger_volume": 188296.7351,
-    "trigger_volume_median": 186725.4006,
-    "zone_lower": 1.1294716,
-    "zone_upper": 1.13508693
+    "trigger_volume": 253041.7294,
+    "trigger_volume_median": 192409.4648,
+    "zone_lower": 0.73116156,
+    "zone_upper": 0.73645351
   },
   "exit": {
     "action": "CONSERVATIVE LONG",
-    "current_price": 1.15668013
+    "current_price": 0.75118019
   },
   "exit_watch": [
-    "If you're already in this trade, a common approach is moving your stop to breakeven once price reaches Target 1 ($1.1943)."
+    "If you're already in this trade, a common approach is moving your stop to breakeven once price reaches Target 1 ($0.7767)."
   ],
   "explanation": {
     "reasons": [
       "The direction is BULLISH: EMA50 is rising and EMA20 is above it, so the long is the side the remaining gates are read for.",
       "Structural confirmation holds for the long: structure agrees with the direction, ADX is 20 or more, and no price/RSI disagreement over four candles points against it.",
-      "Target 1 nets 3.1% after the 0.1% round trip fee, at or over the floor of 3%.",
+      "Target 1 nets 3.01% after the 0.4% round trip fee, at or over the floor of 3%.",
       "The HVN does not lie between the close and Target 1 on the long's way.",
       "The last closed candle is a resumption candle for the long: it closed above both its open and the previous candle's close, on volume above the median of the 20 candles before it.",
-      "The bullish bias passed every gate with entry quality 52 of 100 \u2014 at or above the 50 a CONSERVATIVE trade needs, and under the 70 the upper tiers need \u2014 CONSERVATIVE LONG."
+      "The bullish bias passed every gate with entry quality 51 of 100 \u2014 at or above the 50 a CONSERVATIVE trade needs, and under the 70 the upper tiers need \u2014 CONSERVATIVE LONG."
     ],
-    "summary": "CONSERVATIVE LONG \u2014 The bullish bias passed every gate with entry quality 52 of 100 \u2014 at or above the 50 a CONSERVATIVE trade needs, and under the 70 the upper tiers need \u2014 CONSERVATIVE LONG."
+    "summary": "CONSERVATIVE LONG \u2014 The bullish bias passed every gate with entry quality 51 of 100 \u2014 at or above the 50 a CONSERVATIVE trade needs, and under the 70 the upper tiers need \u2014 CONSERVATIVE LONG."
   },
   "lineage": {
     "archive": {
-      "path": "logs/pinned/archive/testusdt_4h_070e968818443835.json.gz",
+      "path": "logs/pinned/archive/testusdt_4h_955f9dcb163b520b.json.gz",
       "pruned_this_run": 0,
       "retention_days": 90
     },
@@ -81,23 +82,23 @@
     },
     "format": 1,
     "indicators_at_decision_bar": {
-      "ADX": 21.11033873,
-      "ATR": 0.02319681,
-      "EMA50_Slope": 0.09842172,
-      "EMA_20": 1.13508693,
-      "EMA_50": 1.1294716,
-      "HVN": 0.54803113,
-      "LVN": 0.66530339,
-      "RSI": 58.0635028,
+      "ADX": 20.52027353,
+      "ATR": 0.01577443,
+      "EMA50_Slope": 0.11187691,
+      "EMA_20": 0.73645351,
+      "EMA_50": 0.73116156,
+      "HVN": 0.60741429,
+      "LVN": 0.78721347,
+      "RSI": 56.63988732,
       "STRUCTURE": "BULLISH TREND",
-      "ST_Direction": 1.0,
-      "SuperTrend": 1.10264774,
-      "close": 1.15668013,
-      "high": 1.16582978,
-      "low": 1.13862265,
-      "open": 1.14442024,
-      "quote_volume": 217799.092,
-      "volume": 188296.7351
+      "ST_Direction": -1.0,
+      "SuperTrend": 0.76562268,
+      "close": 0.75118019,
+      "high": 0.75240688,
+      "low": 0.72734345,
+      "open": 0.73840818,
+      "quote_volume": 190079.9344,
+      "volume": 253041.7294
     },
     "inputs": {
       "btc": {
@@ -111,7 +112,21 @@
         "first_candle": "2025-01-01 00:00:00",
         "last_candle": "2025-03-16 20:00:00",
         "rows": 450,
-        "sha256": "c5e695fb190f95f78dc9b99ebcfa4c8e5faff23c8f9da2c81301ef0b675f0338"
+        "sha256": "a8682fb535924fe2c06d1ab742d5c8e4cc6adc42480b8ed2aae4694bd03bbeed"
+      },
+      "floor": {
+        "columns": [
+          "close",
+          "high",
+          "low",
+          "open",
+          "quote_volume",
+          "volume"
+        ],
+        "first_candle": "2025-03-11 20:00:00",
+        "last_candle": "2025-03-16 20:00:00",
+        "rows": 31,
+        "sha256": "259b8a01dc7dddf67718e8c06cd15c344a8f61dcac62cc22c5349ace393ef932"
       },
       "macro": {
         "columns": [
@@ -124,7 +139,7 @@
         "first_candle": "2025-01-01 00:00:00",
         "last_candle": "2025-03-16 00:00:00",
         "rows": 75,
-        "sha256": "3d44fc8f29f4bf01e154678923dca39fe8f92ec76241655804553fc25cb2c0f8"
+        "sha256": "dfcf2779410e52bc23d6ae40907d54d3c77efc1967d3a9ee69e1dab368890bdd"
       },
       "struct": {
         "columns": [
@@ -138,27 +153,35 @@
         "first_candle": "2025-01-01 00:00:00",
         "last_candle": "2025-03-16 20:00:00",
         "rows": 450,
-        "sha256": "c484024ed9845b6421e00b59de81306eccb8c411842b71e5b8c5c601556338f1"
+        "sha256": "5f08f5375b857ebb42c2f6c2fb2a7e8ae36bfed3815b8774d330c0a55f668335"
       }
     },
     "macro_unread": [],
     "risk_inputs": {
-      "atr": 0.02319681,
-      "current_price": 1.15668013,
+      "atr": 0.01577443,
+      "current_price": 0.75118019,
       "risk_regime": "HIGH VOLATILITY RISK",
       "side": "LONG",
       "volatility_state": "HIGH VOLATILITY"
     },
-    "run_hash": "070e9688184438359c65728d66adb2f9729b90fb715a8a86d82b2a574be7752a",
+    "run_hash": "955f9dcb163b520be2c0ecfc32611d217d2da0bc7983f9fd40d8ee59b0a25b72",
     "struct_unread": []
   },
   "macro_bias": "BULLISH",
   "macro_note": "The higher timeframe agrees with this bias.",
   "provenance": {
-    "archive_path": "logs/pinned/archive/testusdt_4h_070e968818443835.json.gz",
+    "archive_path": "logs/pinned/archive/testusdt_4h_955f9dcb163b520b.json.gz",
     "canonical_format": 1,
     "decision_candles": {
       "btc": {
+        "basis": "pinned",
+        "close_time": "2025-03-17 00:00:00",
+        "exchange_marked_closed": null,
+        "forming_candles_dropped": null,
+        "live_price": null,
+        "open_time": "2025-03-16 20:00:00"
+      },
+      "floor": {
         "basis": "pinned",
         "close_time": "2025-03-17 00:00:00",
         "exchange_marked_closed": null,
@@ -187,17 +210,20 @@
     "fetch": {
       "effective_rows": {
         "btc": 450,
+        "floor": 31,
         "macro": 75,
         "struct": 450
       },
+      "floor_requested_limit": 31,
       "macro_requested_limit": 201,
       "pinned": true,
       "requested_limit": 450
     },
     "input_hashes": {
-      "btc": "c5e695fb190f95f78dc9b99ebcfa4c8e5faff23c8f9da2c81301ef0b675f0338",
-      "macro": "3d44fc8f29f4bf01e154678923dca39fe8f92ec76241655804553fc25cb2c0f8",
-      "struct": "c484024ed9845b6421e00b59de81306eccb8c411842b71e5b8c5c601556338f1"
+      "btc": "a8682fb535924fe2c06d1ab742d5c8e4cc6adc42480b8ed2aae4694bd03bbeed",
+      "floor": "259b8a01dc7dddf67718e8c06cd15c344a8f61dcac62cc22c5349ace393ef932",
+      "macro": "dfcf2779410e52bc23d6ae40907d54d3c77efc1967d3a9ee69e1dab368890bdd",
+      "struct": "5f08f5375b857ebb42c2f6c2fb2a7e8ae36bfed3815b8774d330c0a55f668335"
     },
     "last_candle": "2025-03-16 20:00:00",
     "module_constants": {
@@ -219,7 +245,7 @@
         "DISTANCE_ZERO_ATR": 3.0,
         "HVN_MAX_POINTS": 20.0,
         "HVN_ZERO_ATR": 2.0,
-        "LIQUIDITY_FLOOR_USDT": 10000.0,
+        "LIQUIDITY_FLOOR_USDC": 10000.0,
         "MIN_TREND_ADX": 20.0,
         "TRIGGER_VOLUME_LOOKBACK": 20
       },
@@ -228,7 +254,7 @@
         "MAX_STOP_DISTANCE_PCT": 15.0,
         "MIN_STOP_DISTANCE_PCT": 0.2,
         "REGIME_EXTREME_STOP_PCT": 8.0,
-        "ROUND_TRIP_FEE_PCT": 0.1,
+        "ROUND_TRIP_FEE_PCT": 0.4,
         "T1_NET_FLOOR_PCT": 3.0,
         "TARGET1_MULT": 1.0,
         "TARGET2_MULT": 2.0,
@@ -243,30 +269,30 @@
     },
     "prior_state": {},
     "row_count": 450,
-    "run_hash": "070e9688184438359c65728d66adb2f9729b90fb715a8a86d82b2a574be7752a",
+    "run_hash": "955f9dcb163b520be2c0ecfc32611d217d2da0bc7983f9fd40d8ee59b0a25b72",
     "source": "pinned"
   },
   "risk": {
-    "atr_stop": 1.1191013,
+    "atr_stop": 0.72562561,
     "risk_reason": "OK",
     "risk_regime": "HIGH VOLATILITY RISK",
     "risk_valid": true,
-    "round_trip_fee_pct": 0.1,
+    "round_trip_fee_pct": 0.4,
     "t1_net_floor_pct": 3.0,
-    "t1_net_pct": 3.1488524,
+    "t1_net_pct": 3.00192448,
     "targets": [
-      1.19425896,
-      1.23183779,
-      1.26941662
+      0.77673477,
+      0.80228936,
+      0.82784394
     ]
   },
   "structure": {
-    "hvn": 0.54803113,
-    "lvn": 0.66530339,
+    "hvn": 0.60741429,
+    "lvn": 0.78721347,
     "regime": "BULLISH TREND",
-    "sequence": "CHOCH BULLISH (POSSIBLE REVERSAL)",
-    "swing_struct": 1.14301569,
-    "volume_sentiment": "NEUTRAL VOLUME"
+    "sequence": "NONE",
+    "swing_struct": 0.76291905,
+    "volume_sentiment": "BULLISH VOLUME SUPPORT"
   },
   "symbol": "TESTUSDT",
   "timeframe": "4h",

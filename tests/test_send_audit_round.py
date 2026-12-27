@@ -141,6 +141,11 @@ reasoning comes back sealed ..."). Added:
 The block in the first of these is the one Amazon sent on 26 December, from
 docs/audit_reports/round9-probe_ergo-1.0_2026-12-26/probe.json.
 
+From 27 December 2026. Added:
+
+  * the package's two transcripts are made as a build makes them, outside pytest, and
+    both are of runs that finished.
+
 WHAT THESE TESTS DO NOT COVER
 
 Nothing here touches the network: the function that would POST is replaced by a
@@ -164,6 +169,7 @@ import os
 import re
 import shutil
 import subprocess
+import sys
 import tempfile
 import warnings
 from pathlib import Path
@@ -541,6 +547,38 @@ def test_every_file_the_build_writes_is_one_the_send_sends():
             assert sar.main([], repo_root=root) == 0
     finally:
         shutil.rmtree(tmp, ignore_errors=True)
+
+
+def test_the_transcripts_in_the_package_are_of_runs_that_finished():
+    """
+    Found on 27 December 2026, before anything was sent: the package's second run
+    is made from a test file, which had come to import conftest, and the build
+    runs outside pytest. The package would have carried a traceback where the
+    panel belongs, and every other test here puts a stand-in in the transcripts'
+    place. So this one makes them as a build does, in a process of its own.
+    """
+    pytest.importorskip("pandas_ta")
+    script = os.path.join(BUILD_DIR, "build_audit_package.py")
+    code = ("import importlib.util, sys\n"
+            "sys.stdout.reconfigure(encoding='utf-8')\n"
+            "spec = importlib.util.spec_from_file_location('bap', sys.argv[1])\n"
+            "bap = importlib.util.module_from_spec(spec)\n"
+            "spec.loader.exec_module(bap)\n"
+            "print(bap._transcripts())\n")
+    tmp = tempfile.mkdtemp(prefix="phase7_transcripts_test_")
+    try:
+        made = subprocess.run([sys.executable, "-c", code, script], cwd=tmp,
+                              capture_output=True, text=True, encoding="utf-8")
+    finally:
+        shutil.rmtree(tmp, ignore_errors=True)
+    assert made.returncode == 0, made.stderr
+    text = made.stdout
+    assert "This run raised" not in text, text[text.index("This run raised"):][:1500]
+    assert text.count("**Action: ") == 2 and "**Error: " not in text, text[:6000]
+    decided = re.findall(r"^DECISION      : (.+)$", text, re.M)
+    assert len(decided) == 2 and "DEGRADED" not in text, decided
+    # Both runs wrote where the build meant them to, and it is not said where that was.
+    assert text.count("Decision logged to <TEMP>/logs/pinned/") == 2, text
 
 
 def test_the_build_refuses_without_the_part7_document_and_writes_nothing():

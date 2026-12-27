@@ -717,8 +717,8 @@ def render_panel(decision):
             Target 1, then the HVN in the way. Each says "not read" under a
             NEUTRAL direction, as the trigger does: there is no side.
 
-                TURNOVER      : 67902 USDT on the decision candle (floor 10000)
-                T1 NET        : 1% after a 0.1% round trip fee (floor 3%) -- UNDER THE FLOOR
+                TURNOVER      : 16975 USDC in AEROUSDC's decision candle (floor 10000)
+                T1 NET        : 1% after a 0.4% round trip fee (floor 3%) -- UNDER THE FLOOR
                 HVN BEFORE T1 : NO -- the HVN at $0.6422 is not between the close and Target 1
                 TRIGGER       : NO -- the candle did not close beyond its open and the previous close
                 TRIGGER VOLUME: 84694 against a median of 179247.8923 before it -- not above it
@@ -740,7 +740,7 @@ def render_panel(decision):
                     return None
                 return number
 
-            turnover = amount(entry.get("quote_volume"))
+            turnover = amount(entry.get("floor_turnover"))
             floor = amount(entry.get("liquidity_floor"))
             if turnover is None or floor is None:
                 turnover_line = "TURNOVER      : not measured\n"
@@ -748,7 +748,8 @@ def render_panel(decision):
                 verdict = "" if turnover >= floor else " -- UNDER THE FLOOR"
                 turnover_line = (
                     f"TURNOVER      : {compared_value_text(turnover, floor)} "
-                    f"USDT on the decision candle (floor {floor:g}){verdict}\n"
+                    f"USDC in {entry.get('floor_pair')}'s decision candle "
+                    f"(floor {floor:g}){verdict}\n"
                 )
 
             raw = bias.get("raw")

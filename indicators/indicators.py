@@ -953,21 +953,21 @@ def add_technical_indicators(df: pd.DataFrame, inplace: bool = False):
                         # and said confidence was capped. The bias score and
                         # confidence are gone, and nothing reads VWMA at all
                         # since stage 4 took the VWMA part out of entry
-                        # quality. What volume decides now is the two gates
-                        # of 31 October: the turnover gate 7 compares with
-                        # the liquidity floor, and the trigger's volume
-                        # against the median of the twenty candles before it
-                        # (gate 8). A degraded run authorises no trade at
-                        # all, which is a stronger statement than a capped
+                        # quality. What this frame's volume decides now is
+                        # the trigger's volume against the median of the
+                        # twenty candles before it (gate 8). The turnover
+                        # gate 7 compares with the liquidity floor is the
+                        # USDC pair's since 27 December 2026, and no longer
+                        # this frame's. A degraded run authorises no trade
+                        # at all, which is a stronger statement than a capped
                         # number and is what the ruling of 29 August now
                         # rests on here.
                         consequence=("an isolated extreme volume reading is "
                                       "used as-is in the trigger's volume and "
-                                      "its median, in the turnover the "
-                                      "liquidity floor compares, and in volume "
-                                      "sentiment -- not fabricated away -- but "
-                                      "this run is degraded, so no trade is "
-                                      "authorised on it"),
+                                      "its median, and in volume sentiment -- "
+                                      "not fabricated away -- but this run is "
+                                      "degraded, so no trade is authorised on "
+                                      "it"),
                     ))
 
     # ============================================================

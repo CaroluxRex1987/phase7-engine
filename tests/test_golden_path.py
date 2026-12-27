@@ -114,7 +114,7 @@ import pytest
 import shutil
 import tempfile
 
-from conftest import fixture, REPO_ROOT
+from conftest import fixture, REPO_ROOT, write_floor_series
 
 SNAPSHOT = os.path.join(os.path.dirname(os.path.abspath(__file__)),
                         "fixtures", "golden_decision.json")
@@ -128,9 +128,9 @@ SNAPSHOT = os.path.join(os.path.dirname(os.path.abspath(__file__)),
 # it, with a snapshot of its own. The seed, the search and how thin the
 # trade is are recorded in docs/build/make_pinned.py, which writes the file.
 # 20 December 2026: the first fixture is refused one gate earlier now, by
-# entry 9's floor under Target 1 (its Target 1 nets 1.48% after the fee),
-# and the second series is seed 296's, searched again because the floor
-# refused seed 32's.
+# entry 9's floor under Target 1 (its Target 1 nets 1.18% after the fee of
+# 0.40%). The second series is seed 5042's since 27 December: the floor
+# refused seed 32's, and at the new fee seed 296's.
 BASE_4H = "ohlcv_clean_4h.csv"
 TRADE_4H = "ohlcv_trade_4h.csv"
 TRADE_SNAPSHOT = os.path.join(os.path.dirname(os.path.abspath(__file__)),
@@ -188,7 +188,7 @@ def _strip(obj):
 
 def _write_pinned_set(directory, base_name=BASE_4H):
     """
-    Derive three series from one committed base fixture and write them where
+    Derive four series from one committed base fixture and write them where
     the real pinned loader will find them.
 
     `base_name` is the fixture to derive from: BASE_4H, whose decision candle
@@ -199,7 +199,7 @@ def _write_pinned_set(directory, base_name=BASE_4H):
     production path and not a second path.
 
     Derived rather than committed so there is a single source of truth: change
-    ohlcv_clean_4h.csv and all three move together. The derivations are pure
+    ohlcv_clean_4h.csv and all four move together. The derivations are pure
     functions of it, so the set is byte-identical on every machine.
 
     TESTUSDT_4h   the fixture, with quote_volume added — the series under
@@ -211,6 +211,9 @@ def _write_pinned_set(directory, base_name=BASE_4H):
                   and BTC series below do not carry the column.
     TESTUSDT_1d   a real daily aggregate of it, for the macro-confluence read
     BTCUSDT_4h    a distinct but plausible series, for BTC context
+    TESTUSDC_4h   the last forty candles of the fixture with a quarter of the
+                  volume, whose turnover the liquidity floor reads
+                  (conftest.write_floor_series; 27 December 2026)
     """
     import pandas as pd
 
@@ -219,6 +222,7 @@ def _write_pinned_set(directory, base_name=BASE_4H):
     struct["quote_volume"] = [round(float(v) * float(c), 4)
                               for v, c in zip(base["volume"], base["close"])]
     struct.to_csv(os.path.join(directory, f"{SYMBOL}_{TIMEFRAME}.csv"), index=False)
+    write_floor_series(directory, SYMBOL)
 
     # --- macro: six 4h candles make one day ---
     #
@@ -506,7 +510,7 @@ def test_the_second_pinned_decision_actually_reaches_a_trade():
     assert risk["risk_valid"] is True
     assert entry["long_signal"] is True, entry["long_signal_blockers"]
     assert entry["long_signal_refusal"] is None
-    assert entry["quote_volume"] > entry["liquidity_floor"]
+    assert entry["floor_turnover"] > entry["liquidity_floor"]
     assert entry["trigger"] is True
     assert entry["trigger_volume"] > entry["trigger_volume_median"]
 

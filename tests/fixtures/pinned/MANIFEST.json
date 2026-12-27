@@ -1,13 +1,23 @@
 {
   "dataset": "phase7-pinned-v1",
   "generated_by": "docs/build/make_pinned.py",
-  "generated_at_utc": "2026-11-14T06:15:16Z",
+  "generated_at_utc": "2026-12-27T00:42:37Z",
   "origin": "synthetic \u2014 deterministic, generated from fixed seeds",
   "why_synthetic": "A pinned dataset only has to be stable. A real capture would be more representative on the day it was taken and would afterwards raise the question of whether it still is. Regenerating from the seeds produces byte-identical files indefinitely.",
   "reproduce": "python docs/build/make_pinned.py",
   "closed_candles_only": true,
   "sha256_over": "file content with CRLF normalised to LF, not raw bytes",
   "series": [
+    {
+      "file": "AEROUSDC_4h.csv",
+      "symbol": "AEROUSDC",
+      "timeframe": "4h",
+      "candles": 40,
+      "first_timestamp_ms": 1741593600000,
+      "last_timestamp_ms": 1742155200000,
+      "sha256": "2d0807aea0d5ea2bd489925584b093c6c0d2cd9677c1ae860176aff4b70d6ecc",
+      "source": "the last forty candles of AEROUSDT_4h.csv, with a quarter of the volume"
+    },
     {
       "file": "AEROUSDT_1d.csv",
       "symbol": "AEROUSDT",

@@ -249,3 +249,20 @@ def all_python_files(include_doc_tooling=True, root=None):
 
 def fixture(name):
     return os.path.join(FIXTURES, name)
+
+
+def write_floor_series(directory, symbol, share=0.25):
+    """
+    The pinned series the liquidity floor is read from, {coin}USDC_4h.csv, made
+    from the {symbol}_4h.csv that is already in `directory`: its last forty
+    candles with `share` of the volume. docs/build/make_pinned.py's rule for the
+    committed set (27 December 2026), so that every pinned set of a test's own
+    has the fourth series as the committed one has.
+    """
+    import pandas as pd
+
+    floor = pd.read_csv(os.path.join(directory, f"{symbol}_4h.csv")).iloc[-40:].copy()
+    floor["volume"] = [round(float(v) * share, 4) for v in floor["volume"]]
+    floor["quote_volume"] = [round(float(v) * float(c), 4)
+                             for v, c in zip(floor["volume"], floor["close"])]
+    floor.to_csv(os.path.join(directory, f"{symbol[:-4]}USDC_4h.csv"), index=False)

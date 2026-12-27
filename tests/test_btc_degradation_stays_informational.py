@@ -47,7 +47,7 @@ import tempfile
 
 import pytest
 
-from conftest import fixture, REPO_ROOT
+from conftest import fixture, REPO_ROOT, write_floor_series
 
 SYMBOL = "TESTUSDT"
 TIMEFRAME = "4h"
@@ -66,15 +66,17 @@ def _write_pinned_set(directory):
     import pandas as pd
 
     base = pd.read_csv(fixture("ohlcv_clean_4h.csv"))
-    # The redesign's stage 3, 15 November 2026: gate 7 reads quote_volume on
-    # the series under analysis, and a frame without it degrades the run.
+    # The redesign's stage 3, 15 November 2026: gate 7 reads a turnover, since
+    # 27 December 2026 the USDC series', and a run without one is degraded.
     # These tests compare a run with a BTC-only failure against a control
     # that must NOT be degraded, so the series carries the column, by the
-    # golden test's rule (volume x close, four decimals).
+    # golden test's rule (volume x close, four decimals), and the USDC series
+    # is made from it.
     struct = base.copy()
     struct["quote_volume"] = [round(float(v) * float(c), 4)
                               for v, c in zip(base["volume"], base["close"])]
     struct.to_csv(os.path.join(directory, f"{SYMBOL}_{TIMEFRAME}.csv"), index=False)
+    write_floor_series(directory, SYMBOL)
 
     groups = base.index // 6
     daily = base.groupby(groups).agg(

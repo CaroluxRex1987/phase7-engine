@@ -185,6 +185,17 @@ def test_the_replay_decides_a_recorded_run_as_the_engine_did_and_the_fee_reaches
             ["open", "high", "low", "close", "volume", "quote_volume"]].to_numpy())]
     with tempfile.TemporaryDirectory() as folder, _tool("measure_replay") as tool:
         candles, results = os.path.join(folder, "candles.json.gz"), os.path.join(folder, "rows.jsonl")
+        # The floor is read from the USDC pair when the file has it: here one that traded 9,000 in the hours.
+        thin = [[*r[:5], 9000 / r[4], 9000.0] for r in rows["AVAX-USDT"]["4H"][-30:]]
+        with gzip.open(candles, "wt", encoding="utf-8") as fh:
+            json.dump({"candles": {**rows, "AVAX-USDC": {"4H": thin}}}, fh)
+        args = argparse.Namespace(candles=candles, quote="USDT", results=results + "2", fees="0.40",
+                                  pairs=None, part="0/1", seconds=1e9, **{"from": "2026-12-01"})
+        with contextlib.redirect_stdout(io.StringIO()):
+            tool.run(args)
+        with open(results + "2", encoding="utf-8") as fh:
+            assert [json.loads(line)["action"] for line in fh] == [{"0.40": "NO-TRADE (THIN MARKET)"}]
+
         with gzip.open(candles, "wt", encoding="utf-8") as fh:
             json.dump({"candles": rows}, fh)
         args = argparse.Namespace(candles=candles, quote="USDT", results=results, fees="0.10,0.40,0.70",

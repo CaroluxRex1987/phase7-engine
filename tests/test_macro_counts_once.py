@@ -99,7 +99,7 @@ def _confirmed(side, macro="NEUTRAL"):
     record = generate_entry_signals(
         structure_regime=structure, price_rsi_disagreement=False,
         disagreement_direction="NONE", adx=30.0,
-        macro_bias=macro, quote_volume=50_000.0)
+        macro_bias=macro, floor_turnover=50_000.0)
     record.update(trigger=True, trigger_volume=2.0, trigger_volume_median=1.0)
     return record
 

@@ -354,9 +354,8 @@ def test_the_three_numbers_are_the_ones_the_code_reads_and_the_record_names():
 
 def _trade_set():
     """
-    The golden test's second pinned decision as three frames -- a LONG until
-    20 December 2026, seed 296's CONSERVATIVE LONG since (entry 9's floor
-    refused seed 32; docs/build/make_pinned.py); BTC from
+    The golden test's second pinned decision as four frames, a CONSERVATIVE
+    LONG (docs/build/make_pinned.py says of which seed, and why); BTC from
     the committed pinned set, whose candles open at the close before them.
     """
     import test_golden_path as golden
@@ -365,7 +364,7 @@ def _trade_set():
     try:
         golden._write_pinned_set(tmp, golden.TRADE_4H)
         read = {name: pd.read_csv(os.path.join(tmp, f"{name}.csv"))
-                for name in ("TESTUSDT_4h", "TESTUSDT_1d")}
+                for name in ("TESTUSDT_4h", "TESTUSDT_1d", "TESTUSDC_4h")}
     finally:
         shutil.rmtree(tmp, ignore_errors=True)
     read["BTCUSDT_4h"] = pd.read_csv(PINNED_BTC)
@@ -378,17 +377,22 @@ def _route(frames, move=1.0):
     made from them, each with its forming candle, five minutes after the last
     4h candle closed. The forming candle opens at the last close, or where
     frames["forming_open"] puts it, and stands at `move` times that. A pair
-    named in frames["unmarked"] has no mark on its last closed candles. Nothing
-    reaches the network, and the records go to a temporary folder.
+    named in frames["unmarked"] has no mark on its last closed candles. A run
+    recorded before the floor was read from the USDC pair has no such frame,
+    and its own 4h candles stand in, as they do in the backtest; with None in
+    its place OKX does not trade the pair. Nothing reaches the network, and the
+    records go to a temporary folder.
     """
     from core import config
     from data.data_fetcher import OKX_BARS, data_fetcher
     from models.signal_router import SignalRouter
 
     series = {}
-    for name in ("TESTUSDT_4h", "TESTUSDT_1d", "BTCUSDT_4h"):
+    for name in ("TESTUSDT_4h", "TESTUSDT_1d", "BTCUSDT_4h", "TESTUSDC_4h"):
         symbol, timeframe = name.split("_")
-        df, bar = frames[name], OKX_BARS[timeframe]
+        df, bar = frames.get(name, frames["TESTUSDT_4h"]), OKX_BARS[timeframe]
+        if df is None:
+            continue
         rows = [okx.candle(int(r["timestamp"]), r["open"], r["high"], r["low"], r["close"],
                            r["volume"], r.get("quote_volume", r["volume"] * r["close"]))
                 for r in df.to_dict("records")]
@@ -399,7 +403,7 @@ def _route(frames, move=1.0):
         rows.append(okx.candle(int(df["timestamp"].iloc[-1]) + okx.BAR[bar], opened,
                                max(opened, stands), min(opened, stands), stands, 1.0, stands,
                                closed=False))
-        series[(f"{symbol[:-4]}-USDT", bar)] = rows
+        series[(f"{symbol[:-4]}-{symbol[-4:]}", bar)] = rows
 
     work = tempfile.mkdtemp(prefix="phase7_entry2_run_")
     original_fetch = DataFetcher.fetch_ohlc

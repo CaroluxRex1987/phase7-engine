@@ -527,12 +527,14 @@ class SignalRouter:
                     # Stage 3 of the redesign, 15 November 2026. Each is
                     # passed through as the engine measured it, None when it
                     # did not: a refusal label that is None is a side no gate
-                    # refused, and the other four are None when not measured
+                    # refused, and the other four, the turnover the floor is
+                    # read from among them, are None when not measured
                     # (`trigger` also when there is no side to read it for).
                     # None of them is given a value here.
                     "long_signal_refusal": self._optional_label(entry.get("long_signal_refusal")),
                     "short_signal_refusal": self._optional_label(entry.get("short_signal_refusal")),
-                    "quote_volume": self._optional_number(entry.get("quote_volume")),
+                    "floor_pair": self._optional_label(entry.get("floor_pair")),
+                    "floor_turnover": self._optional_number(entry.get("floor_turnover")),
                     "liquidity_floor": self._finite_or_nan(entry.get("liquidity_floor")),
                     "trigger": self._optional_flag(entry.get("trigger")),
                     "trigger_volume": self._optional_number(entry.get("trigger_volume")),

@@ -77,7 +77,7 @@ SIDES = (("LONG", "BULLISH TREND"), ("SHORT", "BEARISH TREND"))
 # follows it. Every test here gives a NEUTRAL daily trend, a turnover over
 # the floor and a trigger that holds, so ADX is still the one thing each
 # moves. Those gates' own cases are in tests/test_gates_6_to_8.py.
-PASSES = {"macro_bias": "NEUTRAL", "quote_volume": 50_000.0}
+PASSES = {"macro_bias": "NEUTRAL", "floor_turnover": 50_000.0}
 TRIGGERED = {"trigger": True, "trigger_volume": 2.0, "trigger_volume_median": 1.0}
 
 

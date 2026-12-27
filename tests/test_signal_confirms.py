@@ -54,7 +54,7 @@ UNCONFIRMED = "NO-TRADE (SIGNAL UNCONFIRMED)"
 
 
 # Gates 6 and 7 passing, for the direct calls below that test gates 3 to 5.
-PASSES = {"macro_bias": "NEUTRAL", "quote_volume": 50_000.0}
+PASSES = {"macro_bias": "NEUTRAL", "floor_turnover": 50_000.0}
 
 # Gate 8 passing: a resumption candle with volume over its median.
 TRIGGERED = {"trigger": True, "trigger_volume": 2.0, "trigger_volume_median": 1.0}
@@ -62,14 +62,14 @@ TRIGGERED = {"trigger": True, "trigger_volume": 2.0, "trigger_volume_median": 1.
 
 def _signals(structure="BULLISH TREND", adx=30.0,
              disagreement=False, disagreement_direction="NONE",
-             macro="NEUTRAL", quote_volume=50_000.0):
+             macro="NEUTRAL", floor_turnover=50_000.0):
     return generate_entry_signals(
         structure_regime=structure,
         price_rsi_disagreement=disagreement,
         disagreement_direction=disagreement_direction,
         adx=adx,
         macro_bias=macro,
-        quote_volume=quote_volume,
+        floor_turnover=floor_turnover,
     )
 
 
@@ -139,7 +139,7 @@ def test_the_signal_no_longer_takes_the_inputs_that_were_ruled_out():
             assert gone not in params, (
                 f"{fn.__name__} takes {gone} again. Work order F removed it; "
                 f"see the comment above generate_entry_signals.")
-        for required in ("macro_bias", "quote_volume"):
+        for required in ("macro_bias", "floor_turnover"):
             parameter = signature.parameters[required]
             assert parameter.kind is inspect.Parameter.KEYWORD_ONLY, required
             assert parameter.default is inspect.Parameter.empty, required

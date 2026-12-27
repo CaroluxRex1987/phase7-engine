@@ -124,6 +124,8 @@ uv run python -X utf8 main.py ETHUSDT SOLUSDT
 ```
 
 - Nearly every run says WAIT or NO-TRADE. That is how it is built, and not a fault.
+- A coin that OKX does not also trade against USDC is analysed, and the answer is never a trade: whether
+  enough is traded is read from its USDC pair.
 - In the first minute after a 4-hour candle closes (00, 04, 08, 12, 16 and 20 UTC) a run is refused as
   "not yet final". Run it again a minute later.
 - Keep `-X utf8`. Without it, a panel sent to a file (`> panel.txt`) can be lost on Windows.

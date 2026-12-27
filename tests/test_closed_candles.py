@@ -274,7 +274,7 @@ def test_the_golden_record_carries_a_decision_candle_for_every_series():
     with open(GOLDEN) as f:
         golden = json.load(f)
     candles = golden["provenance"]["decision_candles"]
-    assert sorted(candles) == ["btc", "macro", "struct"], candles
+    assert sorted(candles) == ["btc", "floor", "macro", "struct"], candles
     for name, rec in candles.items():
         assert rec["basis"] == "pinned", (name, rec)
         assert rec["forming_candles_dropped"] is None, (name, rec)

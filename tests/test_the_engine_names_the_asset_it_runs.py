@@ -123,6 +123,7 @@ def test_a_failed_btc_context_logs_the_asset_the_run_was_made_on():
     os.makedirs(pinned)
     for source, target in (("AEROUSDT_4h.csv", "TESTUSDT_4h.csv"),
                            ("AEROUSDT_1d.csv", "TESTUSDT_1d.csv"),
+                           ("AEROUSDC_4h.csv", "TESTUSDC_4h.csv"),
                            ("BTCUSDT_4h.csv", "BTCUSDT_4h.csv")):
         shutil.copyfile(os.path.join(PINNED_DIR, source),
                         os.path.join(pinned, target))

@@ -64,16 +64,17 @@ def _unreachable(instance):
 
 def test_pinned_directory_exists_and_is_complete():
     """
-    All three series the engine fetches must be present.
+    All four series the engine fetches must be present.
 
-    engine_core makes three calls: the base series (line 499), the macro
-    timeframe (524), and BTC context (682). Pinning only the base leaves two
-    thirds of a run still dependent on the network, and the resulting
-    "reproducible" run is not.
+    engine_core makes four calls: the base series, the macro timeframe, BTC
+    context and, since 27 December 2026, the USDC pair the liquidity floor is
+    read from. Pinning only the base leaves the rest of a run still dependent
+    on the network, and the resulting "reproducible" run is not.
     """
     assert os.path.isdir(PINNED_DIR), f"no pinned dataset at {PINNED_DIR}"
 
-    expected = {"AEROUSDT_4h.csv", "AEROUSDT_1d.csv", "BTCUSDT_4h.csv"}
+    expected = {"AEROUSDT_4h.csv", "AEROUSDT_1d.csv", "BTCUSDT_4h.csv",
+                "AEROUSDC_4h.csv"}
     present = {f for f in os.listdir(PINNED_DIR) if f.endswith(".csv")}
     missing = expected - present
     assert not missing, f"pinned dataset incomplete, missing: {sorted(missing)}"
@@ -145,21 +146,22 @@ def test_manifest_hash_ignores_line_endings():
         )
 
 
-def test_pinned_source_serves_all_three_series_without_network():
+def test_pinned_source_serves_all_four_series_without_network():
     DataFetcher = _fetcher()
     fetcher = _unreachable(DataFetcher())
     try:
         DataFetcher.set_pinned_source(PINNED_DIR)
         for symbol, timeframe in [("AEROUSDT", "4h"), ("AEROUSDT", "1d"),
-                                  ("BTCUSDT", "4h")]:
+                                  ("BTCUSDT", "4h"), ("AEROUSDC", "4h")]:
             df = fetcher.get_tf(symbol, timeframe, limit=300)
             err = df.attrs.get("fetch_error")
             assert err is None, f"{symbol} {timeframe} failed: {err}"
             assert len(df) > 0, f"{symbol} {timeframe} returned no rows"
             # Stage 1 of the redesign, 14 November 2026: the series under
-            # analysis carries quote_volume; the macro and BTC series do not.
+            # analysis carries quote_volume, and since 27 December the floor's
+            # does; the macro and BTC series do not.
             expected = ["open", "high", "low", "close", "volume"]
-            if (symbol, timeframe) == ("AEROUSDT", "4h"):
+            if symbol != "BTCUSDT" and timeframe == "4h":
                 expected = expected + ["quote_volume"]
             assert list(df.columns) == expected, (
                 f"{symbol} {timeframe} has unexpected columns: {list(df.columns)}"

@@ -3,13 +3,16 @@ The redesign's stage 3, 15 November 2026 -- gates 6 to 8 of the draft's
 ladder (docs/redesign_entry53_draft.md, sections 4 and 5).
 
     6  LONG only: the daily trend is not BEARISH     NO-TRADE (MACRO AGAINST)
-    7  the liquidity floor, 10,000 USDT a candle     NO-TRADE (THIN MARKET)
+    7  the liquidity floor, 10,000 USDC a candle     NO-TRADE (THIN MARKET)
     8  the trigger, and its volume                   WAIT
 
 THE RULINGS, Viktor's. Gate 6: 25 October 2026, point 3 -- no LONG while the
 daily trend is bearish. Gate 7 and the trigger's volume: 31 October 2026.
 The trigger itself -- the decision candle closes beyond its open and beyond
-the previous candle's close -- and F = 10,000 USDT: 11 November 2026.
+the previous candle's close -- and F = 10,000: 11 November 2026. That gate 7
+reads the turnover of the coin's pair against USDC, and not the USDT pair's
+that everything else is read from: 26 December 2026, 22:36, point 3; built on
+27 December.
 
 WHERE THEY SIT. Gates 6 and 7 are blockers on the confirmation signal's
 list (models/entry_model.py), so one place still names every reason a side
@@ -51,7 +54,7 @@ from conftest import REPO_ROOT, fixture
 from core.decision_log import FINGERPRINTED_MODULES, module_snapshot
 from models import entry_model
 from models.decision_model import DecisionModel
-from models.entry_model import (LIQUIDITY_FLOOR_USDT, TRIGGER_VOLUME_LOOKBACK,
+from models.entry_model import (LIQUIDITY_FLOOR_USDC, TRIGGER_VOLUME_LOOKBACK,
                                 generate_entry_signals, read_trigger,
                                 signal_blockers)
 
@@ -61,9 +64,11 @@ THIN_MARKET = "NO-TRADE (THIN MARKET)"
 
 MACRO_REASON = ("the daily trend is BEARISH, and no long is taken while the "
                 "daily trend is bearish")
-NO_TURNOVER = ("the decision candle's turnover in USDT has no valid reading "
-               "on this run, so the market cannot be shown to be liquid enough")
-UNDER_FLOOR = ("USDT, under the 10000 USDT the engine requires to treat the "
+NO_TURNOVER = ("the turnover of the USDC pair in the decision candle's four "
+               "hours has no valid reading on this run, so the market cannot "
+               "be shown to be liquid enough")
+THE_TURNOVER = "the USDC pair's turnover in the decision candle's four hours was "
+UNDER_FLOOR = ("USDC, under the 10000 USDC the engine requires to treat the "
                "market as liquid enough")
 
 PINNED_DIR = os.path.join(REPO_ROOT, "tests", "fixtures", "pinned")
@@ -74,17 +79,17 @@ NOT_AMOUNTS = (None, float("nan"), float("inf"), float("-inf"), -1.0, True,
                False, "50000", [50000.0])
 
 
-def _blockers(direction, structure, macro="NEUTRAL", quote_volume=50_000.0, adx=30.0):
+def _blockers(direction, structure, macro="NEUTRAL", floor_turnover=50_000.0, adx=30.0):
     return signal_blockers(direction, structure, False, "NONE", adx=adx,
-                           macro_bias=macro, quote_volume=quote_volume)
+                           macro_bias=macro, floor_turnover=floor_turnover)
 
 
-def _signals(structure="BULLISH TREND", macro="NEUTRAL", quote_volume=50_000.0,
+def _signals(structure="BULLISH TREND", macro="NEUTRAL", floor_turnover=50_000.0,
              adx=30.0):
     return generate_entry_signals(
         structure_regime=structure, price_rsi_disagreement=False,
         disagreement_direction="NONE", adx=adx, macro_bias=macro,
-        quote_volume=quote_volume)
+        floor_turnover=floor_turnover)
 
 
 TRIGGERED = {"trigger": True, "trigger_volume": 2.0, "trigger_volume_median": 1.0}
@@ -126,10 +131,10 @@ def _evaluate(raw="BULLISH", signals=None, trigger=TRIGGERED, risk_valid=True,
 # ============================================================
 
 def test_the_floor_and_the_lookback_are_the_ruled_values_and_in_the_run_hash():
-    assert LIQUIDITY_FLOOR_USDT == 10000.0
+    assert LIQUIDITY_FLOOR_USDC == 10000.0
     assert TRIGGER_VOLUME_LOOKBACK == 20
     snapshot = module_snapshot()["models.entry_model"]
-    for name, value in (("LIQUIDITY_FLOOR_USDT", 10000.0),
+    for name, value in (("LIQUIDITY_FLOOR_USDC", 10000.0),
                         ("TRIGGER_VOLUME_LOOKBACK", 20)):
         assert name in FINGERPRINTED_MODULES["models.entry_model"], (
             f"{name} decides which runs may trade and must be in the "
@@ -185,13 +190,13 @@ def test_gate_6_is_written_in_one_vocabulary():
 
 def test_the_floor_passes_at_f_and_blocks_both_sides_under_it():
     for direction, key, structure in SIDES:
-        assert _blockers(direction, structure, quote_volume=LIQUIDITY_FLOOR_USDT) == []
-        assert _blockers(direction, structure, quote_volume=1e12) == []
-        for under in (LIQUIDITY_FLOOR_USDT - 1e-9, 9999.5, 7431.0, 0.0):
-            blockers = _blockers(direction, structure, quote_volume=under)
+        assert _blockers(direction, structure, floor_turnover=LIQUIDITY_FLOOR_USDC) == []
+        assert _blockers(direction, structure, floor_turnover=1e12) == []
+        for under in (LIQUIDITY_FLOOR_USDC - 1e-9, 9999.5, 7431.0, 0.0):
+            blockers = _blockers(direction, structure, floor_turnover=under)
             assert len(blockers) == 1 and blockers[0].endswith(UNDER_FLOOR), (
                 direction, under, blockers)
-            out = _signals(structure=structure, quote_volume=under)
+            out = _signals(structure=structure, floor_turnover=under)
             assert out[f"{key}_signal"] is False
             assert out[f"{key}_signal_refusal"] == THIN_MARKET, (direction, under, out)
 
@@ -199,29 +204,29 @@ def test_the_floor_passes_at_f_and_blocks_both_sides_under_it():
 def test_the_printed_turnover_never_reads_as_the_floor():
     """
     Entry 58's rule, at this line: a turnover under F is printed under F.
-    9999.999999999 must not read "10000 USDT, under the 10000".
+    9999.999999999 must not read "10000 USDC, under the 10000".
     """
-    prefix = "the decision candle's turnover was "
-    for under in (LIQUIDITY_FLOOR_USDT - 1e-9, LIQUIDITY_FLOOR_USDT - 0.005,
-                  LIQUIDITY_FLOOR_USDT - 0.5, 9999.994, 9999.4, 7431.0, 0.0):
-        (blocker,) = _blockers("LONG", "BULLISH TREND", quote_volume=under)
+    prefix = THE_TURNOVER
+    for under in (LIQUIDITY_FLOOR_USDC - 1e-9, LIQUIDITY_FLOOR_USDC - 0.005,
+                  LIQUIDITY_FLOOR_USDC - 0.5, 9999.994, 9999.4, 7431.0, 0.0):
+        (blocker,) = _blockers("LONG", "BULLISH TREND", floor_turnover=under)
         assert blocker.startswith(prefix), blocker
-        printed = blocker[len(prefix):].split(" USDT")[0]
+        printed = blocker[len(prefix):].split(" USDC")[0]
         assert Decimal(printed) < Decimal("10000"), (under, printed)
-    (blocker,) = _blockers("LONG", "BULLISH TREND", quote_volume=7431.0)
+    (blocker,) = _blockers("LONG", "BULLISH TREND", floor_turnover=7431.0)
     assert blocker == f"{prefix}7431 {UNDER_FLOOR}", blocker
 
 
 def test_a_turnover_that_was_not_measured_blocks_and_is_not_called_thin():
     """
-    The draft's section 5, version 1: an absent quote_volume is a missing
+    The draft's section 5, version 1: an absent turnover is a missing
     input, not a thin market. It is not computed from volume x close either.
     """
     for direction, key, structure in SIDES:
         for not_measured in NOT_AMOUNTS:
-            blockers = _blockers(direction, structure, quote_volume=not_measured)
+            blockers = _blockers(direction, structure, floor_turnover=not_measured)
             assert blockers == [NO_TURNOVER], (direction, not_measured, blockers)
-            out = _signals(structure=structure, quote_volume=not_measured)
+            out = _signals(structure=structure, floor_turnover=not_measured)
             assert out[f"{key}_signal"] is False
             assert out[f"{key}_signal_refusal"] == UNCONFIRMED, (
                 f"a turnover of {not_measured!r} was labelled "
@@ -232,7 +237,7 @@ def test_a_call_without_gate_6_or_gate_7_s_input_is_refused():
     """No default: a call that leaves one out is not read as a market that passed."""
     with pytest.raises(TypeError):
         signal_blockers("LONG", "BULLISH TREND", False, "NONE", adx=30.0,
-                        quote_volume=50_000.0)
+                        floor_turnover=50_000.0)
     with pytest.raises(TypeError):
         signal_blockers("LONG", "BULLISH TREND", False, "NONE", adx=30.0,
                         macro_bias="NEUTRAL")
@@ -251,33 +256,33 @@ def test_a_call_without_gate_6_or_gate_7_s_input_is_refused():
 def test_the_label_is_the_first_gate_that_fails_and_every_reason_is_listed():
     structure_reason = "structure is BEARISH TREND, not BULLISH TREND"
 
-    all_three = _signals(structure="BEARISH TREND", macro="BEARISH", quote_volume=5.0)
+    all_three = _signals(structure="BEARISH TREND", macro="BEARISH", floor_turnover=5.0)
     assert all_three["long_signal_refusal"] == UNCONFIRMED
     assert all_three["long_signal_blockers"][:2] == [structure_reason, MACRO_REASON]
     assert all_three["long_signal_blockers"][2].endswith(UNDER_FLOOR)
     assert len(all_three["long_signal_blockers"]) == 3
 
-    macro_and_thin = _signals(macro="BEARISH", quote_volume=5.0)
+    macro_and_thin = _signals(macro="BEARISH", floor_turnover=5.0)
     assert macro_and_thin["long_signal_refusal"] == MACRO_AGAINST
     assert len(macro_and_thin["long_signal_blockers"]) == 2
 
-    thin_only = _signals(quote_volume=5.0)
+    thin_only = _signals(floor_turnover=5.0)
     assert thin_only["long_signal_refusal"] == THIN_MARKET
     assert len(thin_only["long_signal_blockers"]) == 1
 
-    low_adx_and_thin = _signals(adx=15.0, quote_volume=5.0)
+    low_adx_and_thin = _signals(adx=15.0, floor_turnover=5.0)
     assert low_adx_and_thin["long_signal_refusal"] == UNCONFIRMED
 
     # A gate that was not measured comes before a later one that failed.
-    unread_macro_and_thin = _signals(macro=None, quote_volume=5.0)
+    unread_macro_and_thin = _signals(macro=None, floor_turnover=5.0)
     assert unread_macro_and_thin["long_signal_refusal"] == UNCONFIRMED
 
 
 def test_each_side_s_signal_is_an_empty_list_and_no_label():
     for kwargs in ({}, {"macro": "BEARISH"}, {"macro": "BULLISH"}, {"macro": None},
-                   {"quote_volume": 5.0}, {"quote_volume": None},
+                   {"floor_turnover": 5.0}, {"floor_turnover": None},
                    {"structure": "BEARISH TREND"}, {"adx": 15.0},
-                   {"structure": "BEARISH TREND", "macro": "BEARISH", "quote_volume": 5.0}):
+                   {"structure": "BEARISH TREND", "macro": "BEARISH", "floor_turnover": 5.0}):
         out = _signals(**kwargs)
         for side in ("long", "short"):
             empty = out[f"{side}_signal_blockers"] == []
@@ -331,18 +336,17 @@ def test_a_short_under_any_daily_trend_is_not_gated_by_it():
 def test_a_thin_market_refuses_both_sides_and_says_why():
     for raw, structure, side in (("BULLISH", "BULLISH TREND", "long"),
                                  ("BEARISH", "BEARISH TREND", "short")):
-        out = _evaluate(raw=raw, signals=_signals(structure=structure, quote_volume=7431.0))
+        out = _evaluate(raw=raw, signals=_signals(structure=structure, floor_turnover=7431.0))
         assert out["final_action"] == THIN_MARKET, (raw, out["explanation"])
         # Stage 4: the sentence named the tier the old ladder had chosen.
-        reason = (f"No earlier gate refused the {side}, but the decision "
-                  f"candle's turnover was 7431 {UNDER_FLOOR}, so no trade "
-                  f"is taken.")
+        reason = (f"No earlier gate refused the {side}, but {THE_TURNOVER}7431 "
+                  f"{UNDER_FLOOR}, so no trade is taken.")
         assert out["explanation"]["summary"] == f"{THIN_MARKET} — {reason}"
 
 
 def test_structure_failing_too_keeps_the_signal_label_and_lists_gate_6_and_7():
     out = _evaluate(signals=_signals(structure="BEARISH TREND", macro="BEARISH",
-                                     quote_volume=7431.0))
+                                     floor_turnover=7431.0))
     assert out["final_action"] == UNCONFIRMED
     summary = out["explanation"]["summary"]
     assert summary.startswith(
@@ -359,11 +363,11 @@ def test_a_label_the_model_does_not_know_is_not_believed():
     """
     for forged in ("AGGRESSIVE LONG", "LONG", "WAIT", "NO-TRADE (SOMETHING ELSE)",
                    None, 7, ["NO-TRADE (THIN MARKET)"]):
-        signals = _signals(quote_volume=5.0)
+        signals = _signals(floor_turnover=5.0)
         signals["long_signal_refusal"] = forged
         out = _evaluate(signals=signals)
         assert out["final_action"] == UNCONFIRMED, (forged, out["final_action"])
-    signals = _signals(quote_volume=5.0)
+    signals = _signals(floor_turnover=5.0)
     del signals["long_signal_refusal"]
     assert _evaluate(signals=signals)["final_action"] == UNCONFIRMED
 
@@ -468,7 +472,8 @@ def test_the_golden_run_s_figures_from_the_golden_test_s_own_series():
     its open and the previous close, both 0.80634644, on a volume of
     84,693.7281 against a median of 179,247.8923; its turnover is
     67,901.6508 USDT and the series' smallest 10,650.0211. This time the
-    draft's figures are the golden run's.
+    draft's figures are the golden run's. Gate 7 reads a quarter of that,
+    the USDC series', since 27 December 2026.
     """
     pd = pytest.importorskip("pandas")
     from test_golden_path import SYMBOL, TIMEFRAME, _write_pinned_set
@@ -476,6 +481,7 @@ def test_the_golden_run_s_figures_from_the_golden_test_s_own_series():
     with tempfile.TemporaryDirectory() as tmp:
         _write_pinned_set(tmp)
         series = pd.read_csv(os.path.join(tmp, f"{SYMBOL}_{TIMEFRAME}.csv"))
+        floor = pd.read_csv(os.path.join(tmp, f"TESTUSDC_{TIMEFRAME}.csv"))
 
     last, previous = series.iloc[-1], series.iloc[-2]
     assert (float(last["open"]), float(last["close"]), float(previous["close"])) == (
@@ -488,7 +494,8 @@ def test_the_golden_run_s_figures_from_the_golden_test_s_own_series():
                    "trigger_volume_median": 179247.8923, "not_measured": []}
     assert float(last["quote_volume"]) == 67901.6508
     assert float(series["quote_volume"].min()) == 10650.0211
-    assert float(series["quote_volume"].min()) >= LIQUIDITY_FLOOR_USDT
+    assert int(floor["timestamp"].iloc[-1]) == int(last["timestamp"])
+    assert float(floor["quote_volume"].iloc[-1]) == 16975.4127 >= LIQUIDITY_FLOOR_USDC
 
 
 def test_a_volume_that_was_not_measured_is_named_and_never_compared():
@@ -615,11 +622,11 @@ def test_an_earlier_gate_s_refusal_stays_the_label():
                      trigger=no_trigger)["final_action"] == UNCONFIRMED
     assert _evaluate(signals=_signals(macro="BEARISH"),
                      trigger=no_trigger)["final_action"] == MACRO_AGAINST
-    assert _evaluate(signals=_signals(quote_volume=5.0),
+    assert _evaluate(signals=_signals(floor_turnover=5.0),
                      trigger=no_trigger)["final_action"] == THIN_MARKET
     risk = _evaluate(risk_valid=False, trigger=no_trigger)
     assert risk["final_action"] == "NO-TRADE (RISK TOO HIGH)"
-    for out in (risk, _evaluate(signals=_signals(quote_volume=5.0), trigger=no_trigger)):
+    for out in (risk, _evaluate(signals=_signals(floor_turnover=5.0), trigger=no_trigger)):
         assert not any("resumption candle" in r for r in out["explanation"]["reasons"])
 
 
@@ -681,24 +688,26 @@ def _panel(entry_extra, raw="BULLISH"):
 
 
 def test_the_panel_prints_what_gates_7_and_8_read():
-    assert _panel({"quote_volume": 67901.6508, "liquidity_floor": 10000.0,
+    assert _panel({"floor_pair": "SUIUSDC", "floor_turnover": 67901.6508,
+                   "liquidity_floor": 10000.0,
                    "trigger": False, "trigger_volume": 84693.7281,
                    "trigger_volume_median": 179247.8923}) == [
-        "TURNOVER      : 67902 USDT on the decision candle (floor 10000)",
+        "TURNOVER      : 67902 USDC in SUIUSDC's decision candle (floor 10000)",
         "TRIGGER       : NO -- the candle did not close beyond its open and the previous close",
         "TRIGGER VOLUME: 84694 against a median of 179247.8923 before it -- not above it",
     ]
-    assert _panel({"quote_volume": 9999.999, "liquidity_floor": 10000.0,
+    assert _panel({"floor_pair": "SUIUSDC", "floor_turnover": 9999.999,
+                   "liquidity_floor": 10000.0,
                    "trigger": True, "trigger_volume": 200.0,
                    "trigger_volume_median": 100.5}) == [
-        "TURNOVER      : 9999.99 USDT on the decision candle (floor 10000) -- UNDER THE FLOOR",
+        "TURNOVER      : 9999.99 USDC in SUIUSDC's decision candle (floor 10000) -- UNDER THE FLOOR",
         "TRIGGER       : YES -- the candle closed beyond its open and the previous close",
         "TRIGGER VOLUME: 200 against a median of 100.5 before it -- above it",
     ]
 
 
 def test_the_panel_says_not_measured_and_no_side_and_never_a_number():
-    absent = {"quote_volume": None, "liquidity_floor": 10000.0, "trigger": None,
+    absent = {"floor_turnover": None, "liquidity_floor": 10000.0, "trigger": None,
               "trigger_volume": None, "trigger_volume_median": None}
     assert _panel(absent) == [
         "TURNOVER      : not measured",
@@ -740,19 +749,34 @@ def _route_pinned(directory, symbol="AEROUSDT"):
         shutil.rmtree(work, ignore_errors=True)
 
 
-def _pinned_copy(change):
-    """The committed pinned set, with `change` applied to the pair's 4h frame."""
+def _pinned_copy(change, name="AEROUSDC_4h.csv"):
+    """
+    The committed pinned set, with `change` applied to one of its series: the
+    one the liquidity floor is read from, unless another is named.
+    """
     import pandas as pd
     import shutil
 
     tmp = tempfile.mkdtemp(prefix="phase7_gates_set_")
-    for name in os.listdir(PINNED_DIR):
-        if name.endswith(".csv"):
-            shutil.copy(os.path.join(PINNED_DIR, name), os.path.join(tmp, name))
-    path = os.path.join(tmp, "AEROUSDT_4h.csv")
+    for each in os.listdir(PINNED_DIR):
+        if each.endswith(".csv"):
+            shutil.copy(os.path.join(PINNED_DIR, each), os.path.join(tmp, each))
+    path = os.path.join(tmp, name)
     frame = change(pd.read_csv(path))
     frame.to_csv(path, index=False)
     return tmp
+
+
+def _changed(change, name="AEROUSDC_4h.csv"):
+    """One run of the pinned set with one of its series changed."""
+    import shutil
+    tmp = _pinned_copy(change, name)
+    try:
+        decision = _route_pinned(tmp)
+    finally:
+        shutil.rmtree(tmp, ignore_errors=True)
+    assert not decision.get("error"), decision.get("error")
+    return decision
 
 
 def test_on_the_engine_path_the_pinned_run_is_refused_by_the_floor_before_gate_8():
@@ -760,7 +784,7 @@ def test_on_the_engine_path_the_pinned_run_is_refused_by_the_floor_before_gate_8
     Until 20 December 2026 this was test_on_the_engine_path_the_pinned_run_
     waits_at_gate_8, and the pinned run was a WAIT there. Entry 9's floor
     under Target 1 comes after gate 7 and before gate 8, and the pinned
-    plan's Target 1 nets 1.48% after the 0.10% fee, so the run is refused by
+    plan's Target 1 nets 1.18% after the 0.40% fee, so the run is refused by
     the floor one gate earlier. Gate 8's readings are still taken and
     recorded, and are asserted as before; that gate 8 refuses on them is held
     by the tests above that call the decision model directly.
@@ -771,8 +795,15 @@ def test_on_the_engine_path_the_pinned_run_is_refused_by_the_floor_before_gate_8
     assert decision["degradation"]["degraded"] is False, decision["degradation"]
 
     entry = decision["entry"]
-    assert entry["quote_volume"] == 67901.6508
-    assert entry["liquidity_floor"] == LIQUIDITY_FLOOR_USDT
+    # The USDC series' last turnover, and not the USDT candle's 67901.6508.
+    assert entry["floor_pair"] == "AEROUSDC" and entry["floor_turnover"] == 16975.4127
+    assert entry["liquidity_floor"] == LIQUIDITY_FLOOR_USDC
+    candles = decision["provenance"]["decision_candles"]
+    assert candles["floor"]["open_time"] == candles["struct"]["open_time"]
+    assert decision["provenance"]["fetch"]["floor_requested_limit"] == 31
+    assert decision["provenance"]["fetch"]["effective_rows"]["floor"] == 31
+    assert decision["lineage"]["inputs"]["floor"]["sha256"] == (
+        decision["provenance"]["input_hashes"]["floor"])
     assert entry["trigger"] is False
     assert entry["trigger_volume"] == 84693.7281
     assert entry["trigger_volume_median"] == pytest.approx(179247.8923, abs=1e-9)
@@ -783,33 +814,20 @@ def test_on_the_engine_path_the_pinned_run_is_refused_by_the_floor_before_gate_8
     assert decision["exit"]["action"] == "NO-TRADE (TARGET TOO CLOSE)"
     assert decision["explanation"]["summary"] == (
         "NO-TRADE (TARGET TOO CLOSE) — No earlier gate refused the long, but "
-        "Target 1 nets 1% after the 0.1% round trip fee, under the floor of "
+        "Target 1 nets 1% after the 0.4% round trip fee, under the floor of "
         "3%, so no trade is taken.")
-    assert 1.4 < decision["risk"]["t1_net_pct"] < 1.5, decision["risk"]["t1_net_pct"]
+    assert 1.1 < decision["risk"]["t1_net_pct"] < 1.2, decision["risk"]["t1_net_pct"]
 
 
-def test_on_the_engine_path_a_frame_without_quote_volume_degrades_the_run():
-    """
-    Stage 1's second reading, moved on purpose: until stage 3 an absent
-    quote_volume meant nothing. Now it is a missing input -- the run is
-    degraded and names it, the turnover is None and not volume x close, and
-    gate 7 blocks both sides without calling the market thin.
-    """
-    pytest.importorskip("pandas_ta")
-    import shutil
-    tmp = _pinned_copy(lambda frame: frame.drop(columns="quote_volume"))
-    try:
-        decision = _route_pinned(tmp)
-    finally:
-        shutil.rmtree(tmp, ignore_errors=True)
-
-    assert not decision.get("error"), decision.get("error")
+def _assert_not_measured(decision, why):
+    """The turnover was not read: named, None, both sides blocked, and no market called thin."""
     assert decision["degradation"]["degraded"] is True
     assert decision["degradation"]["trading_authorized"] is False
-    assert [m for m in decision["degradation"]["missing_inputs"]
-            if m.startswith("quote_volume ")], decision["degradation"]
+    named = [m for m in decision["degradation"]["missing_inputs"]
+             if m.startswith("the turnover the liquidity floor is read from, AEROUSDC's")]
+    assert len(named) == 1 and why in named[0], decision["degradation"]
     entry = decision["entry"]
-    assert entry["quote_volume"] is None
+    assert entry["floor_pair"] == "AEROUSDC" and entry["floor_turnover"] is None
     for side in ("long", "short"):
         assert NO_TURNOVER in entry[f"{side}_signal_blockers"], (side, entry)
         assert entry[f"{side}_signal"] is False
@@ -817,42 +835,123 @@ def test_on_the_engine_path_a_frame_without_quote_volume_degrades_the_run():
     action = decision["exit"]["action"]
     assert not any(side in action for side in ("LONG", "SHORT")), action
     assert action != THIN_MARKET
-    assert "quote_volume" not in decision["lineage"]["indicators_at_decision_bar"]
 
 
-def test_on_the_engine_path_a_thin_candle_is_refused_as_a_thin_market():
+def test_on_the_engine_path_a_floor_series_without_a_turnover_degrades_the_run():
     """
-    The pinned run with its decision candle's turnover set under F. The
-    ladder chooses the long, gates 3 to 6 pass, and gate 7 refuses it --
-    before gate 8, which would have made it a WAIT.
+    Stage 1's second reading, moved on purpose twice: until stage 3 an absent
+    quote_volume meant nothing, and from then until 27 December 2026 it was the
+    asset's own frame that had to carry it. An absent turnover is a missing
+    input -- the run is degraded and names it, the turnover is None and not
+    volume x close, and gate 7 blocks both sides without calling the market
+    thin.
+    """
+    pytest.importorskip("pandas_ta")
+    decision = _changed(lambda frame: frame.drop(columns="quote_volume"))
+    _assert_not_measured(decision, "candles without a turnover")
+    assert decision["provenance"]["input_hashes"]["floor"] is None
+    assert decision["provenance"]["decision_candles"]["floor"] is None
+
+
+def test_on_the_engine_path_no_other_series_stands_in_for_the_floors():
+    """
+    The USDC pair cannot be read at all: the USDT pair's turnover, which is over
+    the floor in the pinned set, does not take its place.
     """
     pytest.importorskip("pandas_ta")
     import shutil
-
-    def thin(frame):
-        # Entry 2, 17 December 2026: the volume follows the turnover, at the
-        # candle's close. Until then this set the turnover alone, and the
-        # average price it left was under the candle's low.
-        last = frame.index[-1]
-        frame.loc[last, "quote_volume"] = 7431.0
-        frame.loc[last, "volume"] = 7431.0 / frame.loc[last, "close"]
-        return frame
-
-    tmp = _pinned_copy(thin)
+    tmp = _pinned_copy(lambda frame: frame)
+    os.remove(os.path.join(tmp, "AEROUSDC_4h.csv"))
     try:
         decision = _route_pinned(tmp)
     finally:
         shutil.rmtree(tmp, ignore_errors=True)
-
     assert not decision.get("error"), decision.get("error")
+    _assert_not_measured(decision, "no data for AEROUSDC 4h")
+
+
+def test_on_the_engine_path_the_floor_is_read_on_the_decision_candle_or_not_at_all():
+    """A USDC series that ends one candle earlier has a turnover, of other hours."""
+    pytest.importorskip("pandas_ta")
+    decision = _changed(lambda frame: frame.iloc[:-1])
+    _assert_not_measured(decision, "its last closed candle opened 2025-03-16 16:00:00, "
+                                   "and the decision candle opened 2025-03-16 20:00:00")
+    # What was read is recorded, and is not the decision candle's.
+    assert decision["provenance"]["decision_candles"]["floor"]["open_time"] == (
+        "2025-03-16 16:00:00")
+
+
+def _thin(frame):
+    # Entry 2, 17 December 2026: the volume follows the turnover, at the
+    # candle's close. Until then this set the turnover alone, and the
+    # average price it left was under the candle's low.
+    last = frame.index[-1]
+    frame.loc[last, "quote_volume"] = 7431.0
+    frame.loc[last, "volume"] = 7431.0 / frame.loc[last, "close"]
+    return frame
+
+
+def test_on_the_engine_path_a_thin_candle_is_refused_as_a_thin_market():
+    """
+    The pinned run with the USDC pair's turnover set under F. The ladder
+    chooses the long, gates 3 to 6 pass, and gate 7 refuses it -- before gate
+    8, which would have made it a WAIT.
+    """
+    pytest.importorskip("pandas_ta")
+    decision = _changed(_thin)
     assert decision["degradation"]["degraded"] is False, decision["degradation"]
-    assert decision["entry"]["quote_volume"] == 7431.0
+    assert decision["entry"]["floor_turnover"] == 7431.0
     assert decision["entry"]["long_signal_refusal"] == THIN_MARKET
     assert decision["exit"]["action"] == THIN_MARKET, decision["explanation"]
     assert decision["explanation"]["summary"].endswith(
-        f"but the decision candle's turnover was 7431 {UNDER_FLOOR}, so no "
-        f"trade is taken.")
+        f"but {THE_TURNOVER}7431 {UNDER_FLOOR}, so no trade is taken.")
     assert not any("resumption" in r for r in decision["explanation"]["reasons"])
+
+
+def test_on_the_engine_path_the_usdt_pairs_own_turnover_is_not_the_floors():
+    """
+    The mirror: the candle decided on is the thin one, and the USDC pair's is
+    not. Until 27 December 2026 this was a thin market. Without a turnover at
+    all the asset's frame is no missing input either: nothing decides on it.
+    """
+    pytest.importorskip("pandas_ta")
+    for change in (_thin, lambda frame: frame.drop(columns="quote_volume")):
+        decision = _changed(change, "AEROUSDT_4h.csv")
+        assert decision["degradation"]["degraded"] is False, decision["degradation"]
+        assert decision["entry"]["floor_turnover"] == 16975.4127
+        assert decision["entry"]["long_signal_refusal"] is None
+        assert decision["exit"]["action"] == "NO-TRADE (TARGET TOO CLOSE)"
+
+
+def test_on_the_live_path_the_floor_is_asked_of_the_usdc_pair():
+    """
+    The second pinned decision as OKX would have served it: a trade; a thin
+    market; a coin OKX trades against USDT alone, which no one in the EEA can
+    buy there; and a USDC candle that OKX has not closed yet.
+    """
+    pytest.importorskip("pandas_ta")
+    import test_wrong_candles_are_read_for as entry2
+
+    frames = entry2._trade_set()
+    floor = frames["TESTUSDC_4h"]
+    decision = entry2._route(frames)
+    assert decision["exit"]["action"] == "CONSERVATIVE LONG", decision["explanation"]
+    assert decision["entry"]["floor_pair"] == "TESTUSDC"
+    assert decision["entry"]["floor_turnover"] == float(floor["quote_volume"].iloc[-1])
+    candle = decision["provenance"]["decision_candles"]["floor"]
+    assert candle["exchange_marked_closed"] is True and candle["forming_candles_dropped"] == 1
+    assert decision["provenance"]["fetch"]["effective_rows"]["floor"] == 30
+
+    decision = entry2._route(dict(frames, TESTUSDC_4h=_thin(floor.copy())))
+    assert decision["exit"]["action"] == THIN_MARKET, decision["explanation"]
+
+    for changed, why in (({"TESTUSDC_4h": None}, "51001"),
+                         ({"unmarked": ("TESTUSDC",)}, "not yet final")):
+        decision = entry2._route(dict(frames, **changed))
+        assert decision["exit"]["action"] == UNCONFIRMED, (why, decision["explanation"])
+        (missing,) = decision["degradation"]["missing_inputs"]
+        assert missing.startswith("the turnover the liquidity floor is read from, "
+                                  "TESTUSDC's") and why in missing, missing
 
 
 def test_on_the_engine_path_a_long_under_a_bearish_daily_trend_is_macro_against():

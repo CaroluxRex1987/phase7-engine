@@ -125,14 +125,12 @@ def test_the_same_spike_in_the_4h_frame_still_refuses():
     decision = _decision(frames)
     assert decision["degradation"]["degraded"] is True, decision["degradation"]
     assert decision["degradation"]["trading_authorized"] is False
-    # 20 December 2026: on seed 296's series (the trade fixture since entry
-    # 9's floor refused seed 32's) the spiked candle is one of the twenty
-    # gate 8's median is taken over, and lifts that median over the decision
-    # candle's volume, so gate 8 refuses with a WAIT before the degradation
-    # is applied; a WAIT names no side, so it stays the label. It was
-    # NO-TRADE (DEGRADED INPUT) on seed 32's. Either way no trade.
-    assert decision["exit"]["action"] == "WAIT", decision["exit"]["action"]
-    assert "no resumption candle yet" in decision["explanation"]["summary"]
+    # Every gate passes and the degradation is what refuses the side, as on
+    # seed 32's series. From 20 to 27 December 2026, on seed 296's, the spiked
+    # candle lifted gate 8's median over the decision candle's volume, so that
+    # gate answered first, with a WAIT. Either way no trade.
+    assert decision["exit"]["action"] == "NO-TRADE (DEGRADED INPUT)", (
+        decision["exit"]["action"])
     assert any(m.startswith("volume: ")
                for m in decision["degradation"]["missing_inputs"]), (
         decision["degradation"])

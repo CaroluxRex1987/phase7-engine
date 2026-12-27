@@ -150,16 +150,20 @@ class EntryBlock(TypedDict):
     # trend) and gate 7's (the liquidity floor) beside gates 3 to 5's.
     # `*_signal_refusal` is the NO-TRADE label of the first gate that side
     # does not pass -- SIGNAL UNCONFIRMED, MACRO AGAINST or THIN MARKET --
-    # and None when it passes them all. `quote_volume` is the decision
-    # candle's turnover in USDT and `liquidity_floor` the line it is set
-    # against. `trigger` is gate 8's price test for the direction's side;
-    # `trigger_volume` and `trigger_volume_median` are the decision candle's
-    # volume and the median of the twenty before it. Each of the last five
-    # is None when it was not measured, and `trigger` also when the
-    # direction is NEUTRAL and there is no side to read it for.
+    # and None when it passes them all. `floor_pair` is the coin's pair
+    # against USDC, `floor_turnover` its turnover, in USDC, in the decision
+    # candle's four hours, and `liquidity_floor` the line that is set against
+    # (27 December 2026; until then `quote_volume`, the decision candle's own
+    # turnover in USDT). `trigger` is gate 8's price test for the direction's
+    # side; `trigger_volume` and `trigger_volume_median` are the decision
+    # candle's volume and the median of the twenty before it. Each of these
+    # but the pair and the line is None when it was not measured, and
+    # `trigger` also when the direction is NEUTRAL and there is no side to
+    # read it for.
     long_signal_refusal: Any      # str, or None when no gate refuses the side
     short_signal_refusal: Any     # the same
-    quote_volume: Any             # float, or None when not measured
+    floor_pair: str
+    floor_turnover: Any           # float, or None when not measured
     liquidity_floor: float
     trigger: Any                  # bool, or None: not measured, or no side
     trigger_volume: Any           # float, or None when not measured
@@ -370,7 +374,7 @@ class ProvenanceBlock(TypedDict):
     canonical_format: int         # which serialisation produced those digests
     fetch: Dict[str, Any]         # requested vs effective parameters
     # FINDING 16, 26 September 2026 (Viktor's ruling, point 4). Per series --
-    # struct, macro, btc -- the candle the series decided on: open_time,
+    # struct, macro, btc, floor -- the candle the series decided on: open_time,
     # close_time, exchange_marked_closed, forming_candles_dropped, live_price,
     # basis. A series that never became usable is None. See
     # Phase7Engine._decision_candle in core/engine_core.py.

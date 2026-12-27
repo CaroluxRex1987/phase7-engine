@@ -57,7 +57,7 @@ import tempfile
 
 import pytest
 
-from conftest import REPO_ROOT
+from conftest import REPO_ROOT, write_floor_series
 
 ENGINE_DIRS = ("core", "data", "indicators", "models", "structure", "utils")
 ENGINE_FILES = ("main.py", "__init__.py")
@@ -92,13 +92,14 @@ def _default_symbol():
 
 def _make_pinned(dest):
     os.makedirs(dest)
-    for f in ("AEROUSDT_4h.csv", "AEROUSDT_1d.csv", "BTCUSDT_4h.csv"):
+    for f in ("AEROUSDT_4h.csv", "AEROUSDT_1d.csv", "BTCUSDT_4h.csv", "AEROUSDC_4h.csv"):
         shutil.copy2(os.path.join(PINNED, f), dest)
     default = _default_symbol()
     if default not in ("AEROUSDT", "TESTUSDT"):
         for tf in ("4h", "1d"):
             shutil.copyfile(os.path.join(PINNED, f"AEROUSDT_{tf}.csv"),
                             os.path.join(dest, f"{default}_{tf}.csv"))
+        write_floor_series(dest, default)
     for tf in ("4h", "1d"):
         with open(os.path.join(PINNED, f"AEROUSDT_{tf}.csv"), newline="") as fh:
             rows = list(csv.reader(fh))
@@ -114,6 +115,7 @@ def _make_pinned(dest):
             out.append(row)
         with open(os.path.join(dest, f"TESTUSDT_{tf}.csv"), "w", newline="") as fh:
             csv.writer(fh, lineterminator="\n").writerows(out)
+    write_floor_series(dest, "TESTUSDT")
     return dest
 
 

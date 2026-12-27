@@ -75,7 +75,7 @@ def _signals(side="long"):
     return generate_entry_signals(
         structure_regime="BULLISH TREND" if side == "long" else "BEARISH TREND",
         price_rsi_disagreement=False, disagreement_direction="NONE", adx=30.0,
-        macro_bias="NEUTRAL", quote_volume=50_000.0)
+        macro_bias="NEUTRAL", floor_turnover=50_000.0)
 
 
 def _gate9(quality, inside=False, regime="NORMAL RISK", side="LONG",
@@ -282,7 +282,7 @@ def test_an_earlier_gate_keeps_the_label_when_the_quality_would_also_fail():
     def signals(**kw):
         base = dict(structure_regime="BULLISH TREND", price_rsi_disagreement=False,
                     disagreement_direction="NONE", adx=30.0,
-                    macro_bias="NEUTRAL", quote_volume=50_000.0)
+                    macro_bias="NEUTRAL", floor_turnover=50_000.0)
         base.update(kw)
         return generate_entry_signals(**base)
 
@@ -291,7 +291,7 @@ def test_an_earlier_gate_keeps_the_label_when_the_quality_would_also_fail():
             ({"adx": 15.0}, SIGNAL_UNCONFIRMED),
             ({"structure_regime": "BEARISH TREND"}, SIGNAL_UNCONFIRMED),
             ({"macro_bias": "BEARISH"}, MACRO_AGAINST),
-            ({"quote_volume": 5.0}, THIN_MARKET)):
+            ({"floor_turnover": 5.0}, THIN_MARKET)):
         out = _evaluate(10.0, signals=signals(**kwargs))
         assert out["final_action"] == label, (kwargs, out["explanation"])
         assert not any("pullback to the average" in r
@@ -325,11 +325,11 @@ def test_no_sentence_before_gate_9_names_a_tier():
         _evaluate(80.0, inside=True, signals=generate_entry_signals(
             structure_regime="BULLISH TREND", price_rsi_disagreement=False,
             disagreement_direction="NONE", adx=30.0, macro_bias="BEARISH",
-            quote_volume=50_000.0)),
+            floor_turnover=50_000.0)),
         _evaluate(80.0, inside=True, signals=generate_entry_signals(
             structure_regime="BULLISH TREND", price_rsi_disagreement=False,
             disagreement_direction="NONE", adx=15.0, macro_bias="NEUTRAL",
-            quote_volume=50_000.0)),
+            floor_turnover=50_000.0)),
         _evaluate(80.0, inside=True,
                   trigger={"trigger": False, "trigger_volume": 1.0,
                            "trigger_volume_median": 2.0}),

@@ -382,7 +382,9 @@ FINGERPRINTED_MODULES = {
         # 8's lookback. Each decides which runs may trade, so each is in the
         # run-hash payload; adding them moves run_hash, and with it the
         # archive's file name.
-        "LIQUIDITY_FLOOR_USDT", "TRIGGER_VOLUME_LOOKBACK",
+        # 27 December 2026: LIQUIDITY_FLOOR_USDC, the same 10,000 read from
+        # the USDC pair's turnover, was LIQUIDITY_FLOOR_USDT.
+        "LIQUIDITY_FLOOR_USDC", "TRIGGER_VOLUME_LOOKBACK",
     ],
     "models.risk_model": [
         "ATR_STOP_MULT", "TARGET1_MULT", "TARGET2_MULT", "TARGET3_MULT",

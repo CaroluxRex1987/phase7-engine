@@ -14,9 +14,10 @@ PINNED_ENV_VAR = "PHASE7_PINNED_DATA"
 _OHLCV_COLUMNS = ["open", "high", "low", "close", "volume"]
 
 # REDESIGN, STAGE 1, 14 November 2026 (draft section 5). The candle's turnover
-# in the quote asset (USDT). fetch_ohlc() read it and dropped it until this
-# stage; it is kept now because the liquidity floor (gate 7, stage 3) is
-# measured on it.
+# in the pair's second coin, USDT or USDC. fetch_ohlc() read it and dropped it
+# until this stage; it is kept now because the liquidity floor (gate 7, stage 3)
+# is measured on it, since 27 December 2026 on the USDC pair's, and because the
+# turnover has to fit the prices (entry 2, validation.py).
 #
 # A live frame always carries it. A pinned file carries it or does not: the
 # column is kept when the file has it and is not computed when it does not
@@ -35,6 +36,10 @@ QUOTE_VOLUME_COLUMN = validation.QUOTE_VOLUME
 # trend would be read on other days than the 4h candles add up to.
 OKX_CANDLES = "/api/v5/market/candles"
 OKX_BARS = {"4h": "4H", "1d": "1Dutc"}
+
+# The coins a pair may be against. Every decision is made on the USDT pairs'
+# candles; the USDC pair's are asked for by the liquidity floor alone.
+OKX_QUOTES = ("USDT", "USDC")
 
 # The most candles OKX puts in one reply. The 4h frame, 450, takes two.
 OKX_PAGE = 300
@@ -56,9 +61,10 @@ EXCHANGE_TEXT_LIMIT = 300
 # last one's, and most of its candles open a little off the last close. Read
 # on 13,783 4h candles and 2,288 daily ones of the ten pairs and BTC against
 # USDT, 1 June to 26 December 2026: never more than 0.31%. One percent is
-# three times that. Like FINALITY_GRACE_SECONDS in validation.py, it decides
-# whether a run happens at all, not what it decides, so it is not in the
-# fingerprint.
+# three times that. The USDC pairs are not asked: they open up to 2.3% off, and
+# no price of theirs is read. Like FINALITY_GRACE_SECONDS in validation.py, it
+# decides whether a run happens at all, not what it decides, so it is not in
+# the fingerprint.
 CHAIN_TOLERANCE_PCT = 1.0
 
 # The record's `candles` attribute for a series served from pinned files. A
@@ -136,9 +142,10 @@ class DataFetcher:
         PHASE7_PINNED_DATA=tests/fixtures/pinned       # or by environment
 
     Files are named {SYMBOL}_{TIMEFRAME}.csv — AEROUSDT_4h.csv,
-    AEROUSDT_1d.csv, BTCUSDT_4h.csv. That covers all three series the engine
-    fetches (base, macro, BTC context); pinning only the base series would
-    leave two thirds of a run still depending on the network.
+    AEROUSDT_1d.csv, BTCUSDT_4h.csv, AEROUSDC_4h.csv. That covers all four
+    series the engine fetches (base, macro, BTC context and, since 27 December
+    2026, the liquidity floor's); pinning only the base series would leave the
+    rest of a run still depending on the network.
 
     TWO DELIBERATE CHOICES, both about failing loudly:
 
@@ -342,10 +349,10 @@ class DataFetcher:
     def _instrument(symbol):
         """
         A pair by OKX's name for it: "SUIUSDT" is "SUI-USDT". None for a name
-        that is not a coin against USDT, the only kind the engine asks for.
+        that is not a coin against one of OKX_QUOTES.
         """
         coin, against = str(symbol)[:-4], str(symbol)[-4:]
-        return f"{coin}-{against}" if coin and against == "USDT" else None
+        return f"{coin}-{against}" if coin and against in OKX_QUOTES else None
 
     def _page(self, instrument, bar, count, opened_before):
         """
@@ -539,7 +546,7 @@ class DataFetcher:
         if instrument is None or bar is None:
             return {"error": (
                 f"no candles asked for: {symbol!r} {timeframe!r}. The engine "
-                f"reads OKX's pairs against USDT, on "
+                f"reads OKX's pairs against {' and '.join(OKX_QUOTES)}, on "
                 f"{' and '.join(OKX_BARS)} candles."
             )}
 
@@ -622,10 +629,12 @@ class DataFetcher:
         # In this order, so that a missing, repeated or misplaced candle is
         # named as that, and not by the mark or the chain it also breaks. A
         # frame past the second check holds no candle without its mark, which
-        # is what `exchange_marked_closed` above says of it.
+        # is what `exchange_marked_closed` above says of it. The third is not
+        # asked of the USDC pairs. See CHAIN_TOLERANCE_PCT.
         problem = (validate_ohlcv(df, timeframe=timeframe, now=now_ts)
                    or self._unconfirmed(closed, dropped, timeframe, now_ts)
-                   or self._broken_chain(closed, dropped))
+                   or (self._broken_chain(closed, dropped)
+                       if instrument.endswith("-USDT") else None))
         if problem:
             return {"error": f"API data for {instrument} {bar} failed validation: {problem}"}
 

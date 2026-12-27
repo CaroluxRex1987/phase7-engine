@@ -12,7 +12,8 @@ these rows to its own. "AVAX 23 Dec 12:00" is a run of the project's scheduled t
 the opening time of the candle it decided on (UTC, 2026). Each run archived its candles. The archives
 used are in the repository, `tests/fixtures/recorded_runs/`, and not in your package. They hold MEXC's
 candles, which the engine read until 27 December 2026; it reads OKX's now. "Altered" is that AVAX run
-with some of its candles changed, a test, where no recorded run showed the part.
+with some of its candles changed, a test, where no recorded run showed the part. These runs have no
+candles of a USDC pair, so the liquidity floor is read from their own.
 
 First the engine's action with the part, then without it. Where the two are the same, the stop or
 the targets differ.
@@ -28,7 +29,7 @@ the targets differ.
 | Volume-spike guard | One candle's volume can outweigh the rest of the volume profile (R4) | altered: NO-TRADE (DEGRADED INPUT) → CONSERVATIVE SHORT |
 | Degraded run takes no trade | A reading that failed is not a reading that passed (R26) | altered: NO-TRADE (DEGRADED INPUT) → CONSERVATIVE SHORT |
 | EMA_50's slope | Direction: the slow average must move the trade's way (R6) | SOL 21 Dec 16:00: WAIT → NO-TRADE (SIGNAL UNCONFIRMED) |
-| EMA_20 against EMA_50 | Direction: the fast average must be on that side too (R6) | SOL 21 Dec 16:00: WAIT → SHORT |
+| EMA_20 against EMA_50 | Direction: the fast average must be on that side too (R6) | SOL 21 Dec 16:00: WAIT → NO-TRADE (TARGET TOO CLOSE) |
 | Risk check | No trade in EXTREME volatility (R25) | AERO 11 Dec 04:00: NO-TRADE (RISK TOO HIGH) → NO-TRADE (SIGNAL UNCONFIRMED) |
 | Stop under 0.2% | Ordinary movement would hit a stop this near | altered: NO-TRADE (RISK TOO HIGH) → NO-TRADE (SIGNAL UNCONFIRMED) |
 | 4h structure | The last closes must lean the trade's way (R10) | SUI 23 Dec 12:00: NO-TRADE (SIGNAL UNCONFIRMED) → CONSERVATIVE SHORT |
@@ -36,9 +37,10 @@ the targets differ.
 | ADX floor | No trade without a trend (R11) | AVAX 16 Dec 08:00: NO-TRADE (SIGNAL UNCONFIRMED) → SHORT |
 | Price/RSI disagreement | No trade when momentum points the other way (R12) | DOGE 23 Dec 16:00: NO-TRADE (SIGNAL UNCONFIRMED) → NO-TRADE (MACRO AGAINST) |
 | Daily trend | No LONG against the daily trend (R13, R14) | DOGE 24 Dec 04:00: NO-TRADE (MACRO AGAINST) → CONSERVATIVE LONG |
-| Liquidity floor | No trade where little is traded (R15) | altered: NO-TRADE (THIN MARKET) → CONSERVATIVE SHORT |
+| Liquidity floor | No trade where little is traded in the USDC pair (R15) | altered: NO-TRADE (THIN MARKET) → CONSERVATIVE SHORT |
 | Floor under Target 1 | No trade whose first target is not worth its cost (R16) | XRP 21 Dec 20:00: NO-TRADE (TARGET TOO CLOSE) → WAIT |
-| HVN in the way | Price may stall where most was traded (R17) | AVAX 23 Dec 16:00: NO-TRADE (HVN IN THE WAY) → WAIT |
+| Round-trip fee | What Target 1 is worth is what the fees leave of it (R16) | AVAX 23 Dec 16:00: NO-TRADE (TARGET TOO CLOSE) → NO-TRADE (HVN IN THE WAY) |
+| HVN in the way | Price may stall where most was traded (R17) | altered: NO-TRADE (HVN IN THE WAY) → CONSERVATIVE SHORT |
 | Trigger candle | The trend has resumed, not only paused (R18) | SUI 03 Dec 20:00: WAIT → SHORT |
 | Trigger volume | The resumption has volume behind it (R18) | SUI 12 Dec 08:00: WAIT → CONSERVATIVE SHORT |
 | Entry quality, distance | Entry near the averages, not after a run (R19) | AVAX 23 Dec 12:00: CONSERVATIVE SHORT → WAIT |
@@ -61,14 +63,12 @@ none has been measured.
   asks for a regime that only LOW and MEDIUM give.
 - **The stop limits of 8% (R25) and 15%.** Outside EXTREME volatility, which is refused in any case,
   no stop is over 6.5%.
-- **The fee of 0.10% (R16).** Stops are at most 2.4% in MEDIUM and at least 3.24% in HIGH, so no
-  Target 1 falls between 3.0% and 3.1%, where the fee would tell. It changes the printed figure.
 - **Guards no run gets to:** `RISK NOT ASSESSED`, `PLAN CONTRADICTS ACTION`, inputs that are not
   dictionaries (R8), and the second way of computing EMA, RSI and ATR, for when pandas_ta fails.
   Tests force each: `test_risk_verdict_is_read_not_assumed.py`, `test_direction_source.py`, the file
   above, `test_a_fallback_gives_pandas_tas_number.py`.
 
-The file above goes through the volatilities for the first three. By Item 16's words all of these are
+The file above goes through the volatilities for the first two. By Item 16's words all of these are
 findings. Whether each stays is the project owner's, and open.
 
 ## 3. Parts that inform, record or protect

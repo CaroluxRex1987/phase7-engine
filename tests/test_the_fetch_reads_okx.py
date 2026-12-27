@@ -159,8 +159,25 @@ def test_a_pair_okx_does_not_trade_is_an_error_in_okxs_words():
     assert len(asked) == 1
 
 
+def test_a_usdc_pair_is_read_like_the_others_and_not_held_to_the_last_close():
+    """
+    The liquidity floor's series (27 December 2026). USDC pairs open up to 2.3%
+    from the last close, and no price of theirs is read. A USDT pair with these
+    candles is refused.
+    """
+    rows = _rows(31)
+    rows[12][1], rows[12][3] = "98.0", "97.9"       # opens 2.1% under the close before it
+    series = {("SUI-USDC", "4H"): rows, ("SUI-USDT", "4H"): rows}
+    out, asked = _fetch(series, symbol="SUIUSDC", limit=31)
+    assert not isinstance(out, dict), out
+    assert [(a["instId"], a["bar"], a["limit"]) for a in asked] == [("SUI-USDC", "4H", 31)]
+    assert len(out) == 30 and out["quote_volume"].iloc[-1] == float(rows[-2][7])
+    out, _ = _fetch(series, limit=31)
+    assert "open more than 1% from where the candle before closed" in _error(out)
+
+
 def test_a_name_the_engine_has_no_okx_name_for_is_refused_unasked():
-    for symbol, timeframe in (("SUIUSDC", "4h"), ("USDT", "4h"), ("SUI", "4h"), (None, "4h"),
+    for symbol, timeframe in (("SUIEUR", "4h"), ("USDT", "4h"), ("SUI", "4h"), (None, "4h"),
                               ("SUIUSDT", "4H"), ("SUIUSDT", "1D"), ("SUIUSDT", "1h")):
         out, asked = _fetch({}, symbol=symbol, timeframe=timeframe)
         assert "no candles asked for" in _error(out) and asked == [], (symbol, timeframe, out)

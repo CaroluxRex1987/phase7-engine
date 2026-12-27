@@ -128,6 +128,11 @@ def _broken_open(df):
     df.loc[df.index[-9], "open"] = df["low"].iloc[-9]       # 2.2% under the close before it
 
 
+def _node_in_the_way(df):
+    """One candle, all of it between the close and Target 1, with thirty times its volume."""
+    df.loc[df.index[-94], ["volume", "quote_volume"]] *= 30.0
+
+
 def _calm(share):
     """Every price drawn toward the last close, `share` of its distance kept."""
     def alter(df):
@@ -144,13 +149,14 @@ NONE, WAIT, LONG, SHORT = "no decision", "WAIT", "CONSERVATIVE LONG", "CONSERVAT
 RISK, UNCONFIRMED = "NO-TRADE (RISK TOO HIGH)", "NO-TRADE (SIGNAL UNCONFIRMED)"
 MACRO, CLOSE = "NO-TRADE (MACRO AGAINST)", "NO-TRADE (TARGET TOO CLOSE)"
 THIN, DEGRADED = "NO-TRADE (THIN MARKET)", "NO-TRADE (DEGRADED INPUT)"
+HVN = "NO-TRADE (HVN IN THE WAY)"
 TRADE, AERO = "avaxusdt_4h_91b7385c1738e1d9", "aerousdt_4h_7c4b2c5f2667a550"
 SOL = "solusdt_4h_697f1a32ef3b20f2"
 
 RECORDED = (
     ("Closed candles only", TRADE, _any_candle, SHORT, THIN),
     ("EMA_50's slope", SOL, _direction("slope"), WAIT, UNCONFIRMED),
-    ("EMA_20 against EMA_50", SOL, _direction("order"), WAIT, "SHORT"),
+    ("EMA_20 against EMA_50", SOL, _direction("order"), WAIT, CLOSE),
     ("Risk check", AERO, _around(RiskModel, "validate_risk_parameters", lambda real: lambda self, **k: (True, "OK", real(self, **k)[2])), RISK, UNCONFIRMED),
     ("4h structure", "suiusdt_4h_332d8ebf6e4c5602", _confirmation("structure"), UNCONFIRMED, SHORT),
     ("Structure's dead band", "linkusdt_4h_26414519f22c5248", _set(StructureEngine, "REGIME_DEAD_BAND", 0.0), UNCONFIRMED, MACRO),
@@ -158,7 +164,7 @@ RECORDED = (
     ("Price/RSI disagreement", "dogeusdt_4h_9cdc4f0b4f26dd76", _confirmation("disagreement"), UNCONFIRMED, MACRO),
     ("Daily trend", "dogeusdt_4h_3b7ace0e89b46727", _around(entry_model, "_signal_refusals", lambda real: lambda *a, **k: real(*a, **dict(k, macro_bias="NEUTRAL"))), MACRO, LONG),
     ("Floor under Target 1", "xrpusdt_4h_5942b84a3687a467", _no_gate("_apply_target_floor_gate"), CLOSE, WAIT),
-    ("HVN in the way", "avaxusdt_4h_6f904d00e0f812bc", _no_gate("_apply_hvn_gate"), "NO-TRADE (HVN IN THE WAY)", WAIT),
+    ("Round-trip fee", "avaxusdt_4h_6f904d00e0f812bc", _set(risk_model, "ROUND_TRIP_FEE_PCT", 0.0), CLOSE, HVN),
     ("Trigger candle", "suiusdt_4h_ef826280fe6dcd35", _answer(entry_model, "read_trigger", "trigger", lambda out: True), WAIT, "SHORT"),
     ("Trigger volume", "suiusdt_4h_08d025c2f54f3acd", _answer(entry_model, "read_trigger", "trigger_volume_median", lambda out: 0.0), WAIT, SHORT),
     ("Entry quality, distance", TRADE, _answer(engine_core, "calculate_entry_quality", "score", lambda out: out["hvn_pts"]), SHORT, WAIT),
@@ -177,7 +183,8 @@ CHANGED = (
     ("Volume-spike guard", _spike, _set(indicators, "SPIKE_RATIO", 1e9), DEGRADED, SHORT),
     ("Degraded run takes no trade", _spike, _set(DecisionModel, "_apply_degradation", lambda self, missing, action, reasons: action), DEGRADED, SHORT),
     ("Stop under 0.2%", _calm(0.03), _set(risk_model, "MIN_STOP_DISTANCE_PCT", 0.0), RISK, UNCONFIRMED),
-    ("Liquidity floor", _thin, _set(entry_model, "LIQUIDITY_FLOOR_USDT", 0.0), THIN, SHORT),
+    ("Liquidity floor", _thin, _set(entry_model, "LIQUIDITY_FLOOR_USDC", 0.0), THIN, SHORT),
+    ("HVN in the way", _node_in_the_way, _no_gate("_apply_hvn_gate"), HVN, SHORT),
     ("Stop factor, LOW", _calm(0.2), _set(risk_model, "VOL_MULT_LOW", 1.0), UNCONFIRMED, UNCONFIRMED),
 )
 
@@ -185,7 +192,11 @@ CHANGED = (
 # --- the comparison -----------------------------------------------------------
 
 def _frames(run):
-    """A recorded run's three series, under the names entry2._route reads."""
+    """
+    A recorded run's three series, under the names entry2._route reads. They
+    were recorded before the liquidity floor was read from the USDC pair, so
+    their own candles stand in for it, as _route says.
+    """
     path = os.path.join(RUNS, f"{run}.json.gz")
     assert lineage.verify_archive(path) == {"struct": True, "macro": True, "btc": True}
     with gzip.open(path) as fh:
@@ -251,11 +262,13 @@ def test_the_exchanges_mark_taken_out_lets_an_unmarked_candle_decide():
 
 def test_what_the_list_says_cannot_change_an_outcome_cannot():
     """
-    ATR from 0.01% to 20% of the price, both sides: lifting the 8% limit, the
-    15% limit or the fee never changes whether the risk check and the floor
-    pass, and what they pass is never in a regime AGGRESSIVE asks for.
+    ATR from 0.01% to 20% of the price, both sides: lifting the 8% limit or the
+    15% limit never changes whether the risk check and the floor pass, and what
+    they pass is never in a regime AGGRESSIVE asks for. The fee stood beside the
+    two limits until 27 December 2026; at 0.40% it decides for every Target 1
+    from 3% to 3.4% away, and the table above has a run of it.
     """
-    model, regimes = RiskModel(), set()
+    model, regimes, by_the_fee = RiskModel(), set(), []
     for step in range(1, 2001):
         atr = step / 100.0
         _, state = bias_engine.calculate_dynamic_regime(
@@ -271,13 +284,16 @@ def test_what_the_list_says_cannot_change_an_outcome_cannot():
                 return valid, valid and net >= risk_model.T1_NET_FLOOR_PCT, regime
 
             whole = read()
-            for name, lifted in (("REGIME_EXTREME_STOP_PCT", 1e9),
-                                 ("MAX_STOP_DISTANCE_PCT", 1e9), ("ROUND_TRIP_FEE_PCT", 0.0)):
-                with patch.object(risk_model, name, lifted):
+            for name in ("REGIME_EXTREME_STOP_PCT", "MAX_STOP_DISTANCE_PCT"):
+                with patch.object(risk_model, name, 1e9):
                     assert read()[:2] == whole[:2], (name, atr, side)
+            with patch.object(risk_model, "ROUND_TRIP_FEE_PCT", 0.0):
+                if read()[:2] != whole[:2]:
+                    by_the_fee.append(round(abs(t1 - 100.0), 4))
             if whole[1]:
                 regimes.add(whole[2])
     assert regimes == {"HIGH VOLATILITY RISK"}
+    assert 3.0 <= min(by_the_fee) and max(by_the_fee) < 3.4, by_the_fee
 
 
 def test_two_lines_of_the_list_no_other_test_shows():

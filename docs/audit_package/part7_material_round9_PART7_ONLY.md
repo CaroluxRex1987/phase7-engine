@@ -2,8 +2,8 @@
 
 *Written for round 9 on 21 December 2026 by Claude, under the project owner's delegation of
 this audit, and corrected on 23 December, after a reader from another lab had compared it with
-the source; on 24 December, in Sections 1 and 5 and in K6, K7 and K12; and on 25 December, in
-Section 4 and with K13. Section 12 of your instruction said the second message would describe a
+the source; on 24 December, in Sections 1 and 5 and in K6, K7 and K12; on 25 December, in
+Section 4 and with K13; and on 27 December, in K12. Section 12 of your instruction said the second message would describe a
 document the project wrote for the Part 7 pass. This is it. Rounds 7 and 8 had a document of the
 same kind, about the engine before its redesign; only round 8's reviewer was sent one.*
 
@@ -21,7 +21,9 @@ says which.
 Every citation below gives the file's own line number and quotes the line, as in your
 instruction. They were read at `8dcd61a`, 23 December 2026, and again on 24 December in the four
 files that the fix under K6 changed. On 25 December, at `bb19b51`, all of them held, and the four
-defects of 3.1 were as described: H6, H7 and H8 by the parse tree, H3 by a run.
+defects of 3.1 were as described: H6, H7 and H8 by the parse tree, H3 by a run. On 27 December the
+engine's candles, its liquidity floor and its fee were changed; the lines that had moved were
+found again by their quotations, and the four were as described, read in the same two ways.
 
 ---
 
@@ -143,8 +145,8 @@ need a caller other than the engine.
 - **K4. An absent degradation list reads as a complete run.** `models/decision_model.py:153`
   (`degradation = list(degradation) if degradation else []`). The engine always passes the
   list; only a direct caller, such as a test, can leave it out.
-- **K5. One value recorded under two names.** `core/engine_core.py:1018`
-  (`detailed_bias = raw_bias`), and Bitcoin's, `core/engine_core.py:1184`
+- **K5. One value recorded under two names.** `core/engine_core.py:1025`
+  (`detailed_bias = raw_bias`), and Bitcoin's, `core/engine_core.py:1191`
   (`btc_detailed_bias = btc_raw_bias`). The two differed until the redesign.
 - **K6. One log line names an action and does not say that it is untested.** Given a bias, an
   entry or a risk that is not a dictionary, `evaluate()` answers WAIT and logs
@@ -180,19 +182,20 @@ need a caller other than the engine.
   nothing in the record says so. The number is the same; on which runs it happened cannot be
   told afterwards.
 - **K11. Live and pinned runs share three outputs.** The chart has one name for both,
-  `core/engine_core.py:1720` (`config.CHART_DIR, f"chart_{symbol}_{timeframe}.png"),`), so a
+  `core/engine_core.py:1751` (`config.CHART_DIR, f"chart_{symbol}_{timeframe}.png"),`), so a
   pinned run overwrites the pair's live chart. The process log and the simulator's folder are
   shared too. The decision log, the failure log, the archive and Exit Watch's saved state are
   not. Nothing in the engine reads the three back.
-- **K12. Three rules cannot change an outcome:** the stop limits of 8% and 15%, and the fee. Section
-  2 of the list of parts you were given says why. The 15% limit was known and kept as a backstop
-  since October; the other two were found making that list, 24 December 2026.
+- **K12. Two rules cannot change an outcome:** the stop limits of 8% and 15%. Section 2 of the list
+  of parts you were given says why. The 15% limit was known and kept as a backstop since October; the
+  other was found making that list, 24 December 2026. The fee was a third until 27 December, when it
+  went from 0.10% to 0.40%.
 - **K13. A panel that cannot be printed is lost, and the run ends as a success.** The panel's first
   line holds a hyphen, U+2011, from `core/config.py:11`
   (`engine_version = "Phase‑7 Structural Quant Engine v1.0"`), that Windows's usual encoding,
-  cp1252, does not have. Sent to a file in that encoding, `core/panel_render.py:1181`
+  cp1252, does not have. Sent to a file in that encoding, `core/panel_render.py:1182`
   (`print(panel)`) raises. The handler writes one error line in the panel's place,
-  `core/panel_render.py:1187` (`print(f"\n[ERROR] Panel rendering failed: {e}")`), and a line in the
+  `core/panel_render.py:1188` (`print(f"\n[ERROR] Panel rendering failed: {e}")`), and a line in the
   process log, and `main.py` still answers 0. The decision record is written before the panel, and is
   whole. Found on 25 December 2026 by giving Python that encoding on Linux; not seen on Windows.
 

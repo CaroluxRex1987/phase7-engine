@@ -209,7 +209,7 @@ def test_the_gate_and_the_exit_watch_read_what_the_trend_readings_write():
         structure_regime="BULLISH TREND",
         price_rsi_disagreement=trend["price_rsi_disagreement"],
         disagreement_direction=trend["disagreement_direction"],
-        adx=trend["adx"], macro_bias="NEUTRAL", quote_volume=50_000.0)
+        adx=trend["adx"], macro_bias="NEUTRAL", floor_turnover=50_000.0)
     assert signals["long_signal_blockers"] == [
         "a bearish price/RSI disagreement over four candles points against "
         "the trade"], signals

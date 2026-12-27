@@ -155,7 +155,7 @@ def test_the_blockers_say_what_is_compared():
     # The redesign's stage 3, 15 November 2026: the signal also reads the
     # daily trend and the candle's turnover (gates 6 and 7). Both are given
     # passing values, so the divergence's sentence is the whole list.
-    passes = {"macro_bias": "NEUTRAL", "quote_volume": 50_000.0}
+    passes = {"macro_bias": "NEUTRAL", "floor_turnover": 50_000.0}
     assert signal_blockers("LONG", "BULLISH TREND", True, "BEARISH", adx=30.0,
                            **passes) == [
         "a bearish price/RSI disagreement over four candles points against "

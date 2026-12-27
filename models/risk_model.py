@@ -142,11 +142,12 @@ MIN_STOP_DISTANCE_PCT = 0.2    # tighter than this sits inside market noise
 # t1_net_percent() below. Both decide which runs may trade, so both are in the
 # run-hash payload (core/decision_log.py).
 T1_NET_FLOOR_PCT = 3.0
-# Viktor's ruling of 01:11 on 20 December 2026, by agreeing to Claude's
-# suggestion: MEXC's standard spot taker fee, 0.05% on the entry and 0.05% on
-# the exit. Counted over the exchange's zero-fee programme, which may be a
-# promotion, and as taker on both fills. His own fills were not checked.
-ROUND_TRIP_FEE_PCT = 0.10
+# OKX Europe's, 0.20% on the entry and 0.20% on the exit, for an account that
+# trades spot alone: its own page of fees, read on 26 December 2026 (DECISIONS,
+# "Ruling, 26 December 2026 -- the engine's prices come from OKX Europe ...",
+# point 2, and the ruling after it). As taker on both fills. It was MEXC's,
+# 0.10, from 20 to 27 December.
+ROUND_TRIP_FEE_PCT = 0.40
 
 
 def t1_net_percent(side, current_price, target_t1) -> Optional[float]:
@@ -159,7 +160,7 @@ def t1_net_percent(side, current_price, target_t1) -> Optional[float]:
 
     "Net of fees" is the distance less one round trip, not two fees and a
     spread (Claude's reading in the ruling of 18 December). On spot a SHORT
-    is a sale to USDT, and Target 1 the price the coin is bought back at; the
+    is a sale, and Target 1 the price the coin is bought back at; the
     sale and the buy-back are two fills like a LONG's, so the same fee is
     taken off the same distance (Claude's reading of "both sides", Viktor's
     to reverse). A Target 1 on the wrong side of the price gives a negative

@@ -168,7 +168,7 @@ def test_a_run_can_be_rebuilt_from_its_own_archive_and_gives_the_same_decision()
         rebuilt_dir = os.path.join(work, "rebuilt")
         os.makedirs(rebuilt_dir)
         wanted = {"struct": "AEROUSDT_4h.csv", "macro": "AEROUSDT_1d.csv",
-                  "btc": "BTCUSDT_4h.csv"}
+                  "btc": "BTCUSDT_4h.csv", "floor": "AEROUSDC_4h.csv"}
         for name, filename in wanted.items():
             frame = payload["frames"].get(name)
             assert frame, f"the archive holds no {name} frame"
@@ -822,6 +822,7 @@ def test_a_real_run_s_archive_matches_its_decision_log_record():
         assert len(records) == 1
         result = lineage.verify_against_record(archived, records[-1])
         assert result == {"run_hash": True,
-                          "frames": {"btc": True, "macro": True, "struct": True}}, result
+                          "frames": {"btc": True, "floor": True, "macro": True,
+                                     "struct": True}}, result
     finally:
         shutil.rmtree(work, ignore_errors=True)

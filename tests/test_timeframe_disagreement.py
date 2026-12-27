@@ -108,22 +108,38 @@ def _series(rows, turn_at, start, peak, move, rising_first):
     })
 
 
+def _write_floor(directory, struct):
+    """
+    The USDC series the liquidity floor is read from: the 4h series' last forty
+    candles at a quarter of the volume. It is conftest.write_floor_series's rule,
+    written here because docs/build/build_audit_package.py imports this file
+    outside pytest to make the audit package's second run. There conftest is not
+    to be had, and importing it would move the log folder that run writes to.
+    """
+    floor = struct.iloc[-40:].copy()
+    floor["volume"] = [round(float(v) / 4, 4) for v in floor["volume"]]
+    floor["quote_volume"] = [round(float(v) * float(c), 4)
+                             for v, c in zip(floor["volume"], floor["close"])]
+    floor.to_csv(os.path.join(directory, f"{SYMBOL[:-4]}USDC_{TIMEFRAME}.csv"), index=False)
+
+
 def _write_set(directory, rising_first):
-    """The three files the pinned loader reads, all derived from one series."""
+    """The four files the pinned loader reads, all derived from one series."""
     import numpy as np
 
     base = (_series(450, 396, 0.42, 1.00, 0.14, True) if rising_first
             else _series(450, 396, 1.00, 0.42, 0.16, False))
-    # The redesign's stage 3, 15 November 2026: gate 7 reads quote_volume on
-    # the series under analysis, and a frame without it is a degraded run,
+    # The redesign's stage 3, 15 November 2026: gate 7 reads a turnover, since
+    # 27 December 2026 the USDC series', and a run without one is degraded,
     # which authorises no trade. Left that way, every "cannot produce a
     # LONG/SHORT" test below would pass on the degradation. So the 4h series
-    # carries the column, volume x close as the golden test's does; the
-    # macro and BTC series do not, as in a live run's record.
+    # carries the column, volume x close as the golden test's does, and the
+    # USDC series is made from it; the macro and BTC series carry none.
     struct = base.copy()
     struct["quote_volume"] = [round(float(v) * float(c), 4)
                               for v, c in zip(base["volume"], base["close"])]
     struct.to_csv(os.path.join(directory, f"{SYMBOL}_{TIMEFRAME}.csv"), index=False)
+    _write_floor(directory, struct)
 
     # Six 4h candles make one day -- a real aggregate, so the macro read is of
     # the same market rather than of a differently-shaped invention.
@@ -318,9 +334,10 @@ def test_the_engine_still_reaches_a_side_when_the_timeframes_agree():
     import numpy as np
 
     # THE REDESIGN'S STAGE 3, 15 November 2026. A side now also needs the
-    # liquidity floor (gate 7), which reads quote_volume, and a resumption
+    # liquidity floor (gate 7), which reads a turnover, and a resumption
     # candle with volume over its median (gate 8). So the rally's 4h series
-    # carries quote_volume, volume x close as the golden test's does, and it
+    # carries quote_volume, volume x close as the golden test's does, the USDC
+    # series the floor is read from since 27 December is made from it, and it
     # is cut at 439 candles, where the last one closes above its open and
     # the previous close on a volume 5.6% over the median of the twenty
     # before it (128,929 against 122,084). Until this stage the cut was at
@@ -340,6 +357,7 @@ def test_the_engine_still_reaches_a_side_when_the_timeframes_agree():
             struct["quote_volume"] = [round(float(v) * float(c), 4)
                                       for v, c in zip(base["volume"], base["close"])]
             struct.to_csv(os.path.join(pinned, f"{SYMBOL}_{TIMEFRAME}.csv"), index=False)
+            _write_floor(pinned, struct)
             groups = base.index // 6
             base.groupby(groups).agg(
                 timestamp=("timestamp", "first"), open=("open", "first"),
@@ -404,12 +422,12 @@ def test_the_engine_still_reaches_a_side_when_the_timeframes_agree():
     assert entry["long_signal_refusal"] is None
     assert entry["trigger"] is True, entry
     assert entry["trigger_volume"] > entry["trigger_volume_median"], entry
-    assert entry["quote_volume"] > entry["liquidity_floor"], entry
+    assert entry["floor_turnover"] > entry["liquidity_floor"], entry
     assert decision["risk"]["risk_valid"] is True
 
     # 20 DECEMBER 2026, entry 9: the floor under Target 1 sits after gate 7
     # and before gate 8, and this rally is calm -- its plan's Target 1 nets
-    # 1.14% after the 0.10% fee, under the floor of 3% (Linux sandbox) -- so
+    # 0.84% after the 0.40% fee, under the floor of 3% (Linux sandbox) -- so
     # the floor refuses it, before gates 8 and 9. That is still read off how
     # far the run got: gates 3 to 7 confirmed the long (the sentence below
     # is written only for a side the ladder chose, so an always-WAIT ladder

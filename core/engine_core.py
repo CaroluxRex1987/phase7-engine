@@ -67,6 +67,12 @@ DECISION_TIMEFRAME = "4h"
 # What the 4h frame records for them, and why, is in section 2 of run().
 STRUCT_SUPERTREND_COLUMNS = ("SuperTrend", "ST_Direction")
 
+# 27 December 2026: what the coin is traded against in the pair whose turnover
+# the liquidity floor is read from. SUIUSDT is decided on, and SUIUSDC's
+# turnover says whether a customer in the EEA could have traded it. See gate 7
+# in run(), and above LIQUIDITY_FLOOR_USDC in models/entry_model.py.
+FLOOR_QUOTE = "USDC"
+
 
 # ============================================================
 # VALIDATION'S TWO PARTS -- volume_agreement REMOVED, macro_agreement
@@ -596,7 +602,7 @@ class Phase7Engine:
 
         # FINDING 16: the decision candle of each series, filled in as each
         # series is fetched and recorded in provenance. See _decision_candle.
-        decision_candles = {"struct": None, "macro": None, "btc": None}
+        decision_candles = {"struct": None, "macro": None, "btc": None, "floor": None}
 
         try:
             # 1. FETCH EXECUTION DATA
@@ -645,6 +651,7 @@ class Phase7Engine:
             # them different.
             raw_macro = None
             raw_btc = None
+            raw_floor = None
             # AUDIT FINDING 6 requires the fetch parameters actually used to
             # be recoverable. Bound to a name and then both passed and
             # recorded, so the call and the record cannot disagree -- a
@@ -1253,7 +1260,7 @@ class Phase7Engine:
             # read, which the gate refuses). See MIN_TREND_ADX there.
             #
             # THE REDESIGN'S STAGE 3, 15 November 2026: gates 6 and 7 read
-            # here too (models/entry_model.py, above LIQUIDITY_FLOOR_USDT).
+            # here too (models/entry_model.py, above LIQUIDITY_FLOOR_USDC).
             #
             # Gate 6 reads the daily trend. macro_bias is one of three words
             # on every path above, and a read that failed is already a
@@ -1264,27 +1271,50 @@ class Phase7Engine:
                 degradation.append(
                     f"daily trend (recorded as {macro_bias!r}, which is not "
                     f"BULLISH, BEARISH or NEUTRAL)")
-            # Gate 7 reads the decision candle's turnover in USDT. Until this
-            # stage a frame without quote_volume was a frame as before (stage
-            # 1's second reading); now the gate reads the column, so its
-            # absence is a missing input: the run is degraded, the turnover
-            # is recorded as None, and nothing is computed from volume x
-            # close in its place (the draft's section 5, version 1).
-            decision_quote_volume = self._decision_bar_value(df_struct, "quote_volume")
-            if decision_quote_volume is not None and decision_quote_volume < 0.0:
-                decision_quote_volume = None
-            if decision_quote_volume is None:
+            # Gate 7 reads the turnover of the coin's pair against USDC in the
+            # decision candle's four hours: the second half of the move to OKX,
+            # 27 December 2026 (DECISIONS, "Ruling, 26 December 2026 -- NEAR,
+            # UNI and PEPE ...", point 3, and "Decision, 27 December 2026 -- the
+            # liquidity floor ..."). Until then it read the quote_volume of the
+            # frame decided on.
+            #
+            # It is a series of its own, so it is hashed, archived and recorded
+            # like the other three, and it is read only where its last closed
+            # candle is the decision candle. Thirty closed candles are asked
+            # for and one is read; the others are what validation checks it
+            # against. A turnover that cannot be read is a missing input: the
+            # run is degraded, the turnover is recorded as None, and neither
+            # the USDT pair's nor volume x close takes its place (the draft's
+            # section 5, version 1).
+            floor_pair = symbol.upper()[:-4] + FLOOR_QUOTE
+            floor_limit = 31
+            floor_turnover = None
+            df_floor = data_fetcher.get_tf(floor_pair, timeframe, limit=floor_limit)
+            if self._validate_dataframe(df_floor, required_base_cols + ["quote_volume"],
+                                        "liquidity floor data"):
+                raw_floor = df_floor.copy()  # AUDIT FINDING 6 -- see raw_struct above
+                decision_candles["floor"] = self._decision_candle(df_floor, timeframe)
+                if raw_floor.index[-1] == raw_struct.index[-1]:
+                    floor_turnover = self._decision_bar_value(raw_floor, "quote_volume")
+                    floor_problem = "it is not a number"
+                else:
+                    floor_problem = (f"its last closed candle opened {raw_floor.index[-1]}, "
+                                     f"and the decision candle opened {raw_struct.index[-1]}")
+            else:
+                floor_problem = ((df_floor.attrs.get("fetch_error") if df_floor is not None else None)
+                                 or "too few candles, or candles without a turnover")
+            if floor_turnover is None:
                 degradation.append(
-                    "quote_volume (the decision candle's turnover in USDT "
-                    "was not measured) -- the liquidity floor could not be "
-                    "read")
+                    f"the turnover the liquidity floor is read from, "
+                    f"{floor_pair}'s in the decision candle's hours, was not "
+                    f"measured: {floor_problem}")
             signals = generate_entry_signals(
                 structure_regime=structure_regime,
                 price_rsi_disagreement=trend["price_rsi_disagreement"],
                 disagreement_direction=trend["disagreement_direction"],
                 adx=trend["adx"],
                 macro_bias=macro_bias,
-                quote_volume=decision_quote_volume,
+                floor_turnover=floor_turnover,
             )
             long_signal = signals["long_signal"]
             short_signal = signals["short_signal"]
@@ -1409,8 +1439,9 @@ class Phase7Engine:
                 # side would be refused with, and what gates 7 and 8 read.
                 "long_signal_refusal": signals["long_signal_refusal"],
                 "short_signal_refusal": signals["short_signal_refusal"],
-                "quote_volume": decision_quote_volume,
-                "liquidity_floor": entry_model.LIQUIDITY_FLOOR_USDT,
+                "floor_pair": floor_pair,
+                "floor_turnover": floor_turnover,
+                "liquidity_floor": entry_model.LIQUIDITY_FLOOR_USDC,
                 "trigger": trigger_reading["trigger"],
                 "trigger_volume": trigger_reading["trigger_volume"],
                 "trigger_volume_median": trigger_reading["trigger_volume_median"],
@@ -1735,6 +1766,7 @@ class Phase7Engine:
                 "struct": lineage.frame_hash(raw_struct),
                 "macro": lineage.frame_hash(raw_macro),
                 "btc": lineage.frame_hash(raw_btc),
+                "floor": lineage.frame_hash(raw_floor),
             }
             # Entry 42 (11 December 2026): the snapshot records this run's
             # pair, not config.SYMBOL, which only main.py set to the pair run.
@@ -1803,7 +1835,8 @@ class Phase7Engine:
             pruned = []
             try:
                 archive_path = lineage.write_archive(
-                    {"struct": raw_struct, "macro": raw_macro, "btc": raw_btc},
+                    {"struct": raw_struct, "macro": raw_macro, "btc": raw_btc,
+                     "floor": raw_floor},
                     records_dir, symbol, timeframe, run_id,
                     meta={
                         "engine_version": config.engine_version,
@@ -1871,6 +1904,7 @@ class Phase7Engine:
                     "struct": self._frame_summary(raw_struct, input_hashes["struct"]),
                     "macro": self._frame_summary(raw_macro, input_hashes["macro"]),
                     "btc": self._frame_summary(raw_btc, input_hashes["btc"]),
+                    "floor": self._frame_summary(raw_floor, input_hashes["floor"]),
                 },
                 "indicators_at_decision_bar": self._decision_bar_row(df_struct),
                 # ENTRIES 61 AND 67, 18 December 2026: what the daily frame
@@ -2007,10 +2041,12 @@ class Phase7Engine:
                         # say which happened.
                         "requested_limit": limit,
                         "macro_requested_limit": macro_limit,
+                        "floor_requested_limit": floor_limit,
                         "effective_rows": {
                             "struct": int(len(raw_struct)) if raw_struct is not None else 0,
                             "macro": int(len(raw_macro)) if raw_macro is not None else 0,
                             "btc": int(len(raw_btc)) if raw_btc is not None else 0,
+                            "floor": int(len(raw_floor)) if raw_floor is not None else 0,
                         },
                         # B6: decision_log.write() reads this field and
                         # `source` above to choose the log; a record goes in

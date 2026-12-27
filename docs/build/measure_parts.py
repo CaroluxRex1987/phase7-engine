@@ -9,7 +9,8 @@ It decides again on every archive in the folder given (the engine's
 logs/archive), with today's code: once whole, then once without each part named
 in WITHOUT, and counts the runs in which the action, the entry, the stop or the
 targets differ. An archive without quote_volume (from before the redesign's
-stage 1 ran live) is skipped and counted.
+stage 1 ran live) is skipped and counted. One without the USDC pair's candles
+(from before 27 December 2026) has its own candles read for the liquidity floor.
 
 To do that some 25,000 times it takes shortcuts: the indicators and the
 structure of a frame are computed once and reused, the candles go in as a pinned
@@ -154,7 +155,7 @@ WITHOUT = {
     "Price/RSI disagreement": _confirmation("disagreement"),
     "Daily trend": _around(entry_model, "_signal_refusals",
                            lambda real: lambda *a, **k: real(*a, **dict(k, macro_bias="NEUTRAL"))),
-    "Liquidity floor": _set(entry_model, "LIQUIDITY_FLOOR_USDT", 0.0),
+    "Liquidity floor": _set(entry_model, "LIQUIDITY_FLOOR_USDC", 0.0),
     "Floor under Target 1": _gate("_apply_target_floor_gate"),
     "its fee alone": _set(risk_model, "ROUND_TRIP_FEE_PCT", 0.0),
     "HVN in the way": _gate("_apply_hvn_gate"),
@@ -182,6 +183,8 @@ WITHOUT = {
 def _load(self, directory, symbol, timeframe, limit):
     if symbol.upper() == "BTCUSDT" and FRAMES["symbol"] != "BTCUSDT":
         name = "btc"
+    elif symbol.upper().endswith(engine_core.FLOOR_QUOTE) and FRAMES.get("floor") is not None:
+        name = "floor"
     else:
         name = "macro" if timeframe == config.MACRO_TIMEFRAME else "struct"
     if FRAMES[name] is None:
@@ -220,7 +223,7 @@ def measure(archives, results, shard=0, shards=1, seconds=1e9):
             FRAMES.clear()
             MEMO.clear()
             FRAMES["symbol"] = name.split("_4h_")[0].upper()
-            for key in ("struct", "macro", "btc"):
+            for key in ("struct", "macro", "btc", "floor"):
                 frame = stored["frames"].get(key)
                 FRAMES[key] = lineage.rebuild_frame(frame["canonical"]) if frame else None
             row = {"file": name}

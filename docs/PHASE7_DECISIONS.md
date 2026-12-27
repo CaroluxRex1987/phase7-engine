@@ -13975,6 +13975,39 @@ either exchange, and one day that did not add up would refuse its pair for the 7
 than 1%. How soon after its end OKX marks a candle is not measured: if it is later than five minutes, the scheduled runs
 are refused.
 
+## Decision, 27 December 2026 — the liquidity floor is read from the USDC pair's candle of the decision's four hours or not at all; and at 0.40% the fee decides on some candles
+
+*Claude's, his to reverse, under point 3 of "Ruling, 26 December 2026 — NEAR, UNI and PEPE …" and point 2 of "Ruling,
+26 December 2026 — the engine's prices come from OKX Europe …". It is the second of the move's two commits.*
+
+1. **A fourth series.** A run asks OKX for thirty closed 4h candles of the coin's pair against USDC and reads the turnover
+   of one, that of the decision candle's four hours. The series is checked, hashed, archived and recorded like the other
+   three. It is thirty candles and not one so that the checks have something to read, and so that the archives keep the
+   USDC candles beside the ones decided on. It is not held to the 1% of the last close: USDC pairs open up to 2.3% off,
+   and no price of theirs is read.
+2. **Not read is not thin.** When OKX does not trade that pair, or the fetch fails, or the candle has no mark yet, or the
+   last closed candle is another one, the run is degraded and says why, and takes no trade. The USDT pair's turnover does
+   not take its place, and neither does volume times close. So a coin that OKX trades against USDT alone is analysed and
+   never traded.
+3. **The record** says `floor_pair` and `floor_turnover` where it said `quote_volume`, and the constant is
+   `LIQUIDITY_FLOOR_USDC`, still 10,000.
+4. **The fee is 0.40%,** so Target 1 has to lie 3.4% away. At 0.10% the fee could not change an outcome (entry 88), since no
+   stop lies between 3.0% and 3.1%. HIGH volatility gives stops from 3.24% on, so now it refuses those up to 3.4%, and a
+   recorded run shows it in the list of parts. Entry 88 is left with the two stop limits.
+5. **Where there is no USDC candle to read,** in the backtest's years and in a run archived before today, the USDT candles
+   stand in, handed over as that series by whoever replays them. The engine has no such rule of its own.
+
+**Held to the replay of 26 December** at 0.40%, with OKX played on the real candles in the cloud sandbox: of 5,076 whole
+live runs, the 4,924 whose USDC candle turned over 10,000 or more come out the same, by action, close, stop and Target 1. Of
+the 152 under it, 42 become NO-TRADE (THIN MARKET), and an earlier gate had refused the other 110. All 33 signals are left.
+
+**What it weakens.**
+
+- One request more, and one more that can fail. A run whose floor cannot be read takes no trade.
+- The turnover says what was traded, not what the book holds when he would buy.
+- The second pinned decision had to be another series: at 0.40% the old one's Target 1 nets 2.85%. The new one, seed 5042,
+  is a trade by 0.002%, and the next change of the fee will need a new search.
+
 ## Working practice
 
 - **Deliver as a `.patch`, never a zip.** `git apply --check <file>.patch` first, then

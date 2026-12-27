@@ -1,8 +1,8 @@
 """
 Entry 9 -- DECISIONS, "Ruling, 18 December 2026 -- entry 9: T1 nets at least
-3% after fees, on both sides ...", with the fee Viktor gave at 01:11 on
-20 December 2026 (MEXC's standard spot taker fee, 0.05% a fill, 0.10% the
-round trip).
+3% after fees, on both sides ...", with OKX Europe's fee, 0.20% a fill and
+0.40% the round trip, since 27 December 2026 (the rulings of 26 December). From
+20 December until then it was MEXC's, 0.10%.
 
 NO TRADE IS ISSUED WHOSE TARGET 1 NETS UNDER 3% AFTER THE ROUND TRIP FEE, on
 either side. models/risk_model.py's t1_net_percent reads the distance for
@@ -41,7 +41,7 @@ def _skip_without_pandas_ta():
 
 def test_the_floor_and_the_fee_are_the_ruled_numbers():
     assert risk_model.T1_NET_FLOOR_PCT == 3.0
-    assert risk_model.ROUND_TRIP_FEE_PCT == 0.10
+    assert risk_model.ROUND_TRIP_FEE_PCT == 0.40
 
 
 def test_both_are_in_the_run_hash_payload():
@@ -54,12 +54,12 @@ def test_both_are_in_the_run_hash_payload():
 
 def test_a_long_reads_the_target_above_the_price_less_the_fee():
     net = risk_model.t1_net_percent("LONG", 100.0, 104.0)
-    assert math.isclose(net, 4.0 - 0.10), net
+    assert math.isclose(net, 4.0 - 0.40), net
 
 
 def test_a_short_reads_the_target_below_the_price_less_the_same_fee():
     net = risk_model.t1_net_percent("SHORT", 100.0, 96.0)
-    assert math.isclose(net, 4.0 - 0.10), net
+    assert math.isclose(net, 4.0 - 0.40), net
 
 
 def test_a_target_on_the_wrong_side_reads_negative():
@@ -117,18 +117,18 @@ def test_an_action_naming_no_side_is_left_alone():
 
 def test_the_first_pinned_decision_is_refused_by_the_floor():
     """
-    Its last candle passed gates 1 to 7 and was a WAIT at gate 8 until this
-    patch; its Target 1 lies 1.58% above the close, 1.48% net, so the floor
-    now refuses it first.
+    Its last candle passed gates 1 to 7 and was a WAIT at gate 8 until
+    20 December 2026; its Target 1 lies 1.58% above the close, 1.18% net, so the
+    floor refuses it first.
     """
     _skip_without_pandas_ta()
     import test_golden_path as golden
     decision = golden._run()
     assert decision["exit"]["action"] == TOO_CLOSE, decision["exit"]["action"]
     net = decision["risk"]["t1_net_pct"]
-    assert 1.4 < net < 1.5, net
+    assert 1.1 < net < 1.2, net
     assert decision["risk"]["t1_net_floor_pct"] == 3.0
-    assert decision["risk"]["round_trip_fee_pct"] == 0.10
+    assert decision["risk"]["round_trip_fee_pct"] == 0.40
 
 
 def test_the_second_pinned_decision_clears_the_floor():

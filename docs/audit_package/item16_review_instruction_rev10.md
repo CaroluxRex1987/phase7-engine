@@ -34,15 +34,15 @@ is for one pair; the command line can name several, and `main.py:192`
 another. It prints a structured opinion: a directional bias, the gates a trade must pass,
 an entry, a stop, three targets and a recommended action. The panel is built by
 `core/panel_render.py:152` (`def render_panel(decision):`). Its sections, in order: the
-market readings, from `core/panel_render.py:1091` (`f"BIAS       :`) to
-`core/panel_render.py:1127` (`f"MACRO NOTE : {macro_note}`); the price, the band, the gates
-and the plan, from `core/panel_render.py:1129` (`f"{live_price_line}"`) to
-`core/panel_render.py:1144` (`f"{plan_lines}`); entry quality, `core/panel_render.py:1146`
+market readings, from `core/panel_render.py:1092` (`f"BIAS       :`) to
+`core/panel_render.py:1128` (`f"MACRO NOTE : {macro_note}`); the price, the band, the gates
+and the plan, from `core/panel_render.py:1130` (`f"{live_price_line}"`) to
+`core/panel_render.py:1145` (`f"{plan_lines}`); entry quality, `core/panel_render.py:1147`
 (`f"{_entry_quality_lines(entry, entry_score)}"`); the decision and its UNTESTED line,
-`core/panel_render.py:1158` (`f"DECISION      :`) and `core/panel_render.py:1160`
-(`f"UNTESTED      :`); the reasoning, `core/panel_render.py:1162`
-(`f"Decision Reasoning:`); the Exit Watch, `core/panel_render.py:1165`
-(`f"Exit Watch (advisory only`); and Bitcoin's section, `core/panel_render.py:1175`
+`core/panel_render.py:1159` (`f"DECISION      :`) and `core/panel_render.py:1161`
+(`f"UNTESTED      :`); the reasoning, `core/panel_render.py:1163`
+(`f"Decision Reasoning:`); the Exit Watch, `core/panel_render.py:1166`
+(`f"Exit Watch (advisory only`); and Bitcoin's section, `core/panel_render.py:1176`
 (`f"{btc_section}"`).
 
 The code can write sixteen actions. Seven name a side or none: `LONG` and `SHORT`
@@ -53,7 +53,7 @@ and `WAIT` (`models/decision_model.py:1008`, `return "WAIT"`, among others). Nin
 `NO-TRADE` with its reason in brackets: `RISK NOT ASSESSED`
 (`models/decision_model.py:925`, `return "NO-TRADE (RISK NOT ASSESSED)"`),
 `RISK TOO HIGH` (`models/decision_model.py:931`, `return "NO-TRADE (RISK TOO HIGH)"`),
-`SIGNAL UNCONFIRMED`, `MACRO AGAINST` and `THIN MARKET` (`models/entry_model.py:509–511`,
+`SIGNAL UNCONFIRMED`, `MACRO AGAINST` and `THIN MARKET` (`models/entry_model.py:513–515`,
 `SIGNAL_UNCONFIRMED = "NO-TRADE (SIGNAL UNCONFIRMED)"`), `TARGET TOO CLOSE` and
 `HVN IN THE WAY` (`models/decision_model.py:396–397`,
 `TARGET_TOO_CLOSE = "NO-TRADE (TARGET TOO CLOSE)"`), `PLAN CONTRADICTS ACTION`
@@ -66,11 +66,11 @@ ones are R20's subject. `RISK NOT ASSESSED` cannot come out, because the router 
 result with no risk verdict away before the decision model sees it
 (`models/signal_router.py:81`, `if read_risk_verdict(raw_output.get("risk")) is None:`).
 `PLAN CONTRADICTS ACTION` cannot, because the plan and the action take their side from one
-direction (`core/engine_core.py:1011`, `side = plan_side(raw_bias)`). The last two are kept
+direction (`core/engine_core.py:1018`, `side = plan_side(raw_bias)`). The last two are kept
 as guards. This is the project's reading of its own code; check it.
 
 **The engine never places trades.** It reads OKX's public market data with no credentials
-(`data/data_fetcher.py:367`,
+(`data/data_fetcher.py:374`,
 `response = requests.get(f"{self.base_url}{OKX_CANDLES}", params=params,`), contains no
 code that submits an order, and may not be given a credential that can trade or move funds
 (Items 18 and 19). It prints an analysis. A human decides what, if anything, to do with it.
@@ -302,8 +302,8 @@ it (the requirements below cite the code that now stands):
 
 - **Direction.** A weighted sum of six factors gave the bias. Direction is now EMA50's
   slope and the order of the two EMAs ("Ruling, 7 November 2026 — the redesign's direction
-  is EMA50's slope and the EMAs' order …"; R6): `core/engine_core.py:992`
-  (`measured_direction = direction_from_emas(`) and `core/engine_core.py:1008`
+  is EMA50's slope and the EMAs' order …"; R6): `core/engine_core.py:999`
+  (`measured_direction = direction_from_emas(`) and `core/engine_core.py:1015`
   (`raw_bias = measured_direction`). The record of what stood there is at
   `models/bias_engine.py:4` (`# THE WEIGHTED SUM -- REMOVED`).
 - **The gates.** A ladder that read trend health is replaced by a fixed order of gates
@@ -365,7 +365,7 @@ fix something. The reviewer who checked them on 17 October was asked whether eac
 whether it broke something else was asked of all the changes at once, and the answer did
 not name these seven. Check each for a defect of its own:
 
-- the risk regime no longer reads the trend: `models/risk_model.py:598`
+- the risk regime no longer reads the trend: `models/risk_model.py:599`
   (`def classify_risk_regime(self, volatility_state: str, stop_distance_pct: float) -> str:`);
 - a frame with no readable time axis is rejected: `data/validation.py:424`
   (`if not isinstance(df.index, pd.DatetimeIndex) and "timestamp" not in df.columns:`);
@@ -394,7 +394,7 @@ not name these seven. Check each for a defect of its own:
   run the code: `tests/test_decision_bar_integrity.py:313`
   (`PART 4'S TEST SHAPES, 15 October 2026`) and `tests/test_decision_bar_integrity.py:626`
   (`PART 4'S TEST SHAPES, 15 October 2026`). A test that passed when its stored baseline
-  was missing now fails: `tests/test_golden_path.py:545`
+  was missing now fails: `tests/test_golden_path.py:549`
   (`PART 4'S TEST SHAPES, 15 October 2026`). And the runner's docstring no longer states a
   count it had wrong: `run_tests.py:28` (`PART 4'S TEST SHAPES, 15 October 2026`).
 
@@ -441,7 +441,7 @@ changed files. This mark leaves no words behind.⟧
   2026 — B5: 4h only for now, and a guard refuses any other timeframe"; "Ruling, 2 December
   2026 — entry 24: a run that returns an error is recorded in a failure log of its own …"
   (its point 1). `core/engine_core.py:62` (`DECISION_TIMEFRAME = "4h"`),
-  `core/engine_core.py:561` (`if timeframe != DECISION_TIMEFRAME:`).
+  `core/engine_core.py:567` (`if timeframe != DECISION_TIMEFRAME:`).
 - **R2.** Every series is decided on closed candles only. On a live run the candle still
   forming is taken out before validation and before any indicator is computed; of its
   prices only its open (R3) and its latest (R30) are read, the second to be shown and not
@@ -454,16 +454,16 @@ changed files. This mark leaves no words behind.⟧
   were dropped, which is null for a pinned file.
   "Ruling, 26 September 2026 — decisions are made on closed candles (finding 16)"; "Decision,
   27 December 2026 — how OKX's candles are read …" (its point 2), for the mark.
-  `data/data_fetcher.py:600` (`closed, dropped = self._split_forming(`),
-  `data/data_fetcher.py:627` (`or self._unconfirmed(closed, dropped, timeframe, now_ts)`),
+  `data/data_fetcher.py:607` (`closed, dropped = self._split_forming(`),
+  `data/data_fetcher.py:635` (`or self._unconfirmed(closed, dropped, timeframe, now_ts)`),
   `data/validation.py:494` (`if since_close >= expected:`), `data/validation.py:188`
-  (`FINALITY_GRACE_SECONDS = 60`), `data/data_fetcher.py:293`
-  (`out.attrs["candles"] = dict(PINNED_CANDLES)`), `core/engine_core.py:408`
+  (`FINALITY_GRACE_SECONDS = 60`), `data/data_fetcher.py:300`
+  (`out.attrs["candles"] = dict(PINNED_CANDLES)`), `core/engine_core.py:414`
   (`def _decision_candle(df, timeframe)`).
 - **R3.** Three checks look for a candle that is possible and still wrong. Two of them fail
   the series. On a live fetch, every candle must open within 1% of the close of the one
   before it, the forming candle's open included when there is one; a pinned file is not
-  held to this. Wherever a series carries a turnover, live or pinned, each candle's
+  held to this, and neither is the series of R15. Wherever a series carries a turnover, live or pinned, each candle's
   turnover divided by its volume must lie between its low and its high, each of the two
   figures allowed 0.01 of rounding. The third degrades the run and is asked of the asset's
   own 4h candles alone: a candle among the last twenty whose true range is over five times
@@ -471,12 +471,12 @@ changed files. This mark leaves no words behind.⟧
   after twenty whose median range or volume is zero is not judged. "Ruling, 17 December
   2026 — entry 2: a candle that is possible and still wrong is read for …"; "Decision, 27
   December 2026 — how OKX's candles are read …" (its point 3), for the 1%.
-  `data/data_fetcher.py:628` (`or self._broken_chain(closed, dropped))`),
-  `data/data_fetcher.py:62` (`CHAIN_TOLERANCE_PCT = 1.0`),
-  `data/data_fetcher.py:508` (`chain = pd.concat([closed, dropped.iloc[:1]])`),
+  `data/data_fetcher.py:636` (`or (self._broken_chain(closed, dropped)`),
+  `data/data_fetcher.py:68` (`CHAIN_TOLERANCE_PCT = 1.0`),
+  `data/data_fetcher.py:515` (`chain = pd.concat([closed, dropped.iloc[:1]])`),
   `data/validation.py:399` (`least = prices["low"] * (volume - ROUNDING_STEP)`),
   `indicators/indicators.py:30–32` (`UNBACKED_RANGE_RATIO = 5.0`),
-  `indicators/indicators.py:308` (`& (usual_range > 0))`), `core/engine_core.py:773`
+  `indicators/indicators.py:308` (`& (usual_range > 0))`), `core/engine_core.py:780`
   (`unbacked = unbacked_candle(df)`).
 - **R4.** On the asset's own 4h candles, a candle among the last twenty with a volume over
   ten times the median of those same twenty degrades the run, and its volume is used as it
@@ -505,7 +505,7 @@ changed files. This mark leaves no words behind.⟧
   "Ruling, 7 November 2026 — the redesign's direction is EMA50's slope and the EMAs' order
   …". `models/bias_engine.py:203` (`elif slope_word == "RISING" and order_word == "ABOVE":`),
   `models/bias_engine.py:205` (`elif slope_word == "FALLING" and order_word == "BELOW":`),
-  `core/engine_core.py:998` (`if measured_direction is None:`).
+  `core/engine_core.py:1005` (`if measured_direction is None:`).
 - **R7.** Under a NEUTRAL direction no side can be taken. The action is WAIT, unless the
   risk verdict, which is read first (R8), has already refused the run; then that refusal
   stays the label. The panel prints no stop, targets or reward-to-risk, and the chart
@@ -516,7 +516,7 @@ changed files. This mark leaves no words behind.⟧
   no gate uses …", for the chart. `models/decision_model.py:929` (`if not risk_valid:`),
   `models/decision_model.py:1001` (`if raw_bias not in ("BULLISH", "BEARISH"):`),
   `core/panel_render.py:472` (`plan_withheld = plan_is_withheld(raw_bias_val)`),
-  `core/engine_core.py:1711` (`risk_data=None if plan_is_withheld(raw_bias) else {`),
+  `core/engine_core.py:1742` (`risk_data=None if plan_is_withheld(raw_bias) else {`),
   `models/bias_engine.py:218` (`def plan_side(direction):`).
 
 *The gates, in the order they run*
@@ -548,25 +548,25 @@ changed files. This mark leaves no words behind.⟧
   `models/decision_model.py:250` (`final_action = self._apply_degradation(`).
 - **R9.** A trade is taken only if that side's confirmation signal holds; every reason it
   does not is recorded for both sides, and a risk refusal stays the label. "Ruling,
-  21 September 2026 — the entry signals confirm (work order F)". `models/entry_model.py:664`
+  21 September 2026 — the entry signals confirm (work order F)". `models/entry_model.py:669`
   (`def generate_entry_signals(`), `models/decision_model.py:374`
   (`if final_action == "NO-TRADE (RISK TOO HIGH)":`).
 - **R10.** The structure regime must be the side's own trend. "Ruling, 21 September 2026 —
-  the entry signals confirm (work order F)". `models/entry_model.py:630`
+  the entry signals confirm (work order F)". `models/entry_model.py:635`
   (`if structure_regime != wanted_structure:`).
 - **R11.** No trade is taken under an ADX of 20, and an ADX with no valid reading does not
   show a trend. "Ruling, 5 October 2026 — round 8 triaged …" (its point 4); "Ruling,
   11 November 2026 — the ADX floor of 20 and the stop's 1.2 may be on the tunable list".
-  `models/entry_model.py:449` (`MIN_TREND_ADX = 20.0`), `models/entry_model.py:638`
+  `models/entry_model.py:449` (`MIN_TREND_ADX = 20.0`), `models/entry_model.py:643`
   (`elif measured < MIN_TREND_ADX:`).
 - **R12.** A price/RSI disagreement over four candles that points against the side, or whose
   direction was not recorded, refuses the side, on both sides. "Ruling, 18 December 2026 —
   entry 17: the price/RSI disagreement vetoes a side as built, on both sides …".
-  `models/entry_model.py:649` (`if disagreement_direction == opposing:`),
-  `models/entry_model.py:653` (`elif disagreement_direction not in ("BULLISH", "BEARISH"):`).
+  `models/entry_model.py:654` (`if disagreement_direction == opposing:`),
+  `models/entry_model.py:658` (`elif disagreement_direction not in ("BULLISH", "BEARISH"):`).
 - **R13.** No LONG is taken while the daily trend is BEARISH; a NEUTRAL daily trend passes,
   and a SHORT is not gated by it. "Ruling, 25 October 2026 — the engine's indicators …"
-  (its point 3). `models/entry_model.py:566` (`elif macro_bias == "BEARISH":`).
+  (its point 3). `models/entry_model.py:570` (`elif macro_bias == "BEARISH":`).
 - **R14.** The daily trend is the last closed daily candle's close against its EMA_50:
   BULLISH above it, BEARISH below it, NEUTRAL when they are equal. The engine asks for 201
   daily candles, so it reads 200 closed ones where the pair has them and the ones there are
@@ -574,26 +574,36 @@ changed files. This mark leaves no words behind.⟧
   an EMA_50 that cannot be read, degrades the run, which refuses a SHORT as well as a LONG;
   a failure of any other daily indicator is recorded and refuses nothing. "Decision, 19
   December 2026 — entries 16 and 25 …"; "Ruling, 17 December 2026 — entries 61 and 67 are
-  fixed right after entry 2, not after the audit". `core/engine_core.py:663`
-  (`macro_limit = 201`), `core/engine_core.py:697` (`if failure.indicator == "EMA_50":`),
-  `core/engine_core.py:706` (`if macro_close > macro_ema50:`).
-- **R15.** The decision candle's turnover must be at least 10,000 USDT, or the action is
-  `NO-TRADE (THIN MARKET)`; a turnover with no valid reading refuses the side too. "Ruling,
-  31 October 2026 — volume enters the redesign as two gates …"; "Ruling, 11 November 2026 —
-  the redesign's tier lines are 70 and 50, and its three labels are kept; the liquidity
-  floor F is 10,000 USDT …". `models/entry_model.py:507` (`LIQUIDITY_FLOOR_USDT = 10000.0`),
-  `models/entry_model.py:579` (`elif turnover < LIQUIDITY_FLOOR_USDT:`).
+  fixed right after entry 2, not after the audit". `core/engine_core.py:670`
+  (`macro_limit = 201`), `core/engine_core.py:704` (`if failure.indicator == "EMA_50":`),
+  `core/engine_core.py:713` (`if macro_close > macro_ema50:`).
+- **R15.** The coin's pair against USDC must have turned over at least 10,000 USDC in the
+  decision candle's four hours, or the action is `NO-TRADE (THIN MARKET)`. That pair is a
+  series of its own, the one a customer in the EEA can trade; everything else is read from
+  the pair against USDT. It is read where its last closed candle is the decision candle and
+  nowhere else, and a turnover that could not be read degrades the run and refuses the side
+  too. "Ruling, 31 October 2026 — volume enters the redesign as two gates …"; "Ruling,
+  11 November 2026 — the redesign's tier lines are 70 and 50, and its three labels are kept;
+  the liquidity floor F is 10,000 USDT …"; "Ruling, 26 December 2026 — NEAR, UNI and PEPE
+  take the places of AERO, AVAX and BNB; the engine reads the candles of OKX's USDT pairs,
+  and the floor from its USDC pairs" (its point 3); "Decision, 27 December 2026 — the
+  liquidity floor is read from the USDC pair's candle …".
+  `core/engine_core.py:1289` (`floor_pair = symbol.upper()[:-4] + FLOOR_QUOTE`),
+  `core/engine_core.py:1297` (`if raw_floor.index[-1] == raw_struct.index[-1]:`),
+  `models/entry_model.py:511` (`LIQUIDITY_FLOOR_USDC = 10000.0`),
+  `models/entry_model.py:584` (`elif turnover < LIQUIDITY_FLOOR_USDC:`).
 - **R16.** Target 1's distance from the decision close, as a percentage of it and less a
-  round-trip fee of 0.10%, must be at least 3%, on both sides, or the action is
+  round-trip fee of 0.40%, must be at least 3%, on both sides, or the action is
   `NO-TRADE (TARGET TOO CLOSE)`. Target 1 lies at the stop's own distance (R24), so no stop
-  under 3.1% can trade, and that has a recorded consequence: a stop is at most 1.02% away
+  under 3.4% can trade, and that has a recorded consequence: a stop is at most 1.02% away
   in LOW volatility and 2.4% in MEDIUM, and EXTREME volatility is refused on risk (R25), so
   only HIGH volatility can trade. The project owner has let this stand until the
   paper-trading year is reviewed. "Ruling, 18 December 2026 — entry 9: T1 nets at least 3%
-  after fees, on both sides …"; "Ruling, 20 December 2026 — entry 9's fee: a round trip of
-  0.10% …"; "Correction, 20 December 2026 — with entry 9's floor, a stop under 3.1% never
-  trades …". `models/risk_model.py:144` (`T1_NET_FLOOR_PCT = 3.0`),
-  `models/risk_model.py:149` (`ROUND_TRIP_FEE_PCT = 0.10`), `models/decision_model.py:432`
+  after fees, on both sides …"; "Ruling, 26 December 2026 — the engine's prices come from
+  OKX Europe and no longer from MEXC …" (its point 2), for the fee; "Correction, 20 December
+  2026 — with entry 9's floor, a stop under 3.1% never trades …", for the consequence, at
+  the fee of that day. `models/risk_model.py:144` (`T1_NET_FLOOR_PCT = 3.0`),
+  `models/risk_model.py:150` (`ROUND_TRIP_FEE_PCT = 0.40`), `models/decision_model.py:432`
   (`if net < floor:`).
 - **R17.** A side is refused when the HVN lies between the close and Target 1 on its way: for
   a LONG above the close and at or below Target 1, for a SHORT the mirror. "Decision,
@@ -608,9 +618,9 @@ changed files. This mark leaves no words behind.⟧
   previous close …" for the candle; "Ruling, 31 October 2026 — volume enters the redesign
   as two gates …" for its volume being asked about; "Ruling, 12 November 2026 — the
   redesign's design is approved as a whole …" for the twenty candles and "strictly", which
-  are section 5 of the design it approves. `models/entry_model.py:761`
-  (`trigger = closed > opened and closed > before`), `models/entry_model.py:763`
-  (`trigger = closed < opened and closed < before`), `models/entry_model.py:718`
+  are section 5 of the design it approves. `models/entry_model.py:766`
+  (`trigger = closed > opened and closed > before`), `models/entry_model.py:768`
+  (`trigger = closed < opened and closed < before`), `models/entry_model.py:723`
   (`TRIGGER_VOLUME_LOOKBACK = 20`), `models/decision_model.py:531`
   (`if not volume > median:`).
 - **R19.** Entry quality is D + H, with D = 80 × max(0, 1 − d/3) for the close's distance d
@@ -639,7 +649,7 @@ changed files. This mark leaves no words behind.⟧
 - **R21.** No gate, tier or score reads the swing sequence, so a CHOCH against the side is
   not a gate; the Exit Watch keeps a flag for one, which changes no action. "Ruling, 11
   November 2026 — a CHOCH against the side is not a gate in the redesign".
-  `models/entry_model.py:536` (`def _signal_refusals(`), which lists every reason the
+  `models/entry_model.py:540` (`def _signal_refusals(`), which lists every reason the
   signal refuses a side; `models/exit_model.py:199`
   (`(raw_bias == "BULLISH" and "CHOCH BEARISH" in sequence)`).
 
@@ -649,7 +659,7 @@ changed files. This mark leaves no words behind.⟧
   the reward-to-risk are measured from it; no order at the band is built. "Ruling,
   27 September 2026 — the plan is measured from the decision close (finding 4)"; "Decision,
   20 December 2026 — entry 3: a limit order at the band is not built …".
-  `core/engine_core.py:1451` (`current_price = float(df_struct["close"].iloc[-1])`).
+  `core/engine_core.py:1482` (`current_price = float(df_struct["close"].iloc[-1])`).
 - **R23.** The stop is ATR(14) × 1.2 × the volatility factor (0.85 low, 1.0 medium, 1.35
   high, 1.60 extreme) from the close, and nothing else moves it; a volatility state that is
   not one of the four computes no stop. "Ruling, 27 September 2026 — the stop comes from
@@ -657,11 +667,11 @@ changed files. This mark leaves no words behind.⟧
   "Ruling, 3 December 2026 — entry 29 …"; "Ruling, 16 December 2026 — the stop stays as it
   is, ATR(14) × 1.2 × the volatility factor …". `models/risk_model.py:36`
   (`ATR_STOP_MULT = 1.2`), `models/risk_model.py:42–44` (`VOL_MULT_HIGH = 1.35`),
-  `models/risk_model.py:500` (`stop_mult = ATR_STOP_MULT * vol_multiplier`),
-  `models/risk_model.py:490` (`raise ValueError(`).
+  `models/risk_model.py:501` (`stop_mult = ATR_STOP_MULT * vol_multiplier`),
+  `models/risk_model.py:491` (`raise ValueError(`).
 - **R24.** The three targets are one, two and three stop distances from the close. "Ruling,
   20 December 2026 — the stop and the three targets stay as they are …".
-  `models/risk_model.py:37–39` (`TARGET1_MULT = 1.0`), `models/risk_model.py:523`
+  `models/risk_model.py:37–39` (`TARGET1_MULT = 1.0`), `models/risk_model.py:524`
   (`target_t1 = current_price + (stop_distance * TARGET1_MULT)`).
 - **R25.** The risk regime is read from the volatility state and the stop's distance, and
   from nothing else; ADX is not an input to it. EXTREME volatility, or a stop over 8% from
@@ -669,7 +679,7 @@ changed files. This mark leaves no words behind.⟧
   LOW volatility are otherwise HIGH VOLATILITY RISK, NORMAL RISK and LOW RISK. *Not ruled:*
   a volatility state that is none of the four gives UNKNOWN RISK. "Ruling, 5 October 2026 —
   round 8 triaged …" (its point 3); "Ruling, 7 November 2026 — round 8's F2 is Critical:
-  the risk regime read ADX …". `models/risk_model.py:641`
+  the risk regime read ADX …". `models/risk_model.py:642`
   (`if volatility_state == "EXTREME VOLATILITY" or stop_distance_pct > REGIME_EXTREME_STOP_PCT:`),
   `models/risk_model.py:131` (`REGIME_EXTREME_STOP_PCT = 8.0`).
 
@@ -696,8 +706,8 @@ changed files. This mark leaves no words behind.⟧
   `structure/structure.py:131`
   (`unread.append(f"structure sequence detection failed: {exc}")`).
   `models/decision_model.py:800` (`final_action = "NO-TRADE (DEGRADED INPUT)"`),
-  `core/engine_core.py:791` (`if "ATR" not in df.columns:`), `core/engine_core.py:766`
-  (`if failure.indicator in STRUCT_SUPERTREND_COLUMNS:`), `core/engine_core.py:859`
+  `core/engine_core.py:798` (`if "ATR" not in df.columns:`), `core/engine_core.py:773`
+  (`if failure.indicator in STRUCT_SUPERTREND_COLUMNS:`), `core/engine_core.py:866`
   (`degradation.extend(structure_obj["degraded_inputs"])`).
 - **R27.** The Bitcoin section of the panel is reference: nothing in it decides, and its
   failures do not degrade the asset's run. A market stress that was not measured prints
@@ -707,13 +717,13 @@ changed files. This mark leaves no words behind.⟧
   2026 — entry 47: BTC's record names the readings its own lines went without …".
   `models/decision_model.py:117` (`def evaluate(`), `core/panel_render.py:132`
   (`return "UNKNOWN"`), `models/btc_context.py:224`
-  (`def name_missing_readings(regime: str, volatility: str,`), `core/engine_core.py:1067`
+  (`def name_missing_readings(regime: str, volatility: str,`), `core/engine_core.py:1074`
   (`if symbol.upper() != "BTCUSDT":`).
 - **R28.** When the direction could not be read, no change of direction is reported, and
   the last measured direction stays the prior. The next run whose direction is measured is
   compared with that one, and a change it reports then says "since the last measured run".
   "Ruling, 18 December 2026 — entry 72: an unmeasured direction keeps the last measured
-  bias as the prior …". `core/engine_core.py:1685` (`if measured_direction is None:`),
+  bias as the prior …". `core/engine_core.py:1716` (`if measured_direction is None:`),
   `models/exit_model.py:268` (`since = ("the last measured run"`).
 - **R29.** The panel carries a line saying that a LONG or SHORT is a prediction no backtest
   has tested. It is on every panel that shows a decision, whatever the action. The process
@@ -722,7 +732,7 @@ changed files. This mark leaves no words behind.⟧
   these. "Ruling, 20 December 2026 — entry 23, C2: Item 7 keeps its text and gains one
   sentence …"; "Ruling, 21 December 2026 — entry 78 goes as a patch of its own …"; for the
   other three places, "Decision, 24 December 2026 — v1.1 is built …".
-  `core/panel_render.py:36` (`UNTESTED_TEXT = (`), `core/panel_render.py:1160`
+  `core/panel_render.py:36` (`UNTESTED_TEXT = (`), `core/panel_render.py:1161`
   (`f"UNTESTED      : {UNTESTED_TEXT}\n"`), `models/signal_router.py:246`
   (`logger.info(f"Signal router successfully processed`), `live_trading.py:143`
   (`"untested": UNTESTED_TEXT,`), `utils/plotting.py:253`
@@ -731,7 +741,7 @@ changed files. This mark leaves no words behind.⟧
   candles, marked as information only, above the decision close the plan is measured from;
   the chart draws a labelled line at it. A pinned file and a reply with no forming candle
   have no such price, and the panel then says which of the two it was. "Ruling, 17 December
-  2026 — the panel and the chart show the current price". `core/panel_render.py:971`
+  2026 — the panel and the chart show the current price". `core/panel_render.py:972`
   (`f"CURRENT PRICE : {c_current}${live_price:.{price_dp}f}{reset}"`),
   `utils/plotting.py:296`
   (`ax.axhline(live_price, color="#22d3ee", linestyle="-", linewidth=1.4,`).
@@ -745,7 +755,7 @@ changed files. This mark leaves no words behind.⟧
   began; the code names it at `core/lineage.py:89`
   (`# Viktor's ruling, 2 September 2026.`). `core/lineage.py:91` (`RETENTION_DAYS = 90`),
   `core/lineage.py:485` (`if os.path.getmtime(path) >= cutoff:`),
-  `core/engine_core.py:2039` (`"archive_path": archive_path,`), `core/panel_render.py:369`
+  `core/engine_core.py:2075` (`"archive_path": archive_path,`), `core/panel_render.py:369`
   (`logged_to = decision.get("decision_log_path") or ""`).
 - **R32.** Every error the router returns, whether a refusal, a failed fetch or a decision
   that could not be assembled, is recorded in a failure log of its own, beside the decision
@@ -753,7 +763,7 @@ changed files. This mark leaves no words behind.⟧
   2026 — entry 24: a run that returns an error is recorded in a failure log of its own …";
   "Ruling, 11 December 2026 — entry 42: a record names the pair its run was for …";
   "Decision, 22 December 2026 — entries 79 and 80 in one patch: a failed assembly goes to
-  the failure log …". `core/decision_log.py:629` (`def write_failure(`),
+  the failure log …". `core/decision_log.py:631` (`def write_failure(`),
   `models/signal_router.py:231` (`if "error" in decision:`), `core/decision_log.py:187`
   (`def config_snapshot(config, symbol):`).
 

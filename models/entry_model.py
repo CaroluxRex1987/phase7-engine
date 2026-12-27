@@ -489,11 +489,15 @@ def _adx_text(adx: float) -> str:
 # reading: it is neither passed nor called bearish (below).
 #
 # GATE 7, his ruling of 31 October 2026: the liquidity floor. The decision
-# candle's turnover in USDT, MEXC's quote_volume, must be at least
-# LIQUIDITY_FLOOR_USDT. 10,000 is his ruling of 11 November 2026, a starting
-# value on the tunable list; it is the largest value of 1, 2, 5, 10, 20, 50 ...
-# at which no pair had more than 5% of its records under it in the reading of
-# 11 November. It applies to both sides.
+# candle's turnover must be at least LIQUIDITY_FLOOR_USDC, on both sides. Since
+# 27 December 2026 the turnover is that of the coin's pair against USDC in the
+# same four hours (his ruling of 22:36 on 26 December, point 3): the pair that
+# a customer in the EEA can trade, where every other reading is the USDT
+# pair's. core/engine_core.py reads it. Until then it was the USDT candle's own,
+# from MEXC. 10,000 is his ruling of 11 November 2026, a starting value on the
+# tunable list: the largest value of 1, 2, 5, 10, 20, 50 ... at which no pair
+# had more than 5% of its records under it. On 90 days of OKX's USDC candles
+# the ten pairs have at most 3.1% under it.
 #
 # WHICH LABEL A REFUSED SIDE GETS. The draft's ladder takes the first gate,
 # in order, that fails: gates 3 to 5 are NO-TRADE (SIGNAL UNCONFIRMED), as
@@ -504,7 +508,7 @@ def _adx_text(adx: float) -> str:
 # AGAINST or THIN MARKET: a market nobody measured is not given the label of
 # a thin one (the draft's section 5, version 1). In the engine such a run is
 # also degraded, named by core/engine_core.py.
-LIQUIDITY_FLOOR_USDT = 10000.0
+LIQUIDITY_FLOOR_USDC = 10000.0
 
 SIGNAL_UNCONFIRMED = "NO-TRADE (SIGNAL UNCONFIRMED)"
 MACRO_AGAINST = "NO-TRADE (MACRO AGAINST)"
@@ -541,7 +545,7 @@ def _signal_refusals(
     *,
     adx: Any,
     macro_bias: Any,
-    quote_volume: Any,
+    floor_turnover: Any,
 ) -> List[Tuple[str, str]]:
     """
     Every reason the setup does not confirm `direction`, in gate order, each
@@ -570,18 +574,19 @@ def _signal_refusals(
                 "daily trend is bearish"))
 
     # Gate 7.
-    turnover = _measured_amount(quote_volume)
+    turnover = _measured_amount(floor_turnover)
     if turnover is None:
         refusals.append((
             SIGNAL_UNCONFIRMED,
-            "the decision candle's turnover in USDT has no valid reading on "
-            "this run, so the market cannot be shown to be liquid enough"))
-    elif turnover < LIQUIDITY_FLOOR_USDT:
+            "the turnover of the USDC pair in the decision candle's four "
+            "hours has no valid reading on this run, so the market cannot be "
+            "shown to be liquid enough"))
+    elif turnover < LIQUIDITY_FLOOR_USDC:
         refusals.append((
             THIN_MARKET,
-            f"the decision candle's turnover was "
-            f"{compared_value_text(turnover, LIQUIDITY_FLOOR_USDT)} USDT, "
-            f"under the {LIQUIDITY_FLOOR_USDT:g} USDT the engine requires "
+            f"the USDC pair's turnover in the decision candle's four hours was "
+            f"{compared_value_text(turnover, LIQUIDITY_FLOOR_USDC)} USDC, "
+            f"under the {LIQUIDITY_FLOOR_USDC:g} USDC the engine requires "
             f"to treat the market as liquid enough"))
 
     return refusals
@@ -595,7 +600,7 @@ def signal_blockers(
     *,
     adx: Any,
     macro_bias: Any,
-    quote_volume: Any,
+    floor_turnover: Any,
 ) -> List[str]:
     """
     Every reason the setup does NOT confirm a trade in `direction` ("LONG" or
@@ -604,14 +609,14 @@ def signal_blockers(
     `adx` is keyword-only and has no default (fix 2): a call in the shape
     before fix 2 -- the exhaustion flag third, five positional arguments --
     raises TypeError instead of binding the flag to another parameter.
-    `macro_bias` and `quote_volume` (stage 3 of the redesign, gates 6 and 7)
+    `macro_bias` and `floor_turnover` (stage 3 of the redesign, gates 6 and 7)
     are keyword-only with no default for the same reason: a call that does
     not give them is refused, not read as a market that passed both.
     """
     return [reason for _, reason in _signal_refusals(
         direction, structure_regime, price_rsi_disagreement,
         disagreement_direction, adx=adx, macro_bias=macro_bias,
-        quote_volume=quote_volume)]
+        floor_turnover=floor_turnover)]
 
 
 def _confirmation_blockers(
@@ -668,7 +673,7 @@ def generate_entry_signals(
     *,
     adx: Any,
     macro_bias: Any,
-    quote_volume: Any,
+    floor_turnover: Any,
 ) -> Dict[str, Any]:
     """
     Both sides' confirmation signals and the reasons behind each.
@@ -685,7 +690,7 @@ def generate_entry_signals(
         refusals = _signal_refusals(
             direction, structure_regime, price_rsi_disagreement,
             disagreement_direction, adx=adx, macro_bias=macro_bias,
-            quote_volume=quote_volume)
+            floor_turnover=floor_turnover)
         out[f"{key}_signal"] = not refusals
         out[f"{key}_signal_blockers"] = [reason for _, reason in refusals]
         out[f"{key}_signal_refusal"] = refusals[0][0] if refusals else None

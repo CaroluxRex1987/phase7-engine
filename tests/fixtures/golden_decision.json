@@ -30,6 +30,8 @@
     "distance_from_zone": 4.22162838,
     "distance_pts": 0.0,
     "entry_status": "ABOVE THE BAND",
+    "floor_pair": "TESTUSDC",
+    "floor_turnover": 16975.4127,
     "hvn_before_t1": false,
     "hvn_distance_atr": 15.12021411,
     "hvn_pts": 0.0,
@@ -37,7 +39,6 @@
     "long_signal": true,
     "long_signal_blockers": [],
     "long_signal_refusal": null,
-    "quote_volume": 67901.6508,
     "score": 0.0,
     "short_signal": false,
     "short_signal_blockers": [
@@ -61,13 +62,13 @@
     "reasons": [
       "The direction is BULLISH: EMA50 is rising and EMA20 is above it, so the long is the side the remaining gates are read for.",
       "Structural confirmation holds for the long: structure agrees with the direction, ADX is 20 or more, and no price/RSI disagreement over four candles points against it.",
-      "No earlier gate refused the long, but Target 1 nets 1% after the 0.1% round trip fee, under the floor of 3%, so no trade is taken."
+      "No earlier gate refused the long, but Target 1 nets 1% after the 0.4% round trip fee, under the floor of 3%, so no trade is taken."
     ],
-    "summary": "NO-TRADE (TARGET TOO CLOSE) \u2014 No earlier gate refused the long, but Target 1 nets 1% after the 0.1% round trip fee, under the floor of 3%, so no trade is taken."
+    "summary": "NO-TRADE (TARGET TOO CLOSE) \u2014 No earlier gate refused the long, but Target 1 nets 1% after the 0.4% round trip fee, under the floor of 3%, so no trade is taken."
   },
   "lineage": {
     "archive": {
-      "path": "logs/pinned/archive/testusdt_4h_097252ed285bff20.json.gz",
+      "path": "logs/pinned/archive/testusdt_4h_b3c0d8cf8e380eae.json.gz",
       "pruned_this_run": 0,
       "retention_days": 90
     },
@@ -110,6 +111,20 @@
         "rows": 450,
         "sha256": "45aa632acf021dc68b6a995ff92ab0b6961c4691dfab8a5db31594e9e1dc6efc"
       },
+      "floor": {
+        "columns": [
+          "close",
+          "high",
+          "low",
+          "open",
+          "quote_volume",
+          "volume"
+        ],
+        "first_candle": "2025-03-11 20:00:00",
+        "last_candle": "2025-03-16 20:00:00",
+        "rows": 31,
+        "sha256": "50097cbd6f2c02aa754877ec2044bacefaf9fa8f7b27f3d7008826c85f4da48d"
+      },
       "macro": {
         "columns": [
           "close",
@@ -146,16 +161,24 @@
       "side": "LONG",
       "volatility_state": "MEDIUM VOLATILITY"
     },
-    "run_hash": "097252ed285bff20e7e62ebfe36603813f36f3e6cf78c55bc51d45505858a540",
+    "run_hash": "b3c0d8cf8e380eae23ac3663d63ed8d78e3f8beefa5220c326955a69ce0ccc61",
     "struct_unread": []
   },
   "macro_bias": "BULLISH",
   "macro_note": "The higher timeframe agrees with this bias.",
   "provenance": {
-    "archive_path": "logs/pinned/archive/testusdt_4h_097252ed285bff20.json.gz",
+    "archive_path": "logs/pinned/archive/testusdt_4h_b3c0d8cf8e380eae.json.gz",
     "canonical_format": 1,
     "decision_candles": {
       "btc": {
+        "basis": "pinned",
+        "close_time": "2025-03-17 00:00:00",
+        "exchange_marked_closed": null,
+        "forming_candles_dropped": null,
+        "live_price": null,
+        "open_time": "2025-03-16 20:00:00"
+      },
+      "floor": {
         "basis": "pinned",
         "close_time": "2025-03-17 00:00:00",
         "exchange_marked_closed": null,
@@ -184,15 +207,18 @@
     "fetch": {
       "effective_rows": {
         "btc": 450,
+        "floor": 31,
         "macro": 75,
         "struct": 450
       },
+      "floor_requested_limit": 31,
       "macro_requested_limit": 201,
       "pinned": true,
       "requested_limit": 450
     },
     "input_hashes": {
       "btc": "45aa632acf021dc68b6a995ff92ab0b6961c4691dfab8a5db31594e9e1dc6efc",
+      "floor": "50097cbd6f2c02aa754877ec2044bacefaf9fa8f7b27f3d7008826c85f4da48d",
       "macro": "c771c1af577f6f3f9a098ab5ba71abd0f4588002251001851571e0523279ac4d",
       "struct": "1c7082f07d54d43725f6a2c208f88848f62db2a4829a055906fbf82ed29b20a4"
     },
@@ -216,7 +242,7 @@
         "DISTANCE_ZERO_ATR": 3.0,
         "HVN_MAX_POINTS": 20.0,
         "HVN_ZERO_ATR": 2.0,
-        "LIQUIDITY_FLOOR_USDT": 10000.0,
+        "LIQUIDITY_FLOOR_USDC": 10000.0,
         "MIN_TREND_ADX": 20.0,
         "TRIGGER_VOLUME_LOOKBACK": 20
       },
@@ -225,7 +251,7 @@
         "MAX_STOP_DISTANCE_PCT": 15.0,
         "MIN_STOP_DISTANCE_PCT": 0.2,
         "REGIME_EXTREME_STOP_PCT": 8.0,
-        "ROUND_TRIP_FEE_PCT": 0.1,
+        "ROUND_TRIP_FEE_PCT": 0.4,
         "T1_NET_FLOOR_PCT": 3.0,
         "TARGET1_MULT": 1.0,
         "TARGET2_MULT": 2.0,
@@ -240,7 +266,7 @@
     },
     "prior_state": {},
     "row_count": 450,
-    "run_hash": "097252ed285bff20e7e62ebfe36603813f36f3e6cf78c55bc51d45505858a540",
+    "run_hash": "b3c0d8cf8e380eae23ac3663d63ed8d78e3f8beefa5220c326955a69ce0ccc61",
     "source": "pinned"
   },
   "risk": {
@@ -248,9 +274,9 @@
     "risk_reason": "OK",
     "risk_regime": "NORMAL RISK",
     "risk_valid": true,
-    "round_trip_fee_pct": 0.1,
+    "round_trip_fee_pct": 0.4,
     "t1_net_floor_pct": 3.0,
-    "t1_net_pct": 1.47964001,
+    "t1_net_pct": 1.17964001,
     "targets": [
       0.81439623,
       0.8270607,

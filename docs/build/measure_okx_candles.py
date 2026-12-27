@@ -110,7 +110,7 @@ def whole_history(rows, name):
         year = years.setdefault(checks.when(t)[:4], {"candles": 0, "nothing_traded": 0, "under_floor": 0})
         year["candles"] += 1
         year["nothing_traded"] += int(volume == 0)
-        year["under_floor"] += int(turnover < entry_model.LIQUIDITY_FLOOR_USDT)
+        year["under_floor"] += int(turnover < entry_model.LIQUIDITY_FLOOR_USDC)
     return {"candles": len(opens), "first": checks.when(opens[0]), "last": checks.when(opens[-1]),
             "missing": sum(round((b - a) / bar) - 1 for a, b in holes),
             "holes": [[checks.when(a), checks.when(b)] for a, b in holes[:20]],
@@ -129,7 +129,7 @@ def last_days(rows):
     turnover = df["quote_volume"].to_numpy()[end]
     share = lambda flags: round(100 * float(np.mean(flags[end])), 1)
     return {"candles": n, "median_turnover": round(statistics.median(turnover)),
-            "under_floor_pct": round(100 * float((turnover < entry_model.LIQUIDITY_FLOOR_USDT).mean()), 1),
+            "under_floor_pct": round(100 * float((turnover < entry_model.LIQUIDITY_FLOOR_USDC).mean()), 1),
             "volume_guard_pct": share(spike), "wide_candle_guard_pct": share(wide),
             "fail_a_check": int(np.logical_or.reduce(list(bad.values()))[end].sum()),
             "open_off_the_last_close_pct": share(chain)}

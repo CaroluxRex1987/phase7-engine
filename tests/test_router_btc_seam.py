@@ -234,7 +234,7 @@ def test_the_router_completes_when_the_correlation_cannot_be_measured(tmp_path, 
 
     pinned = tmp_path / "pinned"
     pinned.mkdir()
-    for name in ("AEROUSDT_4h.csv", "AEROUSDT_1d.csv"):
+    for name in ("AEROUSDT_4h.csv", "AEROUSDT_1d.csv", "AEROUSDC_4h.csv"):
         shutil.copy2(os.path.join(PINNED_DIR, name), pinned / name)
     btc = pd.read_csv(os.path.join(PINNED_DIR, "BTCUSDT_4h.csv"))
     btc["timestamp"] = btc["timestamp"].astype("int64") + TWO_HOURS_MS
