@@ -194,9 +194,17 @@ def _load(self, directory, symbol, timeframe, limit):
     return out
 
 
-def _decide(router):
+def _record(router):
+    """The whole decision, as the engine records it."""
     with contextlib.redirect_stdout(io.StringIO()), contextlib.redirect_stderr(io.StringIO()):
-        d = router.route_and_execute(FRAMES["symbol"], "4h")
+        return router.route_and_execute(FRAMES["symbol"], "4h")
+
+
+def _decide(router):
+    return _outcome(_record(router))
+
+
+def _outcome(d):
     if "error" in d:
         return {"error": str(d["error"])[:160]}
     return {"action": d["exit"]["action"], "stop": d["risk"]["atr_stop"],

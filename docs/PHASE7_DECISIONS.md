@@ -14029,6 +14029,82 @@ the 152 under it, 42 become NO-TRADE (THIN MARKET), and an earlier gate had refu
    again, and OpenAI's models audit no more. Viktor's: whether his ChatGPT let chats train its models that day, and with
    that how round 5 is described.
 
+## Decision, 27 December 2026 — LONG is too rare: on the rising days since August the engine took under a third of the trades that the paper year needs, because the structure gate asks for the opposite of a pullback; the rules are looked at before Ergo's audit is paid for
+
+*On 27 December Viktor called it a problem that the engine says no 99 times in 100. The count is Claude's suggestion, and
+his order of that evening: if LONG is too rare, the rules are looked at before Ergo's audit is paid for. The line is
+Claude's, his to reverse. It was written down and sent to him at 21:10, before anything was counted.*
+
+1. **The line.** The paper year needs 100 closed trades ("Ruling, 28 September 2026 — what "finished" means …", point 7),
+   only a LONG opens one on spot, and there are ten pairs: 10 LONG trades a pair a year. A rising day is one on which the
+   engine's own daily trend is BULLISH; on a falling one gate 6 refuses every LONG. With half of a year's days rising, that
+   is 5.5 LONG trades on 100 rising days of a pair. Under it LONG is too rare, and under half of it not even a year in
+   which every day rises gives 100. A stretch with fewer than 365 rising pair-days judges nothing.
+2. **The count.** OKX's candles, every 4h close from 14 August to 26 December 2026, by this engine (`972d8d9e…`): 8,050
+   decisions, 615 rising pair-days of 1,342. **11 LONG signals, which are 10 trades: 1.6 on 100 rising days. The line asks
+   for 34.** A trade is a signal taken while none of the pair is open, until its stop or Target 1 is touched. Which of the
+   two was not looked at. The third quarter was a rising one by Goal B's measure, and the rate in what could be counted of
+   it was 1.4.
+3. **Why.** The hypothesis is a pullback: a rising trend, ADX at 20 or more, and "price has pulled back near its average"
+   ("Ruling, 25 October 2026 — the engine's indicators …", point 1). Entry quality asks for that. The structure gate asks
+   that the mean of the last five closes lies above that of the last fifteen, and in a pullback it lies below. Where both
+   trends rise, entry quality passes in 48% of the 2,189 decisions: in 80% of those that structure refuses, and in 31% of
+   those it lets through. If no gate had anything to do with another, about 66 signals would have come. Point 2 of that
+   ruling kept the gate, at Claude's suggestion, and Claude did not see that it contradicts point 1.
+4. **Which gate refuses,** where both trends rise, and how many trades there are without it:
+
+   | Gate | It alone refuses | Trades without it |
+   |---|---|---|
+   | none taken away | | 10 |
+   | Entry quality | 177 | 92 |
+   | Trigger candle | 54 | 36 |
+   | ADX under 20 | 23 | 24 |
+   | Structure | 22 | 28 |
+   | The trigger's volume | 22 | 23 |
+   | Any other | 6 at most | 15 at most |
+
+   So the first suspect explains the shortage only in part. Of the three versions that the backtest compares (25 December),
+   the engine as it is has 10 trades here, the one without structure 28, and the third 37, the only one over the line.
+5. **What follows.** The rules come next, before Ergo's audit is paid for. "The count is never raised by loosening a
+   threshold" (28 September, point 4) stands: a gate is looked at for what it contradicts, not for how many trades it costs.
+
+**What it means for Goal B.** Its verdict needs 100 closed trades too. At this rate the verdict's data, 8,820 pair-days,
+gives about 66, and the answer would be INCONCLUSIVE.
+
+**How it was checked,** in the cloud sandbox, Python 3.12.10. 4,230 of the decisions are also in the replay of
+26 December: the close, the stop and Target 1 are the same in all of them, and the action in all but 15, which are THIN
+MARKET since the floor is read from the USDC pair. On all 8,050, the gates that a row names give the action that the engine
+gave. Run without its structure gate, its ADX gate or entry quality's line, the engine gives just the signals that the rows
+say it would: 33, 34 and 188. The tools: `docs/build/measure_replay.py`; `tests/test_measure_okx.py`.
+
+**What it weakens.**
+
+- It is one rise, from the middle of August to the middle of October, and the pairs rose together: ten trades on nine
+  days.
+- The daily trend rests there on 74 to 200 daily candles, where a live run has 200.
+- The count is an upper limit. After Target 1 half of a position runs on, and can keep its pair from the next LONG.
+- Nothing here says whether more LONGs would be good ones.
+
+**The same on 2020 to 2023** was to be made only if this stretch held too few rising days, and it does not. Claude
+suggests it all the same before a rule is changed, for the first point above. `docs/build/measure_okx_candles.py older`
+fetches those candles, and none of the verdict's years. Its line was sent with the other: under 10 LONG trades a pair a year
+over the four years together, or 10 or more in fewer than two of them, is too rare.
+
+## Correction, 27 December 2026 — in winter the scheduled runs come 65 minutes after a candle's close, and round 6 read the whole engine
+
+*Claude's.*
+
+1. **The scheduled runs.** "Decision, 27 December 2026 — how OKX's candles are read …" says that they are refused if OKX
+   takes more than five minutes to mark a candle as closed. That holds in summer time. In winter they come 65 minutes after
+   the close ("Ruling, 17 October 2026 — the forward measurement …", point 2), so until 28 March 2027 nothing is at risk,
+   and they cannot show how long OKX takes. It has to be measured before that day: one run by hand a few minutes after a
+   close, which in winter is at 01, 05, 09, 13, 17 and 21 o'clock Swedish time.
+2. **Round 6.** "Declared — 15 September 2026", point 1, says that its scope was the touched files and the fix commits. That
+   was the check of 14 September, which was sent eight source files and round 6's own report. Round 6 itself, on
+   13 September, was sent all 36 source files with the tests, and its report has a verdict on each of the 44 rules
+   (`docs/audit_package/round6/MANIFEST.md`; `docs/audit_reports/round6_muse-spark-1.3_2026-09-13/report.md`). The
+   declaration rested on more than it says. Nothing in force changes.
+
 ## Working practice
 
 - **Deliver as a `.patch`, never a zip.** `git apply --check <file>.patch` first, then

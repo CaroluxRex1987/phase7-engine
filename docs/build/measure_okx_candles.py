@@ -12,6 +12,7 @@ Both kinds of pair are asked for: USDC, which OKX trades in Europe, and USDT, wh
 outside Europe trades and whose candles the same address gives.
 
     python docs/build/measure_okx_candles.py [folder]        (eight minutes)
+    python docs/build/measure_okx_candles.py older <folder>  (about five)
 
 It writes measure_okx_candles.json beside itself: counts and turnovers and NO PRICE, so nothing
 about how a trade would have gone in the backtest's years can be known from it. Into the folder,
@@ -21,6 +22,12 @@ day after the backtest's last, for docs/build/measure_replay.py.
 The file here is the run of 26 December, by this script in Viktor's folder outside the repository,
 okx_measurements_2026-12-26, where its candles are; that copy differs in this text, in REPO's line
 and in how the counts are laid out. tests/test_measure_okx.py holds it to counts made another way.
+
+SINCE 27 DECEMBER 2026, `older` fetches the ten pairs' USDT candles and Bitcoin's from 1 May 2019 to
+31 December 2023 into the folder, okx_candles_2019-2023.json.gz, for docs/build/measure_replay.py to
+count the LONGs of the backtest's older years (Viktor's yes of that day to these years, for that
+count). Its first request is for candles opened before 1 January 2024 and every later one for older
+ones, so nothing of the verdict's years is asked for. It prints no price.
 """
 
 import gzip
@@ -48,9 +55,11 @@ URL = "https://eea.okx.com/api/v5/market/history-candles"
 TEN = ["ETH", "SOL", "XRP", "BNB", "DOGE", "ADA", "LINK", "AVAX", "SUI", "AERO"]    # until 26 December
 OTHERS = ["NEAR", "UNI", "PEPE", "HBAR"]        # could take the place of one that fell away
 COINS = TEN + OTHERS + ["BTC"]
+NOW = [c for c in TEN + OTHERS[:3] if c not in ("AERO", "AVAX", "BNB")]     # the ten pairs since 26 December
 QUOTES = ["USDC", "USDT"]
 OKX_BAR = {"4h": "4H", "1d": "1Dutc"}           # OKX's plain "1D" opens at midnight in Hong Kong
 KEPT_FROM = checks.END                          # 1 June 2026
+OLDER_END = checks.ms(2024)                     # the verdict's years begin here
 LAST = 90 * 6                                   # closed 4h candles: ninety days
 PAGE, PAUSE = 300, 0.12                         # OKX allows 20 requests in two seconds
 COLUMNS = ["open", "high", "low", "close", "volume", "quote_volume"]
@@ -167,7 +176,42 @@ def write_counts(path, head, found):
         fh.write(",\n".join(json.dumps(p) for p in found) + "\n]}\n")
 
 
-def main(folder=None):
+def write_candles(folder, name, head, source, kept):
+    path = os.path.join(folder, name)
+    body = {**head, "source": source,
+            "fields": ["open time, UTC ms", "open", "high", "low", "close", "volume", "turnover"], "candles": kept}
+    with open(path, "wb") as fh, gzip.GzipFile(filename="", fileobj=fh, mode="wb", mtime=0) as z:
+        z.write(json.dumps(body, separators=(",", ":")).encode())
+    print(f"written: {path}")
+
+
+def older(folder):
+    """The ten pairs and Bitcoin against USDT, up to the last candle opened before OLDER_END; counts are printed."""
+    os.makedirs(folder, exist_ok=True)
+    kept, errors = {}, []
+    for pair in [f"{coin}-USDT" for coin in (*NOW, "BTC")]:
+        kept[pair] = {}
+        for name, bar in OKX_BAR.items():
+            rows = fetch(pair, name, errors, OLDER_END)
+            if rows and int(rows[-1][0]) >= OLDER_END:
+                raise SystemExit(f"{pair}: a candle of 2024 or later came back. Nothing is written.")
+            kept[pair][bar] = [[int(r[0]), *r[1:6], r[7]] for r in rows]
+            got = whole_history(rows, name)
+            print(f"{pair:10} {name}  {got['candles']:6} candles, {got.get('first', 'none')} to "
+                  f"{got.get('last', 'none')}, {got.get('missing', 0)} missing", flush=True)
+    if errors:
+        print(*(f"A REQUEST FAILED: {e}" for e in errors), "Nothing is written. Run it again.", sep="\n")
+        return 1
+    write_candles(folder, "okx_candles_2019-2023.json.gz",
+                  {"asked": checks.when(int(time.time() * 1000)) + " UTC", "url": URL},
+                  "OKX's candles as eea.okx.com gave them, closed ones only, opened 1 May 2019 to 31 December 2023", kept)
+    print("DONE: every request was answered")
+    return 0
+
+
+def main(folder=None, into=None):
+    if folder == "older":
+        return older(into) if into else "older needs the folder to write into"
     now = int(time.time() * 1000)
     found, kept, failed = [], {}, 0
     print("pair        first 4h candle   first daily       missing  90 days: under 10,000  volume guard  "
@@ -200,15 +244,11 @@ def main(folder=None):
         checks.when(checks.FIRST), checks.when(checks.END)]), found)
     print(f"written: {path}")
     if folder:
-        path = os.path.join(folder, "okx_candles.json.gz")
-        body = {**head, "source": "OKX's candles as eea.okx.com gave them, closed ones only, from 1 June 2026",
-                "fields": ["open time, UTC ms", "open", "high", "low", "close", "volume", "turnover"], "candles": kept}
-        with open(path, "wb") as fh, gzip.GzipFile(filename="", fileobj=fh, mode="wb", mtime=0) as z:
-            z.write(json.dumps(body, separators=(",", ":")).encode())
-        print(f"written: {path}")
+        write_candles(folder, "okx_candles.json.gz", head,
+                      "OKX's candles as eea.okx.com gave them, closed ones only, from 1 June 2026", kept)
     print("every request was answered" if not failed else f"{failed} REQUEST(S) FAILED: the counts above are not whole")
     return 1 if failed else 0
 
 
 if __name__ == "__main__":
-    sys.exit(main(*sys.argv[1:2]))
+    sys.exit(main(*sys.argv[1:3]))

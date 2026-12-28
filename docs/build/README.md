@@ -304,8 +304,10 @@ for MEXC's candles, and keeps no price; `measure_candle_checks.json` is its run 
 how they stand against the floor and the guards; `measure_okx_candles.json` is Viktor's run of
 26 December 2026, with no price in it. `measure_replay.py` runs today's engine on every candle of a file
 of candles, at one or more fees, and counts signals and trades, never who won. What they found is in
-PHASE7_DECISIONS.md, "Ruling, 26 December 2026 — NEAR, UNI and PEPE …". `tests/test_measure_okx.py`
-checks both and never asks OKX.
+PHASE7_DECISIONS.md, "Ruling, 26 December 2026 — NEAR, UNI and PEPE …". Since 27 December 2026 the replay also
+says how often the engine says LONG when the market rises, and which gate refuses it ("Decision, 27 December
+2026 — LONG is too rare …"), and `measure_okx_candles.py older <folder>` fetches the candles of 2019 to 2023 for the
+same count. `tests/test_measure_okx.py` checks both and never asks OKX.
 
 ## House style
 

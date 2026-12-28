@@ -4,6 +4,9 @@ AVAX and BNB ..." in PHASE7_DECISIONS.md. docs/build/measure_okx_candles.py is h
 another way, on an exchange made up here, and docs/build/measure_replay.py to a decision the engine
 is known to make and to trades counted by hand. No test asks OKX.
 
+The last five came with "Decision, 27 December 2026 -- LONG is too rare ...": the older years' fetch,
+the gates a row names, and the count of LONGs on rising days.
+
 No fixtures: run_tests.py calls every test with no arguments.
 """
 
@@ -190,7 +193,8 @@ def test_the_replay_decides_a_recorded_run_as_the_engine_did_and_the_fee_reaches
         with gzip.open(candles, "wt", encoding="utf-8") as fh:
             json.dump({"candles": {**rows, "AVAX-USDC": {"4H": thin}}}, fh)
         args = argparse.Namespace(candles=candles, quote="USDT", results=results + "2", fees="0.40",
-                                  pairs=None, part="0/1", seconds=1e9, **{"from": "2026-12-01"})
+                                  pairs=None, part="0/1", seconds=1e9, days=0, longs=False, without=[],
+                                  **{"from": "2026-12-01"})
         with contextlib.redirect_stdout(io.StringIO()):
             tool.run(args)
         with open(results + "2", encoding="utf-8") as fh:
@@ -199,7 +203,8 @@ def test_the_replay_decides_a_recorded_run_as_the_engine_did_and_the_fee_reaches
         with gzip.open(candles, "wt", encoding="utf-8") as fh:
             json.dump({"candles": rows}, fh)
         args = argparse.Namespace(candles=candles, quote="USDT", results=results, fees="0.10,0.40,0.70",
-                                  pairs=None, part="0/1", seconds=1e9, **{"from": "2026-12-01"})
+                                  pairs=None, part="0/1", seconds=1e9, days=0, longs=False, without=[],
+                                  **{"from": "2026-12-01"})
         with contextlib.redirect_stdout(io.StringIO()) as said:
             tool.run(args)
             tool.run(args)          # nothing is decided twice
@@ -215,3 +220,167 @@ def test_the_replay_decides_a_recorded_run_as_the_engine_did_and_the_fee_reaches
     assert row["stop"] == pytest.approx(5.844311536824422, rel=1e-12)
     assert row["t1"] == pytest.approx(5.457688463175578, rel=1e-12)
     assert "0 new, 0 left" in said.getvalue() and "fee 0.40: 1 signals, 0 of them LONG; 1 trades" in said.getvalue()
+
+
+def test_the_older_years_end_with_2023_and_nothing_later_is_asked_for():
+    pytest.importorskip("pandas_ta")
+    with tempfile.TemporaryDirectory() as folder, _tool("measure_okx_candles") as tool:
+        made = {(f"{coin}-USDT", bar): _made_up(_ms("2023-11-01"), step, _ms("2024-02-01 10:00"), 1500, 7)
+                for coin in (*tool.NOW, "BTC") for bar, step in (("4H", H4), ("1Dutc", DAY))}
+        path = os.path.join(folder, "new", "okx_candles_2019-2023.json.gz")
+        calls, web, clock = _exchange(tool, made, refused={2, 3})
+        with web, clock, contextlib.redirect_stdout(io.StringIO()) as said:
+            assert tool.main("older", os.path.dirname(path)) == 0
+        assert {c["instId"] for c in calls} == {f"{c}-USDT" for c in (
+            "ETH", "SOL", "XRP", "DOGE", "ADA", "LINK", "SUI", "NEAR", "UNI", "PEPE", "BTC")}
+        assert max(c["after"] for c in calls) == _ms("2024-01-01") and "DONE" in said.getvalue()
+        with gzip.open(path, "rt", encoding="utf-8") as fh:
+            kept = json.load(fh)["candles"]
+        for (pair, bar), rows in made.items():
+            assert kept[pair][bar] == [[int(r[0]), *r[1:6], r[7]] for r in rows if int(r[0]) < _ms("2024-01-01")]
+        assert kept["ETH-USDT"]["4H"][-1][0] == _ms("2023-12-31 20:00")
+
+        # A request that goes on failing: nothing is written, and the old file is not touched.
+        os.remove(path)
+        calls, web, clock = _exchange(tool, made, refused=set(range(5, 40)))
+        with web, clock, contextlib.redirect_stdout(io.StringIO()):
+            assert tool.main("older", os.path.dirname(path)) == 1 and not os.path.exists(path)
+        assert "folder" in tool.main("older")
+
+
+def _said(side, model, entry_model, **other):
+    """What the decision model says of a setup that passes every gate, but for what `other` changes."""
+    up = side == "LONG"
+    ask = dict(structure_regime="BULLISH TREND" if up else "BEARISH TREND", price_rsi_disagreement=False,
+               disagreement_direction="BEARISH" if up else "BULLISH", adx=30.0, macro_bias="NEUTRAL",
+               floor_turnover=50000.0)
+    entry = dict(hvn_before_t1=False, trigger=True, trigger_volume=2.0, trigger_volume_median=1.0, score=60.0)
+    risk = dict(risk_valid=True, risk_reason="OK", risk_regime="HIGH VOLATILITY RISK", t1_net_pct=3.6,
+                t1_net_floor_pct=3.0, targets=(104, 108, 112) if up else (96, 92, 88))
+    bias, missing = {"raw": "BULLISH" if up else "BEARISH"}, other.pop("missing", [])
+    for part in (ask, entry, risk, bias):
+        part.update({k: other.pop(k) for k in list(other) if k in part})
+    assert not other
+    entry.update(entry_model.generate_entry_signals(**ask))
+    action = model.evaluate(bias, entry, risk, degradation=missing)["final_action"]
+    return {"bias": bias, "entry": entry, "risk": risk, "exit": {"action": action},
+            "degradation": {"degraded": bool(missing)}}
+
+
+def test_a_row_names_every_gate_that_refuses_as_the_decision_model_applies_them():
+    from models import entry_model
+    from models.decision_model import DecisionModel
+    model, line = DecisionModel(), DecisionModel.CONSERVATIVE_ENTRY_QUALITY_MIN
+    one = {"risk": {"risk_valid": False}, "direction": {"raw": "NEUTRAL"},
+           "structure": {"structure_regime": "NEUTRAL STRUCTURE"}, "ADX": {"adx": 19.99},
+           "price/RSI": {"price_rsi_disagreement": True}, "daily trend": {"macro_bias": "BEARISH"},
+           "liquidity": {"floor_turnover": 9999.0}, "not measured": {"floor_turnover": None},
+           "target": {"t1_net_pct": 2.99}, "HVN": {"hvn_before_t1": True},
+           "trigger": {"trigger": False}, "trigger volume": {"trigger_volume": 1.0}, "quality": {"score": 49.99},
+           "degraded": {"missing": ["something"]}}
+    with _tool("measure_replay") as tool:
+        assert list(one) == list(tool.LADDER)
+        for side in ("LONG", "SHORT"):
+            record = _said(side, model, entry_model)
+            assert tool.is_trade(record["exit"]["action"]) and tool.refused_by(record, line) == []
+            for gate, change in one.items():
+                record = _said(side, model, entry_model, **change)
+                want = [] if (side, gate) == ("SHORT", "daily trend") else [gate]
+                assert tool.refused_by(record, line) == want, (side, gate, record["exit"])
+        # What was not measured refuses as well, by the gate that would have read it.
+        for gate, field in (("target", "t1_net_pct"), ("HVN", "hvn_before_t1"), ("trigger", "trigger"),
+                            ("trigger volume", "trigger_volume"), ("trigger volume", "trigger_volume_median"),
+                            ("quality", "score")):
+            assert tool.refused_by(_said("LONG", model, entry_model, **{field: None}), line) == [gate]
+        both = _said("LONG", model, entry_model, **one["quality"], **one["ADX"], **one["trigger"], **one["structure"])
+        assert tool.refused_by(both, line) == ["structure", "ADX", "trigger", "quality"]
+        # A list that does not fit the action the engine gave is not written down.
+        both["exit"]["action"] = "WAIT"
+        with pytest.raises(AssertionError):
+            tool.refused_by(both, line)
+
+
+def test_the_pinned_long_is_counted_and_the_short_way_gives_the_same_row():
+    pytest.importorskip("pandas_ta")
+    import test_golden_path as golden
+    with tempfile.TemporaryDirectory() as folder, _tool("measure_replay") as tool:
+        golden._write_pinned_set(folder, base_name=golden.TRADE_4H)
+        candles = {}
+        for name in ("TESTUSDT_4h", "TESTUSDT_1d", "TESTUSDC_4h", "BTCUSDT_4h"):
+            df = pd.read_csv(os.path.join(folder, name + ".csv"))
+            turnover = df["quote_volume"] if "quote_volume" in df else [None] * len(df)
+            candles.setdefault(f"{name[:-7]}-{name[-7:-3]}", {})["4H" if name.endswith("4h") else "1Dutc"] = [
+                [int(t), *map(float, r), q if q is None else float(q)] for t, r, q in zip(
+                    df["timestamp"], df[["open", "high", "low", "close", "volume"]].to_numpy(), turnover)]
+        path = os.path.join(folder, "candles.json.gz")
+
+        def decided(name, **other):
+            with gzip.open(path, "wt", encoding="utf-8") as fh:
+                json.dump({"candles": candles}, fh)
+            args = argparse.Namespace(**{**dict(candles=path, quote="USDT", results=os.path.join(folder, name),
+                                                fees="0.40", pairs=None, part="0/1", seconds=1e9, days=0, longs=False,
+                                                without=[], **{"from": "2025-03-16T20:00"}), **other})
+            with contextlib.redirect_stdout(io.StringIO()) as said:
+                tool.run(args)
+                if os.path.getsize(args.results):
+                    tool.report(args)
+            with open(args.results, encoding="utf-8") as fh:
+                return [json.loads(text) for text in fh], said.getvalue()
+
+        (row,), said = decided("whole")
+        assert (row["action"], row["refused_by"]) == ({"0.40": "CONSERVATIVE LONG"}, {"0.40": []})
+        assert (row["daily"], row["direction"], "opens_off" in row) == ("BULLISH", "BULLISH", False)
+        assert row["quality"] == pytest.approx(50.63154234151072) and "1 signals, 1 trades, on 1 days" in said
+        assert decided("short", longs=True)[0] == [row]
+        assert decided("too_few_days", days=76)[0] == [] and decided("enough_days", days=75)[0] == [row]
+
+        # An open 2% off the last close is marked and decided on; a candle that cannot be is refused.
+        last = candles["TEST-USDT"]["4H"][-300]
+        last[1] = candles["TEST-USDT"]["4H"][-301][4] * 1.02
+        last[2:4] = max(last[1], last[2]), min(last[1], last[3])
+        last[6] = last[5] * last[4]
+        assert decided("off")[0][0]["opens_off"] is True
+        last[2] = last[3] * 0.9
+        (row,), said = decided("impossible", longs=True)
+        assert row["action"]["0.40"].startswith("ERROR refused: ") and "daily" not in row and "1 errors" in said
+
+
+def test_a_quarter_is_named_by_bitcoins_own_change_and_only_when_whole():
+    with _tool("measure_replay") as tool:
+        times = pd.date_range("2026-01-01", "2026-12-30 20:00", freq="4h")
+        close = pd.Series(100.0, index=times)
+        close["2026-03-31 20:00":] = 115.0          # from 100 to 115: rising, at the line
+        close["2026-06-30 20:00":] = 90.0           # from 115 to 90: falling
+        btc = pd.DataFrame({"open": close.shift(1).fillna(100.0), "close": close})
+        assert tool.quarters(btc) == {"2026Q1": "rising", "2026Q2": "falling", "2026Q3": "sideways"}
+
+
+def test_longs_on_rising_days_are_those_counted_by_hand():
+    with _tool("measure_replay") as tool:
+        times = pd.date_range("2026-10-01", periods=12, freq="4h")
+        candles = {"ETH": pd.DataFrame({"high": [101, 101, 101, 101, 111, 101, 101, 101, 101, 101, 101, 89],
+                                        "low": [99] * 12}, index=times)}
+        # Two days, the first rising. LONG at 1, open until 4 touches Target 1, so the one at 2 is no trade.
+        gates = [["quality"], [], [], ["structure", "quality"], ["quality"], ["structure"],
+                 ["daily trend"], ["daily trend", "quality"], ["direction"], ["direction"], ["direction"], ["direction"]]
+        rows = [{"pair": "ETH", "open": str(t), "stop": 90.0, "t1": 110.0, "close": 100.0, "distance": 1.6 if i else 1.5,
+                 "daily": "BULLISH" if i < 6 else "BEARISH", "direction": "NEUTRAL" if g == ["direction"] else "BULLISH",
+                 "action": {"0.40": "WAIT" if g else "LONG"}, "refused_by": {"0.40": g}}
+                for i, (t, g) in enumerate(zip(times, gates))]
+        # What could not be decided is no day of any kind.
+        rows += [dict(rows[1], open="2026-10-03 00:00:00", action={"0.40": "ERROR no answer"}, refused_by={}),
+                 {"pair": "ETH", "open": "2026-10-03 04:00:00", "action": {"0.40": "ERROR refused: x"}, "refused_by": {}}]
+        with contextlib.redirect_stdout(io.StringIO()) as said:
+            tool.longs(rows, "0.40", candles, {"2026Q4": "rising"}, [["structure", "quality"]])
+        said = [" ".join(line.split()) for line in said.getvalue().splitlines()]
+        assert "2 signals, 1 trades, on 1 days {'ETH': 1}" in said
+        #       pair-days: all, rising, trades, per 100 rising, a pair a year
+        assert "all 2 1 1 100.0 182.5" in said and "BTC's rising quarters 2 1 1 100.0 182.5" in said
+        #       refuses, first, alone, trades without it: at 1 and 5; at 0, whose trade 4 ends
+        assert "structure 2 2 1 2" in said and "quality 3 2 2 1" in said
+        assert "2 trades without daily trend" in said and "2 trades without structure and quality" in said
+        # Half of the points at 1.5 ATR, so of the third version's candidates only the one at 0 is near enough.
+        assert ("the backtest's three versions: 1 trades as it is, 2 without structure, 1 without structure, price/RSI "
+                "and all of the HVN") in said
+        with pytest.raises(AssertionError):
+            tool.longs([dict(rows[1], daily="BEARISH")], "0.40", candles, {}, [])
