@@ -1,6 +1,6 @@
 # Next step — read this first
 
-*29 December 2026, by the commit after `6cb8b50`. This file is the entry point: what is true now,
+*29 December 2026, by the commit after `31603fc`. This file is the entry point: what is true now,
 what is next, what is Viktor's, and what is open. It is rewritten each session and kept to a few
 pages. What a rewrite removes is in git and nowhere else (DECISIONS, "Ruling, 24 December 2026 —
 less paperwork …").*
@@ -15,7 +15,7 @@ that list's.*
 
 ## Where things stand, right now
 
-- **The engine** is the redesign, merged on 22 November, with waves 1 to 4 of the list after it, and since this commit
+- **The engine** is the redesign, merged on 22 November, with waves 1 to 4 of the list after it, and since `31603fc`
   without the structure gate (DECISIONS, "Ruling, 28 December 2026 — the structure gate is taken out …"). It
   decides on closed 4h candles, spot only, and never places an order. What each part is for:
   `docs/audit_package/phase7_parts_list.md`. The rules and rulings: `docs/PHASE7_DECISIONS.md`. The
@@ -33,7 +33,7 @@ that list's.*
   not changed again. Its records lie in its own `logs/`, in no backup, and count toward nothing. It uses the same Python, so
   a changed requirement reaches it too. Run by hand: `/home/msi/phase7_venv/bin/python /home/msi/phase7_bless/main.py BLESSUSDT`.
 - **`code_hash`** is `280575e742cd556fb871dae82d612201e97d58a196a2d8d711b59eb879212eaf`, under
-  Python 3.12.10, since this commit.
+  Python 3.12.10, since `31603fc`.
 - **Test suite:** 1312 tests. With `pandas_ta` 1312 passed; without it 1048 passed and 253 skipped;
   `run_tests.py` 1234 passed, 0 failed, 0 errors, 31 not run. This is the one place the not-run
   count is written. One test needs the tag `round7-sent-2026-09-30`, which a full clone has.
@@ -58,10 +58,15 @@ that list's.*
   names E:, G: or D: means these folders before a move.
 - **The forward measurement:** ten pairs, by `phase7-forward.timer`, at 02:05, 06:05, 10:05, 14:05,
   18:05 and 22:05 Swedish time, logging only. A missed run is not made up and means that the PC was
-  off. Counted by `docs/build/count_forward_measurement.py`; how is in DECISIONS, 17 October. The count starts from zero
-  with this commit. The first scheduled run on OKX's candles, 22:05 on 28 December by `972d8d9e…`, is read and good: the ten
-  pairs of 26 December, so the unit that runs is the right copy; `exchange_marked_closed` true for all four series; and
-  `degraded` false. **No scheduled run of the engine without the structure gate has been read yet.**
+  off. Counted by `docs/build/count_forward_measurement.py`; how is in DECISIONS, 17 October. The first
+  scheduled run on OKX's candles, 22:05 on 28 December by `972d8d9e…`, is read and good: the ten pairs of 26 December, so the
+  unit that runs is the right copy; `exchange_marked_closed` true for all four series; and `degraded` false.
+  **The count starts from zero with `31603fc`,** landed at 02:18 on 29 December, so with the first scheduled run after that.
+  None has been read yet. The live run before it, SUI at 02:14, is read and good: the scheduled run of 02:05 had decided on the
+  same candle with the engine before, the answer is the same, and of 231 fields 11 differ, all of them the code, the gate's
+  sentence, the price now or the time.
+- **Of the 436 runs scheduled** from 14:05 on 17 October to 02:05 on 29 December, 174 happened. The "161 of 393" in the ruling
+  of 25 December on the paper year's count are those to 21 December, and not since the merge.
 - **The backup** (`decision_log_backups/`) holds every record written before 03:17 on 27 December (`e3d118a`). The first one
   it lacks is from that run, so a push is stopped from 22:05 on 4 January 2027 until the next backup. The backup comes first
   then, and a patch is built on top of it.
@@ -72,8 +77,10 @@ that list's.*
   with the export, and two corrections: it does not say that Grok wrote engine code (DECISIONS, "Correction,
   27 December 2026 …"), and it says that Fable has not been used, where twelve commits of 10 to 15 November name
   Fable 5.2, three stages of the redesign among them. No lab moves.
-- **The landings of `92edbba` to `6cb8b50`** were checked on 25 to 28 December, off his disk and on GitHub,
-  and hold; GitHub's runs of the tests on `5521919` and every commit since passed, the last run #14.
+- **The landings of `92edbba` to `31603fc`** were checked on 25 to 29 December, off his disk and on GitHub,
+  and hold; GitHub's runs of the tests on `5521919` and every commit since passed, the last run #15.
+- **The documentation pass is done.** README and the AI-Attribution Statement were read against the code and the record at
+  `e3d118a`, and the Portfolio Document at `31603fc`: written anew, twelve pages where it had fifteen.
 - **The tester's version is prepared** (DECISIONS, "Decision, 25 December 2026 — the tester's version
   …"): the page `docs/TESTER.md`, and the tag `tester-2027-01-10-not-yet-re-audited`, not made yet.
 - **Goal B is written for ten pairs** (DECISIONS, "Ruling, 25 December 2026 — Goal B for ten pairs …"):
@@ -101,18 +108,21 @@ that list's.*
   takes elsewhere.
 - **Without the structure gate it says LONG or SHORT over three times as often:** 164 times where it said it 50, from
   14 August to 26 December, 131 of them SHORT. The two points above are of the engine with the gate.
+- **The rows that the next change to a rule is compared with** are in the Random Files folder,
+  `okx_measurements_2026-12-27`: every decision of 14 August to 26 December by today's engine, and a part of 2020 to 2023. Its
+  `results_2026-12-29.md` says how they were made.
 - **EMA_20, EMA_50, RSI, ATR and ADX are computed right:** plain Python that shares no code with the
   engine or `pandas_ta` gives the same values on the 13 recorded runs in `tests/fixtures/`, the pair
   and Bitcoin, to one part in 10¹¹.
 
 ## Next — Claude's, in this order
 
-*What each waits for, 29 December: 1, nothing; 2, his export and his yes; 3, what the tester has and tests, and 10 January;
-4, Amazon's report; 5, his yes to the price.*
+*What each waits for, 29 December: 1, his export and his yes; 2, what the tester has and tests, and 10 January;
+3, Amazon's report; 4, his yes to the price. So the next step is his. What Claude can do without him is what is left of the
+questions of 28 September, in the last point of "Open, not decided", below.*
 
-1. **The Portfolio Document, before 10 January:** "The documentation pass", at the end of the open list.
-2. **Before Amazon's send.** Prepared on 25 December (DECISIONS, "Decision, 25 December 2026 — round 9's
-   package …") and checked again at this commit: rev 10 and the Part 7 document cite the code as it is and have followed the
+1. **Before Amazon's send.** Prepared on 25 December (DECISIONS, "Decision, 25 December 2026 — round 9's
+   package …") and checked again at `31603fc`: rev 10 and the Part 7 document cite the code as it is and have followed the
    move to OKX (R2, R3, R15, R16, K12) and the structure gate (R8, R10, R26), entry 89 is in the second as K13, the four
    held-back defects (H3, H6, H7, H8) are as described, and the package fits with about 20,000 tokens to spare. On
    25 December it was 38,000: every commit's message and tests take some.
@@ -126,16 +136,16 @@ that list's.*
    `check_audit_instruction.py` with `--package`, the four defects and the count again; then the tag, the build
    and the dry run on Viktor's machine, whose Python needs `tokenizers` 0.23.2 for it (not checked there), and
    his yes.
-3. **What is left of the tester's version.** The tester gets the version that stands on 10 January. **If the tester has
+2. **What is left of the tester's version.** The tester gets the version that stands on 10 January. **If the tester has
    a Mac, the three tests are mended before 10 January:** the first compares real paths; the other two get made-up
    Bitcoin prices of at most 15 digits, which re-baselines the Bitcoin part of both snapshots, and is not done for
    nothing; and the page's box and `install.yml`'s list of them go. When Viktor has said what is tested, the page is read
    against it. On 10 January, the four steps in point 4 of "Decision, 25 December 2026 — the tester's version …".
-4. **After Amazon's report:** its score against the "Found means" sentences by GPT-6 Astra, which
+3. **After Amazon's report:** its score against the "Found means" sentences by GPT-6 Astra, which
    model exactly brought to Viktor first; the ledger's entry; one entry in the Engineering Notes; and
    DECISIONS compressed to the rulings in force, not before, since rev 10's check reads its titles.
    Then the second list of what can be deleted: the ruling of 25 December names what waits for it.
-5. **Before the paper year: the always-on machine.** The price was read on 26 December: UpCloud's smallest
+4. **Before the paper year: the always-on machine.** The price was read on 26 December: UpCloud's smallest
    server, 3.00 EUR a month before tax, paid by the hour, with one x86 core, 1 GB of memory and 10 GB of disk. A
    run of the ten pairs took about 250 MB of memory (cloud sandbox, made-up candles), and the project with a
    year of records takes about 1 GB of disk. Its help pages give a new customer seven free days, which is enough
@@ -159,13 +169,13 @@ the gate stays in the backtest as one of the three versions.
 **Open, not decided:**
 
 - How many pairs the paper year starts with. At 7.7 LONG trades a pair a year 13 give 100, and ten give 77.
-- The server for the paper year, 3.00 EUR a month before tax ("Next", 5): yes or no.
+- The server for the paper year, 3.00 EUR a month before tax ("Next", 4): yes or no.
 - What the tester tests, and when the tester is back. **What computer the tester has is not known;**
   Viktor is reminded of it on 6 January. Some tests fail on a Mac, and the page does not cover Windows
   on an ARM processor. Claude's suggestion: Ergo's audit goes after the tester has finished.
 - For Ergo's send, OpenRouter's export of the account's activity from 14 September on, which only he can
-  fetch. The other question is answered: no Amazon model has seen anything of the project since 17 October
-  (Viktor, 26 December).
+  fetch. It goes in the Random Files folder, `Docs/04_Data`. The other question is answered: no Amazon
+  model has seen anything of the project since 17 October (Viktor, 26 December).
 - Whether rev 10's changed text goes back to an outside reviewer. Claude's view: yes, priced first.
 - Entry 81 (AGGRESSIVE cannot be reached, since only HIGH volatility trades) and entry 88 (the stop
   limits of 8% and 15% cannot change an outcome; the fee, its third, can since `c59958e`). With 81, whether the
@@ -224,12 +234,6 @@ Freqtrade's dry-run as its ledger; thresholds for any timeframe but 4h, which th
 **Known limits, not fixed:** the HVN is the middle of a price bin, so entry quality is known to about
 2 to 4 points. A sentence would print a value equal to a line with more than two decimals above it;
 no line has that many. A close that is wrong by less than 1%, inside its candle, passes every check (27 December).
-
-**The documentation pass.** README and the AI-Attribution Statement are done (`e5fd934`). Left, before 10 January: the
-Portfolio Document (`docs/build/build_portfolio_document.py`). It names MEXC, BLESSUSDT, a fee of 0.10% and the structure
-gate, gives the audit of 30 August one Critical where it had five, and says nothing of Grok's code. Its section 11 never
-names round 6's auditor, Meta's Muse Spark 1.3: it leaves out that audit of 13 September, and tells only of the check on
-14 September by "the same auditor", which reads as GPT-6 Astra.
 
 **When `install.yml` next changes:** it is to check out the commit it is named for ("Where things stand").
 
