@@ -14249,6 +14249,23 @@ catch a change that is wrong but consistent?*
 **What it weakens.** The same hand wrote both. A slip in the code is caught; a rule that Claude misread is misread twice. For
 that there are Ergo and the outside reviewer.
 
+## Decision, 29 December 2026 — round 9's package: the tests of the two git hooks are left out, and the room is counted
+
+*Claude's, his to reverse before Ergo's send. Nothing was sent and nothing was paid.*
+
+- **The room,** counted with Ergo's tokenizer on a draft built from each commit (Linux cloud sandbox): 19,347 tokens to spare at
+  `31603fc`, 14,846 at `3ec9cab`, 10,194 at the commit after it. PHASE7_NEXT.md gave the last two as estimates, 17,000 and
+  12,000. Each of those two commits took about 4,600, so two more like them would have left nearly nothing, and the tester
+  comes first.
+- **The cut.** `tests/test_commit_msg_hook.py` and `tests/test_pre_push_hook.py` test the two git hooks. The auditor is given
+  neither hook, so it could hold neither test against what it tests: the ground on which eleven went on 25 December.
+  **About 17,300 tokens are to spare** with them out.
+- **The next cut** is still the one named on 25 December, the file lists of the 298 commits up to `e186423`. It was put at
+  about 9,000 tokens; counted, it gives about 12,000. It is not made before it is needed: those lists are evidence.
+
+**What it weakens.** The auditor no longer sees that the hooks are tested. The Constitution asks for real history, not for
+hooks, and rev 10 goes on naming `githooks/commit-msg` among what is not in the package.
+
 ## Working practice
 
 - **Deliver as a `.patch`, never a zip.** `git apply --check <file>.patch` first, then

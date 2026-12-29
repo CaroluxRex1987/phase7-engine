@@ -259,8 +259,9 @@ TEST_ROOT_FILES = {"run_tests.py", "test_live.py"}
 
 # Left out of the test bundle, by name, and said so in the bundle's header, in
 # the manifest and in the instruction's Section 4 (21 December 2026, Claude's,
-# Viktor's to reverse). Each tests a script under docs/build, which is not in the
-# package either, so an auditor could hold none of them against what it tests.
+# Viktor's to reverse). Each tests a script under docs/build, or one of the two git
+# hooks, which are not in the package either, so an auditor could hold none of them
+# against what it tests.
 #
 # The first three were alone until 25 December 2026: their docstrings also say
 # which model each earlier round went to and how its report fared, which is an
@@ -268,12 +269,15 @@ TEST_ROOT_FILES = {"run_tests.py", "test_live.py"}
 # send_round8_fix_verification.py left its own test out for the same reason. The
 # other eleven are about 36,700 tokens by Ergo's tokenizer, and the package had
 # 1,534 to spare (PHASE7_DECISIONS.md, "Decision, 25 December 2026 -- round 9's
-# package ..."). test_measure_okx.py joined them on 26 December.
+# package ..."). test_measure_okx.py joined them on 26 December, and the tests of the
+# git hooks, about 7,500 tokens, on the 29th ("Decision, 29 December 2026 -- round 9's
+# package ...").
 WITHHELD_TESTS = (
     "tests/test_package_token_check.py",
     "tests/test_send_audit_round.py",
     "tests/test_send_round8_fix_verification.py",
     "tests/test_check_audit_instruction.py",
+    "tests/test_commit_msg_hook.py",
     "tests/test_count_forward_measurement.py",
     "tests/test_docs_build_writes_into_the_repository.py",
     "tests/test_goal_b_measurements.py",
@@ -283,6 +287,7 @@ WITHHELD_TESTS = (
     "tests/test_measure_entries_4_6.py",
     "tests/test_measure_entry_3.py",
     "tests/test_measure_okx.py",
+    "tests/test_pre_push_hook.py",
     "tests/test_session_handover_check_backup.py",
     "tests/test_session_handover_check_ignored_filter.py",
 )

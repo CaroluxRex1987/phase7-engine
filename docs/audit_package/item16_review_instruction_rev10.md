@@ -230,10 +230,11 @@ This round reaches you in two messages. **The first** carries these files and no
 3. `phase7_engine_source.md` — every module the engine runs, complete, plus the files that
    decide how it is built and pinned (`pytest.ini`, `requirements.txt`,
    `requirements-dev.txt`, `.gitattributes`, `.gitignore`).
-4. `phase7_test_suite.md` — the test modules and the runners, each complete. Fifteen modules
-   are left out, and named in the bundle's header and in the manifest. What they test is the
-   project's own scripts under `docs/build/`, which are not in your package either: those that
-   measure, build, check, land and send. Three of the fifteen, `tests/test_package_token_check.py`,
+4. `phase7_test_suite.md` — the test modules and the runners, each complete. Seventeen modules
+   are left out, and named in the bundle's header and in the manifest. What they test is not in
+   your package either: the project's own scripts under `docs/build/`, those that measure, build,
+   check, land and send, and its two git hooks under `githooks/`, which can stop a commit or a
+   push. Three of the seventeen, `tests/test_package_token_check.py`,
    `tests/test_send_audit_round.py` and `tests/test_send_round8_fix_verification.py`, also
    describe earlier rounds' sends and results.
 5. `MANIFEST.md` — file counts, and the first sixteen hex digits of a SHA-256 for every file in
@@ -795,7 +796,7 @@ only.
 `models/signal_router.py`, `requirements-dev.txt`, `structure/structure.py`,
 `utils/decision_log_backup.py`, `utils/plotting.py`.
 
-**Tests, 58 new,** under `tests/`:
+**Tests, 57 new,** under `tests/`:
 `made_up_okx.py`, `suite_guard/sitecustomize.py`, `test_a_failed_4h_supertrend_refuses_nothing.py`,
 `test_a_failed_run_is_recorded.py`, `test_a_fallback_gives_pandas_tas_number.py`,
 `test_a_neutral_chart_draws_no_plan.py`, `test_a_reading_no_gate_uses_refuses_nothing.py`,
@@ -809,8 +810,7 @@ only.
 `test_band_distance_is_from_the_midpoint.py`, `test_btc_is_reference_only.py`,
 `test_btc_section_names_what_it_lacked.py`,
 `test_candle_bodies_are_as_wide_as_their_spacing.py`, `test_clean_series_methods.py`,
-`test_commit_msg_hook.py`, `test_compared_value_text.py`,
-`test_direction_is_the_slow_trends_side.py`,
+`test_compared_value_text.py`, `test_direction_is_the_slow_trends_side.py`,
 `test_each_deciding_part_changes_an_outcome.py`, `test_each_reading_is_printed_once.py`,
 `test_engine_refuses_other_timeframes.py`, `test_fallback_leftovers_are_not_readings.py`,
 `test_flat_candle_goes_to_its_bin.py`, `test_gates_6_to_8.py`,
@@ -836,9 +836,9 @@ only.
 `test_trend_direction_source.py`, `test_trend_score_has_a_denominator.py`,
 `test_validation_score_has_a_denominator.py`, `test_volume_agreement.py`.
 
-**59 changed,** under `tests/` except `run_tests.py` and `test_live.py`:
+**60 changed,** under `tests/` except `run_tests.py` and `test_live.py`:
 `run_tests.py`, `test_live.py`, `conftest.py`, `test_bias_label.py`, `test_btc_correlation_alignment.py`,
-`test_btc_degradation_stays_informational.py`, `test_closed_candles.py`,
+`test_btc_degradation_stays_informational.py`, `test_clean_checkout.py`, `test_closed_candles.py`,
 `test_code_fingerprint.py`, `test_data_integrity.py`, `test_decision_bar_integrity.py`, `test_decision_contract.py`,
 `test_decision_log_backup.py`, `test_decision_log_record_format.py`,
 `test_degraded_state.py`, `test_direction_source.py`, `test_engine_state_atomic_write.py`,

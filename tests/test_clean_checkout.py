@@ -29,7 +29,10 @@ finding was real and its severity was understated.
 Constitution: Tier 3, items 3 and 4.
 """
 
+import importlib.util
 import os
+import pathlib
+import re
 import shutil
 import subprocess
 import sys
@@ -80,25 +83,47 @@ def test_main_imports_without_a_logs_directory():
         )
 
 
+def _ask_nobody(repo):
+    """Point the copy at a port nothing listens on, in place of the exchange."""
+    path = os.path.join(repo, "core", "config.py")
+    with open(path, encoding="utf-8") as fh:
+        text = fh.read()
+    text, changed = re.subn(r'(?m)^API_BASE_URL = .*$',
+                            'API_BASE_URL = "http://127.0.0.1:1"', text)
+    assert changed == 1, "core/config.py does not set API_BASE_URL once"
+    with open(path, "w", encoding="utf-8") as fh:
+        fh.write(text)
+
+
 def test_main_runs_without_a_logs_directory():
     """
     The same thing one level up: does `python main.py` get far enough to
     return its own exit code, rather than dying during import?
 
-    A non-zero exit code is acceptable here — with no network the engine
-    should fail its data fetch and return 1 through its own error handling.
-    What is not acceptable is a traceback, which means it never reached that
-    handling at all.
+    The fetch is refused, so the engine must fail it, say so in the log it made
+    a folder for, and return 1 through its own error handling. A traceback means
+    that it never reached that handling at all.
+
+    Until 29 December 2026 the copy asked the exchange itself, and any exit code
+    would do: where there was a network the test was a live run, and where there
+    was none it was this, and it passed on both without saying which.
     """
     with tempfile.TemporaryDirectory() as tmp:
         repo = os.path.join(tmp, "engine")
         _copy_repo_without_logs(repo)
+        _ask_nobody(repo)
 
         proc = subprocess.run(
             [sys.executable, "main.py"],
             cwd=repo, capture_output=True, text=True, timeout=300,
         )
+        written = pathlib.Path(repo, "logs", "phase7_engine.log")
+        log = written.read_text(encoding="utf-8") if written.exists() else ""
 
     assert "Traceback" not in proc.stderr, (
         "main.py raised instead of returning an exit code:\n" + proc.stderr.strip()
     )
+    assert proc.returncode == 1 and "1 of 1 pairs failed" in log, (proc.returncode, log)
+    # Without pandas_ta the run ends one step earlier, before anything is fetched.
+    if importlib.util.find_spec("pandas_ta") is not None:
+        assert "Data fetch failed" in log and "127.0.0.1" in log, log
