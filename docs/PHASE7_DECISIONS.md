@@ -14226,6 +14226,29 @@ of 25 December no longer listed 4, 8 and 9. These are 3, 6, 7, 10 and 11, in the
 - The volatility line at 1% could be moved to 1.05% and no test failed. One does now. Whether the other numbers can be moved
   unseen is not known; that is question 8, whether the tests would catch a change that is wrong but consistent.
 
+## Decision, 29 December 2026 — question 8: nine of the engine's numbers could be moved with no test failing, and the rules now have a second reading in the tests
+
+*Claude's, his to reverse. It follows the entry before this one, whose last point left the question open: would the tests
+catch a change that is wrong but consistent?*
+
+- **What was tried,** on `3ec9cab`. Each of the 42 numbers that decide was moved a little, up and down, 84 moves. Each of 571
+  comparisons, logical words and signs in the functions that decide was turned to its nearest neighbour, such as `<` to `<=`.
+  The golden snapshot was left out of the count, since it is taken anew whenever a number moves.
+- **The numbers.** 15 moves failed no test: the lengths of RSI and ADX, the 50 price bins, the 450 candles, Targets 2 and 3,
+  the stop's factors for LOW and EXTREME, and the stop limit of 0.2%.
+- **The operators.** 459 failed one of the fifty tests nearest to the line. Of the other 112, six could occur and failed no
+  test: a close equal to the one four candles back, on either side; a price of exactly zero; the word for the side in two
+  sentences of the panel; and the count of 4h candles in the record. Eight fail another test. The other 98 were read, not
+  proven: two measured values exactly equal, a guard behind another guard, a multiplication by one, or a word in an error.
+- **What is done.** `tests/test_a_second_reading_of_the_rules_decides_the_same.py` decides in arithmetic of its own, written
+  from R3 to R26 with every number written out: on the 13 recorded runs, on each of them turned upside down, and on both
+  sides of the 38 places where its answer turns as a run is drawn across the lines. The engine agreed everywhere, to one part
+  in 10⁹. Each of the 84 moves and the six operators fails a test now.
+- **From now on** a rule that changes is changed in both, and in the second from its ruling, not from the code.
+
+**What it weakens.** The same hand wrote both. A slip in the code is caught; a rule that Claude misread is misread twice. For
+that there are Ergo and the outside reviewer.
+
 ## Working practice
 
 - **Deliver as a `.patch`, never a zip.** `git apply --check <file>.patch` first, then

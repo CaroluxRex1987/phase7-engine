@@ -294,6 +294,9 @@ def test_each_defect_is_reported_by_its_own_name():
     d = df.copy(); d.loc[120, "close"] = -1.0
     cases.append((d, ("non-positive",), "negative price"))
 
+    d = df.copy(); d.loc[120, "low"] = 0.0
+    cases.append((d, ("non-positive",), "price of zero"))
+
     d = df.copy(); d.loc[77, "volume"] = -5000.0
     cases.append((d, ("negative volume",), "negative volume"))
 

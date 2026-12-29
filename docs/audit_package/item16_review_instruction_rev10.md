@@ -795,12 +795,13 @@ only.
 `models/signal_router.py`, `requirements-dev.txt`, `structure/structure.py`,
 `utils/decision_log_backup.py`, `utils/plotting.py`.
 
-**Tests, 57 new,** under `tests/`:
+**Tests, 58 new,** under `tests/`:
 `made_up_okx.py`, `suite_guard/sitecustomize.py`, `test_a_failed_4h_supertrend_refuses_nothing.py`,
 `test_a_failed_run_is_recorded.py`, `test_a_fallback_gives_pandas_tas_number.py`,
 `test_a_neutral_chart_draws_no_plan.py`, `test_a_reading_no_gate_uses_refuses_nothing.py`,
-`test_a_record_names_its_own_pair.py`, `test_an_absent_value_is_not_a_reading.py`,
-`test_an_infinite_slope_is_not_flat.py`,
+`test_a_record_names_its_own_pair.py`,
+`test_a_second_reading_of_the_rules_decides_the_same.py`,
+`test_an_absent_value_is_not_a_reading.py`, `test_an_infinite_slope_is_not_flat.py`,
 `test_an_unmeasured_direction_keeps_the_last_measured_bias.py`,
 `test_b10_outputs_agree_with_finding_4_and_the_action.py`,
 `test_b4_labels_say_what_is_measured.py`, `test_b7_distance_limits_record_the_regime.py`,
@@ -835,10 +836,10 @@ only.
 `test_trend_direction_source.py`, `test_trend_score_has_a_denominator.py`,
 `test_validation_score_has_a_denominator.py`, `test_volume_agreement.py`.
 
-**58 changed,** under `tests/` except `run_tests.py` and `test_live.py`:
+**59 changed,** under `tests/` except `run_tests.py` and `test_live.py`:
 `run_tests.py`, `test_live.py`, `conftest.py`, `test_bias_label.py`, `test_btc_correlation_alignment.py`,
 `test_btc_degradation_stays_informational.py`, `test_closed_candles.py`,
-`test_code_fingerprint.py`, `test_decision_bar_integrity.py`, `test_decision_contract.py`,
+`test_code_fingerprint.py`, `test_data_integrity.py`, `test_decision_bar_integrity.py`, `test_decision_contract.py`,
 `test_decision_log_backup.py`, `test_decision_log_record_format.py`,
 `test_degraded_state.py`, `test_direction_source.py`, `test_engine_state_atomic_write.py`,
 `test_entry_zone_is_measured.py`, `test_execution_surface.py`,
@@ -1035,6 +1036,9 @@ whether the engine is correct." Look for:
 - tests whose setup contradicts what they claim to test;
 - tests that return instead of skipping, so an unmet precondition reports as a pass;
 - tests whose fixture can no longer produce the condition the test was written for.
+
+One module, `test_a_second_reading_of_the_rules_decides_the_same.py`, decides again in arithmetic
+of its own. The same party wrote it, so ask too whether it repeats a mistake of the engine's.
 
 Report each one you find, whether or not it maps to a Constitution rule.
 

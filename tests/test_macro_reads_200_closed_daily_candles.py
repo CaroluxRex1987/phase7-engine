@@ -78,9 +78,9 @@ def _run_with_daily(count):
 
 def test_the_engine_asks_for_201_daily_candles_and_records_it():
     _skip_without_pandas_ta()
-    decision = golden._run()
-    assert decision["provenance"]["fetch"]["macro_requested_limit"] == 201, (
-        decision["provenance"]["fetch"])
+    fetch = golden._run()["provenance"]["fetch"]
+    assert (fetch["macro_requested_limit"], fetch["requested_limit"]) == (201, 450), fetch
+    assert fetch["effective_rows"] == {"struct": 450, "macro": 75, "btc": 450, "floor": 31}, fetch
 
 
 def test_a_pinned_daily_series_of_250_is_read_as_its_last_201():
