@@ -16,7 +16,8 @@ with some of its candles changed, a test, where no recorded run showed the part.
 candles of a USDC pair, so the liquidity floor is read from their own.
 
 First the engine's action with the part, then without it. Where the two are the same, the stop or
-the targets differ.
+the targets differ. The structure gate and its dead band stood in this table until 28 December 2026,
+when that gate was taken out of the engine (R10); its reading is in Section 3.
 
 | Part | What it is for | With it → without it |
 |---|---|---|
@@ -28,12 +29,10 @@ the targets differ.
 | Unbacked candle | A wide move on ordinary volume may be a wrong price (R3) | altered: NO-TRADE (DEGRADED INPUT) → SHORT |
 | Volume-spike guard | One candle's volume can outweigh the rest of the volume profile (R4) | altered: NO-TRADE (DEGRADED INPUT) → CONSERVATIVE SHORT |
 | Degraded run takes no trade | A reading that failed is not a reading that passed (R26) | altered: NO-TRADE (DEGRADED INPUT) → CONSERVATIVE SHORT |
-| EMA_50's slope | Direction: the slow average must move the trade's way (R6) | SOL 21 Dec 16:00: WAIT → NO-TRADE (SIGNAL UNCONFIRMED) |
+| EMA_50's slope | Direction: the slow average must move the trade's way (R6) | SOL 21 Dec 16:00: WAIT → NO-TRADE (MACRO AGAINST) |
 | EMA_20 against EMA_50 | Direction: the fast average must be on that side too (R6) | SOL 21 Dec 16:00: WAIT → NO-TRADE (TARGET TOO CLOSE) |
-| Risk check | No trade in EXTREME volatility (R25) | AERO 11 Dec 04:00: NO-TRADE (RISK TOO HIGH) → NO-TRADE (SIGNAL UNCONFIRMED) |
-| Stop under 0.2% | Ordinary movement would hit a stop this near | altered: NO-TRADE (RISK TOO HIGH) → NO-TRADE (SIGNAL UNCONFIRMED) |
-| 4h structure | The last closes must lean the trade's way (R10) | SUI 23 Dec 12:00: NO-TRADE (SIGNAL UNCONFIRMED) → CONSERVATIVE SHORT |
-| Structure's dead band | A lean under 0.15% is not a trend | LINK 23 Dec 16:00: NO-TRADE (SIGNAL UNCONFIRMED) → NO-TRADE (MACRO AGAINST) |
+| Risk check | No trade in EXTREME volatility (R25) | AERO 11 Dec 04:00: NO-TRADE (RISK TOO HIGH) → NO-TRADE (HVN IN THE WAY) |
+| Stop under 0.2% | Ordinary movement would hit a stop this near | altered: NO-TRADE (RISK TOO HIGH) → NO-TRADE (TARGET TOO CLOSE) |
 | ADX floor | No trade without a trend (R11) | AVAX 16 Dec 08:00: NO-TRADE (SIGNAL UNCONFIRMED) → SHORT |
 | Price/RSI disagreement | No trade when momentum points the other way (R12) | DOGE 23 Dec 16:00: NO-TRADE (SIGNAL UNCONFIRMED) → NO-TRADE (MACRO AGAINST) |
 | Daily trend | No LONG against the daily trend (R13, R14) | DOGE 24 Dec 04:00: NO-TRADE (MACRO AGAINST) → CONSERVATIVE LONG |
@@ -48,7 +47,7 @@ the targets differ.
 | Tier line at 50 | The least quality a trade needs (R20) | SUI 16 Dec 08:00: WAIT → CONSERVATIVE SHORT |
 | Tier line at 70 | Tells a plain trade from a CONSERVATIVE one (R20) | AVAX 23 Dec 12:00: CONSERVATIVE SHORT → SHORT |
 | Stop, 1.2 ATR | A stop outside ordinary movement (R23) | AVAX 23 Dec 12:00: CONSERVATIVE SHORT → NO-TRADE (TARGET TOO CLOSE) |
-| Stop factor, LOW | The stop follows the volatility (R23) | altered: NO-TRADE (SIGNAL UNCONFIRMED) → NO-TRADE (SIGNAL UNCONFIRMED) |
+| Stop factor, LOW | The stop follows the volatility (R23) | altered: NO-TRADE (TARGET TOO CLOSE) → NO-TRADE (TARGET TOO CLOSE) |
 | Stop factor, HIGH | The same | AVAX 23 Dec 12:00: CONSERVATIVE SHORT → NO-TRADE (TARGET TOO CLOSE) |
 | Stop factor, EXTREME | The same; the trade is refused, the levels are recorded | AERO 11 Dec 04:00: NO-TRADE (RISK TOO HIGH) → NO-TRADE (RISK TOO HIGH) |
 | Targets 2 and 3 | Where to take profit, at two and three stop distances (R24) | AVAX 23 Dec 12:00: CONSERVATIVE SHORT → CONSERVATIVE SHORT |
@@ -82,6 +81,7 @@ None of these changes the action, the entry, the stop or the targets. The tests 
 | Reasons and summary | Say which gate gave the action | `test_summary_names_the_action_reason.py` |
 | Chart and current price | The same plan, drawn; the price now (R30) | `test_the_current_price_is_shown.py`, `test_a_neutral_chart_draws_no_plan.py` |
 | Exit Watch, with the 4h SuperTrend and the LVN | Warnings for a trade already open | `test_golden_path.py`, `test_a_reading_no_gate_uses_refuses_nothing.py`, the file above |
+| Structure regime, with its dead band | Says whether the last 5 closes lie above or below the last 15; a gate read it until 28 December 2026 (R10) | `test_a_reading_no_gate_uses_refuses_nothing.py`, `test_round8_f9_claims_match_the_code.py` |
 | Swing sequence and level, volume sentiment | Describe the 4h market (R21) | `test_golden_path.py`, `test_swing_structure_is_not_invented.py`, `test_b4_labels_say_what_is_measured.py` |
 | Daily-trend note | Says whether the daily trend agrees | `test_macro_agreement.py` |
 | Bitcoin section | Reference beside the asset (R27) | `test_btc_is_reference_only.py`, `test_btc_correlation_alignment.py` |

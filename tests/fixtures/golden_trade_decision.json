@@ -40,11 +40,9 @@
     "long_signal_blockers": [],
     "long_signal_refusal": null,
     "score": 50.63154238,
-    "short_signal": false,
-    "short_signal_blockers": [
-      "structure is BULLISH TREND, not BEARISH TREND"
-    ],
-    "short_signal_refusal": "NO-TRADE (SIGNAL UNCONFIRMED)",
+    "short_signal": true,
+    "short_signal_blockers": [],
+    "short_signal_refusal": null,
     "trigger": true,
     "trigger_volume": 253041.7294,
     "trigger_volume_median": 192409.4648,
@@ -61,7 +59,7 @@
   "explanation": {
     "reasons": [
       "The direction is BULLISH: EMA50 is rising and EMA20 is above it, so the long is the side the remaining gates are read for.",
-      "Structural confirmation holds for the long: structure agrees with the direction, ADX is 20 or more, and no price/RSI disagreement over four candles points against it.",
+      "Confirmation holds for the long: ADX is 20 or more, and no price/RSI disagreement over four candles points against it.",
       "Target 1 nets 3.01% after the 0.4% round trip fee, at or over the floor of 3%.",
       "The HVN does not lie between the close and Target 1 on the long's way.",
       "The last closed candle is a resumption candle for the long: it closed above both its open and the previous candle's close, on volume above the median of the 20 candles before it.",

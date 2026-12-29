@@ -302,7 +302,9 @@ def _absent_readings():
 
 EXPECTED_WHEN_ABSENT = {
     "BIAS       :": "BIAS       : UNKNOWN",
-    "STRUCTURE  :": "STRUCTURE  : UNKNOWN STRUCTURE",
+    # 28 December 2026: the line says that no gate reads it.
+    "STRUCTURE  :": "STRUCTURE  : UNKNOWN STRUCTURE (the last 5 closes against the "
+                    "last 15; no gate reads it)",
     "SEQUENCE   :": "SEQUENCE   : UNKNOWN",
     "VOLUME     :": "VOLUME     : UNKNOWN VOLUME",
     # Stage 5, 15 November 2026: the VALIDATION line stood here, and the
@@ -350,7 +352,7 @@ def test_negative_control_present_readings_still_print():
     })
     panel = _render(decision)
     assert _line(panel, "BIAS       :") == "BIAS       : BULLISH CONFIRMED"
-    assert _line(panel, "STRUCTURE  :") == "STRUCTURE  : BULLISH TREND"
+    assert _line(panel, "STRUCTURE  :").startswith("STRUCTURE  : BULLISH TREND (")
     assert _line(panel, "VOLATILITY :") == "VOLATILITY : HIGH VOLATILITY"
     assert _line(panel, "VOLUME     :") == "VOLUME     : BULLISH VOLUME SUPPORT"
     assert _line(panel, "RISK REGIME:") == "RISK REGIME: HIGH VOLATILITY RISK"
@@ -376,8 +378,8 @@ TREND = {"trend_health": 60.0, "trend_exhaustion": False, "price_rsi_disagreemen
          "momentum_mode": "STEADY", "disagreement_direction": "NONE",
          "trend_direction": "BULLISH", "trend_direction_sign": 1}
 ENTRY = {"long_signal": False, "short_signal": False, "score_clipped": False,
-         "long_signal_blockers": ["structure does not agree"],
-         "short_signal_blockers": ["structure does not agree"]}
+         "long_signal_blockers": ["ADX is under 20"],
+         "short_signal_blockers": ["ADX is under 20"]}
 PROVENANCE = {"run_hash": "test-run-hash", "code_hash": "test-code-hash"}
 LINEAGE = {"input_hashes": {"struct": "test-input-hash"}}
 

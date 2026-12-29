@@ -40,11 +40,9 @@
     "long_signal_blockers": [],
     "long_signal_refusal": null,
     "score": 0.0,
-    "short_signal": false,
-    "short_signal_blockers": [
-      "structure is BULLISH TREND, not BEARISH TREND"
-    ],
-    "short_signal_refusal": "NO-TRADE (SIGNAL UNCONFIRMED)",
+    "short_signal": true,
+    "short_signal_blockers": [],
+    "short_signal_refusal": null,
     "trigger": false,
     "trigger_volume": 84693.7281,
     "trigger_volume_median": 179247.8923,
@@ -61,7 +59,7 @@
   "explanation": {
     "reasons": [
       "The direction is BULLISH: EMA50 is rising and EMA20 is above it, so the long is the side the remaining gates are read for.",
-      "Structural confirmation holds for the long: structure agrees with the direction, ADX is 20 or more, and no price/RSI disagreement over four candles points against it.",
+      "Confirmation holds for the long: ADX is 20 or more, and no price/RSI disagreement over four candles points against it.",
       "No earlier gate refused the long, but Target 1 nets 1% after the 0.4% round trip fee, under the floor of 3%, so no trade is taken."
     ],
     "summary": "NO-TRADE (TARGET TOO CLOSE) \u2014 No earlier gate refused the long, but Target 1 nets 1% after the 0.4% round trip fee, under the floor of 3%, so no trade is taken."

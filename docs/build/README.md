@@ -307,7 +307,8 @@ of candles, at one or more fees, and counts signals and trades, never who won. W
 PHASE7_DECISIONS.md, "Ruling, 26 December 2026 — NEAR, UNI and PEPE …". Since 27 December 2026 the replay also
 says how often the engine says LONG when the market rises, and which gate refuses it ("Decision, 27 December
 2026 — LONG is too rare …"), and `measure_okx_candles.py older <folder>` fetches the candles of 2019 to 2023 for the
-same count. `tests/test_measure_okx.py` checks both and never asks OKX.
+same count. The structure gate went on 28 December; a row holds what that gate read, so the report still says how many
+trades there would be with it. `tests/test_measure_okx.py` checks both and never asks OKX.
 
 ## House style
 

@@ -14105,6 +14105,67 @@ over the four years together, or 10 or more in fewer than two of them, is too ra
    (`docs/audit_package/round6/MANIFEST.md`; `docs/audit_reports/round6_muse-spark-1.3_2026-09-13/report.md`). The
    declaration rested on more than it says. Nothing in force changes.
 
+## Ruling, 28 December 2026 — the structure gate is taken out before Ergo's audit, because it contradicts the pullback and not to get more trades; the engine with the gate stays in the backtest as one of the three versions
+
+*Points 1 to 3 are Viktor's, 23:35 on 28 December, by agreeing to Claude's suggestion. The rest is Claude's, his to
+reverse. Filed by the commit that takes the gate out.*
+
+1. **The structure gate goes, before Ergo's audit is paid for.** It asked that the mean of the last five closes lies on the
+   trade's side of the mean of the last fifteen. The hypothesis is a pullback to the average in a trend ("Ruling,
+   25 October 2026 — the engine's indicators …", point 1), and in a pullback it lies on the other side. The gate goes for
+   what it contradicts, and not to get more trades (28 September, point 4). Point 2 of the ruling of 25 October kept it,
+   beside ADX and the price/RSI disagreement; it holds for those two alone now.
+2. **The price/RSI gate and the HVN stay.** They contradict nothing.
+3. **The engine with the gate stays in the backtest,** as one of the versions compared.
+
+**The count on 2020 to 2023** came first, as "Decision, 27 December 2026 — LONG is too rare …" suggests, and by the line set
+there LONG was too rare in those years too. OKX's candles, every 4h close, 58,030 decisions by the engine with the gate
+(`972d8d9e…`), 2,292 of them refused for a bad candle, 25.5 pair-years; the floor is read from the USDT candle, as the file
+holds no USDC pair. LONG trades, and in brackets how many that is a pair a year, where the paper year needs 10:
+
+| | with the gate | without it | the backtest's third version |
+|---|---|---|---|
+| all four years | 85 (3.3) | 196 (7.7) | 270 (10.6) |
+| 2020 | 9 (4.0) | 28 (12.5) | 38 (17.0) |
+| 2021 | 28 (4.0) | 61 (8.7) | 80 (11.5) |
+| 2022 | 15 (1.9) | 44 (5.5) | 62 (7.8) |
+| 2023 | 33 (4.0) | 63 (7.6) | 90 (10.9) |
+
+Where both trends rise, entry quality passes in 84% of the decisions that the gate refused, and in 32% of those it let
+through. The rows and a longer table are in Viktor's folder, `okx_measurements_2026-12-27`.
+
+**What follows.**
+
+- **Both sides lose the gate.** It was one rule, and a rally to the average in a falling market is the same pullback. From
+  14 August to 26 December the LONG signals go from 11 to 33 and the SHORT ones from 39 to 131. A SHORT closes an open LONG;
+  none of the 28 LONG trades of those weeks had one while it was open.
+- **The structure regime is still measured, recorded and printed, and decides nothing.** So the version with the gate can be
+  read off a record: today's decision, and the regime must be the side's own trend. In the four years 191 of the 295 LONG
+  signals stand beside a regime that is not, so the panel's line now says that no gate reads it.
+- **A regime that cannot be computed refuses no trade,** by "Ruling, 23 December 2026 — entry 83 …".
+- **One record can say that both sides' signals hold.** The direction alone picks the side.
+- **The three versions** of "Ruling, 25 December 2026 — the backtest comes first …", point 4, are now the engine as it is; the
+  engine with the structure gate; and the third, unchanged. "Today's engine", there and in "Ruling, 25 December 2026 — Goal
+  B for ten pairs …", is the one without the gate. If both others pass that ruling's point 4, the one with the gate is
+  taken, unless the third beats it by the same test.
+- **By that point the gate can hardly come back.** A version needs 100 closed trades on the older data, and the one with the
+  gate has 85 by this count. The backtest will show whether the gate kept bad trades out, and will not put it back by itself.
+- **Goal B's verdict can be reached.** It needs 100 closed trades too. At the autumn's rate and at that of the four years,
+  its 8,820 pair-days give about 185; with the gate they give 66 and 81.
+- **The forward count starts from zero again.** It had begun on OKX's candles at 22:05 on 28 December.
+
+**How it was checked,** in the cloud sandbox, Python 3.12.10. 22,623 of the 66,080 decisions made with the gate were made again
+without it: all 8,050 of 14 August to 26 December, and 14,573 of 2020 to 2023. Each is what its old row says once that gate is
+left out, and no other field of any row differs.
+
+**What it weakens.**
+
+- Whether the trades it lets in are good ones is not known. The gate may have kept bad ones out. Who won was not looked at.
+- 7.7 a pair a year is still under the line. Ten pairs give 77 LONG trades a year and 13 give 100. How many pairs the paper
+  year starts with is Viktor's.
+- How often luck passes "clearly better" was measured for a version with three times the trades of today's engine, and not
+  for one with under half as many, as the version with the gate has now.
+
 ## Working practice
 
 - **Deliver as a `.patch`, never a zip.** `git apply --check <file>.patch` first, then

@@ -338,19 +338,20 @@ class DecisionModel:
                 # B4's labels, 14 October 2026: "no momentum divergence"
                 # became what is compared (indicators/trend_health.py,
                 # section 5).
+                # 28 December 2026: "structure agrees with the direction"
+                # stood first, and all three sentences here said "structural
+                # confirmation"; the structure gate is out.
                 reasons.append(
-                    f"Structural confirmation holds for the {side}: structure "
-                    f"agrees with the direction, ADX is "
-                    f"{entry_model.MIN_TREND_ADX:g} or "
-                    f"more, and no price/RSI disagreement over four candles "
-                    f"points against it."
+                    f"Confirmation holds for the {side}: ADX is "
+                    f"{entry_model.MIN_TREND_ADX:g} or more, and no price/RSI "
+                    f"disagreement over four candles points against it."
                 )
                 return final_action
             leaning = "bullish" if side == "long" else "bearish"
             # Stage 3 of the redesign, 15 November 2026: the label is the
-            # first gate's that the side did not pass. Gates 3 to 5 keep
+            # first gate's that the side did not pass. Gates 3 and 5 keep
             # their sentence and their label; a side they pass and gate 6 or
-            # 7 refuses is not said to lack structural confirmation.
+            # 7 refuses is not said to lack confirmation.
             # Stage 4, 15 November 2026: both sentences read "This would
             # have been {final_action}" -- a tier the old ladder had already
             # chosen from trend health. The tier is now derived after gate 9
@@ -361,7 +362,7 @@ class DecisionModel:
             if label == self.SIGNAL_UNCONFIRMED:
                 reasons.append(
                     f"No earlier gate refused the {side}, but the {leaning} "
-                    f"bias lacks structural confirmation "
+                    f"bias lacks confirmation "
                     f"({'; '.join(blockers)}), so no trade is taken."
                 )
             else:
@@ -380,7 +381,7 @@ class DecisionModel:
                     if self._read_refusal(entry, side) == self.SIGNAL_UNCONFIRMED:
                         reasons.append(
                             f"Separately, the {raw_bias.lower()} bias also lacked "
-                            f"structural confirmation ({'; '.join(blockers)}). The "
+                            f"confirmation ({'; '.join(blockers)}). The "
                             f"risk refusal is the label; this is recorded so the "
                             f"log shows both failures."
                         )

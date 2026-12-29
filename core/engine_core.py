@@ -867,9 +867,10 @@ class Phase7Engine:
 
                 # ENTRY 83, 23 December 2026 (DECISIONS, "Ruling, 23 December
                 # 2026 -- entry 83 ..."): a failed swing sequence, swing level
-                # or volume sentiment is not in that list. Nothing that decides
-                # reads any of the three (structure.py's analyze() says who
-                # reads what), so it is recorded beside the SuperTrend's
+                # or volume sentiment is not in that list, nor, since the
+                # structure gate went on 28 December, a failed regime. Nothing
+                # that decides reads any of the four (structure.py's analyze()
+                # says who reads what), so it is recorded beside the SuperTrend's
                 # failure (entry 71), warned of here, and refuses nothing.
                 # Until this patch it made the run NO-TRADE (DEGRADED INPUT);
                 # none of 1,767 records from 6 September to 22 December had
@@ -1309,7 +1310,6 @@ class Phase7Engine:
                     f"{floor_pair}'s in the decision candle's hours, was not "
                     f"measured: {floor_problem}")
             signals = generate_entry_signals(
-                structure_regime=structure_regime,
                 price_rsi_disagreement=trend["price_rsi_disagreement"],
                 disagreement_direction=trend["disagreement_direction"],
                 adx=trend["adx"],

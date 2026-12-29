@@ -53,11 +53,16 @@ records that rather than quietly deleting it:
 
 WHAT IS STILL CHECKED HERE
 
-One test, on the one factor of the old blend that survives as a gate's input:
+One test, on the one factor of the old blend that survived as a gate's input:
 structure.py's regime. It must be a read of close and of nothing else, so it
 cannot share a raw input with another reading the decision takes. That is the
 19 September 2026 independence review's standard -- "shares no raw indicator
 with any other factor" -- applied to what the redesign actually reads.
+
+No gate reads it since 28 December 2026 (DECISIONS, "Ruling, 28 December 2026
+-- the structure gate is taken out ..."). It is still printed as "the last 5
+closes against the last 15", and the backtest's version with the gate reads it
+from the record, so the test stays.
 
 The redesign's own version of this question, whether the direction and entry
 quality share a measurement because both read the EMA band, was asked and

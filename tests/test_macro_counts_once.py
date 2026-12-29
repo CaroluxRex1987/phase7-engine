@@ -87,17 +87,15 @@ UPPER_MIN = DecisionModel.UPPER_TIER_ENTRY_QUALITY_MIN
 CONSERVATIVE_MIN = DecisionModel.CONSERVATIVE_ENTRY_QUALITY_MIN
 
 
-def _confirmed(side, macro="NEUTRAL"):
+def _confirmed(macro="NEUTRAL"):
     """
-    A complete signal record for `side` under the daily trend `macro`, as
-    the engine computes it: structure agreeing with the side, a trending
-    ADX, no divergence, a turnover over the floor -- and a trigger that
-    holds. Under any macro but a bearish one on the long side, every gate
-    up to 8 passes.
+    A complete signal record under the daily trend `macro`, as the engine
+    computes it: a trending ADX, no divergence, a turnover over the floor --
+    and a trigger that holds. Under any macro but a bearish one on the long
+    side, every gate up to 8 passes.
     """
-    structure = "BULLISH TREND" if side == "long" else "BEARISH TREND"
     record = generate_entry_signals(
-        structure_regime=structure, price_rsi_disagreement=False,
+        price_rsi_disagreement=False,
         disagreement_direction="NONE", adx=30.0,
         macro_bias=macro, floor_turnover=50_000.0)
     record.update(trigger=True, trigger_volume=2.0, trigger_volume_median=1.0)
@@ -136,7 +134,7 @@ def _route(side, macro, health=60.0, entry_score=60.0, score=60.0,
         entry={**ROUTER_READS_ENTRY, "score": entry_score,
                "hvn_before_t1": False, "close_inside_band": inside,
                "entry_status": "INSIDE THE BAND" if inside else "ABOVE THE BAND",
-               **_confirmed(side, macro)},
+               **_confirmed(macro)},
         risk={"risk_valid": True, "risk_reason": "OK",
               "t1_net_pct": 4.0, "risk_regime": "NORMAL RISK",
               "targets": [1.1, 1.2, 1.3] if long_side else [0.9, 0.8, 0.7]},
@@ -240,7 +238,7 @@ def test_a_fifth_positional_argument_is_refused():
         DecisionModel().evaluate(
             {"raw": "BULLISH"},
             {"score": 60.0, "hvn_before_t1": False, "close_inside_band": False,
-             "entry_status": "ABOVE THE BAND", **_confirmed("long")},
+             "entry_status": "ABOVE THE BAND", **_confirmed()},
             {"risk_valid": True, "t1_net_pct": 4.0, "risk_regime": "NORMAL RISK",
              "targets": [1.1, 1.2, 1.3]},
             "BULLISH",

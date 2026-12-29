@@ -101,14 +101,14 @@ class StructureEngine:
         list exactly as it already does for trend_health's.
 
         ENTRY 83, 23 December 2026 (docs/PHASE7_DECISIONS.md, "Ruling,
-        23 December 2026 -- entry 83 ..."): the last sentence is true of two
-        of the five now, the regime and the volume nodes. The regime is read
-        by the entry signals, and the HVN by entry quality and the HVN gate
-        (the LVN comes from the same calculation). No gate, score, stop or
-        target reads the swing sequence, the swing level or the volume
-        sentiment, so a failure of one of those goes to `unread` instead:
+        23 December 2026 -- entry 83 ..."): the last sentence is true of one
+        of the five now, the volume nodes, whose HVN entry quality and the HVN
+        gate read (the LVN comes from the same calculation). No gate, score,
+        stop or target reads the swing sequence, the swing level, the volume
+        sentiment or, since the structure gate went on 28 December 2026, the
+        regime. A failure of one of those four goes to `unread` instead:
         engine_core records it in lineage.struct_unread, and it refuses no
-        trade. A new reader of one of the three that decides anything has to
+        trade. A new reader of one of the four that decides anything has to
         move that reading back.
         """
         degraded_inputs = []
@@ -122,7 +122,7 @@ class StructureEngine:
             # this bar's. Reusing an earlier output when the detector CRASHED
             # is a guess. (The attribute itself went at F9, 12 October 2026.)
             regime = "UNKNOWN STRUCTURE"
-            degraded_inputs.append(f"structure regime detection failed: {exc}")
+            unread.append(f"structure regime detection failed: {exc}")
 
         try:
             sequence = self._detect_sequence(df, lookback=lookback)

@@ -69,11 +69,10 @@ CONSERVATIVE = DecisionModel.CONSERVATIVE_ENTRY_QUALITY_MIN
 TRIGGERED = {"trigger": True, "trigger_volume": 2.0, "trigger_volume_median": 1.0}
 
 
-def _signals(side="long"):
-    """A confirmed signal for `side`, as the engine computes one."""
+def _signals():
+    """A confirmed signal, for either side, as the engine computes one."""
     from models.entry_model import generate_entry_signals
     return generate_entry_signals(
-        structure_regime="BULLISH TREND" if side == "long" else "BEARISH TREND",
         price_rsi_disagreement=False, disagreement_direction="NONE", adx=30.0,
         macro_bias="NEUTRAL", floor_turnover=50_000.0)
 
@@ -96,7 +95,7 @@ def _evaluate(quality, inside=False, regime="NORMAL RISK", raw="BULLISH",
     """The whole of evaluate(), so the gate order is the engine's."""
     long_side = raw != "BEARISH"
     if signals is None:
-        signals = _signals("long" if long_side else "short")
+        signals = _signals()
     entry = {"score": quality, "hvn_before_t1": False, "close_inside_band": inside,
              "entry_status": "INSIDE THE BAND" if inside else "ABOVE THE BAND",
              **signals, **(TRIGGERED if trigger is None else trigger)}
@@ -272,24 +271,25 @@ def test_gate_9_is_silent_on_an_action_that_names_no_side():
 def test_an_earlier_gate_keeps_the_label_when_the_quality_would_also_fail():
     """
     The draft's ladder takes the first gate, in order, that fails. A
-    quality of 10 beside a structure that disagrees is the signal's
-    refusal, not gate 9's -- which is the whole reason gate 9 runs after
-    gates 3 to 8 rather than inside the ladder.
+    quality of 10 beside an ADX under 20 is the signal's refusal, not
+    gate 9's -- which is the whole reason gate 9 runs after gates 3 to 8
+    rather than inside the ladder.
     """
     from models.entry_model import (MACRO_AGAINST, SIGNAL_UNCONFIRMED,
                                     THIN_MARKET, generate_entry_signals)
 
     def signals(**kw):
-        base = dict(structure_regime="BULLISH TREND", price_rsi_disagreement=False,
+        base = dict(price_rsi_disagreement=False,
                     disagreement_direction="NONE", adx=30.0,
                     macro_bias="NEUTRAL", floor_turnover=50_000.0)
         base.update(kw)
         return generate_entry_signals(**base)
 
-    # Gates 3 to 5, 6 and 7, each with a quality that would fail gate 9.
+    # Gates 3, 5, 6 and 7, each with a quality that would fail gate 9.
     for kwargs, label in (
             ({"adx": 15.0}, SIGNAL_UNCONFIRMED),
-            ({"structure_regime": "BEARISH TREND"}, SIGNAL_UNCONFIRMED),
+            ({"price_rsi_disagreement": True, "disagreement_direction": "BEARISH"},
+             SIGNAL_UNCONFIRMED),
             ({"macro_bias": "BEARISH"}, MACRO_AGAINST),
             ({"floor_turnover": 5.0}, THIN_MARKET)):
         out = _evaluate(10.0, signals=signals(**kwargs))
@@ -323,11 +323,11 @@ def test_no_sentence_before_gate_9_names_a_tier():
 
     refused = (
         _evaluate(80.0, inside=True, signals=generate_entry_signals(
-            structure_regime="BULLISH TREND", price_rsi_disagreement=False,
+            price_rsi_disagreement=False,
             disagreement_direction="NONE", adx=30.0, macro_bias="BEARISH",
             floor_turnover=50_000.0)),
         _evaluate(80.0, inside=True, signals=generate_entry_signals(
-            structure_regime="BULLISH TREND", price_rsi_disagreement=False,
+            price_rsi_disagreement=False,
             disagreement_direction="NONE", adx=15.0, macro_bias="NEUTRAL",
             floor_turnover=50_000.0)),
         _evaluate(80.0, inside=True,

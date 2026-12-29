@@ -383,6 +383,8 @@ def calculate_entry_quality(
 #                               divergence rule, not two that disagree --
 #                               Claude, under the delegation.
 #   structure regime matches    KEPT -- Viktor.
+#                               TAKEN OUT 28 December 2026 -- Viktor (below,
+#                               above _signal_refusals).
 #
 # Stated for the auditor: all three surviving conditions (structure regime,
 # exhaustion via reversal/continuation, divergence) also reach bias_score
@@ -500,7 +502,7 @@ def _adx_text(adx: float) -> str:
 # the ten pairs have at most 3.1% under it.
 #
 # WHICH LABEL A REFUSED SIDE GETS. The draft's ladder takes the first gate,
-# in order, that fails: gates 3 to 5 are NO-TRADE (SIGNAL UNCONFIRMED), as
+# in order, that fails: gates 3 and 5 are NO-TRADE (SIGNAL UNCONFIRMED), as
 # before; then gate 6, NO-TRADE (MACRO AGAINST); then gate 7, NO-TRADE (THIN
 # MARKET). The blocker list still carries every reason. A gate 6 or 7 that
 # could NOT BE MEASURED blocks the side too -- an absent confirmation is not
@@ -537,9 +539,22 @@ def exact_text(value: float) -> str:
     return f"{Decimal(repr(float(value))):f}"
 
 
+# GATE 4, THE STRUCTURE REGIME, IS OUT, 28 December 2026 (DECISIONS, "Ruling,
+# 28 December 2026 -- the structure gate is taken out ..."). It refused a side
+# unless structure/structure.py's regime was that side's own trend: the mean of
+# the last five closes on its side of the mean of the last fifteen. The
+# hypothesis is a pullback to the average (ruling 1 of 25 October), and in a
+# pullback those five closes lie on the other side. Entry quality, gate 9, asks
+# for the pullback, so the two refused each other's trades: where both trends
+# rose, in 2020 to 2023, entry quality passed 84% of the closes that this gate
+# refused and 32% of those that it let through.
+#
+# The regime is still measured, recorded and printed, and decides nothing. Two
+# things follow. A side can be taken that the regime contradicts. And both
+# sides' signals can hold on one run, which no regime allowed: the direction
+# alone picks the side. The other gates keep their numbers.
 def _signal_refusals(
     direction: str,
-    structure_regime: str,
     price_rsi_disagreement: bool,
     disagreement_direction: str,
     *,
@@ -556,8 +571,7 @@ def _signal_refusals(
         raise ValueError(f"direction must be LONG or SHORT, got {direction!r}")
 
     refusals = [(SIGNAL_UNCONFIRMED, reason) for reason in _confirmation_blockers(
-        direction, structure_regime, price_rsi_disagreement,
-        disagreement_direction, adx=adx)]
+        direction, price_rsi_disagreement, disagreement_direction, adx=adx)]
 
     # Gate 6.
     if direction == "LONG":
@@ -594,7 +608,6 @@ def _signal_refusals(
 
 def signal_blockers(
     direction: str,
-    structure_regime: str,
     price_rsi_disagreement: bool,
     disagreement_direction: str,
     *,
@@ -608,32 +621,27 @@ def signal_blockers(
 
     `adx` is keyword-only and has no default (fix 2): a call in the shape
     before fix 2 -- the exhaustion flag third, five positional arguments --
-    raises TypeError instead of binding the flag to another parameter.
+    raises TypeError instead of binding the flag to another parameter. So does
+    one with the structure regime second, the shape until 28 December 2026.
     `macro_bias` and `floor_turnover` (stage 3 of the redesign, gates 6 and 7)
     are keyword-only with no default for the same reason: a call that does
     not give them is refused, not read as a market that passed both.
     """
     return [reason for _, reason in _signal_refusals(
-        direction, structure_regime, price_rsi_disagreement,
-        disagreement_direction, adx=adx, macro_bias=macro_bias,
-        floor_turnover=floor_turnover)]
+        direction, price_rsi_disagreement, disagreement_direction, adx=adx,
+        macro_bias=macro_bias, floor_turnover=floor_turnover)]
 
 
 def _confirmation_blockers(
     direction: str,
-    structure_regime: str,
     price_rsi_disagreement: bool,
     disagreement_direction: str,
     *,
     adx: Any,
 ) -> List[str]:
-    """Gates 3 to 5: structure, ADX and the price/RSI disagreement."""
-    wanted_structure = "BULLISH TREND" if direction == "LONG" else "BEARISH TREND"
+    """Gates 3 and 5: ADX and the price/RSI disagreement. There is no gate 4."""
     opposing = "BEARISH" if direction == "LONG" else "BULLISH"
     blockers: List[str] = []
-
-    if structure_regime != wanted_structure:
-        blockers.append(f"structure is {structure_regime}, not {wanted_structure}")
 
     measured = _measured_adx(adx)
     if measured is None:
@@ -667,7 +675,6 @@ def _confirmation_blockers(
 
 
 def generate_entry_signals(
-    structure_regime: str,
     price_rsi_disagreement: bool,
     disagreement_direction: str,
     *,
@@ -683,14 +690,15 @@ def generate_entry_signals(
     stage 3 of the redesign, long_signal_refusal / short_signal_refusal: the
     NO-TRADE label of the first gate that side does not pass, None when it
     passes them all. Both sides are recorded so the decision log shows why
-    each was or was not confirmed, not only the side that was traded.
+    each was or was not confirmed, not only the side that was traded. Both can
+    hold: a signal says that no gate here refuses the side, and which side is
+    acted on is the direction's.
     """
     out: Dict[str, Any] = {}
     for key, direction in (("long", "LONG"), ("short", "SHORT")):
         refusals = _signal_refusals(
-            direction, structure_regime, price_rsi_disagreement,
-            disagreement_direction, adx=adx, macro_bias=macro_bias,
-            floor_turnover=floor_turnover)
+            direction, price_rsi_disagreement, disagreement_direction,
+            adx=adx, macro_bias=macro_bias, floor_turnover=floor_turnover)
         out[f"{key}_signal"] = not refusals
         out[f"{key}_signal_blockers"] = [reason for _, reason in refusals]
         out[f"{key}_signal_refusal"] = refusals[0][0] if refusals else None

@@ -37,7 +37,6 @@ from models.decision_model import DecisionModel
 from models.exit_model import build_exit_watch
 from models.risk_model import RiskModel
 from models.signal_router import SignalRouter
-from structure.structure import StructureEngine
 
 RUNS = os.path.join(HERE, "fixtures", "recorded_runs")
 LIST = os.path.join(os.path.dirname(HERE), "docs", "audit_package", "phase7_parts_list.md")
@@ -59,12 +58,10 @@ def _no_gate(name):
 
 
 def _confirmation(silent):
-    """The confirmation gate with one of its three readings never objecting."""
+    """The confirmation gate with one of its two readings never objecting."""
     def change(real):
-        def blockers(side, structure, disagree, which, *, adx):
-            if silent == "structure":
-                structure = "BULLISH TREND" if side == "LONG" else "BEARISH TREND"
-            return real(side, structure, disagree and silent != "disagreement", which,
+        def blockers(side, disagree, which, *, adx):
+            return real(side, disagree and silent != "disagreement", which,
                         adx=100.0 if silent == "adx" else adx)
         return blockers
     return _around(entry_model, "_confirmation_blockers", change)
@@ -155,11 +152,9 @@ SOL = "solusdt_4h_697f1a32ef3b20f2"
 
 RECORDED = (
     ("Closed candles only", TRADE, _any_candle, SHORT, THIN),
-    ("EMA_50's slope", SOL, _direction("slope"), WAIT, UNCONFIRMED),
+    ("EMA_50's slope", SOL, _direction("slope"), WAIT, MACRO),
     ("EMA_20 against EMA_50", SOL, _direction("order"), WAIT, CLOSE),
-    ("Risk check", AERO, _around(RiskModel, "validate_risk_parameters", lambda real: lambda self, **k: (True, "OK", real(self, **k)[2])), RISK, UNCONFIRMED),
-    ("4h structure", "suiusdt_4h_332d8ebf6e4c5602", _confirmation("structure"), UNCONFIRMED, SHORT),
-    ("Structure's dead band", "linkusdt_4h_26414519f22c5248", _set(StructureEngine, "REGIME_DEAD_BAND", 0.0), UNCONFIRMED, MACRO),
+    ("Risk check", AERO, _around(RiskModel, "validate_risk_parameters", lambda real: lambda self, **k: (True, "OK", real(self, **k)[2])), RISK, HVN),
     ("ADX floor", "avaxusdt_4h_9ffd563a40a3a3d2", _confirmation("adx"), UNCONFIRMED, "SHORT"),
     ("Price/RSI disagreement", "dogeusdt_4h_9cdc4f0b4f26dd76", _confirmation("disagreement"), UNCONFIRMED, MACRO),
     ("Daily trend", "dogeusdt_4h_3b7ace0e89b46727", _around(entry_model, "_signal_refusals", lambda real: lambda *a, **k: real(*a, **dict(k, macro_bias="NEUTRAL"))), MACRO, LONG),
@@ -182,10 +177,10 @@ CHANGED = (
     ("Unbacked candle", _unbacked, _set(engine_core, "unbacked_candle", lambda df: None), DEGRADED, "SHORT"),
     ("Volume-spike guard", _spike, _set(indicators, "SPIKE_RATIO", 1e9), DEGRADED, SHORT),
     ("Degraded run takes no trade", _spike, _set(DecisionModel, "_apply_degradation", lambda self, missing, action, reasons: action), DEGRADED, SHORT),
-    ("Stop under 0.2%", _calm(0.03), _set(risk_model, "MIN_STOP_DISTANCE_PCT", 0.0), RISK, UNCONFIRMED),
+    ("Stop under 0.2%", _calm(0.03), _set(risk_model, "MIN_STOP_DISTANCE_PCT", 0.0), RISK, CLOSE),
     ("Liquidity floor", _thin, _set(entry_model, "LIQUIDITY_FLOOR_USDC", 0.0), THIN, SHORT),
     ("HVN in the way", _node_in_the_way, _no_gate("_apply_hvn_gate"), HVN, SHORT),
-    ("Stop factor, LOW", _calm(0.2), _set(risk_model, "VOL_MULT_LOW", 1.0), UNCONFIRMED, UNCONFIRMED),
+    ("Stop factor, LOW", _calm(0.2), _set(risk_model, "VOL_MULT_LOW", 1.0), CLOSE, CLOSE),
 )
 
 
@@ -244,6 +239,22 @@ def test_each_part_taken_out_changes_a_run_on_altered_candles():
         alter(frames["TESTUSDT_4h"])
         wrong += _wrong(part, frames, _outcome(frames), *rest)
     assert not wrong, wrong
+
+
+def test_the_structure_regime_refuses_neither_of_the_runs_its_gate_refused():
+    """
+    Two rows of the table above until 28 December 2026, when the structure gate
+    was taken out of the engine: with it both runs were NO-TRADE (SIGNAL
+    UNCONFIRMED). The first is a rally to the average in a falling market, which
+    the regime reads as a rising one.
+    """
+    for run, side, regime, action in (
+            ("suiusdt_4h_332d8ebf6e4c5602", "BEARISH", "BULLISH TREND", SHORT),
+            ("linkusdt_4h_26414519f22c5248", "BULLISH", "NEUTRAL STRUCTURE", MACRO)):
+        with patch.object(engine_core, "plot_engine_chart", lambda **k: None):
+            decision = entry2._route(_frames(run))
+        got = (decision["bias"]["raw"], decision["structure"]["regime"], decision["exit"]["action"])
+        assert got == (side, regime, action), (run, got)
 
 
 def test_the_4h_guard_taken_out_lets_a_daily_run_decide():
@@ -312,3 +323,6 @@ def test_the_list_says_what_this_file_shows():
         assert f"| {shown}: {action} → {without} |" in rows[part], part
     for part, _, _, action, without in CHANGED:
         assert f"| altered: {action} → {without} |" in rows[part], part
+    # And no row for a part that is gone, as two were on 28 December 2026.
+    shown = {part for part, *_ in RECORDED + CHANGED} | {"4h only", "The exchange's mark"}
+    assert {part for part, row in rows.items() if "→" in row} - {"Part"} == shown

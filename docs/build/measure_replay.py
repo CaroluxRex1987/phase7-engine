@@ -17,7 +17,7 @@ nothing here says how a trade would have gone.
                              [--from 2026-10-17T08:00] [--fees 0.10,0.40] [--pairs ETH,SOL]
                              [--part 0/2] [--seconds 160] [--days 200] [--longs]
     python docs/build/measure_replay.py report <candles.json.gz> <quote> <results.jsonl>
-                             [--without structure,ADX]
+                             [--without ADX,quality]
 
 A second run goes on where the first stopped. Needs pandas_ta. The two candle files of 26 December,
 MEXC's as the engine's runs had archived them and OKX's from docs/build/measure_okx_candles.py, and the
@@ -33,6 +33,11 @@ decides in full only where the 4h direction rises, since nothing else can be a L
 Bitcoin's candles out, which decide nothing. A frame that data/validation.py refuses is refused here
 too. One with a candle that opens more than 1% from the last close, which a live run would refuse and
 the backtest will not, is marked.
+
+SINCE 28 DECEMBER 2026 the engine has no structure gate ("Ruling, 28 December 2026 -- the structure
+gate is taken out ..."). A row holds the structure regime, which that gate read, so the report still
+says how many trades there would be with it. Rows made before that day have no regime and name the
+gate among those that refuse: the script of 6cb8b50 reads them.
 """
 
 import argparse
@@ -59,15 +64,13 @@ COLUMNS = ["open", "high", "low", "close", "volume", "quote_volume"]
 # (models/decision_model.py). Those of the confirmation signal are known by how their sentence in the
 # record begins (models/entry_model.py); any other sentence is one that says what was not measured.
 LADDER = {
-    "risk": "NO-TRADE (RISK TOO HIGH)", "direction": "WAIT",
-    "structure": "NO-TRADE (SIGNAL UNCONFIRMED)", "ADX": "NO-TRADE (SIGNAL UNCONFIRMED)",
+    "risk": "NO-TRADE (RISK TOO HIGH)", "direction": "WAIT", "ADX": "NO-TRADE (SIGNAL UNCONFIRMED)",
     "price/RSI": "NO-TRADE (SIGNAL UNCONFIRMED)", "daily trend": "NO-TRADE (MACRO AGAINST)",
     "liquidity": "NO-TRADE (THIN MARKET)", "not measured": "NO-TRADE (SIGNAL UNCONFIRMED)",
     "target": "NO-TRADE (TARGET TOO CLOSE)", "HVN": "NO-TRADE (HVN IN THE WAY)", "trigger": "WAIT",
     "trigger volume": "WAIT", "quality": "WAIT", "degraded": "NO-TRADE (DEGRADED INPUT)"}
-SENTENCES = {"structure is ": "structure", "ADX is ": "ADX", "a bullish price/RSI ": "price/RSI",
-             "a bearish price/RSI ": "price/RSI", "the daily trend is BEARISH": "daily trend",
-             "the USDC pair's turnover ": "liquidity"}
+SENTENCES = {"ADX is ": "ADX", "a bullish price/RSI ": "price/RSI", "a bearish price/RSI ": "price/RSI",
+             "the daily trend is BEARISH": "daily trend", "the USDC pair's turnover ": "liquidity"}
 
 
 def is_trade(action):
@@ -199,7 +202,8 @@ def run(args):
                             raise AssertionError(f"{pair} {opened}: read as {row}, and the engine says {said}")
                         row.update(said, close=got["entry"][0], stop=got["stop"], t1=got["targets"][0],
                                    volatility=got["volatility"], quality=record["entry"]["score"],
-                                   distance=record["entry"]["distance_atr"])
+                                   distance=record["entry"]["distance_atr"],
+                                   structure=record["structure"]["regime"])
                 out.write(json.dumps(row) + "\n")
                 out.flush()
                 new += 1
@@ -287,10 +291,12 @@ def longs(rows, fee, candles, kinds, without):
                   f"{sum(g == [gate] for g in lists):7} {trades_without([gate]):19}")
     for gone in [["daily trend"], *without]:
         print(f"  {trades_without(gone)} trades without {' and '.join(gone)}")
-    # "Ruling, 25 December 2026 -- the backtest comes first ...", points 4 and 5.
-    third = trades_without(["structure", "price/RSI", "HVN", "quality"], distance_alone)
-    print(f"  the backtest's three versions: {len(took)} trades as it is, {trades_without(['structure'])} without "
-          f"structure, {third} without structure, price/RSI and all of the HVN")
+    # "Ruling, 25 December 2026 -- the backtest comes first ...", points 4 and 5, as the ruling of
+    # 28 December has them. The structure gate passed a LONG whose regime was BULLISH TREND.
+    gated = len(trades([r for r in said if r["structure"] == "BULLISH TREND"], candles))
+    third = trades_without(["price/RSI", "HVN", "quality"], distance_alone)
+    print(f"  the backtest's three versions: {len(took)} trades as it is, {gated} with the structure gate, "
+          f"{third} without price/RSI and all of the HVN")
 
 
 def report(args):
@@ -303,7 +309,9 @@ def report(args):
     print(f"{len(rows)} decisions, {len({(r['pair'], r['open']) for r in rows})} different, {len(pairs)} pairs, "
           f"candles opened {min(r['open'] for r in rows)} to {max(r['open'] for r in rows)}; "
           f"{sum(a.startswith('ERROR') for r in rows for a in r['action'].values())} errors")
-    print("at the first fee:", dict(collections.Counter(r["action"][fees[0]] for r in rows).most_common()))
+    # A refusal's own text follows a colon, and no two may be alike: they are one line here.
+    print("at the first fee:",
+          dict(collections.Counter(r["action"][fees[0]].split(":")[0] for r in rows).most_common()))
     groups = {"every candle": rows}
     if body.get("runs"):
         # The scheduled runs, known by when their archive was written: minute 05 of 02, 06, 10 ... o'clock
@@ -326,6 +334,8 @@ def report(args):
         print(f"\nTarget 1 of the {len(far)} signals: {far[0]:.2f}% to {far[-1]:.2f}% away, the middle one "
               f"{far[len(far) // 2]:.2f}%")
     if any("refused_by" in r for r in rows):        # rows written before 27 December 2026 have none
+        if any("close" in r and "structure" not in r for r in rows):
+            sys.exit("\nThese rows were made while the engine had its structure gate: the script of 6cb8b50 reads on.")
         for fee in fees:
             longs(rows, fee, candles, quarters(frame(body, "BTC-" + args.quote, "4H")),
                   [gates.split(",") for gates in args.without])
@@ -344,7 +354,7 @@ def main():
     ask.add_argument("--seconds", type=float, default=1e9)
     ask.add_argument("--days", type=int, default=0)
     ask.add_argument("--longs", action="store_true")
-    ask.add_argument("--without", action="append", default=[], help="report: gates to take away, structure,ADX")
+    ask.add_argument("--without", action="append", default=[], help="report: gates to take away, ADX,quality")
     args = ask.parse_args()
     logging.disable(logging.CRITICAL)
     (run if args.what == "run" else report)(args)

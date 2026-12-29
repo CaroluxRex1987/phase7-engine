@@ -3,7 +3,7 @@
 *Written for round 9 on 21 December 2026 by Claude, under the project owner's delegation of
 this audit, and corrected on 23 December, after a reader from another lab had compared it with
 the source; on 24 December, in Sections 1 and 5 and in K6, K7 and K12; on 25 December, in
-Section 4 and with K13; and on 27 December, in K12. Section 12 of your instruction said the second message would describe a
+Section 4 and with K13; on 27 December, in K12; and on 29 December, in Section 3.3. Section 12 of your instruction said the second message would describe a
 document the project wrote for the Part 7 pass. This is it. Rounds 7 and 8 had a document of the
 same kind, about the engine before its redesign; only round 8's reviewer was sent one.*
 
@@ -23,7 +23,8 @@ instruction. They were read at `8dcd61a`, 23 December 2026, and again on 24 Dece
 files that the fix under K6 changed. On 25 December, at `bb19b51`, all of them held, and the four
 defects of 3.1 were as described: H6, H7 and H8 by the parse tree, H3 by a run. On 27 December the
 engine's candles, its liquidity floor and its fee were changed; the lines that had moved were
-found again by their quotations, and the four were as described, read in the same two ways.
+found again by their quotations, and the four were as described, read in the same two ways. So they
+were on 29 December, after one gate had been taken out (R10 of your instruction).
 
 ---
 
@@ -129,9 +130,9 @@ a run go on that the rule's own words would refuse. K1 changes whether a run wit
 labelled WAIT or a risk refusal, and K7 whether a trade is labelled AGGRESSIVE. K4, K6 and K8
 need a caller other than the engine.
 
-- **K1. A risk refusal is given before the direction is read.** `models/decision_model.py:929`
+- **K1. A risk refusal is given before the direction is read.** `models/decision_model.py:930`
   (`if not risk_valid:`) returns `NO-TRADE (RISK TOO HIGH)` ahead of
-  `models/decision_model.py:1001` (`if raw_bias not in ("BULLISH", "BEARISH"):`), so a run
+  `models/decision_model.py:1002` (`if raw_bias not in ("BULLISH", "BEARISH"):`), so a run
   with no side to take can be reported as refused on risk. R7 and R8 give this order, and
   a test holds it, `tests/test_neutral_bias_prints_no_plan.py:340`
   (`assert actions == {"WAIT", "NO-TRADE (RISK TOO HIGH)"}, sorted(actions)`), so it reads as
@@ -145,19 +146,19 @@ need a caller other than the engine.
 - **K4. An absent degradation list reads as a complete run.** `models/decision_model.py:153`
   (`degradation = list(degradation) if degradation else []`). The engine always passes the
   list; only a direct caller, such as a test, can leave it out.
-- **K5. One value recorded under two names.** `core/engine_core.py:1025`
-  (`detailed_bias = raw_bias`), and Bitcoin's, `core/engine_core.py:1191`
+- **K5. One value recorded under two names.** `core/engine_core.py:1026`
+  (`detailed_bias = raw_bias`), and Bitcoin's, `core/engine_core.py:1192`
   (`btc_detailed_bias = btc_raw_bias`). The two differed until the redesign.
 - **K6. One log line names an action and does not say that it is untested.** Given a bias, an
   entry or a risk that is not a dictionary, `evaluate()` answers WAIT and logs
-  `models/decision_model.py:898`
+  `models/decision_model.py:899`
   (`logger.warning("Invalid input types for decision engine, defaulting to WAIT")`). The engine
   builds all three as dictionaries, so no run of it gets there. Three places that a run does
   reach had the same gap when version 1.1 of the Constitution was ratified, 24 December 2026: the
   process log's line, the simulated order and the chart of a run with a plan. They were fixed the
   same day (R29).
 - **K7. AGGRESSIVE cannot be reached.** R16 and R20 say why.
-  `models/decision_model.py:643` (`aggressive_allowed = regime in ("NORMAL RISK", "LOW RISK")`)
+  `models/decision_model.py:644` (`aggressive_allowed = regime in ("NORMAL RISK", "LOW RISK")`)
   asks for a regime that only LOW and MEDIUM volatility give, and neither can pass the floor
   under Target 1. A side that would be AGGRESSIVE is a plain LONG or SHORT. Item 16, since
   version 1.1, asks that a part which decides be shown able to change an output on inputs the
@@ -165,7 +166,7 @@ need a caller other than the engine.
   and open.
 - **K8. No gate asks whether the plan's stop and targets are numbers.** The check that the plan
   points the action's way lets the action stand when it cannot read the targets,
-  `models/decision_model.py:721` (`if plan is None:`). Called directly with a passed risk
+  `models/decision_model.py:722` (`if plan is None:`). Called directly with a passed risk
   verdict, a distance to Target 1 and a stop or targets that are not numbers, `evaluate()`
   answers LONG. The engine does not get there: a price or an ATR that is not a finite number
   ends the run before there is a plan, and a Target 1 that cannot be read is refused by R16's
@@ -193,9 +194,9 @@ need a caller other than the engine.
 - **K13. A panel that cannot be printed is lost, and the run ends as a success.** The panel's first
   line holds a hyphen, U+2011, from `core/config.py:11`
   (`engine_version = "Phase‑7 Structural Quant Engine v1.0"`), that Windows's usual encoding,
-  cp1252, does not have. Sent to a file in that encoding, `core/panel_render.py:1182`
+  cp1252, does not have. Sent to a file in that encoding, `core/panel_render.py:1186`
   (`print(panel)`) raises. The handler writes one error line in the panel's place,
-  `core/panel_render.py:1188` (`print(f"\n[ERROR] Panel rendering failed: {e}")`), and a line in the
+  `core/panel_render.py:1192` (`print(f"\n[ERROR] Panel rendering failed: {e}")`), and a line in the
   process log, and `main.py` still answers 0. The decision record is written before the panel, and is
   whole. Found on 25 December 2026 by giving Python that encoding on Linux; not seen on Windows.
 
@@ -212,16 +213,16 @@ does not settle whether the engine as it stands meets a rule.
   planned for after this audit. The plan is the project owner's; nothing in the code shows it.
 - **Whether the price/RSI disagreement should veto a side** (R12): it does today. It is judged
   again on a year of paper-trading records.
-- **Thresholds for other timeframes:** the volatility bands, the stop limits and the
-  structure dead band are percentages of price chosen on 4h candles. The engine refuses any
-  other timeframe (R1) until each has its own.
+- **Thresholds for other timeframes:** the volatility bands and the stop limits are
+  percentages of price chosen on 4h candles. The engine refuses any other timeframe (R1)
+  until each has its own.
 
 ---
 
 ## 4. What in your first message hinted at this
 
 Two comments use the words "held-back defect" for earlier ones, both already gone from the
-code: `models/decision_model.py:954`
+code: `models/decision_model.py:955`
 (`# the held-back defect H1 (Decision, 25 October 2026, point 2).`), whose paragraph goes on
 to say that H1, H2 and H5 were to be replaced, and `indicators/trend_readings.py:47`
 (`# replacing it. Round 8's held-back defect H2 is`). They name none of the four above. They

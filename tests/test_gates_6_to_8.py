@@ -74,22 +74,24 @@ UNDER_FLOOR = ("USDC, under the 10000 USDC the engine requires to treat the "
 PINNED_DIR = os.path.join(REPO_ROOT, "tests", "fixtures", "pinned")
 UNREACHABLE = "http://127.0.0.1:9"
 
-SIDES = (("LONG", "long", "BULLISH TREND"), ("SHORT", "short", "BEARISH TREND"))
+SIDES = (("LONG", "long"), ("SHORT", "short"))
 NOT_AMOUNTS = (None, float("nan"), float("inf"), float("-inf"), -1.0, True,
                False, "50000", [50000.0])
 
 
-def _blockers(direction, structure, macro="NEUTRAL", floor_turnover=50_000.0, adx=30.0):
-    return signal_blockers(direction, structure, False, "NONE", adx=adx,
+LOW_ADX = ("ADX is 15.0, under the 20 the engine requires to treat the market "
+           "as trending")
+
+
+def _blockers(direction, macro="NEUTRAL", floor_turnover=50_000.0, adx=30.0):
+    return signal_blockers(direction, False, "NONE", adx=adx,
                            macro_bias=macro, floor_turnover=floor_turnover)
 
 
-def _signals(structure="BULLISH TREND", macro="NEUTRAL", floor_turnover=50_000.0,
-             adx=30.0):
+def _signals(macro="NEUTRAL", floor_turnover=50_000.0, adx=30.0):
     return generate_entry_signals(
-        structure_regime=structure, price_rsi_disagreement=False,
-        disagreement_direction="NONE", adx=adx, macro_bias=macro,
-        floor_turnover=floor_turnover)
+        price_rsi_disagreement=False, disagreement_direction="NONE", adx=adx,
+        macro_bias=macro, floor_turnover=floor_turnover)
 
 
 TRIGGERED = {"trigger": True, "trigger_volume": 2.0, "trigger_volume_median": 1.0}
@@ -100,7 +102,7 @@ def _evaluate(raw="BULLISH", signals=None, trigger=TRIGGERED, risk_valid=True,
     """The ladder, the signal gate and gate 8: an AGGRESSIVE trade unless a gate says otherwise."""
     long_plan = raw != "BEARISH"
     if signals is None:
-        signals = _signals("BULLISH TREND" if long_plan else "BEARISH TREND")
+        signals = _signals()
     # Stage 4, 15 November 2026: AGGRESSIVE reads entry.close_inside_band,
     # not the STATUS word (Viktor's ruling of 7 November). This record said
     # "ACTIVE ENTRY ZONE", which is how the tier used to be reached; the
@@ -153,14 +155,14 @@ def test_gate_6_over_every_macro_value_against_both_sides():
     macro value falling silently into one branch.
     """
     # LONG: the three readings.
-    assert _blockers("LONG", "BULLISH TREND", macro="BULLISH") == []
-    assert _blockers("LONG", "BULLISH TREND", macro="NEUTRAL") == []
-    assert _blockers("LONG", "BULLISH TREND", macro="BEARISH") == [MACRO_REASON]
+    assert _blockers("LONG", macro="BULLISH") == []
+    assert _blockers("LONG", macro="NEUTRAL") == []
+    assert _blockers("LONG", macro="BEARISH") == [MACRO_REASON]
     assert _signals(macro="BEARISH")["long_signal_refusal"] == MACRO_AGAINST
 
     # LONG: a value that is not a reading is neither passed nor called bearish.
     for not_a_reading in ("", "LONG", "SHORT", "bearish", "UNKNOWN", None, 0, True):
-        blockers = _blockers("LONG", "BULLISH TREND", macro=not_a_reading)
+        blockers = _blockers("LONG", macro=not_a_reading)
         assert blockers == [
             f"the daily trend was recorded as {not_a_reading!r}, which is not "
             "BULLISH, BEARISH or NEUTRAL, so it cannot be shown not to be "
@@ -173,15 +175,15 @@ def test_gate_6_over_every_macro_value_against_both_sides():
 
     # SHORT is not gated by macro, whatever the value.
     for macro in ("BULLISH", "BEARISH", "NEUTRAL", "", "LONG", None):
-        assert _blockers("SHORT", "BEARISH TREND", macro=macro) == [], macro
-        out = _signals(structure="BEARISH TREND", macro=macro)
+        assert _blockers("SHORT", macro=macro) == [], macro
+        out = _signals(macro=macro)
         assert out["short_signal"] is True and out["short_signal_refusal"] is None, macro
 
 
 def test_gate_6_is_written_in_one_vocabulary():
     """The side's word is never compared with macro's: a LONG under macro "LONG" is not passed."""
-    assert _blockers("LONG", "BULLISH TREND", macro="LONG") != []
-    assert _blockers("LONG", "BULLISH TREND", macro="SHORT") != []
+    assert _blockers("LONG", macro="LONG") != []
+    assert _blockers("LONG", macro="SHORT") != []
 
 
 # ============================================================
@@ -189,14 +191,14 @@ def test_gate_6_is_written_in_one_vocabulary():
 # ============================================================
 
 def test_the_floor_passes_at_f_and_blocks_both_sides_under_it():
-    for direction, key, structure in SIDES:
-        assert _blockers(direction, structure, floor_turnover=LIQUIDITY_FLOOR_USDC) == []
-        assert _blockers(direction, structure, floor_turnover=1e12) == []
+    for direction, key in SIDES:
+        assert _blockers(direction, floor_turnover=LIQUIDITY_FLOOR_USDC) == []
+        assert _blockers(direction, floor_turnover=1e12) == []
         for under in (LIQUIDITY_FLOOR_USDC - 1e-9, 9999.5, 7431.0, 0.0):
-            blockers = _blockers(direction, structure, floor_turnover=under)
+            blockers = _blockers(direction, floor_turnover=under)
             assert len(blockers) == 1 and blockers[0].endswith(UNDER_FLOOR), (
                 direction, under, blockers)
-            out = _signals(structure=structure, floor_turnover=under)
+            out = _signals(floor_turnover=under)
             assert out[f"{key}_signal"] is False
             assert out[f"{key}_signal_refusal"] == THIN_MARKET, (direction, under, out)
 
@@ -209,11 +211,11 @@ def test_the_printed_turnover_never_reads_as_the_floor():
     prefix = THE_TURNOVER
     for under in (LIQUIDITY_FLOOR_USDC - 1e-9, LIQUIDITY_FLOOR_USDC - 0.005,
                   LIQUIDITY_FLOOR_USDC - 0.5, 9999.994, 9999.4, 7431.0, 0.0):
-        (blocker,) = _blockers("LONG", "BULLISH TREND", floor_turnover=under)
+        (blocker,) = _blockers("LONG", floor_turnover=under)
         assert blocker.startswith(prefix), blocker
         printed = blocker[len(prefix):].split(" USDC")[0]
         assert Decimal(printed) < Decimal("10000"), (under, printed)
-    (blocker,) = _blockers("LONG", "BULLISH TREND", floor_turnover=7431.0)
+    (blocker,) = _blockers("LONG", floor_turnover=7431.0)
     assert blocker == f"{prefix}7431 {UNDER_FLOOR}", blocker
 
 
@@ -222,11 +224,11 @@ def test_a_turnover_that_was_not_measured_blocks_and_is_not_called_thin():
     The draft's section 5, version 1: an absent turnover is a missing
     input, not a thin market. It is not computed from volume x close either.
     """
-    for direction, key, structure in SIDES:
+    for direction, key in SIDES:
         for not_measured in NOT_AMOUNTS:
-            blockers = _blockers(direction, structure, floor_turnover=not_measured)
+            blockers = _blockers(direction, floor_turnover=not_measured)
             assert blockers == [NO_TURNOVER], (direction, not_measured, blockers)
-            out = _signals(structure=structure, floor_turnover=not_measured)
+            out = _signals(floor_turnover=not_measured)
             assert out[f"{key}_signal"] is False
             assert out[f"{key}_signal_refusal"] == UNCONFIRMED, (
                 f"a turnover of {not_measured!r} was labelled "
@@ -236,17 +238,14 @@ def test_a_turnover_that_was_not_measured_blocks_and_is_not_called_thin():
 def test_a_call_without_gate_6_or_gate_7_s_input_is_refused():
     """No default: a call that leaves one out is not read as a market that passed."""
     with pytest.raises(TypeError):
-        signal_blockers("LONG", "BULLISH TREND", False, "NONE", adx=30.0,
-                        floor_turnover=50_000.0)
+        signal_blockers("LONG", False, "NONE", adx=30.0, floor_turnover=50_000.0)
     with pytest.raises(TypeError):
-        signal_blockers("LONG", "BULLISH TREND", False, "NONE", adx=30.0,
-                        macro_bias="NEUTRAL")
+        signal_blockers("LONG", False, "NONE", adx=30.0, macro_bias="NEUTRAL")
     with pytest.raises(TypeError):
-        generate_entry_signals(structure_regime="BULLISH TREND",
-                               price_rsi_disagreement=False,
+        generate_entry_signals(price_rsi_disagreement=False,
                                disagreement_direction="NONE", adx=30.0)
     # The control: with both, the call is accepted.
-    assert _blockers("LONG", "BULLISH TREND") == []
+    assert _blockers("LONG") == []
 
 
 # ============================================================
@@ -254,11 +253,10 @@ def test_a_call_without_gate_6_or_gate_7_s_input_is_refused():
 # ============================================================
 
 def test_the_label_is_the_first_gate_that_fails_and_every_reason_is_listed():
-    structure_reason = "structure is BEARISH TREND, not BULLISH TREND"
-
-    all_three = _signals(structure="BEARISH TREND", macro="BEARISH", floor_turnover=5.0)
+    # 28 December 2026: the first of the three was the structure gate's.
+    all_three = _signals(adx=15.0, macro="BEARISH", floor_turnover=5.0)
     assert all_three["long_signal_refusal"] == UNCONFIRMED
-    assert all_three["long_signal_blockers"][:2] == [structure_reason, MACRO_REASON]
+    assert all_three["long_signal_blockers"][:2] == [LOW_ADX, MACRO_REASON]
     assert all_three["long_signal_blockers"][2].endswith(UNDER_FLOOR)
     assert len(all_three["long_signal_blockers"]) == 3
 
@@ -280,9 +278,8 @@ def test_the_label_is_the_first_gate_that_fails_and_every_reason_is_listed():
 
 def test_each_side_s_signal_is_an_empty_list_and_no_label():
     for kwargs in ({}, {"macro": "BEARISH"}, {"macro": "BULLISH"}, {"macro": None},
-                   {"floor_turnover": 5.0}, {"floor_turnover": None},
-                   {"structure": "BEARISH TREND"}, {"adx": 15.0},
-                   {"structure": "BEARISH TREND", "macro": "BEARISH", "floor_turnover": 5.0}):
+                   {"floor_turnover": 5.0}, {"floor_turnover": None}, {"adx": 15.0},
+                   {"adx": 15.0, "macro": "BEARISH", "floor_turnover": 5.0}):
         out = _signals(**kwargs)
         for side in ("long", "short"):
             empty = out[f"{side}_signal_blockers"] == []
@@ -320,23 +317,21 @@ def test_a_long_under_a_bearish_daily_trend_is_macro_against_and_says_why():
               f"trade is taken.")
     assert reason in out["explanation"]["reasons"]
     assert out["explanation"]["summary"] == f"{MACRO_AGAINST} — {reason}"
-    assert not any("structural confirmation" in r
+    assert not any("confirmation" in r
                    for r in out["explanation"]["reasons"]), (
-        "structure, ADX and divergence all passed; the sentence must not "
-        "say the bias lacked structural confirmation")
+        "ADX and the price/RSI test both passed; the sentence must not "
+        "say the bias lacked confirmation")
 
 
 def test_a_short_under_any_daily_trend_is_not_gated_by_it():
     for macro in ("BULLISH", "BEARISH", "NEUTRAL"):
-        out = _evaluate(raw="BEARISH",
-                        signals=_signals(structure="BEARISH TREND", macro=macro))
+        out = _evaluate(raw="BEARISH", signals=_signals(macro=macro))
         assert out["final_action"] == "AGGRESSIVE SHORT", (macro, out["explanation"])
 
 
 def test_a_thin_market_refuses_both_sides_and_says_why():
-    for raw, structure, side in (("BULLISH", "BULLISH TREND", "long"),
-                                 ("BEARISH", "BEARISH TREND", "short")):
-        out = _evaluate(raw=raw, signals=_signals(structure=structure, floor_turnover=7431.0))
+    for raw, side in (("BULLISH", "long"), ("BEARISH", "short")):
+        out = _evaluate(raw=raw, signals=_signals(floor_turnover=7431.0))
         assert out["final_action"] == THIN_MARKET, (raw, out["explanation"])
         # Stage 4: the sentence named the tier the old ladder had chosen.
         reason = (f"No earlier gate refused the {side}, but {THE_TURNOVER}7431 "
@@ -344,15 +339,13 @@ def test_a_thin_market_refuses_both_sides_and_says_why():
         assert out["explanation"]["summary"] == f"{THIN_MARKET} — {reason}"
 
 
-def test_structure_failing_too_keeps_the_signal_label_and_lists_gate_6_and_7():
-    out = _evaluate(signals=_signals(structure="BEARISH TREND", macro="BEARISH",
-                                     floor_turnover=7431.0))
+def test_a_low_adx_too_keeps_the_signal_label_and_lists_gate_6_and_7():
+    out = _evaluate(signals=_signals(adx=15.0, macro="BEARISH", floor_turnover=7431.0))
     assert out["final_action"] == UNCONFIRMED
     summary = out["explanation"]["summary"]
     assert summary.startswith(
         f"{UNCONFIRMED} — No earlier gate refused the long, but the bullish "
-        f"bias lacks structural confirmation (structure is BEARISH TREND, "
-        f"not BULLISH TREND; "), summary
+        f"bias lacks confirmation ({LOW_ADX}; "), summary
     assert MACRO_REASON in summary and UNDER_FLOOR in summary, summary
 
 
@@ -618,7 +611,7 @@ def test_a_trigger_that_was_not_measured_is_not_a_trigger():
 def test_an_earlier_gate_s_refusal_stays_the_label():
     """Gate 8 comes after gates 1 to 7: it does not turn their NO-TRADE into a WAIT."""
     no_trigger = _trig(False, 1.0, 2.0)
-    assert _evaluate(signals=_signals(structure="BEARISH TREND"),
+    assert _evaluate(signals=_signals(adx=15.0),
                      trigger=no_trigger)["final_action"] == UNCONFIRMED
     assert _evaluate(signals=_signals(macro="BEARISH"),
                      trigger=no_trigger)["final_action"] == MACRO_AGAINST
@@ -808,8 +801,10 @@ def test_on_the_engine_path_the_pinned_run_is_refused_by_the_floor_before_gate_8
     assert entry["trigger_volume"] == 84693.7281
     assert entry["trigger_volume_median"] == pytest.approx(179247.8923, abs=1e-9)
     assert entry["long_signal"] is True and entry["long_signal_refusal"] is None
-    assert entry["short_signal_refusal"] == UNCONFIRMED
-    assert decision["macro_bias"] == "BULLISH"
+    # The short's too, since the structure gate went on 28 December 2026: the
+    # direction is what makes this a long.
+    assert entry["short_signal"] is True and entry["short_signal_refusal"] is None
+    assert decision["bias"]["raw"] == "BULLISH" and decision["macro_bias"] == "BULLISH"
 
     assert decision["exit"]["action"] == "NO-TRADE (TARGET TOO CLOSE)"
     assert decision["explanation"]["summary"] == (

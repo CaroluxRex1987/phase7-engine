@@ -1,6 +1,6 @@
 # Next step — read this first
 
-*27 December 2026, by the commit after `e5fd934`. This file is the entry point: what is true now,
+*29 December 2026, by the commit after `6cb8b50`. This file is the entry point: what is true now,
 what is next, what is Viktor's, and what is open. It is rewritten each session and kept to a few
 pages. What a rewrite removes is in git and nowhere else (DECISIONS, "Ruling, 24 December 2026 —
 less paperwork …").*
@@ -15,7 +15,8 @@ that list's.*
 
 ## Where things stand, right now
 
-- **The engine** is the redesign, merged on 22 November, with waves 1 to 4 of the list after it. It
+- **The engine** is the redesign, merged on 22 November, with waves 1 to 4 of the list after it, and since this commit
+  without the structure gate (DECISIONS, "Ruling, 28 December 2026 — the structure gate is taken out …"). It
   decides on closed 4h candles, spot only, and never places an order. What each part is for:
   `docs/audit_package/phase7_parts_list.md`. The rules and rulings: `docs/PHASE7_DECISIONS.md`. The
   Constitution in force: v1.1, read in `docs/Phase7_Constitution_v1.1_full_text.txt`.
@@ -28,13 +29,13 @@ that list's.*
   and are refused if OKX needs longer: one run by hand a few minutes after a close, which in winter is at 01, 05, 09, 13,
   17 and 21 o'clock Swedish time.
 - **BLESS has an engine of its own** ("Ruling, 26 December 2026 — the engine as it was before the move …"): `1b0c54f`,
-  a git worktree in `/home/msi/phase7_bless` since 27 December, which goes on reading MEXC and is not changed again. Its
-  records lie in its own `logs/`, in no backup, and count toward nothing. It uses the same Python, so a changed
-  requirement reaches it too. Run by hand: `/home/msi/phase7_venv/bin/python /home/msi/phase7_bless/main.py BLESSUSDT`.
-- **`code_hash`** is `972d8d9e03b2e35b001b6e9e910ec1fe18c53fe470e74dd812c716cd43566ead`, under
-  Python 3.12.10, since `c59958e`.
-- **Test suite:** 1309 tests. With `pandas_ta` 1309 passed; without it 1047 passed and 252 skipped;
-  `run_tests.py` 1231 passed, 0 failed, 0 errors, 31 not run. This is the one place the not-run
+  a git worktree in `/home/msi/phase7_bless` since 27 December, which goes on reading MEXC, keeps the structure gate and is
+  not changed again. Its records lie in its own `logs/`, in no backup, and count toward nothing. It uses the same Python, so
+  a changed requirement reaches it too. Run by hand: `/home/msi/phase7_venv/bin/python /home/msi/phase7_bless/main.py BLESSUSDT`.
+- **`code_hash`** is `280575e742cd556fb871dae82d612201e97d58a196a2d8d711b59eb879212eaf`, under
+  Python 3.12.10, since this commit.
+- **Test suite:** 1312 tests. With `pandas_ta` 1312 passed; without it 1048 passed and 253 skipped;
+  `run_tests.py` 1234 passed, 0 failed, 0 errors, 31 not run. This is the one place the not-run
   count is written. One test needs the tag `round7-sent-2026-09-30`, which a full clone has.
 - **A delivery lands by `docs/build/land.py`** since `0abd247`: one command, which applies, tests with
   four workers, commits and pushes, and stops at the first difference.
@@ -58,13 +59,12 @@ that list's.*
 - **The forward measurement:** ten pairs, by `phase7-forward.timer`, at 02:05, 06:05, 10:05, 14:05,
   18:05 and 22:05 Swedish time, logging only. A missed run is not made up and means that the PC was
   off. Counted by `docs/build/count_forward_measurement.py`; how is in DECISIONS, 17 October. The count starts from zero
-  with `c59958e`. **No scheduled run on OKX's candles has been read yet.** The unit that runs is a copy, made with `cff6214`.
-  The first run shows whether it was, by the ten pairs of 26 December, and whether OKX had marked its candles:
-  `exchange_marked_closed` true for all four series under `decision.provenance.decision_candles`, and
-  `decision.degradation.degraded` false.
-- **The backup** (`decision_log_backups/`) holds every record written before 03:17 on 27 December (`e3d118a`). A push is
-  stopped until the next backup from seven days after the first run that it lacks, which is not before 22:05 on
-  3 January 2027. The backup comes first then, and a patch is built on top of it.
+  with this commit. The first scheduled run on OKX's candles, 22:05 on 28 December by `972d8d9e…`, is read and good: the ten
+  pairs of 26 December, so the unit that runs is the right copy; `exchange_marked_closed` true for all four series; and
+  `degraded` false. **No scheduled run of the engine without the structure gate has been read yet.**
+- **The backup** (`decision_log_backups/`) holds every record written before 03:17 on 27 December (`e3d118a`). The first one
+  it lacks is from that run, so a push is stopped from 22:05 on 4 January 2027 until the next backup. The backup comes first
+  then, and a patch is built on top of it.
 - **The Engineering Notes** stop at v1.49, Entry #369, `b2c4856`. A new entry only at a milestone,
   such as Ergo's result.
 - **The model roster and ledger**, which says which labs are spent, is in the Random Files folder:
@@ -72,52 +72,50 @@ that list's.*
   with the export, and two corrections: it does not say that Grok wrote engine code (DECISIONS, "Correction,
   27 December 2026 …"), and it says that Fable has not been used, where twelve commits of 10 to 15 November name
   Fable 5.2, three stages of the redesign among them. No lab moves.
-- **The landings of `92edbba` to `e5fd934`** were checked on 25 to 27 December, off his disk and on GitHub,
-  and hold; GitHub's runs of the tests on `5521919` and every commit since passed, the last run #13.
+- **The landings of `92edbba` to `6cb8b50`** were checked on 25 to 28 December, off his disk and on GitHub,
+  and hold; GitHub's runs of the tests on `5521919` and every commit since passed, the last run #14.
 - **The tester's version is prepared** (DECISIONS, "Decision, 25 December 2026 — the tester's version
   …"): the page `docs/TESTER.md`, and the tag `tester-2027-01-10-not-yet-re-audited`, not made yet.
 - **Goal B is written for ten pairs** (DECISIONS, "Ruling, 25 December 2026 — Goal B for ten pairs …"):
   the years, the comparison with buy-and-hold, "clearly better" in numbers and the replay; the pairs, the
-  candles and the costs are those of 26 December. Nothing of it is built; building waits for what opens
-  backtesting, above.
+  candles and the costs are those of 26 December. The three versions compared are the engine as it is, the engine with the
+  structure gate, and one without the price/RSI gate and all of the HVN (28 December). Nothing of it is built; building
+  waits for what opens backtesting, above.
 
 ## What the records show
 
-- **LONG is too rare** (DECISIONS, "Decision, 27 December 2026 — LONG is too rare …"). Today's engine on OKX's candles, every
-  4h close from 14 August to 26 December: 10 LONG trades on 615 rising days of a pair, 1.6 per 100. The paper year needs
-  5.5, if half of its days rise. The structure gate asks for the opposite of a pullback, and entry quality, which asks for
-  one, is the gate that most often refuses alone. Without structure 28 trades; without structure, the price/RSI gate and the
-  HVN, the backtest's third version, 37. Who won was not looked at. At this rate Goal B's verdict would be INCONCLUSIVE.
+- **LONG was too rare, and is still rarer than the paper year needs on ten pairs** (DECISIONS, "Decision, 27 December 2026 —
+  LONG is too rare …" and the ruling of 28 December). LONG trades on OKX's candles, every 4h close; who won was not looked at:
+
+  | | needed | with the structure gate | today's engine | the backtest's third version |
+  |---|---|---|---|---|
+  | 2020 to 2023, a pair a year | 10 | 3.3 | 7.7 | 10.6 |
+  | 14 August to 26 December 2026, on 100 rising days of a pair | 5.5 | 1.6 | 4.6 | 6.0 |
+
+  The 5.5 holds if half of a year's days rise. At 7.7 a pair, ten pairs give 77 a year and 13 give 100.
 - **The live records hold no LONG, in a falling market.** Since the merge, to `e3d118a`: 861 records of the scheduled pairs,
   9 with a side, all SHORT, and the daily trend BEARISH in 857. A SHORT opens nothing on spot, so none of them counts toward
   the 100 closed trades. The reading of 11 November projected 311 entries a year; it rested on 8 SHORTs: Claude's error.
-- **On OKX's candles the engine trades about as often as on MEXC's, and not on the same candles** (26 December): of MEXC's
-  30 signals on nine pairs, 13 come on OKX's USDT candle of the same hours. So these records say roughly how often the engine
-  trades, and little about which trades it takes elsewhere.
+- **On OKX's candles the engine traded about as often as on MEXC's, and not on the same candles** (26 December): of MEXC's
+  30 signals on nine pairs, 13 come on OKX's USDT candle of the same hours. So these records say little about which trades it
+  takes elsewhere.
+- **Without the structure gate it says LONG or SHORT over three times as often:** 164 times where it said it 50, from
+  14 August to 26 December, 131 of them SHORT. The two points above are of the engine with the gate.
 - **EMA_20, EMA_50, RSI, ATR and ADX are computed right:** plain Python that shares no code with the
   engine or `pandas_ta` gives the same values on the 13 recorded runs in `tests/fixtures/`, the pair
   and Bitcoin, to one part in 10¹¹.
 
 ## Next — Claude's, in this order
 
-*What each waits for, 27 December: 1, one command of Viktor's, then his ruling; 2, nothing; 3, 1 first, then his export and
-his yes; 4, what the tester has and tests, and 10 January; 5, Amazon's report; 6, his yes to the price.*
+*What each waits for, 29 December: 1, nothing; 2, his export and his yes; 3, what the tester has and tests, and 10 January;
+4, Amazon's report; 5, his yes to the price.*
 
-1. **The rules, before Ergo's audit is paid for** (his order of 27 December, since LONG is too rare). First the same count on
-   2020 to 2023, for today's engine and without the structure gate: what is above rests on one rise. He has said yes to
-   those years for this count. He fetches the candles, about five minutes:
-   `/home/msi/phase7_venv/bin/python /home/msi/phase7_engine/docs/build/measure_okx_candles.py older /home/msi/Phase_7_Engine_Random_Files/okx_measurements_2026-12-27`.
-   Then `measure_replay.py run` with `--from 2019-12-31T20:00 --days 200 --fees 0.40 --longs`, half an hour on two cores in the
-   cloud sandbox, and `report`. **The line for it, set before any count:** under 10 LONG trades a pair a year over the four
-   years together, or 10 or more in fewer than two of the four, is too rare. Then what to do about the structure gate goes to
-   Viktor. Claude's view: it goes, because it contradicts the hypothesis he ruled on 25 October, and not to get more
-   trades (his rule of 28 September). A gate that goes moves `code_hash`, the parts list, rev 10's citations and Goal B's
-   three versions. Now is the cheapest time: the forward count has not begun and nothing is sent.
-2. **The Portfolio Document, before 10 January:** "The documentation pass", at the end of the open list.
-3. **Before Amazon's send.** Prepared on 25 December (DECISIONS, "Decision, 25 December 2026 — round 9's
-   package …") and checked again on `c59958e`, with the move in: rev 10 and the Part 7 document cite the code as it is
-   and have followed the move (R2, R3, R15, R16, K12), entry 89 is in the second as K13, the four held-back defects (H3,
-   H6, H7, H8) are as described, and the package fits with about 23,000 tokens to spare; on 25 December it was 38,000.
+1. **The Portfolio Document, before 10 January:** "The documentation pass", at the end of the open list.
+2. **Before Amazon's send.** Prepared on 25 December (DECISIONS, "Decision, 25 December 2026 — round 9's
+   package …") and checked again at this commit: rev 10 and the Part 7 document cite the code as it is and have followed the
+   move to OKX (R2, R3, R15, R16, K12) and the structure gate (R8, R10, R26), entry 89 is in the second as K13, the four
+   held-back defects (H3, H6, H7, H8) are as described, and the package fits with about 20,000 tokens to spare. On
+   25 December it was 38,000: every commit's message and tests take some.
    **Both probes went on 26 December,** and nothing more has to be built for the send: Ergo's reasoning
    comes back sealed, and Amazon reads it when it is sent back, 37 of its 38 tokens (146 went in with it, 109
    without). `amazon-bedrock/global` is accepted as the one endpoint. Amazon counts 18 tokens more than our own
@@ -128,16 +126,16 @@ his yes; 4, what the tester has and tests, and 10 January; 5, Amazon's report; 6
    `check_audit_instruction.py` with `--package`, the four defects and the count again; then the tag, the build
    and the dry run on Viktor's machine, whose Python needs `tokenizers` 0.23.2 for it (not checked there), and
    his yes.
-4. **What is left of the tester's version.** The tester gets the version that stands on 10 January. **If the tester has
+3. **What is left of the tester's version.** The tester gets the version that stands on 10 January. **If the tester has
    a Mac, the three tests are mended before 10 January:** the first compares real paths; the other two get made-up
    Bitcoin prices of at most 15 digits, which re-baselines the Bitcoin part of both snapshots, and is not done for
    nothing; and the page's box and `install.yml`'s list of them go. When Viktor has said what is tested, the page is read
    against it. On 10 January, the four steps in point 4 of "Decision, 25 December 2026 — the tester's version …".
-5. **After Amazon's report:** its score against the "Found means" sentences by GPT-6 Astra, which
+4. **After Amazon's report:** its score against the "Found means" sentences by GPT-6 Astra, which
    model exactly brought to Viktor first; the ledger's entry; one entry in the Engineering Notes; and
    DECISIONS compressed to the rulings in force, not before, since rev 10's check reads its titles.
    Then the second list of what can be deleted: the ruling of 25 December names what waits for it.
-6. **Before the paper year: the always-on machine.** The price was read on 26 December: UpCloud's smallest
+5. **Before the paper year: the always-on machine.** The price was read on 26 December: UpCloud's smallest
    server, 3.00 EUR a month before tax, paid by the hour, with one x86 core, 1 GB of memory and 10 GB of disk. A
    run of the ten pairs took about 250 MB of memory (cloud sandbox, made-up candles), and the project with a
    year of records takes about 1 GB of disk. Its help pages give a new customer seven free days, which is enough
@@ -155,11 +153,13 @@ count and its machine; Goal B's numbers; and what is deleted. DECISIONS, the fou
 **Ruled 26 December:** the prices come from OKX, its USDT pairs', with the floor from its USDC pairs; NEAR,
 UNI and PEPE take the places of AERO, AVAX and BNB; the engine as it was is kept for BLESS; and SUIUSDT is the
 default pair.
+**Ruled 28 December:** the structure gate goes, before Ergo's audit; the price/RSI gate and the HVN stay; the engine with
+the gate stays in the backtest as one of the three versions.
 
 **Open, not decided:**
 
-- What becomes of the structure gate, once 2020 to 2023 are counted ("Next", 1).
-- The server for the paper year, 3.00 EUR a month before tax ("Next", 6): yes or no.
+- How many pairs the paper year starts with. At 7.7 LONG trades a pair a year 13 give 100, and ten give 77.
+- The server for the paper year, 3.00 EUR a month before tax ("Next", 5): yes or no.
 - What the tester tests, and when the tester is back. **What computer the tester has is not known;**
   Viktor is reminded of it on 6 January. Some tests fail on a Mac, and the page does not cover Windows
   on an ARM processor. Claude's suggestion: Ergo's audit goes after the tester has finished.
@@ -172,7 +172,7 @@ default pair.
   three tier labels are kept. Claude's view: leave them until the paper year.
 - Whether Tencent's Hy4 takes the scoped round's place if Amazon fails the check twice.
 - Entry 76: `bias.detailed` is `bias.raw` under a second name. Before the audit only if he says so.
-- When the paper year starts, on which pairs and with what account. With its size: F, the liquidity
+- When the paper year starts and with what account. With its size: F, the liquidity
   floor of 10,000, against his slice. A book's own cost too: buying for 1,000 USDC and selling at once lost 0.01%
   (ETH) to 0.22% (PEPE) on one quiet Saturday, on top of the fee.
 - What joins Goal B's harness from the Freqtrade comparison of 5 October: a warm-up check with
@@ -184,9 +184,9 @@ default pair.
 
 **Only if he wants it:** whether his ChatGPT let chats train OpenAI's models on 25 August ("Correction, 27 December
 2026 …", point 3). Item 20's gap in the Constitution (a crash reporter could carry a
-credential; the engine holds none). The log line at `models/decision_model.py:898`, which names WAIT
+credential; the engine holds none). The log line at `models/decision_model.py:899`, which names WAIT
 and not that it is untested. The two comments that say "held-back defect"
-(`models/decision_model.py:954`, `indicators/trend_readings.py:47`). Pinned and live runs sharing
+(`models/decision_model.py:955`, `indicators/trend_readings.py:47`). Pinned and live runs sharing
 the chart, `phase7_engine.log` and `logs/LiveSim/`. `StructureAnalysisResult` (entry 66) in H6's or
 H7's place. Whether his YH programme permits AI-assisted examensarbete work.
 
@@ -226,10 +226,10 @@ Freqtrade's dry-run as its ledger; thresholds for any timeframe but 4h, which th
 no line has that many. A close that is wrong by less than 1%, inside its candle, passes every check (27 December).
 
 **The documentation pass.** README and the AI-Attribution Statement are done (`e5fd934`). Left, before 10 January: the
-Portfolio Document (`docs/build/build_portfolio_document.py`). It names MEXC, BLESSUSDT and a fee of 0.10%, gives the audit of
-30 August one Critical where it had five, and says nothing of Grok's code. Its section 11 never names round 6's auditor,
-Meta's Muse Spark 1.3: it leaves out that audit of 13 September, and tells only of the check on 14 September by "the same
-auditor", which reads as GPT-6 Astra.
+Portfolio Document (`docs/build/build_portfolio_document.py`). It names MEXC, BLESSUSDT, a fee of 0.10% and the structure
+gate, gives the audit of 30 August one Critical where it had five, and says nothing of Grok's code. Its section 11 never
+names round 6's auditor, Meta's Muse Spark 1.3: it leaves out that audit of 13 September, and tells only of the check on
+14 September by "the same auditor", which reads as GPT-6 Astra.
 
 **When `install.yml` next changes:** it is to check out the commit it is named for ("Where things stand").
 

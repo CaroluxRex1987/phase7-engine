@@ -11,6 +11,8 @@ in WITHOUT, and counts the runs in which the action, the entry, the stop or the
 targets differ. An archive without quote_volume (from before the redesign's
 stage 1 ran live) is skipped and counted. One without the USDC pair's candles
 (from before 27 December 2026) has its own candles read for the liquidity floor.
+The structure gate and its dead band were two of the parts until 28 December
+2026, when that gate was taken out of the engine.
 
 To do that some 25,000 times it takes shortcuts: the indicators and the
 structure of a frame are computed once and reused, the candles go in as a pinned
@@ -46,7 +48,6 @@ from data import data_fetcher as fetcher
 from models import bias_engine, entry_model, risk_model, signal_router
 from models.decision_model import DecisionModel
 from models.risk_model import RiskModel
-from structure.structure import StructureEngine
 
 FRAMES, MEMO = {}, {}
 OUTCOME = ("error", "action", "stop", "targets", "entry")
@@ -62,10 +63,8 @@ def _around(owner, name, change):
 
 def _confirmation(silent):
     def change(real):
-        def blockers(side, structure, disagree, which, *, adx):
-            if silent == "structure":
-                structure = "BULLISH TREND" if side == "LONG" else "BEARISH TREND"
-            return real(side, structure, disagree and silent != "disagreement", which,
+        def blockers(side, disagree, which, *, adx):
+            return real(side, disagree and silent != "disagreement", which,
                         adx=100.0 if silent == "adx" else adx)
         return blockers
     return _around(entry_model, "_confirmation_blockers", change)
@@ -128,14 +127,6 @@ def _no_spike(df, *args, **kwargs):
     return frame, [f for f in failures if f.indicator != "volume"]
 
 
-def _no_dead_band(df, *args, **kwargs):
-    out = ONCE_STRUCTURE(df, *args, **kwargs)
-    with patch.object(StructureEngine, "REGIME_DEAD_BAND", 0.0):
-        out["regime"] = StructureEngine()._detect_regime(out["df"])
-    out["df"]["STRUCTURE"] = out["regime"]
-    return out
-
-
 def _gate(name):
     return _set(DecisionModel, name, lambda self, action, *rest: action)
 
@@ -149,8 +140,6 @@ WITHOUT = {
     "its 8% limit alone": _set(risk_model, "REGIME_EXTREME_STOP_PCT", 1e9),
     "its 15% limit alone": _set(risk_model, "MAX_STOP_DISTANCE_PCT", 1e9),
     "Stop under 0.2%": _set(risk_model, "MIN_STOP_DISTANCE_PCT", 0.0),
-    "4h structure": _confirmation("structure"),
-    "Structure's dead band": _set(engine_core, "calculate_structure", _no_dead_band),
     "ADX floor": _confirmation("adx"),
     "Price/RSI disagreement": _confirmation("disagreement"),
     "Daily trend": _around(entry_model, "_signal_refusals",

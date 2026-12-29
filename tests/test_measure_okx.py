@@ -5,7 +5,8 @@ another way, on an exchange made up here, and docs/build/measure_replay.py to a 
 is known to make and to trades counted by hand. No test asks OKX.
 
 The last five came with "Decision, 27 December 2026 -- LONG is too rare ...": the older years' fetch,
-the gates a row names, and the count of LONGs on rising days.
+the gates a row names, and the count of LONGs on rising days. Since the structure gate was taken out of
+the engine, 28 December, a row names no such gate and holds the regime that it read.
 
 No fixtures: run_tests.py calls every test with no arguments.
 """
@@ -251,9 +252,8 @@ def test_the_older_years_end_with_2023_and_nothing_later_is_asked_for():
 def _said(side, model, entry_model, **other):
     """What the decision model says of a setup that passes every gate, but for what `other` changes."""
     up = side == "LONG"
-    ask = dict(structure_regime="BULLISH TREND" if up else "BEARISH TREND", price_rsi_disagreement=False,
-               disagreement_direction="BEARISH" if up else "BULLISH", adx=30.0, macro_bias="NEUTRAL",
-               floor_turnover=50000.0)
+    ask = dict(price_rsi_disagreement=False, disagreement_direction="BEARISH" if up else "BULLISH", adx=30.0,
+               macro_bias="NEUTRAL", floor_turnover=50000.0)
     entry = dict(hvn_before_t1=False, trigger=True, trigger_volume=2.0, trigger_volume_median=1.0, score=60.0)
     risk = dict(risk_valid=True, risk_reason="OK", risk_regime="HIGH VOLATILITY RISK", t1_net_pct=3.6,
                 t1_net_floor_pct=3.0, targets=(104, 108, 112) if up else (96, 92, 88))
@@ -271,8 +271,7 @@ def test_a_row_names_every_gate_that_refuses_as_the_decision_model_applies_them(
     from models import entry_model
     from models.decision_model import DecisionModel
     model, line = DecisionModel(), DecisionModel.CONSERVATIVE_ENTRY_QUALITY_MIN
-    one = {"risk": {"risk_valid": False}, "direction": {"raw": "NEUTRAL"},
-           "structure": {"structure_regime": "NEUTRAL STRUCTURE"}, "ADX": {"adx": 19.99},
+    one = {"risk": {"risk_valid": False}, "direction": {"raw": "NEUTRAL"}, "ADX": {"adx": 19.99},
            "price/RSI": {"price_rsi_disagreement": True}, "daily trend": {"macro_bias": "BEARISH"},
            "liquidity": {"floor_turnover": 9999.0}, "not measured": {"floor_turnover": None},
            "target": {"t1_net_pct": 2.99}, "HVN": {"hvn_before_t1": True},
@@ -292,8 +291,8 @@ def test_a_row_names_every_gate_that_refuses_as_the_decision_model_applies_them(
                             ("trigger volume", "trigger_volume"), ("trigger volume", "trigger_volume_median"),
                             ("quality", "score")):
             assert tool.refused_by(_said("LONG", model, entry_model, **{field: None}), line) == [gate]
-        both = _said("LONG", model, entry_model, **one["quality"], **one["ADX"], **one["trigger"], **one["structure"])
-        assert tool.refused_by(both, line) == ["structure", "ADX", "trigger", "quality"]
+        both = _said("LONG", model, entry_model, **one["quality"], **one["ADX"], **one["trigger"], **one["price/RSI"])
+        assert tool.refused_by(both, line) == ["ADX", "price/RSI", "trigger", "quality"]
         # A list that does not fit the action the engine gave is not written down.
         both["exit"]["action"] = "WAIT"
         with pytest.raises(AssertionError):
@@ -331,7 +330,14 @@ def test_the_pinned_long_is_counted_and_the_short_way_gives_the_same_row():
         assert (row["action"], row["refused_by"]) == ({"0.40": "CONSERVATIVE LONG"}, {"0.40": []})
         assert (row["daily"], row["direction"], "opens_off" in row) == ("BULLISH", "BULLISH", False)
         assert row["quality"] == pytest.approx(50.63154234151072) and "1 signals, 1 trades, on 1 days" in said
+        assert row["structure"] == "BULLISH TREND"
+        assert "three versions: 1 trades as it is, 1 with the structure gate, " in said
         assert decided("short", longs=True)[0] == [row]
+        # A row made while the engine had its structure gate names no regime. The report stops at one.
+        with open(os.path.join(folder, "old"), "w", encoding="utf-8") as fh:
+            fh.write(json.dumps({key: value for key, value in row.items() if key != "structure"}) + "\n")
+        with pytest.raises(SystemExit, match="the script of 6cb8b50 reads on"):
+            decided("old")
         assert decided("too_few_days", days=76)[0] == [] and decided("enough_days", days=75)[0] == [row]
 
         # An open 2% off the last close is marked and decided on; a candle that cannot be is refused.
@@ -343,6 +349,8 @@ def test_the_pinned_long_is_counted_and_the_short_way_gives_the_same_row():
         last[2] = last[3] * 0.9
         (row,), said = decided("impossible", longs=True)
         assert row["action"]["0.40"].startswith("ERROR refused: ") and "daily" not in row and "1 errors" in said
+        # The report counts what was refused and does not print each refusal's own words.
+        assert "at the first fee: {'ERROR refused': 1}" in said and row["action"]["0.40"][15:] not in said
 
 
 def test_a_quarter_is_named_by_bitcoins_own_change_and_only_when_whole():
@@ -361,9 +369,11 @@ def test_longs_on_rising_days_are_those_counted_by_hand():
         candles = {"ETH": pd.DataFrame({"high": [101, 101, 101, 101, 111, 101, 101, 101, 101, 101, 101, 89],
                                         "low": [99] * 12}, index=times)}
         # Two days, the first rising. LONG at 1, open until 4 touches Target 1, so the one at 2 is no trade.
-        gates = [["quality"], [], [], ["structure", "quality"], ["quality"], ["structure"],
+        # The structure gate would have refused the one at 1 and passed the one at 2.
+        gates = [["quality"], [], [], ["ADX", "quality"], ["quality"], ["ADX"],
                  ["daily trend"], ["daily trend", "quality"], ["direction"], ["direction"], ["direction"], ["direction"]]
         rows = [{"pair": "ETH", "open": str(t), "stop": 90.0, "t1": 110.0, "close": 100.0, "distance": 1.6 if i else 1.5,
+                 "structure": "BULLISH TREND" if i == 2 else "BEARISH TREND",
                  "daily": "BULLISH" if i < 6 else "BEARISH", "direction": "NEUTRAL" if g == ["direction"] else "BULLISH",
                  "action": {"0.40": "WAIT" if g else "LONG"}, "refused_by": {"0.40": g}}
                 for i, (t, g) in enumerate(zip(times, gates))]
@@ -371,16 +381,31 @@ def test_longs_on_rising_days_are_those_counted_by_hand():
         rows += [dict(rows[1], open="2026-10-03 00:00:00", action={"0.40": "ERROR no answer"}, refused_by={}),
                  {"pair": "ETH", "open": "2026-10-03 04:00:00", "action": {"0.40": "ERROR refused: x"}, "refused_by": {}}]
         with contextlib.redirect_stdout(io.StringIO()) as said:
-            tool.longs(rows, "0.40", candles, {"2026Q4": "rising"}, [["structure", "quality"]])
+            tool.longs(rows, "0.40", candles, {"2026Q4": "rising"}, [["ADX", "quality"]])
         said = [" ".join(line.split()) for line in said.getvalue().splitlines()]
         assert "2 signals, 1 trades, on 1 days {'ETH': 1}" in said
         #       pair-days: all, rising, trades, per 100 rising, a pair a year
         assert "all 2 1 1 100.0 182.5" in said and "BTC's rising quarters 2 1 1 100.0 182.5" in said
         #       refuses, first, alone, trades without it: at 1 and 5; at 0, whose trade 4 ends
-        assert "structure 2 2 1 2" in said and "quality 3 2 2 1" in said
-        assert "2 trades without daily trend" in said and "2 trades without structure and quality" in said
-        # Half of the points at 1.5 ATR, so of the third version's candidates only the one at 0 is near enough.
-        assert ("the backtest's three versions: 1 trades as it is, 2 without structure, 1 without structure, price/RSI "
+        assert "ADX 2 2 1 2" in said and "quality 3 2 2 1" in said
+        assert "2 trades without daily trend" in said and "2 trades without ADX and quality" in said
+        # With the gate the one at 2 is a trade, since none is open. Half of the points at 1.5 ATR, so of the
+        # third version's candidates only the one at 0 is near enough.
+        assert ("the backtest's three versions: 1 trades as it is, 1 with the structure gate, 1 without price/RSI "
                 "and all of the HVN") in said
+        # One pair a row: what refuses it, its distance from the average, its regime, and who takes it.
+        versions = {"A": ([], 1.5, "BULLISH TREND"),                # all three
+                    "B": ([], 1.5, "BEARISH TREND"),                # all but the one with the gate
+                    "C": ([], 1.6, "BULLISH TREND"),                # all but the third: the HVN's points carry it
+                    "D": (["price/RSI"], 1.5, "BULLISH TREND"), "E": (["HVN"], 1.5, "BULLISH TREND"),
+                    "F": (["quality"], 1.5, "BULLISH TREND"),       # these three only the third
+                    "G": (["quality"], 1.6, "BULLISH TREND"), "H": (["ADX"], 1.5, "BULLISH TREND"),
+                    "I": (["quality"], None, "NEUTRAL STRUCTURE")}  # and these three none
+        with contextlib.redirect_stdout(io.StringIO()) as said:
+            tool.longs([dict(rows[1], pair=pair, distance=distance, structure=regime, refused_by={"0.40": gates},
+                             action={"0.40": "WAIT" if gates else "LONG"})
+                        for pair, (gates, distance, regime) in versions.items()],
+                       "0.40", dict.fromkeys(versions, candles["ETH"]), {}, [])
+        assert "three versions: 3 trades as it is, 2 with the structure gate, 5 without price/RSI" in said.getvalue()
         with pytest.raises(AssertionError):
             tool.longs([dict(rows[1], daily="BEARISH")], "0.40", candles, {}, [])

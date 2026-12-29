@@ -1101,7 +1101,11 @@ def render_panel(decision):
             # VOLATILITY line below prints; the field is gone, and VOLATILITY
             # prints it alone. The decision object keeps bias.regime and
             # bias.volatility; only the panel prints each reading once.
-            f"STRUCTURE  : {colorize_val(structure.get('regime', 'UNKNOWN STRUCTURE'))}\n"
+            # 28 December 2026: the words in brackets came with the structure
+            # gate's removal. A pullback reads as the other side's trend here,
+            # so a LONG can now stand under STRUCTURE : BEARISH TREND.
+            f"STRUCTURE  : {colorize_val(structure.get('regime', 'UNKNOWN STRUCTURE'))} "
+            f"(the last 5 closes against the last 15; no gate reads it)\n"
             f"SEQUENCE   : {colorize_val(structure.get('sequence', 'UNKNOWN'))}\n"
             # THE REDESIGN'S STAGE 5, 15 November 2026. Two lines stood here
             # and are gone with the readings they printed:

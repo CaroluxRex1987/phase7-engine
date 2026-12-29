@@ -428,7 +428,9 @@ FINGERPRINTED_MODULES = {
     # StructureEngine._detect_regime, not module-level, so it needed the same
     # two-hop ClassName.ATTR resolution _resolve() already does for
     # DecisionModel's two class-attribute constants above. A record written
-    # before 17 December 2026 names it REGIME_HYSTERESIS_THRESHOLD.
+    # before 17 December 2026 names it REGIME_HYSTERESIS_THRESHOLD. It decides
+    # nothing since the structure gate went, 28 December 2026, and stays, as
+    # CORRELATION_WINDOW does: it sets a label that the panel prints.
     "structure.structure": ["StructureEngine.REGIME_DEAD_BAND"],
 }
 

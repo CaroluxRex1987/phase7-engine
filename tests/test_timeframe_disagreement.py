@@ -440,7 +440,7 @@ def test_the_engine_still_reaches_a_side_when_the_timeframes_agree():
     if decision["risk"]["t1_net_pct"] < decision["risk"]["t1_net_floor_pct"]:
         assert decision["exit"]["action"] == "NO-TRADE (TARGET TOO CLOSE)", (
             decision["exit"])
-        assert any(r.startswith("Structural confirmation holds for the long")
+        assert any(r.startswith("Confirmation holds for the long")
                    for r in decision["explanation"]["reasons"]), (
             decision["explanation"])
     elif quality >= DecisionModel.CONSERVATIVE_ENTRY_QUALITY_MIN:

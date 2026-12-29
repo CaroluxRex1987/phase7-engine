@@ -70,11 +70,12 @@ def _boom(*args, **kwargs):
 # Each handler records, and none of them invents
 # ======================================================================
 
-# Entry 83, 23 December 2026: the list each failure goes to. The three that no
+# Entry 83, 23 December 2026: the list each failure goes to. The four that no
 # gate uses go to `unread`, which refuses nothing; until then all five went to
-# `degraded_inputs` (tests/test_a_reading_no_gate_uses_refuses_nothing.py).
+# `degraded_inputs` (tests/test_a_reading_no_gate_uses_refuses_nothing.py). The
+# regime was the fourth, on 28 December, when the structure gate was taken out.
 @pytest.mark.parametrize("method,key,where", [
-    ("_detect_regime", "structure regime", "degraded_inputs"),
+    ("_detect_regime", "structure regime", "unread"),
     ("_detect_sequence", "structure sequence", "unread"),
     ("_detect_hvn_lvn", "volume node", "degraded_inputs"),
     ("_detect_swing_structure", "swing structure", "unread"),

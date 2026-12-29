@@ -70,7 +70,8 @@ def _evaluate(risk_valid=True, degradation=None, targets=(1.1, 1.2, 1.3),
                "entry_status": "INSIDE THE BAND",
                "long_signal": True, "short_signal": False,
                "long_signal_blockers": [],
-               "short_signal_blockers": ["structure is BULLISH TREND, not BEARISH TREND"],
+               "short_signal_blockers": ["a bullish price/RSI disagreement over four "
+                                         "candles points against the trade"],
                # The redesign's stage 3, 15 November 2026: and a trigger
                # that holds, so gate 8 passes too, for the same reason.
                "trigger": True, "trigger_volume": 2.0,

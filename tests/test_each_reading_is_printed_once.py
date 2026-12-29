@@ -92,7 +92,10 @@ def test_no_line_is_headed_regime():
 def test_structure_prints_the_regime_at_its_source():
     panel = _render()
     structure = [ln for ln in _lines(panel) if ln.startswith("STRUCTURE")]
-    assert structure == ["STRUCTURE  : BULLISH TREND"], structure
+    # 28 December 2026: the structure gate is out, and the line says so, since
+    # a LONG can now stand under STRUCTURE : BEARISH TREND.
+    assert structure == ["STRUCTURE  : BULLISH TREND (the last 5 closes against the "
+                         "last 15; no gate reads it)"], structure
 
 
 def test_volatility_is_printed_once_on_its_own_line():

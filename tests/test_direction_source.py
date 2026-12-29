@@ -83,10 +83,12 @@ from models.signal_router import SignalRouter
 TRIGGERED = {"trigger": True, "trigger_volume": 2.0, "trigger_volume_median": 1.0}
 LONG_CONFIRMED = {"long_signal": True, "short_signal": False,
                   "long_signal_blockers": [],
-                  "short_signal_blockers": ["structure is BULLISH TREND, not BEARISH TREND"],
+                  "short_signal_blockers": ["a bullish price/RSI disagreement over four "
+                                            "candles points against the trade"],
                   **TRIGGERED, "hvn_before_t1": False}
 SHORT_CONFIRMED = {"long_signal": False, "short_signal": True,
-                   "long_signal_blockers": ["structure is BEARISH TREND, not BULLISH TREND"],
+                   "long_signal_blockers": ["a bearish price/RSI disagreement over four "
+                                            "candles points against the trade"],
                    "short_signal_blockers": [],
                    **TRIGGERED, "hvn_before_t1": False}
 

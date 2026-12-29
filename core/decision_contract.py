@@ -127,6 +127,9 @@ class TrendBlock(TypedDict):
 
 
 class StructureBlock(TypedDict):
+    # No gate reads `regime` since 28 December 2026, when the structure gate
+    # was taken out. It is recorded, so a record can still be asked what that
+    # gate would have said: a side passed it when this was the side's own trend.
     regime: str
     sequence: str
     hvn: float
@@ -140,14 +143,15 @@ class EntryBlock(TypedDict):
     zone_upper: float
     # Work order F, 21 September 2026: these CONFIRM the side decision_model
     # chooses (Viktor's ruling). A side's signal is True exactly when its
-    # blocker list is empty; the lists say why a side is not confirmed.
+    # blocker list is empty; the lists say why a side is not confirmed. Both
+    # can be True since 28 December 2026: the direction alone picks the side.
     long_signal: bool
     short_signal: bool
     long_signal_blockers: List[str]
     short_signal_blockers: List[str]
     # THE REDESIGN'S STAGE 3, 15 November 2026 (gates 6 to 8). The blocker
     # lists above now carry gate 6's reason (no LONG under a bearish daily
-    # trend) and gate 7's (the liquidity floor) beside gates 3 to 5's.
+    # trend) and gate 7's (the liquidity floor) beside gates 3 and 5's.
     # `*_signal_refusal` is the NO-TRADE label of the first gate that side
     # does not pass -- SIGNAL UNCONFIRMED, MACRO AGAINST or THIN MARKET --
     # and None when it passes them all. `floor_pair` is the coin's pair

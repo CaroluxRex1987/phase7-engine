@@ -69,7 +69,7 @@ UNCONFIRMED = "NO-TRADE (SIGNAL UNCONFIRMED)"
 LOW = ("under the 20 the engine requires to treat the market as trending")
 NO_READING = ("ADX has no valid reading on this run, so the market cannot be "
               "shown to be trending")
-SIDES = (("LONG", "BULLISH TREND"), ("SHORT", "BEARISH TREND"))
+SIDES = ("LONG", "SHORT")
 
 
 # The redesign's stage 3, 15 November 2026: the signal also reads the daily
@@ -81,13 +81,12 @@ PASSES = {"macro_bias": "NEUTRAL", "floor_turnover": 50_000.0}
 TRIGGERED = {"trigger": True, "trigger_volume": 2.0, "trigger_volume_median": 1.0}
 
 
-def _blockers(side, structure, adx):
-    return signal_blockers(side, structure, False, "NONE", adx=adx, **PASSES)
+def _blockers(side, adx):
+    return signal_blockers(side, False, "NONE", adx=adx, **PASSES)
 
 
-def _signals(adx, structure="BULLISH TREND"):
-    return generate_entry_signals(structure_regime=structure,
-                                  price_rsi_disagreement=False,
+def _signals(adx):
+    return generate_entry_signals(price_rsi_disagreement=False,
                                   disagreement_direction="NONE", adx=adx,
                                   **PASSES)
 
@@ -137,22 +136,24 @@ def test_the_threshold_is_20_and_in_the_run_hash():
 # ============================================================
 
 def test_20_confirms_and_anything_under_it_blocks_both_sides():
-    for side, structure in SIDES:
-        assert _blockers(side, structure, 20.0) == [], side
-        assert _blockers(side, structure, 55.0) == [], side
+    for side in SIDES:
+        assert _blockers(side, 20.0) == [], side
+        assert _blockers(side, 55.0) == [], side
         for low in (19.999, 15.0, 0.0):
-            got = _blockers(side, structure, low)
+            got = _blockers(side, low)
             assert len(got) == 1 and got[0].startswith("ADX is ") and LOW in got[0], (
                 side, low, got)
 
 
-def test_low_adx_blocks_the_side_whose_structure_agrees_and_adds_to_the_other():
-    """Both sides: the side against the structure gets both reasons."""
+def test_low_adx_is_recorded_against_both_sides_and_alone():
+    """
+    ADX has no side. Until 28 December 2026 the side that the structure
+    regime contradicted carried that reason first.
+    """
     out = _signals(15.0)
-    assert out["long_signal"] is False and out["short_signal"] is False
-    assert out["long_signal_blockers"] == [f"ADX is 15.0, {LOW}"]
-    assert out["short_signal_blockers"] == [
-        "structure is BULLISH TREND, not BEARISH TREND", f"ADX is 15.0, {LOW}"]
+    for side in ("long", "short"):
+        assert out[f"{side}_signal"] is False, out
+        assert out[f"{side}_signal_blockers"] == [f"ADX is 15.0, {LOW}"], out
 
 
 # ============================================================
@@ -166,7 +167,7 @@ def test_the_printed_adx_never_reads_as_the_threshold():
     """
     for value, shown in ((19.96, "19.9"), (19.95, "19.9"), (19.9999999, "19.9"),
                          (18.43, "18.4"), (18.4, "18.4"), (0.0, "0.0")):
-        got = _blockers("LONG", "BULLISH TREND", value)
+        got = _blockers("LONG", value)
         assert got == [f"ADX is {shown}, {LOW}"], (value, got)
 
 
@@ -177,15 +178,15 @@ def test_the_printed_adx_never_reads_as_the_threshold():
 def test_an_adx_with_no_valid_reading_blocks_both_sides():
     for bad in (None, float("nan"), float("inf"), float("-inf"), True, False,
                 "25", -0.5, 100.5):
-        for side, structure in SIDES:
-            assert _blockers(side, structure, bad) == [NO_READING], (side, bad)
+        for side in SIDES:
+            assert _blockers(side, bad) == [NO_READING], (side, bad)
 
 
 def test_numpy_numbers_are_valid_readings():
     """The control for the test above: a refusal of every type is not a rule."""
     for good in (np.float64(30.0), np.float32(30.0), np.int64(30), 30, 100.0):
-        for side, structure in SIDES:
-            assert _blockers(side, structure, good) == [], (side, good)
+        for side in SIDES:
+            assert _blockers(side, good) == [], (side, good)
 
 
 # ============================================================
@@ -195,22 +196,33 @@ def test_numpy_numbers_are_valid_readings():
 def test_a_call_in_the_shape_before_fix_2_is_refused():
     # Before fix 2 the flag was the third positional argument of five.
     with pytest.raises(TypeError):
-        signal_blockers("LONG", "BULLISH TREND", False, False, "NONE", **PASSES)
+        signal_blockers("LONG", "BULLISH TREND", False, False, "NONE", adx=30.0, **PASSES)
     with pytest.raises(TypeError):
-        generate_entry_signals(structure_regime="BULLISH TREND",
-                               trend_exhaustion=False,
+        generate_entry_signals(trend_exhaustion=False,
                                price_rsi_disagreement=False,
-                               disagreement_direction="NONE", **PASSES)
+                               disagreement_direction="NONE", adx=30.0, **PASSES)
     # And adx has no default: forgetting it is an error, not a reading.
     # (Gates 6 and 7's inputs are given, so each TypeError here is ADX's.)
     with pytest.raises(TypeError):
-        signal_blockers("LONG", "BULLISH TREND", False, "NONE", **PASSES)
+        signal_blockers("LONG", False, "NONE", **PASSES)
     with pytest.raises(TypeError):
-        generate_entry_signals(structure_regime="BULLISH TREND",
-                               price_rsi_disagreement=False,
+        generate_entry_signals(price_rsi_disagreement=False,
                                disagreement_direction="NONE", **PASSES)
     # The control: with adx given too, the same calls are accepted.
-    signal_blockers("LONG", "BULLISH TREND", False, "NONE", adx=30.0, **PASSES)
+    signal_blockers("LONG", False, "NONE", adx=30.0, **PASSES)
+    generate_entry_signals(price_rsi_disagreement=False,
+                           disagreement_direction="NONE", adx=30.0, **PASSES)
+
+
+def test_a_call_in_the_shape_with_the_structure_regime_is_refused():
+    """The shape until 28 December 2026: a regime is never read as another input."""
+    for regime in ("BULLISH TREND", "BEARISH TREND"):
+        with pytest.raises(TypeError):
+            signal_blockers("LONG", regime, False, "NONE", adx=30.0, **PASSES)
+        with pytest.raises(TypeError):
+            generate_entry_signals(structure_regime=regime,
+                                   price_rsi_disagreement=False,
+                                   disagreement_direction="NONE", adx=30.0, **PASSES)
 
 
 # ============================================================
@@ -251,7 +263,7 @@ def test_a_low_adx_refuses_a_trade_the_ladder_chose_and_says_why():
     # Stage 4: the refusal names no tier -- the tier is derived at gate 9,
     # after this gate.
     reason = ("No earlier gate refused the long, but the bullish bias lacks "
-              f"structural confirmation (ADX is 15.0, {LOW}), so no trade is taken.")
+              f"confirmation (ADX is 15.0, {LOW}), so no trade is taken.")
     assert reason in out["explanation"]["reasons"]
     assert out["explanation"]["summary"] == f"{UNCONFIRMED} — {reason}"
 
@@ -261,9 +273,9 @@ def test_a_confirmed_trade_says_adx_is_20_or_more():
     assert out["final_action"] == "AGGRESSIVE LONG", out["explanation"]
     # B4's labels, 14 October 2026: "no momentum divergence" became what
     # is compared.
-    assert ("Structural confirmation holds for the long: structure agrees with "
-            "the direction, ADX is 20 or more, and no price/RSI disagreement "
-            "over four candles points against it.") in out["explanation"]["reasons"]
+    assert ("Confirmation holds for the long: ADX is 20 or more, and no "
+            "price/RSI disagreement over four candles points against it."
+            ) in out["explanation"]["reasons"]
     assert not any("exhausted" in r for r in out["explanation"]["reasons"])
 
 
@@ -360,7 +372,7 @@ def test_on_the_engine_path_a_low_adx_refuses_the_pinned_long():
     # which is what the control is for.
     assert control["exit"]["action"] == "NO-TRADE (TARGET TOO CLOSE)", (
         control["exit"]["action"])
-    assert any(r.startswith("Structural confirmation holds for the long")
+    assert any(r.startswith("Confirmation holds for the long")
                for r in control["explanation"]["reasons"]), control["explanation"]
     assert "under the floor of 3%" in control["explanation"]["summary"], (
         control["explanation"])

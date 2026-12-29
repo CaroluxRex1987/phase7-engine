@@ -2,20 +2,24 @@
 Entry 83 -- DECISIONS, "Ruling, 23 December 2026 -- entry 83: a failed reading
 no gate uses is recorded and refuses no trade".
 
-THREE OF THE FIVE STRUCTURE READINGS DECIDE NOTHING: the swing sequence, the
-swing level and the volume sentiment. Until this patch a run in which one of
-them failed was NO-TRADE (DEGRADED INPUT). It trades now, and the failure is in
-lineage.struct_unread, where entry 71 put the 4h SuperTrend's. The other two,
-the regime and the volume nodes, are read by gates and still refuse.
+FOUR OF THE FIVE STRUCTURE READINGS DECIDE NOTHING: the swing sequence, the
+swing level, the volume sentiment, and, since the structure gate was taken out
+on 28 December 2026 (DECISIONS, the ruling of that date), the regime. Until
+entry 83 a run in which one of them failed was NO-TRADE (DEGRADED INPUT). It
+trades now, and the failure is in lineage.struct_unread, where entry 71 put the
+4h SuperTrend's. The fifth, the volume nodes, is read by gates and still
+refuses.
 
- 1. Each of the three, failing alone, changes no part of the decision but its
+ 1. Each of the four, failing alone, changes no part of the decision but its
     own reading, the record of the failure, and Exit Watch's line.
- 2. Each of the other two, failing alone, refuses the trade.
+ 2. The volume nodes, failing alone, refuse the trade.
  3. Exit Watch says which of its checks it could not make: the swing sequence
     (this entry) and the SuperTrend (entry 71, which left it unsaid).
- 4. Nothing that decides reads any of the three, read from the parse tree. A
-    new reader fails this, and has to move its reading back to
-    degraded_inputs in structure/structure.py.
+ 4. Nothing that decides reads any of the first three, read from the parse
+    tree. A new reader fails this, and has to move its reading back to
+    degraded_inputs in structure/structure.py. "Regime" is a word that other
+    readings carry too, so that nothing reads the structure's is held by a run
+    instead: whatever it says, the decision is the same.
  5. A structure result without the list ends the run, as entry 33 has it for
     degraded_inputs.
 
@@ -43,11 +47,11 @@ from conftest import REPO_ROOT
 import test_wrong_candles_are_read_for as entry2
 
 # method, the failure's words, its field in the record's structure block
-UNREAD = (("_detect_sequence", "structure sequence", "sequence"),
+UNREAD = (("_detect_regime", "structure regime", "regime"),
+          ("_detect_sequence", "structure sequence", "sequence"),
           ("_detect_swing_structure", "swing structure", "swing_struct"),
           ("_volume_sentiment_simple", "volume sentiment", "volume_sentiment"))
-READ_BY_A_GATE = (("_detect_regime", "structure regime"),
-                  ("_detect_hvn_lvn", "volume node"))
+READ_BY_A_GATE = (("_detect_hvn_lvn", "volume node"),)
 FORCED = "forced by the test"
 
 
@@ -83,15 +87,22 @@ def _decision(method=None):
 
 
 def _what_decides(decision, field):
-    """The decision without one structure reading and what records it."""
+    """
+    The decision without one structure reading and what records it. The regime
+    is recorded twice, and is the one of the five that Bitcoin's section prints.
+    """
     out = {k: copy.deepcopy(decision[k]) for k in
            ("bias", "macro_bias", "trend", "structure", "entry", "risk", "exit",
             "degradation", "explanation", "btc_context")}
     out["structure"].pop(field)
+    if field == "regime":
+        out["bias"].pop(field)
+        for key in (field, "degraded_inputs"):
+            out["btc_context"].pop(key)
     return repr(out)
 
 
-def test_each_of_the_three_is_recorded_and_the_trade_stands():
+def test_each_of_the_four_is_recorded_and_the_trade_stands():
     pytest.importorskip("pandas_ta")
     control, heard = _decision()
     assert control["exit"]["action"] == "CONSERVATIVE LONG", control["exit"]
@@ -118,7 +129,31 @@ def test_each_of_the_three_is_recorded_and_the_trade_stands():
             f"BTC context structure failure: {line}"], (method, heard)
 
 
-def test_each_of_the_other_two_still_refuses_the_trade():
+def test_the_decision_is_the_same_whatever_the_regime_says():
+    """
+    28 December 2026: a LONG is taken under a structure that reads as the other
+    side's trend, which is what a pullback looks like. Until that day three of
+    these four made it NO-TRADE (SIGNAL UNCONFIRMED).
+    """
+    pytest.importorskip("pandas_ta")
+    from structure.structure import StructureEngine
+
+    decided = {}
+    original = StructureEngine._detect_regime
+    try:
+        for says in ("BULLISH TREND", "BEARISH TREND", "NEUTRAL STRUCTURE", "UNKNOWN STRUCTURE"):
+            StructureEngine._detect_regime = lambda self, df, says=says: says
+            decision, _ = _decision()
+            assert decision["structure"]["regime"] == says, decision["structure"]
+            assert decision["exit"]["action"] == "CONSERVATIVE LONG", (says, decision["exit"])
+            assert decision["entry"]["long_signal_blockers"] == [], (says, decision["entry"])
+            decided[says] = _what_decides(decision, "regime")
+    finally:
+        StructureEngine._detect_regime = original
+    assert len(set(decided.values())) == 1, decided
+
+
+def test_the_volume_nodes_still_refuse_the_trade():
     pytest.importorskip("pandas_ta")
     for method, words in READ_BY_A_GATE:
         decision, _ = _decision(method)
@@ -132,7 +167,7 @@ def test_each_of_the_other_two_still_refuses_the_trade():
                        for side in ("LONG", "SHORT")), (method, decision["exit"])
 
 
-def test_all_three_at_once_are_three_lines():
+def test_all_four_at_once_are_four_lines():
     from structure.structure import StructureEngine
     import test_structure_fallbacks as fallbacks
 
@@ -200,7 +235,7 @@ def test_on_the_engine_path_the_panel_prints_the_line():
     assert SEQUENCE_NOT_READ not in failed["exit_watch"], failed["exit_watch"]
 
 
-# --- 4. nothing that decides reads any of the three ---------------------------
+# --- 4. nothing that decides reads any of the first three ----------------------
 
 # Who may name each field: the record and Exit Watch, which advises.
 MAY_NAME = {"exit_model.py": {"sequence"},
@@ -214,7 +249,7 @@ def _tree(*parts):
 
 def _names_a_field(tree):
     """The three fields' names, as a string, a variable, an argument or an attribute."""
-    fields = {field for _, _, field in UNREAD}
+    fields = {field for _, _, field in UNREAD} - {"regime"}
     found = set()
     for node in ast.walk(tree):
         for word in (getattr(node, "value", None), getattr(node, "id", None),
