@@ -157,7 +157,7 @@ built for this round, not by recalling what was written into it:
   (twice, in the tests), GLM (12 times in the source bundle, 12 in the tests), Kimi (18 and
   13), GPT-6 Astra (4 and 11), Muse Spark (12 and 10) and MiMo (twice, in the tests). Grok is
   named once, in the source, as the session in which a folder was found moving the code's
-  fingerprint. Claude (31 and 43) is named as the party that proposed and made the fixes. Treat every one as a claim by the party under audit about what someone
+  fingerprint. Claude (30 and 41) is named as the party that proposed and made the fixes. Treat every one as a claim by the party under audit about what someone
   else said or did.
 - **`version_control_history.md` counts the documents and records each commit touched and does
   not name them** (Section 4). Many are named for an earlier round's reviewer and date: a
@@ -230,11 +230,11 @@ This round reaches you in two messages. **The first** carries these files and no
 3. `phase7_engine_source.md` — every module the engine runs, complete, plus the files that
    decide how it is built and pinned (`pytest.ini`, `requirements.txt`,
    `requirements-dev.txt`, `.gitattributes`, `.gitignore`).
-4. `phase7_test_suite.md` — the test modules and the runners, each complete. Seventeen modules
+4. `phase7_test_suite.md` — the test modules and the runners, each complete. Eighteen modules
    are left out, and named in the bundle's header and in the manifest. What they test is not in
-   your package either: the project's own scripts under `docs/build/`, those that measure, build,
-   check, land and send, and its two git hooks under `githooks/`, which can stop a commit or a
-   push. Three of the seventeen, `tests/test_package_token_check.py`,
+   your package either: the project's own scripts under `docs/build/`, those that measure, read
+   the runs, build, check, land and send, and its two git hooks under `githooks/`, which can stop
+   a commit or a push. Three of the eighteen, `tests/test_package_token_check.py`,
    `tests/test_send_audit_round.py` and `tests/test_send_round8_fix_verification.py`, also
    describe earlier rounds' sends and results.
 5. `MANIFEST.md` — file counts, and the first sixteen hex digits of a SHA-256 for every file in
@@ -796,8 +796,9 @@ only.
 `models/signal_router.py`, `requirements-dev.txt`, `structure/structure.py`,
 `utils/decision_log_backup.py`, `utils/plotting.py`.
 
-**Tests, 57 new,** under `tests/`:
-`made_up_okx.py`, `suite_guard/sitecustomize.py`, `test_a_failed_4h_supertrend_refuses_nothing.py`,
+**Tests, 58 new,** under `tests/`:
+`made_up_okx.py`, `second_reading.py`, `suite_guard/sitecustomize.py`,
+`test_a_failed_4h_supertrend_refuses_nothing.py`,
 `test_a_failed_run_is_recorded.py`, `test_a_fallback_gives_pandas_tas_number.py`,
 `test_a_neutral_chart_draws_no_plan.py`, `test_a_reading_no_gate_uses_refuses_nothing.py`,
 `test_a_record_names_its_own_pair.py`,
@@ -1037,8 +1038,9 @@ whether the engine is correct." Look for:
 - tests that return instead of skipping, so an unmet precondition reports as a pass;
 - tests whose fixture can no longer produce the condition the test was written for.
 
-One module, `test_a_second_reading_of_the_rules_decides_the_same.py`, decides again in arithmetic
-of its own. The same party wrote it, so ask too whether it repeats a mistake of the engine's.
+One module, `second_reading.py`, decides again in arithmetic of its own, and
+`test_a_second_reading_of_the_rules_decides_the_same.py` holds the engine to it. The same party
+wrote it, so ask too whether it repeats a mistake of the engine's.
 
 Report each one you find, whether or not it maps to a Constitution rule.
 

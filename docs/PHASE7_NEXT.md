@@ -1,6 +1,6 @@
 # Next step — read this first
 
-*29 December 2026, by the second commit after `3ec9cab`. This file is the entry point: what is true now,
+*29 December 2026, by the commit after `1e16ff3`. This file is the entry point: what is true now,
 what is next, what is Viktor's, and what is open. It is rewritten each session and kept to a few
 pages. What a rewrite removes is in git and nowhere else (DECISIONS, "Ruling, 24 December 2026 —
 less paperwork …").*
@@ -24,9 +24,11 @@ that list's.*
   NEAR, UNI and PEPE, and SUIUSDT when no pair is named (`cff6214`). The liquidity floor is read from the coin's USDC
   pair in the same four hours, and the fee is 0.40% a round trip, so a trade needs a Target 1 at least 3.4% away
   (`c59958e`). That is the whole move (DECISIONS, the two rulings of 26 December 2026 and the two decisions of 27 December).
-  Not measured on a 4h candle: how soon after its end OKX marks it as closed. A 15-minute one had its mark when it was looked
-  at, 2 minutes and 23 seconds after its end (29 December, in the cloud browser, which reads OKX's public candles without his
-  PC). The scheduled runs show it only in summer time; in winter they come 65 minutes after a close. It has to be known by
+  Not measured on a 4h candle: how soon after its end OKX marks it as closed. On 29 December, in the cloud browser, which reads
+  OKX's public candles without his PC, a 15-minute one had its mark within two seconds of its end, and a minute in which nothing
+  was traded within half a minute (UNI-USDC, one of the thin pairs that the floor is read from). The 4h one of 21:00 had its
+  mark too, but the look came late, six minutes after its end.
+  The scheduled runs show it only in summer time; in winter they come 65 minutes after a close. It has to be known by
   28 March 2027, when they come five minutes after again and are refused if OKX needs longer: one look by Claude in the five
   minutes after a close, which in winter is at 01, 05, 09, 13, 17 and 21 o'clock Swedish time.
 - **BLESS has an engine of its own** ("Ruling, 26 December 2026 — the engine as it was before the move …"): `1b0c54f`,
@@ -35,8 +37,8 @@ that list's.*
   a changed requirement reaches it too. Run by hand: `/home/msi/phase7_venv/bin/python /home/msi/phase7_bless/main.py BLESSUSDT`.
 - **`code_hash`** is `019eba75c6427b0a9b43a8753911b4b90631c2a7cecc5dce15f89606a38a010b`, under
   Python 3.12.10, since `3ec9cab`.
-- **Test suite:** 1320 tests. With `pandas_ta` 1320 passed; without it 1053 passed and 255 skipped;
-  `run_tests.py` 1242 passed, 0 failed, 0 errors, 31 not run. This is the one place the not-run
+- **Test suite:** 1325 tests. With `pandas_ta` 1325 passed; without it 1056 passed and 257 skipped;
+  `run_tests.py` 1247 passed, 0 failed, 0 errors, 31 not run. This is the one place the not-run
   count is written. One test needs the tag `round7-sent-2026-09-30`, which a full clone has.
 - **A delivery lands by `docs/build/land.py`** since `0abd247`: one command, which applies, tests with
   four workers, commits and pushes, and stops at the first difference.
@@ -59,11 +61,13 @@ that list's.*
   names E:, G: or D: means these folders before a move.
 - **The forward measurement:** ten pairs, by `phase7-forward.timer`, at 02:05, 06:05, 10:05, 14:05,
   18:05 and 22:05 Swedish time, logging only. A missed run is not made up and means that the PC was
-  off. Counted by `docs/build/count_forward_measurement.py`; how is in DECISIONS, 17 October. The first
-  scheduled run on OKX's candles, 22:05 on 28 December by `972d8d9e…`, is read and good: the ten pairs of 26 December, so the
-  unit that runs is the right copy; `exchange_marked_closed` true for all four series; and `degraded` false.
-  **The count starts from zero with `3ec9cab`,** landed at 05:47 on 29 December. The first run it counts, 18:05 that day, is read
-  and good: the ten pairs, none degraded, no trade, and each decided the same by separate arithmetic.
+  off. Counted by `docs/build/count_forward_measurement.py`; how is in DECISIONS, 17 October. **The count
+  starts from zero with `3ec9cab`,** landed at 05:47 on 29 December.
+- **The scheduled runs are read to 18:05 on 29 December,** the first that the count holds: ten of ten pairs, none degraded, no
+  trade, and each decided the same when its rules are read again in plain arithmetic. **A session reads on from there with
+  `docs/build/read_forward_runs.py`,** in the bridge's shell as it is, from the repository's folder:
+  `python3 -B docs/build/read_forward_runs.py logs --after "2026-12-29 18:05"`. It names what is to be looked at, and ends
+  with the start that the next reading goes on from, which is written here.
 - **Of the 436 runs scheduled** from 14:05 on 17 October to 02:05 on 29 December, 174 happened. The "161 of 393" in the ruling
   of 25 December on the paper year's count are those to 21 December, and not since the merge.
 - **The backup** (`decision_log_backups/`) holds every record written before 03:17 on 27 December (`e3d118a`). The first one
@@ -76,15 +80,15 @@ that list's.*
   with the export, and two corrections: it does not say that Grok wrote engine code (DECISIONS, "Correction,
   27 December 2026 …"), and it says that Fable has not been used, where twelve commits of 10 to 15 November name
   Fable 5.2, three stages of the redesign among them. No lab moves.
-- **The landings of `92edbba` to `3ec9cab`, and of the commit after it,** were checked on 25 to 29 December, off his disk and
-  on GitHub, and hold; GitHub's runs of the tests on `5521919` and every commit since passed, the last run #18.
+- **The landings of `92edbba` to `1e16ff3`** were checked on 25 to 29 December, off his disk and on GitHub, and hold; GitHub's
+  runs of the tests on `5521919` and every commit since passed, the last run #19.
 - **The documentation pass is done.** README and the AI-Attribution Statement were read against the code and the record at
   `e3d118a`, and the Portfolio Document at `31603fc`: written anew, twelve pages where it had fifteen.
 - **The questions of 28 September are answered** (DECISIONS, the two decisions of 29 December 2026): where each number came
   from, whether the panel and the log say what the code decides, what the paths do that a healthy run never takes, and whether
   the tests would catch a change that is wrong but consistent. What that found is fixed. Any record with an archive can be
   decided again by the code of its `code_hash`; the 1,889 there were on 29 December came out the same. **A rule that changes is
-  changed in `tests/test_a_second_reading_of_the_rules_decides_the_same.py` too,** from its ruling and not from the code.
+  changed in `tests/second_reading.py` too,** from its ruling and not from the code.
 - **The tester's version is prepared** (DECISIONS, "Decision, 25 December 2026 — the tester's version
   …"): the page `docs/TESTER.md`, and the tag `tester-2027-01-10-not-yet-re-audited`, not made yet.
 - **Goal B is written for ten pairs** (DECISIONS, "Ruling, 25 December 2026 — Goal B for ten pairs …"):
@@ -123,16 +127,15 @@ that list's.*
 
 *What each waits for, 29 December: 1, his export and his yes; 2, what the tester has and tests, and 10 January;
 3, Amazon's report; 4, his yes to the price. So the next step is his. What Claude can do without him is to read the scheduled
-runs, the first ones on the new `code_hash` above all.*
+runs, by the script above.*
 
 1. **Before Amazon's send.** Prepared on 25 December (DECISIONS, "Decision, 25 December 2026 — round 9's package …") and
-   checked again at `31603fc`, `3ec9cab` and by the commit after it: rev 10 and the Part 7 document cite the code as it is and
+   checked again at `31603fc`, `3ec9cab` and by each commit after it: rev 10 and the Part 7 document cite the code as it is and
    have followed the move to OKX (R2, R3, R15, R16, K12), the structure gate (R8, R10, R26) and the four named numbers
    (R12, R23), entry 89 is in the second as K13, the four held-back defects (H3, H6, H7, H8) are as described, and the
-   package fits with about 17,300 tokens to spare, counted by the second commit after `3ec9cab`, which left two more tests
-   out (DECISIONS, "Decision, 29 December 2026 — round 9's package …"). On 25 December it was 38,000. A commit that changes
-   the engine or adds a test takes up to 4,600, so the count is made again with each. The next cut, about 12,000, is named
-   there.
+   package fits with about 16,600 tokens to spare, counted by the commit after `1e16ff3` (DECISIONS, "Decision, 29 December
+   2026 — round 9's package …"). On 25 December it was 38,000. A commit that changes the engine or adds a test takes up to
+   4,600, so the count is made again with each. The next cut, about 12,000, is named there.
    **Both probes went on 26 December,** and nothing more has to be built for the send: Ergo's reasoning
    comes back sealed, and Amazon reads it when it is sent back, 37 of its 38 tokens (146 went in with it, 109
    without). `amazon-bedrock/global` is accepted as the one endpoint. Amazon counts 18 tokens more than our own

@@ -214,6 +214,23 @@ its own, by `--pairs`; the script's `--help` names them.
 `tests/test_count_forward_measurement.py` checks it on synthetic records and process logs
 only, built in a temporary folder, and never reads the live logs.
 
+## Reading the scheduled runs
+
+`read_forward_runs.py` builds no document either. Added on 29 December 2026, it reads the timer's
+runs after the last one that was read. The count above says how often the engine trades; this says
+whether each run is as it should be. It prints a line for each run, every LONG and SHORT, and what is
+to be looked at: a pair with no record, a candle the exchange had not marked as closed, a reading that
+was missing, or a record that the rules, read a second time from its archive's candles
+(`tests/second_reading.py`), do not give. It writes nothing, needs pandas and not `pandas_ta`, and ends
+with 1 when there is anything to look at. What it cannot say is in its docstring.
+
+```
+python3 -B docs/build/read_forward_runs.py logs --after "2026-12-29 18:05"
+```
+
+`tests/test_read_forward_runs.py` checks it on a run that the engine makes there, with one thing at a
+time made wrong in it, and never reads the live logs.
+
 ## Entries 16 and 25: the spike guard's window and macro's
 
 `measure_entries_16_25.py` builds no document either. Added on 19 December 2026 for
