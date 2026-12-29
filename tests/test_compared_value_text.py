@@ -119,3 +119,16 @@ def test_the_engine_modules_that_print_through_the_helper_are_the_ones_named():
                 users.append(name)
     assert users == ["core/panel_render.py", "models/decision_model.py",
                      "models/entry_model.py"], users
+
+
+def test_the_panels_total_is_on_the_side_of_its_lines_that_it_is_on():
+    """
+    The ENTRY QUALITY line was rounded plainly until 29 December 2026: 69.996
+    printed 70.00 above a sentence that has it at 69.99 and under the 70.
+    """
+    from core.panel_render import render_panel
+
+    for score, shown in ((69.996, "69.99"), (49.9951, "49.99"), (70.004, "70.01"),
+                         (70.0, "70.00"), (50.0, "50.00"), (62.5, "62.50"), (0.0, "0.00")):
+        panel = render_panel({"entry": {"score": score}, "exit": {"current_price": 1.0}})
+        assert f"ENTRY QUALITY : {shown}/100\n" in panel, (score, panel)

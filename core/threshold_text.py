@@ -20,9 +20,9 @@ value under the line down and a value over it up, at two decimals. So
 "75.01". models/entry_model.py's _adx_text does the round-down for ADX alone;
 this is the same idea for any line.
 
-STAGE 1 OF THE REDESIGN ADDS THIS AND NOTHING CALLS IT YET. The sentences
-that quote a line are rewritten through it as their gates are written, in
-stages 3 and 4; the sentences entry 58 named go with trend health in stage 5.
+The gates' sentences print through it, ADX's apart, and so do the panel's
+TURNOVER, T1 NET and TRIGGER VOLUME lines and, since 29 December 2026, always
+with two decimals (`min_decimals`), its ENTRY QUALITY total.
 
 STAGE 4, 15 November 2026: `threshold` may now be SEVERAL lines, because
 gate 9's CONSERVATIVE sentence names two of them -- the 50 it is at or above
@@ -59,7 +59,7 @@ def _side(value, line):
     return (value > line) - (value < line)
 
 
-def compared_value_text(value, threshold, max_decimals=2):
+def compared_value_text(value, threshold, max_decimals=2, min_decimals=0):
     """
     `value` as a sentence prints it beside `threshold`: on the same side of
     the threshold as the value itself, with as few decimals as that takes.
@@ -82,7 +82,7 @@ def compared_value_text(value, threshold, max_decimals=2):
         lines = [_real(threshold, "threshold")]
     sides = [_side(exact, line) for line in lines]
 
-    for decimals in range(int(max_decimals) + 1):
+    for decimals in range(int(min_decimals), int(max_decimals) + 1):
         step = Decimal(1).scaleb(-decimals)
         printed = exact.quantize(step, rounding=ROUND_HALF_EVEN)
         if all(_side(printed, line) == side

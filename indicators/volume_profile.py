@@ -194,7 +194,7 @@ def compute_volume_profile(df: pd.DataFrame, num_bins: int = 50):
                                 profile.loc[interval] += volume * proportion
                         except Exception as e:
                             logger.warning(f"Failed to process bin overlap: {e}")
-                            continue
+                            raise
                     processed_candles += 1
                 except Exception as e:
                     logger.warning(f"Failed to distribute volume for candle: {e}")
@@ -206,6 +206,12 @@ def compute_volume_profile(df: pd.DataFrame, num_bins: int = 50):
                 continue
 
         logger.info(f"Volume profile: processed {processed_candles} candles, skipped {skipped_candles}")
+        if skipped_candles:
+            # Two gates read the HVN. Until 29 December 2026 it was taken from
+            # the candles that were left, and only the process log said so. No
+            # frame that data/validation.py passes has such a candle.
+            logger.error("A volume profile without every candle is not computed")
+            return pd.Series(dtype=float, name="volume"), None, None
 
     except Exception as e:
         logger.error(f"Volume distribution failed: {e}")

@@ -589,7 +589,7 @@ def add_technical_indicators(df: pd.DataFrame, inplace: bool = False):
             # Measured on this repo's pinned AEROUSDT 4h fixture (450 bars):
             # on the final bar pandas_ta reads 69.14 and the SMA version read
             # 84.45 — 15.3 points apart, across the 70 line that entry_model
-            # scores RSI extension against. The largest divergence anywhere in
+            # scored RSI extension against. The largest divergence anywhere in
             # the frame was 38.9 points. Nothing reported it, because
             # test_degraded_state asserts this path is NOT a degradation, on
             # the stated grounds that it "recomputes the same quantity by
@@ -722,7 +722,7 @@ def add_technical_indicators(df: pd.DataFrame, inplace: bool = False):
         # 25 is the conventional line between "trending" and "not trending",
         # so a failed ADX did not merely invent a number — it invented the
         # single most ambiguous one, sitting exactly on the boundary that
-        # trend_health and bias both test against.
+        # trend_health and bias both tested against then.
         #
         # ROUND 8, F9(4), 12 October 2026: the consequence read "(25 of its
         # 100 points) and bias cannot test trend strength". Both halves were
@@ -1027,8 +1027,8 @@ def add_technical_indicators(df: pd.DataFrame, inplace: bool = False):
     # FINDING 3 RE-AUDIT: two changes here.
     #
     # (1) The list gained SuperTrend and ST_Direction. Both are read at the
-    #     decision bar -- ST_Direction by bias_engine and Exit Watch, the level
-    #     by plotting -- and neither was swept.
+    #     decision bar -- ST_Direction by Exit Watch (and bias_engine then), the
+    #     level by plotting -- and neither was swept.
     #
     # (2) The test is the shared guard rather than `.isna().all()`, so a column
     #     whose only missing value is at the decision bar is caught here too --

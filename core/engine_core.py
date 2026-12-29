@@ -47,11 +47,11 @@ logger = logging.getLogger(__name__)
 # ============================================================
 #
 # DECISIONS, "Ruling, 20 October 2026 -- B5: 4h only for now, and a guard
-# refuses any other timeframe". The volatility bands, the stop limits, the
-# structure threshold and the VWMA and HVN bands are percentages of price
-# whatever the timeframe, set for 4h candles: on AERO's daily candles every
-# bar read EXTREME VOLATILITY. So no timeframe but this one is decided on
-# until it has thresholds of its own, ruled with evidence.
+# refuses any other timeframe". The volatility bands and the stop limits are
+# percentages of price whatever the timeframe, and have been used on 4h
+# candles only: on AERO's daily candles every bar read EXTREME VOLATILITY.
+# So no timeframe but this one is decided on until it has thresholds of its
+# own, ruled with evidence.
 #
 # A constant here, not a setting in config.py beside TIMEFRAME, so that
 # changing config.TIMEFRAME cannot also change what is allowed: a run on
@@ -180,9 +180,9 @@ class Phase7Engine:
     Phase‑7 Structural Quant Engine
     Main orchestrator for:
         - Data & Macro Confluence (MTF)
-        - Indicators & Caching
+        - Indicators
         - Structure & Volume Sentiment
-        - Trend Health & Bias
+        - Trend Readings & Direction
         - Entry Quality, Risk & Exit
         - Charting
         - BTC Market Context (informational only)
@@ -1053,8 +1053,8 @@ class Phase7Engine:
                 "volume_sentiment": volume_sentiment,
                 # A6-adjacent FIX: now propagated through to the decision object
                 # instead of being dropped, so panel_render.py's SWING STRUCT line
-                # reflects the real value from structure.py (still current_price
-                # today per the A7 stub, but wired correctly for when B2 lands).
+                # reflects the value from structure.py: the confirmed swing level
+                # nearest the close, NaN when there is none.
                 "swing_struct": swing_struct,
             }
 
@@ -1381,8 +1381,8 @@ class Phase7Engine:
                     degradation.append(
                         "entry zone (EMA_20/EMA_50 present but not finite)")
             else:
-                # NaN, not a fabricated band. entry_model scores the position
-                # component neutrally and reports ZONE NOT AVAILABLE, and the
+                # NaN, not a fabricated band. entry_model leaves entry quality
+                # unmeasured and reports ZONE NOT AVAILABLE, and the
                 # absence is named here so the run reports itself degraded --
                 # which is what stops it authorising a trade.
                 entry_zone_lower = float("nan")
@@ -1888,9 +1888,9 @@ class Phase7Engine:
             # Item 6's chain, walkable end to end:
             #
             #   decision            -> the object returned below
-            #   decision components -> bias_components, risk_inputs
-            #   normalized signals  -> each factor's `signed` value
-            #   raw signals         -> each factor's `input` value
+            #   decision components -> direction and risk_inputs, and what the
+            #                          gates read, in the decision's own entry
+            #                          and risk blocks
             #   indicators          -> indicators_at_decision_bar
             #   validated data      -> inputs[*].sha256
             #   raw source data     -> archive

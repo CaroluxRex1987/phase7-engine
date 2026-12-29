@@ -91,6 +91,13 @@ from typing import Dict, Any, Optional
 # failed". Every value it returns is the same as before the rename.
 
 
+# How many candles back the close and RSI are compared with. A bare -5 in the
+# comparisons until 29 December 2026, and in no record. The sentences that print
+# the disagreement say "four candles" in words: models/entry_model.py and
+# models/exit_model.py.
+DISAGREEMENT_LOOKBACK = 4
+
+
 def compute_trend_readings(df: Optional[pd.DataFrame]) -> Dict[str, Any]:
     """
     Read the ADX the confirmation gate compares, and the price/RSI
@@ -180,11 +187,12 @@ def compute_trend_readings(df: Optional[pd.DataFrame]) -> Dict[str, Any]:
         # False and so no disagreement, which is what it did before stage 5.
         # Left exactly as it was.
         if len(df) >= 10 and "RSI" in df.columns:
-            close_above_4_back = bool(df["close"].iat[-1] > df["close"].iat[-5])
-            rsi_below_4_back = bool(df["RSI"].iat[-1] < df["RSI"].iat[-5])
+            back = -1 - DISAGREEMENT_LOOKBACK
+            close_above_4_back = bool(df["close"].iat[-1] > df["close"].iat[back])
+            rsi_below_4_back = bool(df["RSI"].iat[-1] < df["RSI"].iat[back])
 
-            close_below_4_back = bool(df["close"].iat[-1] < df["close"].iat[-5])
-            rsi_above_4_back = bool(df["RSI"].iat[-1] > df["RSI"].iat[-5])
+            close_below_4_back = bool(df["close"].iat[-1] < df["close"].iat[back])
+            rsi_above_4_back = bool(df["RSI"].iat[-1] > df["RSI"].iat[back])
 
             if close_above_4_back and rsi_below_4_back:
                 # Close up on four candles back, RSI down -> recorded BEARISH

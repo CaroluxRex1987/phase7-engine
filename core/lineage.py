@@ -76,6 +76,7 @@ import gzip
 import hashlib
 import io
 import json
+import logging
 import os
 import re
 import time
@@ -85,6 +86,8 @@ from datetime import datetime, timezone
 # write JSON records, so a later fix to it reaches both. decision_log imports
 # nothing from core, so this adds no cycle.
 from core import decision_log
+
+logger = logging.getLogger(__name__)
 
 # Viktor's ruling, 2 September 2026. Archives older than this are removed; the
 # hashes that identify them stay in the decision log forever.
@@ -354,7 +357,13 @@ def write_archive(frames, log_dir, symbol, timeframe, run_id, meta=None):
             with gzip.GzipFile(fileobj=fh, mode="wb", mtime=0) as gz:
                 gz.write(raw)
         return path
-    except Exception:
+    except Exception as exc:
+        # 29 December 2026. engine_core's warning about this needs an exception,
+        # and none leaves here: a disk that refused the archive left a null in
+        # the record and no word anywhere.
+        logger.warning(f"Raw-input archive could not be written "
+                       f"({type(exc).__name__}: {exc}), so this run cannot be "
+                       f"rebuilt from this machine.")
         return None
 
 

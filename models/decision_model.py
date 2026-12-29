@@ -837,8 +837,8 @@ class DecisionModel:
     # line the upper tiers share; and the 50 is a new name, because the old
     # 50 was a trend-health line and this one is entry quality's.
     #
-    # Both are fingerprinted, like every other decision-affecting number in
-    # this class (AVG_REWARD_R, DEGRADED_CONFIDENCE_CEILING above) -- see
+    # Both are fingerprinted, and they are the only decision-affecting numbers
+    # in this class -- see
     # core/decision_log.py's FINGERPRINTED_MODULES entry for this class.
     # Renaming a fingerprinted constant without updating that list drops it
     # out of the run-hash payload silently, which is the decay rule 11 warns

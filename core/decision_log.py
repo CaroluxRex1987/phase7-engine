@@ -214,10 +214,10 @@ def config_snapshot(config, symbol):
 # the models that use them, which is the right place for them to live and the
 # wrong place for them to be invisible.
 #
-# The weights are the sharpest case. bias_score is a weighted blend of six
-# factors, and changing 0.30 to 0.35 changes every decision the engine makes
-# while leaving config, the candles and the indicator lengths all identical.
-# Before this, two such runs were byte-identical in the record.
+# The weights were the sharpest case until the redesign removed them: changing
+# one changed every decision the engine made while leaving config, the candles
+# and the indicator lengths all identical, and before this two such runs were
+# byte-identical in the record.
 #
 # Read live from the modules rather than restated here. A copy of the numbers
 # in this file would be a second declaration that agrees with the first only
@@ -228,9 +228,9 @@ def config_snapshot(config, symbol):
 # KIMI FINDING 3, ROUND 4 -- WHAT THIS DICT IS FOR NOW, AND WHAT IT IS NOT
 #
 # The finding is that two runs on different code recorded identical hashes,
-# and it names seven decision-affecting settings this dict does not contain.
-# Six of the seven cannot be added to it at all: SPIKE_RATIO is a function
-# local, and the entry multipliers, the trend bands, 0.0015 and window=30 are
+# and it names seven decision-affecting settings this dict did not contain.
+# Six of the seven could not be added to it: SPIKE_RATIO was a function
+# local, and the entry multipliers, the trend bands, 0.0015 and window=30 were
 # bare literals. `getattr(module, name)` reaches none of those. Extending an
 # enumeration was never available as the fix -- and an enumeration cannot see
 # a changed operator or a reordered branch in any case, both of which change
@@ -245,27 +245,23 @@ def config_snapshot(config, symbol):
 # says the stop multiplier was 1.2. Both are in the record because they answer
 # different questions, and neither is a substitute for the other.
 #
-# 6 September 2026: the two DecisionModel constants below are the only two of
-# the seven that are nameable, and naming them needed module_snapshot() to
-# learn dotted paths -- see there. models.entry_model was never fingerprinted
+# 6 September 2026: two of the seven were constants of DecisionModel, and naming
+# them needed module_snapshot() to learn dotted paths -- see there. Round 6 gave
+# the others names a week later; three are left, SPIKE_RATIO, CORRELATION_WINDOW
+# and REGIME_DEAD_BAND. models.entry_model was never fingerprinted
 # despite its scoring constants deciding entry quality on every run; it is
 # added here because those constants are module-level and therefore readable,
 # not because the code hash needs the help.
 FINGERPRINTED_MODULES = {
-    # THE REDESIGN'S STAGE 5, 15 November 2026. "models.bias_engine" was the
-    # first entry here, naming the six WEIGHT_* constants and
-    # RAW_BIAS_THRESHOLD -- the weights Finding 6's required action called out
-    # by name ("risk-model multipliers and bias weights"). The weighted sum is
-    # gone and that module now holds no decision-affecting constant at all:
-    # direction_from_emas compares a slope with zero and two averages with
-    # each other, and adds no number to fingerprint.
-    #
-    # THE KEY IS REMOVED RATHER THAN LEFT EMPTY, which is the open question
-    # the draft's section 13.3 recorded. module_snapshot() would write
-    # "models.bias_engine": {} for an entry with no names, and an empty dict
-    # beside the others reads as "this module has fingerprinted constants and
-    # none could be resolved" -- the shape the "<import failed>" key exists to
-    # report. A module with nothing to fingerprint should not appear.
+    # THE REDESIGN'S STAGE 5, 15 November 2026. "models.bias_engine" named the
+    # weights of the sum that stage removed, and left with them. This comment
+    # said that the module then held no decision-affecting constant. It held the
+    # three lines of the volatility state, as bare numbers. Named and recorded
+    # since 29 December 2026, with the disagreement's lookback, which was a bare
+    # number too; adding them moves run_hash, and with it the archive's name.
+    "models.bias_engine": ["MEDIUM_VOLATILITY_OVER", "HIGH_VOLATILITY_OVER",
+                           "EXTREME_VOLATILITY_OVER"],
+    "indicators.trend_readings": ["DISAGREEMENT_LOOKBACK"],
     # The other half of Finding 6's required action, and it was missing
     # until 2 September. The comment above has quoted "risk-model
     # multipliers and bias weights" since the fix was written, while the
@@ -611,10 +607,12 @@ def write(decision, config, log_dir=None):
             f.write(line + "\n")
         return path
 
-    except Exception:
+    except Exception as exc:
         # Deliberately swallowed and reported as None. Logging is an audit
         # concern; failing to log must not destroy an analysis that succeeded,
-        # and the caller's contract is "path or nothing".
+        # and the caller's contract is "path or nothing". The caller warns; why
+        # is known here alone, and is said here since 29 December 2026.
+        logger.warning(f"decision log not written: {type(exc).__name__}: {exc}")
         return None
 
 
@@ -698,7 +696,8 @@ def write_failure(symbol, timeframe, error, live, config, log_dir=None,
             f.write(line + "\n")
         return path
 
-    except Exception:
+    except Exception as exc:
+        logger.warning(f"failure log not written: {type(exc).__name__}: {exc}")
         return None
 
 

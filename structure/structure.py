@@ -93,8 +93,8 @@ class StructureEngine:
 
         What changed here: no handler invents a measurement any more. A price
         level that could not be located is NaN, which every consumer already
-        guards against -- entry_model checks np.isfinite before scoring and
-        risk_model checks it before using a structural level for the stop. A
+        guards against -- entry_model reads no distance from one, and the plan
+        has used no structural level since finding 6 (27 September 2026). A
         label that could not be determined says UNKNOWN rather than borrowing
         NEUTRAL, which is a reading. And every failure is appended to
         degraded_inputs, which engine_core extends onto the run's degradation
@@ -404,8 +404,8 @@ class StructureEngine:
         No degraded_inputs entry is appended for this. Not-enough-data is an
         ordinary return in this module -- _detect_regime under 15 rows,
         _detect_sequence under 6 * lookback + 10 -- and degraded_inputs feeds
-        engine_core's run degradation list, which drives the confidence
-        ceiling and the final action. swing_struct reaches nothing but the
+        engine_core's run degradation list, which decides whether a trade is
+        authorised. swing_struct reaches nothing but the
         panel and the decision record, so it must not be able to move an
         authorization. The absence is reported where it is read.
         """

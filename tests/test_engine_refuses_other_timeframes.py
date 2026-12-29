@@ -2,9 +2,9 @@
 B5's guard: the engine decides on 4h candles only -- 26 November 2026.
 
 DECISIONS, "Ruling, 20 October 2026 -- B5: 4h only for now, and a guard
-refuses any other timeframe". The thresholds (the volatility bands, the stop
-limits, the structure threshold, the VWMA and HVN bands) are percentages of
-price set for 4h candles; on AERO's daily candles every bar read EXTREME
+refuses any other timeframe". The thresholds (the volatility bands and the
+stop limits, and three that have gone since) are percentages of price used on
+4h candles only; on AERO's daily candles every bar read EXTREME
 VOLATILITY. Point 2 of the ruling asks for the refusal to be the code's, "so
 that the safe choice is the only one available rather than a rule to
 remember". Until this file, a search of the engine's .py files found no

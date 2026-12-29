@@ -14166,6 +14166,66 @@ left out, and no other field of any row differs.
 - How often luck passes "clearly better" was measured for a version with three times the trades of today's engine, and not
   for one with under half as many, as the version with the gate has now.
 
+## Decision, 29 December 2026 — what is left of the questions of 28 September: the log and the panel say what the code decides; the three lines that decide which market can trade had no name; and no number has been fitted to who won
+
+*Claude's, his to reverse. The sixteen questions are in `git show 92edbba:docs/PHASE7_NEXT.md`, "The questions of
+28 September". Viktor answered 1, 2, 15 and 16 that day, 5 and 12 to 14 are the forward measurement's, and the short NEXT.md
+of 25 December no longer listed 4, 8 and 9. These are 3, 6, 7, 10 and 11, in the order in which they matter.*
+
+1. **Where each number came from (question 3).** About forty can change whether a run trades, or on what levels.
+
+   | From | Which |
+   |---|---|
+   | The first commits, 24 to 26 August, with no reason on record | EMA 20 and 50, the 50 on the daily candles too; RSI, ADX and ATR over 14 candles; the four candles of the price/RSI gate; 450 candles and 50 price bins for the HVN; the stop's 1.2 and its factors 0.85, 1.35 and 1.6; the volatility lines of 1, 2 and 4%; the stop limits of 0.2, 8 and 15%; the targets at 1, 2 and 3 |
+   | Viktor | Target 1 at 3% after fees |
+   | Claude, agreed or delegated | ADX 20, which the code already held; the tiers of 70 and 50; entry quality's 80, 3, 20 and 2; the trigger's 20 candles; a volume spike at 10 times the 20 before; 200 daily candles; 60 seconds after a close |
+   | Read off candles, how often and never how well | the floor of 10,000; a wide candle's 5, 2 and 20; an open within 1% of the last close |
+   | The exchange | the fee of 0.40%; the step of 0.01 that its figures are rounded to |
+
+   Some of the first row have been ruled to stay since, and none was measured then either. **No number has been fitted to who
+   won.** On record that has been looked at twice, on MEXC's candles of this autumn: for the price/RSI gate (entry 17) and for
+   an order at the band (entry 3), and both times the engine was left as it was. So the backtest and the paper year are a clean
+   test of the numbers, and until then nothing says that they are good.
+2. **The three that decide most had no name.** The volatility lines set the stop's factor, and with the floor under Target 1 and
+   the refusal of EXTREME they let only a market trade whose ATR is between 2.10% and 4% of the price. They were bare numbers in
+   `models/bias_engine.py`. No record named them, a comment in `core/decision_log.py` said that the module held no number that
+   decides, `tests/test_lineage.py` required that, and rev 10 did not give them. The four candles of the price/RSI gate were bare
+   too. All four have names now and stand in every record and in rev 10 (R12, R23), and a test refuses the next bare number in a
+   comparison of the ten modules that decide.
+3. **Round 8's first run had reported it** on 4 October. Its five findings were "received and not triaged", and the triage of
+   that night took the second run's. They are taken now. Finding 2 is upheld and fixed by point 2. Findings 1 and 5 went with
+   the weighted score on 15 November, and 4 with `27d3ed5`. Of 3, a word is still looked for inside a longer one in the sentence
+   of the MACRO NOTE, which decides nothing and is given one of three words.
+4. **The panel (6)** shows what was decided. The engine decided again on the candles of 1,833 archived runs, and every line of
+   every panel was said again from the candles by arithmetic that shares no code with it, the HVN and the whole ladder of gates
+   included. One kind of line was wrong: Exit Watch printed its prices with four decimals whatever the coin costs, so all six of
+   PEPE's records read "once price reaches Target 1 ($0.0000)". They follow the price now, as the price lines have since
+   22 November. And the total of ENTRY QUALITY could print 70.00 for 69.996, over a sentence that has it under 70. It cannot now.
+5. **The log (7)** can be rebuilt. All 1,889 records with an archive, 30 September to 29 December, were decided again by the code
+   that made them, 52 versions: every value that the code computes was the same. The 46 older ones have no archive, by the
+   90 days of 2 September. Past those the candles have to come from the exchange again, and the hash says whether they are the
+   same ones: of 22,845 closed candles that the runs read 1.8 million times again, none had changed, on MEXC in 90 days and on
+   OKX in two.
+6. **The paths that a healthy run never takes (10).** Of the engine's 3,076 statements those runs take 2,152, a test alone takes
+   610, and neither takes 314. So the 122 functions that such a run calls were made to fail in turn, each in three ways, and so
+   were the indicator library, the disk and the network, in a run that ends in a LONG and in one that ends in a SHORT: 916
+   runs. None traded on another number than the whole run had; at most a number was left blank, where the copying of the
+   finished decision failed. Two faults came out. A disk that refused the archive was a null in the record and no word
+   anywhere; the process log says it now, and why, and for the two logs too. And a candle that could not be placed was left out
+   of the volume profile, whose HVN two gates read, with only a log line; now there is no HVN then, and no trade.
+7. **The documents (11).** Twenty-five undated places in the engine's comments described code that is gone or has moved, and are
+   corrected. That the numbers were "chosen for 4h candles" is on no record, and is out of four places.
+
+**What it weakens.**
+
+- About twenty numbers rest on nothing but having been there. A name does not change that. What may be tuned is still the three
+  of 30 October.
+- The forward count starts from zero again, since `code_hash` moves. What a run decides does not: the 1,833 runs have the same
+  action, entry, stop, targets and score with the new code.
+- 262 statements have still been reached by nothing. They were read: they refuse, or answer that a thing was not measured.
+- The volatility line at 1% could be moved to 1.05% and no test failed. One does now. Whether the other numbers can be moved
+  unseen is not known; that is question 8, whether the tests would catch a change that is wrong but consistent.
+
 ## Working practice
 
 - **Deliver as a `.patch`, never a zip.** `git apply --check <file>.patch` first, then

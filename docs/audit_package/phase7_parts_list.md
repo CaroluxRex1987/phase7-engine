@@ -25,7 +25,7 @@ when that gate was taken out of the engine (R10); its reading is in Section 3.
 | Series checks | No decision on missing, repeated, stale or impossible candles (R2, R3) | altered: no decision → CONSERVATIVE SHORT |
 | The exchange's mark | No decision on a candle that the exchange has not marked as closed (R2) | altered, the last candle's mark taken off: no decision → CONSERVATIVE SHORT |
 | Chain of candles | No decision when a candle opens more than 1% from where the last one closed (R3) | altered: no decision → CONSERVATIVE SHORT |
-| 4h only | The engine's numbers were chosen for 4h candles (R1) | altered, daily candles asked for: no decision → a decision |
+| 4h only | The engine's numbers have been used on 4h candles only (R1) | altered, daily candles asked for: no decision → a decision |
 | Unbacked candle | A wide move on ordinary volume may be a wrong price (R3) | altered: NO-TRADE (DEGRADED INPUT) → SHORT |
 | Volume-spike guard | One candle's volume can outweigh the rest of the volume profile (R4) | altered: NO-TRADE (DEGRADED INPUT) → CONSERVATIVE SHORT |
 | Degraded run takes no trade | A reading that failed is not a reading that passed (R26) | altered: NO-TRADE (DEGRADED INPUT) → CONSERVATIVE SHORT |

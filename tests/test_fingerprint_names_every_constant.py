@@ -37,6 +37,7 @@ below; the scanner's own control now reads DEGRADED_CONFIDENCE_CEILING.
 Fixture-free, per run_tests.py.
 """
 
+import ast
 import importlib
 import inspect
 import math
@@ -45,7 +46,8 @@ import os
 import re
 import sys
 
-sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, ROOT)
 
 _UPPER = re.compile(r"^[A-Z][A-Z0-9_]*$")
 
@@ -140,3 +142,43 @@ def test_the_scan_sees_class_constants_and_skips_sentinels():
     assert "CORRELATION_WINDOW" in _named_constants(btc_context)
     from models import risk_model
     assert "ATR_STOP_MULT" in _named_constants(risk_model)
+
+
+# The modules whose numbers can change whether a run trades, or on what levels.
+_DECIDING = ("core/engine_core.py", "data/data_fetcher.py", "data/validation.py",
+             "indicators/indicators.py", "indicators/trend_readings.py",
+             "indicators/volume_profile.py", "models/bias_engine.py",
+             "models/decision_model.py", "models/entry_model.py", "models/risk_model.py")
+
+
+def _bare_comparisons(source):
+    """
+    The comparisons that hold a number with no name: not 0 or 1, nor 100, a
+    percentage's end. A length is left out: too few candles is no reading.
+    """
+    out = []
+    for node in ast.walk(ast.parse(source)):
+        if isinstance(node, ast.Compare):
+            text = ast.unparse(node)
+            held = [n.value for n in ast.walk(node)
+                    if isinstance(n, ast.Constant) and _is_knob(n.value)]
+            if set(held) - {0, 1, 100} and not text.startswith(("len(", "window ")):
+                out.append(text)
+    return out
+
+
+def test_no_comparison_that_decides_holds_a_bare_number():
+    """
+    29 December 2026. The scan above reads names, so it could not see the three
+    lines of the volatility state, written into models/bias_engine.py's
+    comparisons since August, nor the four candles of the price/RSI
+    disagreement. Round 8's first run had reported the three on 4 October 2026.
+    """
+    found = {}
+    for path in _DECIDING:
+        with open(os.path.join(ROOT, path), encoding="utf-8") as fh:
+            found[path] = _bare_comparisons(fh.read())
+    assert not any(found.values()), {p: c for p, c in found.items() if c}
+    # The scan sees what it is for.
+    assert _bare_comparisons("if r > 0.04 or s[-1] < s[-5] or len(d) < 20: x") == [
+        "r > 0.04", "s[-1] < s[-5]"]

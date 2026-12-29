@@ -89,3 +89,21 @@ def test_without_a_decision_close_the_prices_print_four_decimals():
     assert "not available this run" in _line(panel, "DECISION CLOSE")
     assert "$0.0132" in _line(panel, "STOP LOSS")
     assert "$0.01320" not in panel
+
+
+def test_exit_watch_prints_its_prices_as_the_price_lines_do():
+    """
+    Its sentences kept four decimals until 29 December 2026. All six live
+    records of PEPE read "once price reaches Target 1 ($0.0000)".
+    """
+    import re
+    from core.panel_render import _price_decimals
+    from models.exit_model import build_exit_watch
+
+    for close in (3.7535e-06, 0.0138, 0.04752, 0.5563, 91000.0):
+        prices = (close * 1.01, close * 0.99, close * 0.965)
+        flags = build_exit_watch({}, {"hvn": prices[0], "lvn": prices[1]},
+                                 {"raw": "BEARISH"}, close, 1.0, prices[2])
+        printed = [text for flag in flags for text in re.findall(r"\$([0-9.]+)\)", flag)]
+        assert printed == [f"{p:.{_price_decimals(close)}f}" for p in prices], (close, printed)
+        assert all(abs(float(t) / p - 1.0) < 1e-3 for t, p in zip(printed, prices)), printed

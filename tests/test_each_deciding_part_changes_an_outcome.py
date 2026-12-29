@@ -117,8 +117,8 @@ def _unbacked(df):
     entry2._wick(df, back=19, by=1.25)
 
 
-def _impossible(df):
-    df.loc[df.index[-10], "low"] = df["high"].iloc[-10] * 1.01
+def _missing(df):
+    df.drop(df.index[-30], inplace=True)
 
 
 def _broken_open(df):
@@ -172,7 +172,7 @@ RECORDED = (
     ("Targets 2 and 3", TRADE, lambda: patch.multiple(risk_model, TARGET2_MULT=1.0, TARGET3_MULT=1.0), SHORT, SHORT),
 )
 CHANGED = (
-    ("Series checks", _impossible, _set(data_fetcher, "validate_ohlcv", lambda *a, **k: None), NONE, SHORT),
+    ("Series checks", _missing, _set(data_fetcher, "validate_ohlcv", lambda *a, **k: None), NONE, SHORT),
     ("Chain of candles", _broken_open, _set(data_fetcher.DataFetcher, "_broken_chain", staticmethod(lambda *a: None)), NONE, SHORT),
     ("Unbacked candle", _unbacked, _set(engine_core, "unbacked_candle", lambda df: None), DEGRADED, "SHORT"),
     ("Volume-spike guard", _spike, _set(indicators, "SPIKE_RATIO", 1e9), DEGRADED, SHORT),

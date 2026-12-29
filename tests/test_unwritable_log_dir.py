@@ -268,3 +268,33 @@ def test_a_writable_directory_still_produces_a_log_and_an_archive():
         assert archived and os.path.exists(archived), "no archive was written"
     finally:
         shutil.rmtree(work, ignore_errors=True)
+
+
+def test_the_process_log_says_what_was_not_written_and_why():
+    """
+    29 December 2026. A disk that refused the archive left a null in the record
+    and no word anywhere: the warning written for it needs an exception, and
+    lineage.write_archive raises none. The log said that it was not written, and
+    not why.
+    """
+    if not _engine_available():
+        pytest.skip("pandas_ta not installed")
+
+    import logging
+    import re
+    heard = []
+    handler = logging.Handler(logging.WARNING)
+    handler.emit = lambda record: heard.append(record.getMessage())
+    work = tempfile.mkdtemp(prefix="phase7_unwritable_")
+    logging.getLogger().addHandler(handler)
+    try:
+        assert not _run_with_log_dir(_unwritable_dir(work)).get("error")
+        from core import config, decision_log
+        assert decision_log.write_failure("X", "4h", "e", False, config,
+                                          log_dir=_unwritable_dir(work)) is None
+    finally:
+        logging.getLogger().removeHandler(handler)
+        shutil.rmtree(work, ignore_errors=True)
+    for words in (r"Raw-input archive could not be written \(\w+Error: ",
+                  r"decision log not written: \w+Error: ", r"failure log not written: \w+Error: "):
+        assert sum(bool(re.match(words, line)) for line in heard) == 1, (words, heard)

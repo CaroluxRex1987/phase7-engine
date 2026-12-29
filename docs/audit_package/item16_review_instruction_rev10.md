@@ -34,15 +34,15 @@ is for one pair; the command line can name several, and `main.py:192`
 another. It prints a structured opinion: a directional bias, the gates a trade must pass,
 an entry, a stop, three targets and a recommended action. The panel is built by
 `core/panel_render.py:152` (`def render_panel(decision):`). Its sections, in order: the
-market readings, from `core/panel_render.py:1092` (`f"BIAS       :`) to
-`core/panel_render.py:1132` (`f"MACRO NOTE : {macro_note}`); the price, the band, the gates
-and the plan, from `core/panel_render.py:1134` (`f"{live_price_line}"`) to
-`core/panel_render.py:1149` (`f"{plan_lines}`); entry quality, `core/panel_render.py:1151`
+market readings, from `core/panel_render.py:1101` (`f"BIAS       :`) to
+`core/panel_render.py:1141` (`f"MACRO NOTE : {macro_note}`); the price, the band, the gates
+and the plan, from `core/panel_render.py:1143` (`f"{live_price_line}"`) to
+`core/panel_render.py:1158` (`f"{plan_lines}`); entry quality, `core/panel_render.py:1160`
 (`f"{_entry_quality_lines(entry, entry_score)}"`); the decision and its UNTESTED line,
-`core/panel_render.py:1163` (`f"DECISION      :`) and `core/panel_render.py:1165`
-(`f"UNTESTED      :`); the reasoning, `core/panel_render.py:1167`
-(`f"Decision Reasoning:`); the Exit Watch, `core/panel_render.py:1170`
-(`f"Exit Watch (advisory only`); and Bitcoin's section, `core/panel_render.py:1180`
+`core/panel_render.py:1172` (`f"DECISION      :`) and `core/panel_render.py:1174`
+(`f"UNTESTED      :`); the reasoning, `core/panel_render.py:1176`
+(`f"Decision Reasoning:`); the Exit Watch, `core/panel_render.py:1179`
+(`f"Exit Watch (advisory only`); and Bitcoin's section, `core/panel_render.py:1189`
 (`f"{btc_section}"`).
 
 The code can write sixteen actions. Seven name a side or none: `LONG` and `SHORT`
@@ -324,7 +324,7 @@ it (the requirements below cite the code that now stands):
   ("Decision, 15 November 2026 — stage 5 of the redesign's build: the removals …";
   "Ruling, 9 November 2026 — the redesign's exit watch drops its exhaustion and reversal
   flags"). Their records stand where each was: `models/decision_model.py:1043`
-  (`# CONFIDENCE, TRADE QUALITY AND EV -- REMOVED`) and `models/exit_model.py:150` (`# THE REDESIGN'S STAGE 5, 15 November 2026: the EXHAUSTION
+  (`# CONFIDENCE, TRADE QUALITY AND EV -- REMOVED`) and `models/exit_model.py:156` (`# THE REDESIGN'S STAGE 5, 15 November 2026: the EXHAUSTION
   flag stood`). The module that computed trend health is now
   `indicators/trend_readings.py` ("Decision, 21 November 2026 — stage 7 of the redesign's
   build …").
@@ -370,7 +370,7 @@ not name these seven. Check each for a defect of its own:
   (`def classify_risk_regime(self, volatility_state: str, stop_distance_pct: float) -> str:`);
 - a frame with no readable time axis is rejected: `data/validation.py:424`
   (`if not isinstance(df.index, pd.DatetimeIndex) and "timestamp" not in df.columns:`);
-- the panel's band distance says what it is measured from: `core/panel_render.py:701`
+- the panel's band distance says what it is measured from: `core/panel_render.py:710`
   (`f"BAND DISTANCE : {distance:.2f}% from the band's midpoint\n"`);
 - the series cleaner refuses a method it does not know: `indicators/indicators.py:135`
   (`accepted = ("forward_fill", "fill_value")`);
@@ -504,8 +504,8 @@ changed files. This mark leaves no words behind.⟧
   one of the three cannot be read, the run is degraded and the direction is reported as
   NEUTRAL because no side could be read.
   "Ruling, 7 November 2026 — the redesign's direction is EMA50's slope and the EMAs' order
-  …". `models/bias_engine.py:203` (`elif slope_word == "RISING" and order_word == "ABOVE":`),
-  `models/bias_engine.py:205` (`elif slope_word == "FALLING" and order_word == "BELOW":`),
+  …". `models/bias_engine.py:215` (`elif slope_word == "RISING" and order_word == "ABOVE":`),
+  `models/bias_engine.py:217` (`elif slope_word == "FALLING" and order_word == "BELOW":`),
   `core/engine_core.py:1006` (`if measured_direction is None:`).
 - **R7.** Under a NEUTRAL direction no side can be taken. The action is WAIT, unless the
   risk verdict, which is read first (R8), has already refused the run; then that refusal
@@ -518,7 +518,7 @@ changed files. This mark leaves no words behind.⟧
   `models/decision_model.py:1002` (`if raw_bias not in ("BULLISH", "BEARISH"):`),
   `core/panel_render.py:472` (`plan_withheld = plan_is_withheld(raw_bias_val)`),
   `core/engine_core.py:1742` (`risk_data=None if plan_is_withheld(raw_bias) else {`),
-  `models/bias_engine.py:218` (`def plan_side(direction):`).
+  `models/bias_engine.py:230` (`def plan_side(direction):`).
 
 *The gates, in the order they run*
 
@@ -558,7 +558,7 @@ changed files. This mark leaves no words behind.⟧
   says that no gate reads it. Without it one run's record can say that both sides' signals hold;
   the direction (R6) is what picks the side. "Ruling, 28 December 2026 — the structure gate is
   taken out …". `models/entry_model.py:635` (`def _confirmation_blockers(`), which takes no
-  structure; `core/panel_render.py:1108`
+  structure; `core/panel_render.py:1117`
   (`f"(the last 5 closes against the last 15; no gate reads it)\n"`).
 - **R11.** No trade is taken under an ADX of 20, and an ADX with no valid reading does not
   show a trend. "Ruling, 5 October 2026 — round 8 triaged …" (its point 4); "Ruling,
@@ -568,6 +568,7 @@ changed files. This mark leaves no words behind.⟧
 - **R12.** A price/RSI disagreement over four candles that points against the side, or whose
   direction was not recorded, refuses the side, on both sides. "Ruling, 18 December 2026 —
   entry 17: the price/RSI disagreement vetoes a side as built, on both sides …".
+  `indicators/trend_readings.py:98` (`DISAGREEMENT_LOOKBACK = 4`),
   `models/entry_model.py:662` (`if disagreement_direction == opposing:`),
   `models/entry_model.py:666` (`elif disagreement_direction not in ("BULLISH", "BEARISH"):`).
 - **R13.** No LONG is taken while the daily trend is BEARISH; a NEUTRAL daily trend passes,
@@ -656,7 +657,7 @@ changed files. This mark leaves no words behind.⟧
   not a gate; the Exit Watch keeps a flag for one, which changes no action. "Ruling, 11
   November 2026 — a CHOCH against the side is not a gate in the redesign".
   `models/entry_model.py:556` (`def _signal_refusals(`), which lists every reason the
-  signal refuses a side; `models/exit_model.py:199`
+  signal refuses a side; `models/exit_model.py:205`
   (`(raw_bias == "BULLISH" and "CHOCH BEARISH" in sequence)`).
 
 *The plan*
@@ -668,12 +669,15 @@ changed files. This mark leaves no words behind.⟧
   `core/engine_core.py:1482` (`current_price = float(df_struct["close"].iloc[-1])`).
 - **R23.** The stop is ATR(14) × 1.2 × the volatility factor (0.85 low, 1.0 medium, 1.35
   high, 1.60 extreme) from the close, and nothing else moves it; a volatility state that is
-  not one of the four computes no stop. "Ruling, 27 September 2026 — the stop comes from
+  not one of the four computes no stop. The state is ATR(14) over the close: MEDIUM over 1%,
+  HIGH over 2%, EXTREME over 4%. *Not ruled:* those three lines, which have stood since the
+  project's first commits with no reason on record. "Ruling, 27 September 2026 — the stop comes from
   ATR alone (finding 6)"; "Ruling, 5 October 2026 — round 8 triaged …" (its point 1);
   "Ruling, 3 December 2026 — entry 29 …"; "Ruling, 16 December 2026 — the stop stays as it
   is, ATR(14) × 1.2 × the volatility factor …". `models/risk_model.py:36`
   (`ATR_STOP_MULT = 1.2`), `models/risk_model.py:42–44` (`VOL_MULT_HIGH = 1.35`),
   `models/risk_model.py:501` (`stop_mult = ATR_STOP_MULT * vol_multiplier`),
+  `models/bias_engine.py:62–64` (`MEDIUM_VOLATILITY_OVER = 0.01`),
   `models/risk_model.py:491` (`raise ValueError(`).
 - **R24.** The three targets are one, two and three stop distances from the close. "Ruling,
   20 December 2026 — the stop and the three targets stay as they are …".
@@ -731,7 +735,7 @@ changed files. This mark leaves no words behind.⟧
   compared with that one, and a change it reports then says "since the last measured run".
   "Ruling, 18 December 2026 — entry 72: an unmeasured direction keeps the last measured
   bias as the prior …". `core/engine_core.py:1716` (`if measured_direction is None:`),
-  `models/exit_model.py:268` (`since = ("the last measured run"`).
+  `models/exit_model.py:274` (`since = ("the last measured run"`).
 - **R29.** The panel carries a line saying that a LONG or SHORT is a prediction no backtest
   has tested. It is on every panel that shows a decision, whatever the action. The process
   log's line that names the action, the simulated order and the chart of a run with a plan
@@ -739,7 +743,7 @@ changed files. This mark leaves no words behind.⟧
   these. "Ruling, 20 December 2026 — entry 23, C2: Item 7 keeps its text and gains one
   sentence …"; "Ruling, 21 December 2026 — entry 78 goes as a patch of its own …"; for the
   other three places, "Decision, 24 December 2026 — v1.1 is built …".
-  `core/panel_render.py:36` (`UNTESTED_TEXT = (`), `core/panel_render.py:1165`
+  `core/panel_render.py:36` (`UNTESTED_TEXT = (`), `core/panel_render.py:1174`
   (`f"UNTESTED      : {UNTESTED_TEXT}\n"`), `models/signal_router.py:246`
   (`logger.info(f"Signal router successfully processed`), `live_trading.py:143`
   (`"untested": UNTESTED_TEXT,`), `utils/plotting.py:253`
@@ -748,7 +752,7 @@ changed files. This mark leaves no words behind.⟧
   candles, marked as information only, above the decision close the plan is measured from;
   the chart draws a labelled line at it. A pinned file and a reply with no forming candle
   have no such price, and the panel then says which of the two it was. "Ruling, 17 December
-  2026 — the panel and the chart show the current price". `core/panel_render.py:972`
+  2026 — the panel and the chart show the current price". `core/panel_render.py:981`
   (`f"CURRENT PRICE : {c_current}${live_price:.{price_dp}f}{reset}"`),
   `utils/plotting.py:296`
   (`ax.axhline(live_price, color="#22d3ee", linestyle="-", linewidth=1.4,`).
@@ -759,9 +763,9 @@ changed files. This mark leaves no words behind.⟧
   in the decision log. *Not ruled:* the age is the file's own, by its modification time,
   and an archive past it is removed when a later run of the same kind, live or pinned,
   looks. Viktor's ruling of 2 September 2026, made before the decision record's entries
-  began; the code names it at `core/lineage.py:89`
-  (`# Viktor's ruling, 2 September 2026.`). `core/lineage.py:91` (`RETENTION_DAYS = 90`),
-  `core/lineage.py:485` (`if os.path.getmtime(path) >= cutoff:`),
+  began; the code names it at `core/lineage.py:92`
+  (`# Viktor's ruling, 2 September 2026.`). `core/lineage.py:94` (`RETENTION_DAYS = 90`),
+  `core/lineage.py:494` (`if os.path.getmtime(path) >= cutoff:`),
   `core/engine_core.py:2075` (`"archive_path": archive_path,`), `core/panel_render.py:369`
   (`logged_to = decision.get("decision_log_path") or ""`).
 - **R32.** Every error the router returns, whether a refusal, a failed fetch or a decision
@@ -770,7 +774,7 @@ changed files. This mark leaves no words behind.⟧
   2026 — entry 24: a run that returns an error is recorded in a failure log of its own …";
   "Ruling, 11 December 2026 — entry 42: a record names the pair its run was for …";
   "Decision, 22 December 2026 — entries 79 and 80 in one patch: a failed assembly goes to
-  the failure log …". `core/decision_log.py:633` (`def write_failure(`),
+  the failure log …". `core/decision_log.py:631` (`def write_failure(`),
   `models/signal_router.py:231` (`if "error" in decision:`), `core/decision_log.py:187`
   (`def config_snapshot(config, symbol):`).
 
@@ -781,10 +785,10 @@ only.
 
 **Source, 2 new:** `core/threshold_text.py`, `indicators/trend_readings.py`.
 **1 deleted:** `indicators/trend_health.py`, whose place the second took.
-**25 changed:**
+**26 changed:**
 `.gitattributes`, `.gitignore`, `core/code_fingerprint.py`, `core/config.py`,
 `core/decision_contract.py`, `core/decision_log.py`, `core/engine_core.py`,
-`core/panel_render.py`, `data/data_fetcher.py`, `data/validation.py`,
+`core/lineage.py`, `core/panel_render.py`, `data/data_fetcher.py`, `data/validation.py`,
 `indicators/indicators.py`, `indicators/volume_profile.py`, `live_trading.py`, `main.py`,
 `models/bias_engine.py`, `models/btc_context.py`, `models/decision_model.py`,
 `models/entry_model.py`, `models/exit_model.py`, `models/risk_model.py`,
@@ -831,7 +835,7 @@ only.
 `test_trend_direction_source.py`, `test_trend_score_has_a_denominator.py`,
 `test_validation_score_has_a_denominator.py`, `test_volume_agreement.py`.
 
-**57 changed,** under `tests/` except `run_tests.py` and `test_live.py`:
+**58 changed,** under `tests/` except `run_tests.py` and `test_live.py`:
 `run_tests.py`, `test_live.py`, `conftest.py`, `test_bias_label.py`, `test_btc_correlation_alignment.py`,
 `test_btc_degradation_stays_informational.py`, `test_closed_candles.py`,
 `test_code_fingerprint.py`, `test_decision_bar_integrity.py`, `test_decision_contract.py`,
@@ -855,7 +859,8 @@ only.
 `test_run_tests_filter_matching.py`, `test_signal_confirms.py`, `test_smoke.py`,
 `test_stop_is_atr_only.py`, `test_structure_fallbacks.py`,
 `test_summary_names_the_action_reason.py`, `test_swing_structure_is_not_invented.py`,
-`test_timeframe_disagreement.py`, `test_traceability.py`.
+`test_timeframe_disagreement.py`, `test_traceability.py`,
+`test_unwritable_log_dir.py`.
 
 **Changed or added, and not in your package:** the test modules Section 4 says are left out;
 the test data under `tests/fixtures/`, among it a second pinned series and the decision recorded

@@ -52,6 +52,18 @@ import numpy as np
 # DYNAMIC REGIME ENGINE
 # ============================================================
 
+# The volatility state's three lines, as ATR / close. The state sets the stop's
+# factor and the risk regime (models/risk_model.py), so these decide whether a
+# run can trade at all: EXTREME is refused, and under HIGH no Target 1 clears
+# the floor. 0.01 and 0.02 are from the first commit, 24 August 2026, 0.04 from
+# the 26th; no reason for them is on record. Until 29 December 2026 they were
+# bare numbers in the function below, and no record named them (DECISIONS,
+# "Decision, 29 December 2026 -- what is left of the questions of 28 September").
+MEDIUM_VOLATILITY_OVER = 0.01
+HIGH_VOLATILITY_OVER = 0.02
+EXTREME_VOLATILITY_OVER = 0.04
+
+
 def calculate_dynamic_regime(df):
     """
     Returns:
@@ -82,11 +94,11 @@ def calculate_dynamic_regime(df):
         # That entire risk tier was dead code. Added the missing tier.
         if vol_ratio is None:
             volatility_mode = "UNKNOWN"
-        elif vol_ratio > 0.04:
+        elif vol_ratio > EXTREME_VOLATILITY_OVER:
             volatility_mode = "EXTREME VOLATILITY"
-        elif vol_ratio > 0.02:
+        elif vol_ratio > HIGH_VOLATILITY_OVER:
             volatility_mode = "HIGH VOLATILITY"
-        elif vol_ratio > 0.01:
+        elif vol_ratio > MEDIUM_VOLATILITY_OVER:
             volatility_mode = "MEDIUM VOLATILITY"
         else:
             volatility_mode = "LOW VOLATILITY"

@@ -807,18 +807,9 @@ class SignalRouter:
         (0.0, 0.0, 0), from trend_health's 50.0 and from RSI's 50.0, and
         reintroducing it at the merge would put it back one layer down.
 
-        panel_render (its _correlation_lines) and decision_model (its
-        correlation_measured test) both already read None as "not measured".
-        This is the third module agreeing with them instead of crashing on
-        them.
-
-        NOT changed, and stated rather than left to be found: the other fields
-        in the merge below still carry invented defaults -- "NEUTRAL",
-        "NORMAL", 0.0 for trend_health. They are not covered here because they
-        are not optional measurements; engine_core computes them
-        unconditionally. That is the same "the producer always sets it"
-        argument that was made about this line and was wrong, so it is recorded
-        as an open question rather than as a guarantee.
+        panel_render (its _correlation_lines) reads None as "not measured".
+        The other fields in the merge below had invented defaults too, until
+        the fallback sweep of 13 October 2026: an absent one says so now.
         """
         if value is None:
             return None

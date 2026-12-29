@@ -69,7 +69,7 @@
   },
   "lineage": {
     "archive": {
-      "path": "logs/pinned/archive/testusdt_4h_955f9dcb163b520b.json.gz",
+      "path": "logs/pinned/archive/testusdt_4h_946688f2bf087ed0.json.gz",
       "pruned_this_run": 0,
       "retention_days": 90
     },
@@ -162,13 +162,13 @@
       "side": "LONG",
       "volatility_state": "HIGH VOLATILITY"
     },
-    "run_hash": "955f9dcb163b520be2c0ecfc32611d217d2da0bc7983f9fd40d8ee59b0a25b72",
+    "run_hash": "946688f2bf087ed0fa6fc20a83a6e9efad0205cb6943c8cb50cc9a996846cc95",
     "struct_unread": []
   },
   "macro_bias": "BULLISH",
   "macro_note": "The higher timeframe agrees with this bias.",
   "provenance": {
-    "archive_path": "logs/pinned/archive/testusdt_4h_955f9dcb163b520b.json.gz",
+    "archive_path": "logs/pinned/archive/testusdt_4h_946688f2bf087ed0.json.gz",
     "canonical_format": 1,
     "decision_candles": {
       "btc": {
@@ -231,6 +231,14 @@
         "UNBACKED_RANGE_RATIO": 5.0,
         "UNBACKED_VOLUME_RATIO": 2.0
       },
+      "indicators.trend_readings": {
+        "DISAGREEMENT_LOOKBACK": 4
+      },
+      "models.bias_engine": {
+        "EXTREME_VOLATILITY_OVER": 0.04,
+        "HIGH_VOLATILITY_OVER": 0.02,
+        "MEDIUM_VOLATILITY_OVER": 0.01
+      },
       "models.btc_context": {
         "CORRELATION_WINDOW": 30
       },
@@ -267,7 +275,7 @@
     },
     "prior_state": {},
     "row_count": 450,
-    "run_hash": "955f9dcb163b520be2c0ecfc32611d217d2da0bc7983f9fd40d8ee59b0a25b72",
+    "run_hash": "946688f2bf087ed0fa6fc20a83a6e9efad0205cb6943c8cb50cc9a996846cc95",
     "source": "pinned"
   },
   "risk": {

@@ -10,7 +10,7 @@ current_price. It read as the engine's exit-management brain: stop-loss
 evaluated before targets, three target tiers, PARTIAL EXIT versus EXITED
 status.
 
-Five of those six keys reached nothing. signal_router.py:265 assembles the
+Five of those six keys reached nothing. signal_router.py assembles the
 decision object's "exit" entry itself, as {"action": <DecisionModel's
 final_action>, "current_price": ...}, so everything else was dropped one call
 later. The panel does print a stop loss, but reads risk["atr_stop"]. The panel
@@ -35,6 +35,11 @@ design and is consumed. It stays.
 # access and its isfinite check. build_exit_watch uses neither, so both imports
 # go with it.
 from typing import Dict, Any, Optional, List
+
+# The prices below print with the decimals the panel's own price lines have.
+# Four, until 29 December 2026: PEPE, in the ten pairs since 26 December, read
+# "once price reaches Target 1 ($0.0000)".
+from core.panel_render import _price_decimals
 
 # FINDING 5, 27 September 2026. The opening words of the always-on Target 1
 # note below, named once so core/panel_render.py can recognise that note
@@ -140,6 +145,7 @@ def build_exit_watch(
         hvn = _level(structure.get("hvn"))
         lvn = _level(structure.get("lvn"))
         current_price = float(current_price) if current_price else 0.0
+        dp = _price_decimals(current_price)
 
         # --- Trend-quality warnings (no prior-run comparison needed) ---
         # SEQUENCE ITEM 9c: a "Trend failure is active" flag lived here. It
@@ -212,12 +218,12 @@ def build_exit_watch(
         # --- Proximity to a high/low volume node ---
         if current_price > 0 and hvn > 0 and abs(current_price - hvn) / current_price * 100.0 < 1.5:
             flags.append(
-                f"Price is close to a high-volume node (${hvn:.4f}) — a level where price has often reacted "
+                f"Price is close to a high-volume node (${hvn:.{dp}f}) — a level where price has often reacted "
                 f"before."
             )
         if current_price > 0 and lvn > 0 and abs(current_price - lvn) / current_price * 100.0 < 1.5:
             flags.append(
-                f"Price is close to a low-volume node (${lvn:.4f}) — price has tended to move through these "
+                f"Price is close to a low-volume node (${lvn:.{dp}f}) — price has tended to move through these "
                 f"quickly rather than react."
             )
 
@@ -273,7 +279,7 @@ def build_exit_watch(
         if target_t1 and float(target_t1) > 0:
             flags.append(
                 f"{TARGET1_NOTE_PREFIX}, a common approach is moving your stop to breakeven once price "
-                f"reaches Target 1 (${float(target_t1):.4f})."
+                f"reaches Target 1 (${float(target_t1):.{dp}f})."
             )
 
     except Exception as e:

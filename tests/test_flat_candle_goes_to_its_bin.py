@@ -131,3 +131,31 @@ def test_no_committed_candle_fixture_holds_a_flat_candle():
         df = pd.read_csv(os.path.join(fixtures, rel))
         flat = (df["high"] - df["low"]) <= (df["high"] + df["low"]) * 0.5 * 1e-6
         assert int(flat.sum()) == 0, f"{rel}: {int(flat.sum())} flat candle(s)"
+
+
+def test_a_candle_that_cannot_be_placed_leaves_no_profile():
+    """
+    Two gates read the HVN. Until 29 December 2026 it was taken from the other
+    candles, and only the process log said that one was left out.
+    """
+    from indicators import volume_profile
+
+    assert None not in compute_volume_profile(_frame(4.2), num_bins=10)[1:]
+    impossible = _frame(4.2)
+    impossible.loc[2, ["low", "high"]] = [5.0, 4.0]
+    assert compute_volume_profile(impossible, num_bins=10)[1:] == (None, None)
+
+    calls = []
+
+    def failing_once(*values):
+        calls.append(values)
+        if len(calls) == 3:
+            raise RuntimeError("forced by the test")
+        return min(*values)
+
+    volume_profile.min = failing_once          # the overlap's, in that module alone
+    try:
+        assert compute_volume_profile(_frame(4.2), num_bins=10)[1:] == (None, None)
+    finally:
+        del volume_profile.min
+    assert len(calls) >= 3

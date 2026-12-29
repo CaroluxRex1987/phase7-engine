@@ -401,38 +401,33 @@ def test_the_run_hash_moves_when_a_fingerprinted_constant_moves():
     Finding 6's fix they were in no record at all, and two runs that would
     reach different decisions carried the same identity.
 
-    There are no weights. The whole "models.bias_engine" entry has left
-    FINGERPRINTED_MODULES, because that module now holds no
-    decision-affecting constant at all -- direction_from_emas compares a
-    slope with zero and two averages with each other. The property is
-    asserted of the constant that decides the most in its place: gate 9's
-    CONSERVATIVE line, which is the difference between a trade and a WAIT.
+    There are no weights. The property is asserted of gate 9's CONSERVATIVE
+    line, the difference between a trade and a WAIT, and since 29 December 2026
+    of the volatility state's lines and the disagreement's lookback. Until then
+    this test required models.bias_engine to be out of the record, as holding
+    no constant that decides; it held those three lines, without a name.
     """
-    from core import lineage
-    from core import decision_log
+    from unittest.mock import patch
+    from core import decision_log, lineage
+    from models import bias_engine
     from models.decision_model import DecisionModel
 
-    assert "models.bias_engine" not in decision_log.FINGERPRINTED_MODULES, (
-        "models.bias_engine is fingerprinted again; it holds no "
-        "decision-affecting constant since stage 5")
+    def run_hash():
+        return lineage.run_hash(
+            {"struct": "a" * 64, "macro": None, "btc": None},
+            {"config": {"RSI_LENGTH": 14}, "modules": decision_log.module_snapshot()})
 
-    inputs = {"struct": "a" * 64, "macro": None, "btc": None}
-    before = lineage.run_hash(
-        inputs, {"config": {"RSI_LENGTH": 14}, "modules": decision_log.module_snapshot()})
-
-    original = DecisionModel.CONSERVATIVE_ENTRY_QUALITY_MIN
-    try:
-        DecisionModel.CONSERVATIVE_ENTRY_QUALITY_MIN = 55.0
-        after = lineage.run_hash(
-            inputs, {"config": {"RSI_LENGTH": 14}, "modules": decision_log.module_snapshot()})
-    finally:
-        DecisionModel.CONSERVATIVE_ENTRY_QUALITY_MIN = original
-
-    assert before != after, (
-        "moving the CONSERVATIVE entry-quality line from 50 to 55 left the "
-        "run hash unchanged. Two runs that would reach different decisions "
-        "carry the same identity."
-    )
+    moved = [(DecisionModel, "CONSERVATIVE_ENTRY_QUALITY_MIN"),
+             (bias_engine, "MEDIUM_VOLATILITY_OVER"), (bias_engine, "HIGH_VOLATILITY_OVER"),
+             (bias_engine, "EXTREME_VOLATILITY_OVER")]
+    from indicators import trend_readings
+    moved.append((trend_readings, "DISAGREEMENT_LOOKBACK"))
+    before = run_hash()
+    for owner, name in moved:
+        with patch.object(owner, name, getattr(owner, name) + 1):
+            assert run_hash() != before, (
+                f"{name} moved and the run hash did not. Two runs that would reach "
+                f"different decisions carry the same identity.")
 
 
 # ============================================================

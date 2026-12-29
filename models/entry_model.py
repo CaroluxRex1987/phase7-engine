@@ -428,9 +428,9 @@ def calculate_entry_quality(
 # NO-TRADE (SIGNAL UNCONFIRMED) with the degradation notes appended to it --
 # the precedence work order F set -- where it was NO-TRADE (DEGRADED INPUT).
 #
-# The flag itself is unchanged and still read everywhere else it was: trend
-# health's reversal reading, the trend-regime label, Exit Watch and the
-# record (trend.exhaustion). Only this gate stops reading it.
+# The flag itself was still read everywhere else it had been, by trend health's
+# reversal reading, the trend-regime label, Exit Watch and the record, until
+# the redesign removed it on 15 November 2026.
 #
 # 20 is the level the risk regime read as chop (models/risk_model.py's
 # REGIME_CHOP_ADX, until fix 3): chosen, not derived, and not backtested. It

@@ -23,8 +23,8 @@ TWO OBJECTS, NOT ONE
                       consumed by panel_render, live_trading, the golden
                       snapshot and the tests
 
-They are different shapes. The router reads ten keys off the engine's output and
-emits twelve of its own, some passed through, some replaced. A rename in the
+They are different shapes. The router reads the engine's output by key and
+emits an object of its own, some passed through, some replaced. A rename in the
 lower layer breaks the router; a rename in the upper layer breaks everything
 else. Only the upper one is pinned by the golden snapshot, which is why the
 lower one needs declaring too.
@@ -416,12 +416,12 @@ class LineageBlock(TypedDict):
 
     and each field below is one link of it:
 
-        bias_components["factors"][*]["contribution"]  decision components
-        bias_components["factors"][*]["signed"]        normalized signals
-        bias_components["factors"][*]["input"]         raw signals
-        indicators_at_decision_bar                     indicators
-        inputs[*]["sha256"]                            validated market data
-        archive["path"]                                raw source data
+        direction, risk_inputs         decision components
+        indicators_at_decision_bar     indicators
+        inputs[*]["sha256"]            validated market data
+        archive["path"]                raw source data
+
+    What the gates read is in the decision's own entry and risk blocks.
 
     `risk_inputs` is the second decision-component branch: the stop and the
     three targets are computed from price and ATR, and without those recorded
@@ -509,7 +509,7 @@ class DecisionObject(TypedDict):
 # router's own coercion and force both to change together for no gain.
 #
 # What matters here is the SET OF TOP-LEVEL KEYS, because that is the seam a
-# rename breaks: the router reads these ten by name.
+# rename breaks: the router reads them by name.
 
 class EngineOutput(TypedDict):
     symbol: str

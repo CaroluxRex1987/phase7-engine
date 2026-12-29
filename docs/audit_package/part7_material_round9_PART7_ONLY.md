@@ -24,7 +24,8 @@ files that the fix under K6 changed. On 25 December, at `bb19b51`, all of them h
 defects of 3.1 were as described: H6, H7 and H8 by the parse tree, H3 by a run. On 27 December the
 engine's candles, its liquidity floor and its fee were changed; the lines that had moved were
 found again by their quotations, and the four were as described, read in the same two ways. So they
-were on 29 December, after one gate had been taken out (R10 of your instruction).
+were on 29 December, after one gate had been taken out (R10 of your instruction), and once more that
+day, after four numbers had been given names (R12, R23).
 
 ---
 
@@ -194,9 +195,9 @@ need a caller other than the engine.
 - **K13. A panel that cannot be printed is lost, and the run ends as a success.** The panel's first
   line holds a hyphen, U+2011, from `core/config.py:11`
   (`engine_version = "Phase‑7 Structural Quant Engine v1.0"`), that Windows's usual encoding,
-  cp1252, does not have. Sent to a file in that encoding, `core/panel_render.py:1186`
+  cp1252, does not have. Sent to a file in that encoding, `core/panel_render.py:1195`
   (`print(panel)`) raises. The handler writes one error line in the panel's place,
-  `core/panel_render.py:1192` (`print(f"\n[ERROR] Panel rendering failed: {e}")`), and a line in the
+  `core/panel_render.py:1201` (`print(f"\n[ERROR] Panel rendering failed: {e}")`), and a line in the
   process log, and `main.py` still answers 0. The decision record is written before the panel, and is
   whole. Found on 25 December 2026 by giving Python that encoding on Linux; not seen on Windows.
 
@@ -214,8 +215,8 @@ does not settle whether the engine as it stands meets a rule.
 - **Whether the price/RSI disagreement should veto a side** (R12): it does today. It is judged
   again on a year of paper-trading records.
 - **Thresholds for other timeframes:** the volatility bands and the stop limits are
-  percentages of price chosen on 4h candles. The engine refuses any other timeframe (R1)
-  until each has its own.
+  percentages of price that have been used on 4h candles only. The engine refuses any other
+  timeframe (R1) until each has its own.
 
 ---
 

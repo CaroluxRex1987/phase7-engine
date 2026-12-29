@@ -510,7 +510,7 @@ def render_panel(decision):
         )
 
         # BTC MARKET CONTEXT (new feature, V1): informational only, never
-        # changes BIAS/DECISION/CONFIDENCE above. Falls back to a plain
+        # changes BIAS or DECISION above. Falls back to a plain
         # one-line note if unavailable (e.g. BTC fetch failed this run, or
         # this run WAS analyzing BTCUSDT itself) -- that never affects the
         # rest of the panel.
@@ -523,12 +523,12 @@ def render_panel(decision):
             # "STOP LOSS HIT". Those four strings were only ever produced by
             # compute_exit, which the router discarded before the panel saw it,
             # so the comparisons could not match. action_val comes from
-            # DecisionModel, whose full output is WAIT, NO-TRADE (RISK TOO
-            # HIGH), LONG, AGGRESSIVE LONG, CONSERVATIVE LONG and the three
-            # short equivalents.
+            # DecisionModel, which gives none of them: WAIT, the NO-TRADE labels,
+            # LONG, AGGRESSIVE LONG, CONSERVATIVE LONG and the three short
+            # equivalents.
             #
             # Note that bare "LONG" and "SHORT" are live — DecisionModel does
-            # emit them (decision_model.py:150 and :172), alongside the
+            # emit them (_apply_quality_gate), alongside the
             # AGGRESSIVE/CONSERVATIVE variants which fall through to yellow.
             # Only the four HIT literals were dead; the conditions stay.
             if action_val in ["LONG"]:
@@ -623,8 +623,17 @@ def render_panel(decision):
                          if math.isfinite(at) else "")
                 return f"    |-- {label:<18}: {shown}{where}\n"
 
+            # The total prints on its own side of the tier lines, as the
+            # sentence below it does (core/threshold_text.py). Until 29 December
+            # 2026 a total of 69.996 printed 70.00 over "under the 70".
+            total = _score_text(entry_score)
+            if math.isfinite(entry_score):
+                tiers = (DecisionModel.CONSERVATIVE_ENTRY_QUALITY_MIN,
+                         DecisionModel.UPPER_TIER_ENTRY_QUALITY_MIN)
+                total = f"{compared_value_text(entry_score, tiers, min_decimals=2)}/100"
+
             lines = (
-                f"ENTRY QUALITY : {_score_text(entry_score)}\n"
+                f"ENTRY QUALITY : {total}\n"
                 + part("Distance (D)", "distance_pts", "distance_atr",
                        DISTANCE_MAX_POINTS, "the band's midpoint")
                 + part("HVN nearness (H)", "hvn_pts", "hvn_distance_atr",
@@ -875,7 +884,7 @@ def render_panel(decision):
         # BTC MARKET CONTEXT -- built as its own block here so the
         # conditional (available vs. not) stays readable, rather than trying
         # to branch inside the big f-string below. Reference only: never
-        # changes BIAS/DECISION/CONFIDENCE above.
+        # changes BIAS or DECISION above.
         #
         # N5, 9 October 2026 (Viktor's ruling of 5 October, point 7: Bitcoin
         # is reference only). Three things stood after BROAD MARKET STRESS:

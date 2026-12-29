@@ -1,6 +1,6 @@
 # Next step — read this first
 
-*29 December 2026, by the commit after `31603fc`. This file is the entry point: what is true now,
+*29 December 2026, by the commit after `363b306`. This file is the entry point: what is true now,
 what is next, what is Viktor's, and what is open. It is rewritten each session and kept to a few
 pages. What a rewrite removes is in git and nowhere else (DECISIONS, "Ruling, 24 December 2026 —
 less paperwork …").*
@@ -32,10 +32,10 @@ that list's.*
   a git worktree in `/home/msi/phase7_bless` since 27 December, which goes on reading MEXC, keeps the structure gate and is
   not changed again. Its records lie in its own `logs/`, in no backup, and count toward nothing. It uses the same Python, so
   a changed requirement reaches it too. Run by hand: `/home/msi/phase7_venv/bin/python /home/msi/phase7_bless/main.py BLESSUSDT`.
-- **`code_hash`** is `280575e742cd556fb871dae82d612201e97d58a196a2d8d711b59eb879212eaf`, under
-  Python 3.12.10, since `31603fc`.
-- **Test suite:** 1312 tests. With `pandas_ta` 1312 passed; without it 1048 passed and 253 skipped;
-  `run_tests.py` 1234 passed, 0 failed, 0 errors, 31 not run. This is the one place the not-run
+- **`code_hash`** is `019eba75c6427b0a9b43a8753911b4b90631c2a7cecc5dce15f89606a38a010b`, under
+  Python 3.12.10, since the commit after `363b306`.
+- **Test suite:** 1318 tests. With `pandas_ta` 1318 passed; without it 1053 passed and 254 skipped;
+  `run_tests.py` 1240 passed, 0 failed, 0 errors, 31 not run. This is the one place the not-run
   count is written. One test needs the tag `round7-sent-2026-09-30`, which a full clone has.
 - **A delivery lands by `docs/build/land.py`** since `0abd247`: one command, which applies, tests with
   four workers, commits and pushes, and stops at the first difference.
@@ -61,10 +61,9 @@ that list's.*
   off. Counted by `docs/build/count_forward_measurement.py`; how is in DECISIONS, 17 October. The first
   scheduled run on OKX's candles, 22:05 on 28 December by `972d8d9e…`, is read and good: the ten pairs of 26 December, so the
   unit that runs is the right copy; `exchange_marked_closed` true for all four series; and `degraded` false.
-  **The count starts from zero with `31603fc`,** landed at 02:18 on 29 December, so with the first scheduled run after that.
-  None has been read yet. The live run before it, SUI at 02:14, is read and good: the scheduled run of 02:05 had decided on the
-  same candle with the engine before, the answer is the same, and of 231 fields 11 differ, all of them the code, the gate's
-  sentence, the price now or the time.
+  **The count starts from zero with the commit after `363b306`,** which moved `code_hash`, so with the first scheduled run after
+  its landing. None has been read yet. Runs of 29 December by `280575e7…`, the engine from `31603fc` on, count for nothing and
+  decide the same.
 - **Of the 436 runs scheduled** from 14:05 on 17 October to 02:05 on 29 December, 174 happened. The "161 of 393" in the ruling
   of 25 December on the paper year's count are those to 21 December, and not since the merge.
 - **The backup** (`decision_log_backups/`) holds every record written before 03:17 on 27 December (`e3d118a`). The first one
@@ -77,10 +76,14 @@ that list's.*
   with the export, and two corrections: it does not say that Grok wrote engine code (DECISIONS, "Correction,
   27 December 2026 …"), and it says that Fable has not been used, where twelve commits of 10 to 15 November name
   Fable 5.2, three stages of the redesign among them. No lab moves.
-- **The landings of `92edbba` to `31603fc`** were checked on 25 to 29 December, off his disk and on GitHub,
-  and hold; GitHub's runs of the tests on `5521919` and every commit since passed, the last run #15.
+- **The landings of `92edbba` to `363b306`** were checked on 25 to 29 December, off his disk and on GitHub,
+  and hold; GitHub's runs of the tests on `5521919` and every commit since passed, the last run #16.
 - **The documentation pass is done.** README and the AI-Attribution Statement were read against the code and the record at
   `e3d118a`, and the Portfolio Document at `31603fc`: written anew, twelve pages where it had fifteen.
+- **The questions of 28 September are answered** (DECISIONS, "Decision, 29 December 2026 — what is left of the questions of
+  28 September …"): where each number came from, whether the panel and the log say what the code decides, and what the paths do
+  that a healthy run never takes. What that found is fixed. Any record with an archive can be decided again by the code of its
+  `code_hash`; the 1,889 there were on 29 December came out the same.
 - **The tester's version is prepared** (DECISIONS, "Decision, 25 December 2026 — the tester's version
   …"): the page `docs/TESTER.md`, and the tag `tester-2027-01-10-not-yet-re-audited`, not made yet.
 - **Goal B is written for ten pairs** (DECISIONS, "Ruling, 25 December 2026 — Goal B for ten pairs …"):
@@ -118,14 +121,16 @@ that list's.*
 ## Next — Claude's, in this order
 
 *What each waits for, 29 December: 1, his export and his yes; 2, what the tester has and tests, and 10 January;
-3, Amazon's report; 4, his yes to the price. So the next step is his. What Claude can do without him is what is left of the
-questions of 28 September, in the last point of "Open, not decided", below.*
+3, Amazon's report; 4, his yes to the price. So the next step is his. What Claude can do without him: read the scheduled
+runs, the first ones on the new `code_hash` above all; and see whether a test fails when any one of the forty numbers that
+decide is moved (question 8 of 28 September).*
 
-1. **Before Amazon's send.** Prepared on 25 December (DECISIONS, "Decision, 25 December 2026 — round 9's
-   package …") and checked again at `31603fc`: rev 10 and the Part 7 document cite the code as it is and have followed the
-   move to OKX (R2, R3, R15, R16, K12) and the structure gate (R8, R10, R26), entry 89 is in the second as K13, the four
-   held-back defects (H3, H6, H7, H8) are as described, and the package fits with about 20,000 tokens to spare. On
-   25 December it was 38,000: every commit's message and tests take some.
+1. **Before Amazon's send.** Prepared on 25 December (DECISIONS, "Decision, 25 December 2026 — round 9's package …") and
+   checked again at `31603fc` and by the commit after `363b306`: rev 10 and the Part 7 document cite the code as it is and
+   have followed the move to OKX (R2, R3, R15, R16, K12), the structure gate (R8, R10, R26) and the four named numbers
+   (R12, R23), entry 89 is in the second as K13, the four held-back defects (H3, H6, H7, H8) are as described, and the
+   package fits with about 17,000 tokens to spare: 20,000 counted at `31603fc`, less the size of what came after, not
+   counted. On 25 December it was 38,000: every commit's message and tests take some.
    **Both probes went on 26 December,** and nothing more has to be built for the send: Ergo's reasoning
    comes back sealed, and Amazon reads it when it is sent back, 37 of its 38 tokens (146 went in with it, 109
    without). `amazon-bedrock/global` is accepted as the one endpoint. Amazon counts 18 tokens more than our own
@@ -188,9 +193,10 @@ the gate stays in the backtest as one of the three versions.
 - What joins Goal B's harness from the Freqtrade comparison of 5 October: a warm-up check with
   exactly the live windows, and report figures beside the verdict, never instead of it. Ideas only:
   Freqtrade is GPL-3 and this repository is MIT.
-- The ten questions of 1 October, his answers first, and what is left of those of 28 September, which
-  Claude can answer (where each number came from; whether the panel, the log and the documents say
-  what the code does; paths a healthy run never takes). Both lists are in the old version.
+- Whether the candles of the paper year's runs are kept the whole year and not 90 days (his ruling of 2 September). About
+  0.7 GB for ten pairs. Claude's view: yes, since every trade can then be decided again without asking the exchange. It is
+  one number in `core/lineage.py`, changed before the year starts.
+- The ten questions of 1 October, his answers first. The list is in the old version.
 
 **Only if he wants it:** whether his ChatGPT let chats train OpenAI's models on 25 August ("Correction, 27 December
 2026 …", point 3). Item 20's gap in the Constitution (a crash reporter could carry a

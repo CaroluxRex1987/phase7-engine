@@ -284,3 +284,20 @@ def test_on_the_engine_path_the_record_follows_the_table():
     assert vol in REGIME_OF, vol
     assert decision["risk"]["risk_regime"] == inputs["risk_regime"] == REGIME_OF[vol], (
         vol, decision["risk"]["risk_regime"], inputs["risk_regime"])
+
+
+def test_each_volatility_line_is_where_its_constant_says():
+    """
+    A ratio on a line is still under it. The lines have names since 29 December
+    2026; until then the one at 1% could be moved to 1.05% and no test failed.
+    """
+    pd = pytest.importorskip("pandas")
+    from models import bias_engine as b
+
+    lines = (b.MEDIUM_VOLATILITY_OVER, b.HIGH_VOLATILITY_OVER, b.EXTREME_VOLATILITY_OVER)
+    assert lines == (0.01, 0.02, 0.04)
+    for line, on_it, over_it in zip(lines, ("LOW", "MEDIUM", "HIGH"),
+                                    ("MEDIUM", "HIGH", "EXTREME")):
+        for ratio, state in ((line, on_it), (line * 1.0001, over_it)):
+            frame = pd.DataFrame({"close": [1.0], "ATR": [ratio]})
+            assert b.calculate_dynamic_regime(frame)[1] == f"{state} VOLATILITY", ratio
