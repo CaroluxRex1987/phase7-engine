@@ -14266,6 +14266,32 @@ that there are Ergo and the outside reviewer.
 **What it weakens.** The auditor no longer sees that the hooks are tested. The Constitution asks for real history, not for
 hooks, and rev 10 goes on naming `githooks/commit-msg` among what is not in the package.
 
+## Ruling, 29 December 2026 — the order of what comes next: the tester first, then Ergo's audit, then the fixes, then the backtest
+
+*The order is Viktor's, 23:58 on 29 December. The rest is Claude's, his to reverse. Filed by the commit after `1c54294`.*
+
+**What was ruled.** The tester comes first, then Ergo's audit, then the fixes, then the backtest.
+
+**What it settles.**
+
+- Ergo's audit is not sent before the tester has finished. That had stood open in PHASE7_NEXT.md since 25 December, and
+  Claude's suggestion there was the same. It ends "nothing waits on it" in "Ruling, 20 December 2026 — what the tester will
+  test …".
+- From the audit on it is the order that "Ruling, 29 September 2026 — what opens backtesting" gives, and nothing in that
+  ruling changes: the auditor confirms each fix, and the list for after the audit is not a condition.
+- The four held-back defects stay as they are until after the audit, also if the tester finds one of them.
+
+**Not said:** whether another fault that the tester finds is mended before Ergo's send or after it. That is Viktor's, and is
+asked when there is one. Claude's view: before it, if the fault can change a decision. Ergo then reads the engine as it will
+be used, and the fix needs no second look from the auditor.
+
+**What it weakens.**
+
+- The tester has no last day, so Ergo's audit has no date. Neither has what waits for it: the release gate, closed since
+  20 October, and the backtest.
+- What is changed for the tester takes room in Ergo's package. About 16,600 tokens are to spare, and a commit that changes
+  the engine or adds a test takes up to 4,600.
+
 ## Working practice
 
 - **Deliver as a `.patch`, never a zip.** `git apply --check <file>.patch` first, then
