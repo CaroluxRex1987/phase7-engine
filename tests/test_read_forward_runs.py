@@ -126,7 +126,8 @@ def test_a_run_of_the_engine_is_read_and_what_is_wrong_in_it_is_said():
         for place, wrong, words, same in (
                 (of("exit", "action"), "WAIT",
                  "read again, action is CONSERVATIVE SHORT, and the record says WAIT", 0),
-                (of("risk", "atr_stop"), stop * (1 + 1e-8), f"read again, stop is {stop}", 0),
+                # Not to the last digit, which is another one on an ARM processor.
+                (of("risk", "atr_stop"), stop * (1 + 1e-8), f"read again, stop is {str(stop)[:12]}", 0),
                 (of("entry", "score"), None, "and the record says None", 0),
                 (of("risk", "targets"), None, "it could not be read again (TypeError", 0),
                 (of("provenance", "archive_path"), "logs/archive/gone.json.gz",

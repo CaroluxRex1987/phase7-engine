@@ -14292,6 +14292,23 @@ be used, and the fix needs no second look from the auditor.
 - What is changed for the tester takes room in Ergo's package. About 16,600 tokens are to spare, and a commit that changes
   the engine or adds a test takes up to 4,600.
 
+## Decision, 30 December 2026 — GitHub installs the project from nothing whenever the code or a test changes, and not only when the tester's page does
+
+*Claude's, his to reverse.*
+
+**What happened.** `install` started only when the page or the requirements changed, so it had not run since `c59958e`, on
+27 December. Ten commits later, with 33 files changed under `tests/`, Viktor started it by hand: run #6, on `e357ad9`, was red.
+A test of `1c54294` compared a sentence to the last digit of the engine's stop, and on an ARM processor that digit is another.
+The next look was planned for 10 January, the day of the tester's tag.
+
+**What is decided.** `install.yml` starts on a push that changes a Python file, anything under `tests/`, a git hook, the page or
+the requirements. That changes point 2 of "Decision, 25 December 2026 — the tester's version …", and the rest of it stands. A
+run also installs the commit it is named for, and not `master` as it is when the run gets a machine.
+
+**What it weakens.** The landing of such a commit is fully checked only when the slowest of five machines is done, so far up to
+19 minutes after the push. And GitHub does not always have an Apple Mac free: a run can be red, as #4 was, and say nothing
+about the project.
+
 ## Working practice
 
 - **Deliver as a `.patch`, never a zip.** `git apply --check <file>.patch` first, then

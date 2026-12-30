@@ -194,7 +194,7 @@ source: the auditors in the table above but for Qwen, with GLM 5.3 and Claude.
 [`docs/TESTER.md`](docs/TESTER.md) goes from a computer that has none of it to a first run, on
 Windows, a Mac or Linux. It names the version made for a tester; leave `--branch` and the name
 after it out of its step 3 for the newest one. GitHub follows the page's commands on a clean
-machine of each kind when they change:
+machine of each kind when they, the code or a test change:
 [the runs](https://github.com/CaroluxRex1987/phase7-engine/actions/workflows/install.yml).
 
 ---

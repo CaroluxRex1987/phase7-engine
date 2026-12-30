@@ -2,10 +2,12 @@
 # own commands (25 December 2026).
 #
 # It is for the tester's version: nobody had followed that page on Windows or a Mac.
-# It runs when the page or the requirements change, and, from the tag itself, when a
-# tag for the tester is pushed. uv and the clone are written out below. From inside the
-# folder on, the commands are read off the page, so the two cannot differ. It can read
-# this repository and change nothing, uses no action, and holds no key.
+# It runs when the page, the requirements, the code or a test changes, and, from the tag
+# itself, when a tag for the tester is pushed. The code and the tests are in that list
+# since 30 December 2026: a test had failed on two of the machines, and nobody could see
+# it. uv and the clone are written out below. From inside the folder on, the commands are
+# read off the page, so the two cannot differ. It can read this repository and change
+# nothing, uses no action, and holds no key.
 name: install
 
 on:
@@ -15,9 +17,11 @@ on:
     paths:
       - docs/TESTER.md
       - .github/workflows/install.yml
-      - tests/fixtures/pinned.env
       - requirements.txt
       - requirements-dev.txt
+      - githooks/**
+      - tests/**
+      - "**.py"
   workflow_dispatch:
 
 permissions:
@@ -55,8 +59,12 @@ jobs:
       - name: uv, on a Mac or Linux
         if: runner.os != 'Windows'
         run: curl -LsSf https://astral.sh/uv/install.sh | sh
+      # At the commit that the run is named for: one that waited for a machine would
+      # otherwise install whatever had been pushed since.
       - name: The clone
-        run: git clone --branch "$GITHUB_REF_NAME" "https://github.com/$GITHUB_REPOSITORY.git" phase7-engine
+        run: |
+          git clone --branch "$GITHUB_REF_NAME" "https://github.com/$GITHUB_REPOSITORY.git" phase7-engine
+          git -C phase7-engine checkout --detach "$GITHUB_SHA"
 
       # Every command in a box on the page that begins with uv, down to the run on
       # made-up candles, and then the answer that the page says that run gives. One that
