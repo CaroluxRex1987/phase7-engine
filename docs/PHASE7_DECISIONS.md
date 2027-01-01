@@ -14309,6 +14309,58 @@ run also installs the commit it is named for, and not `master` as it is when the
 19 minutes after the push. And GitHub does not always have an Apple Mac free: a run can be red, as #4 was, and say nothing
 about the project.
 
+## Ruling, 31 December 2026 — the panel shows how much the decision candle traded, as a number from 1 to 10; it is shown only, and is the last new feature before Ergo's audit
+
+*Viktor's, 05:46 on 31 December, by agreeing to Claude's suggestion. Points 3 to 7 are Claude's, his to reverse. Points 3
+to 6 were written on 1 January 2027, before the replay was run.*
+
+1. **What was ruled.** The panel shows how much the decision candle traded against what is normal for that coin: 5 is ordinary,
+   10 is among the highest lately. Number and word stand together, "2/10 (LOW)": 1 to 3 LOW, 4 to 7 MEDIUM, 8 to 10 HIGH. It
+   uses closed candles only, and compares only with candles before the decision candle. With too little history the panel
+   says so and shows no number. No gate and no score reads it, and it never stops a run.
+2. **It is an exception** to "new features go only into Epsilon-7" (the next ruling), and the last one before Ergo's audit. The
+   order book is not in it: that is for Epsilon-7.
+3. **Compared with the same time of day.** Measured on the candles that the runs had archived, 3,040 decisions on OKX's and
+   8,554 on MEXC's, in the bridge's shell. Against the 180 candles before it, whatever their hour, the candle that opens at
+   12:00 UTC would average 7.2 and the other five 4.7 to 5.3 on OKX's: the number would tell the clock. Against the same hour,
+   all six average 4.8 to 5.4. Weekends still read a little lower, 4.8 against 5.3, and are not evened out.
+4. **The rule.** The decision candle's volume, in the coin, is placed among those of the candles that opened at the same time,
+   UTC, on each of the 30 days before. An equal one counts as half. Its place, from 0 to 1, times ten, rounded up, and never
+   under 1. So 10 is over at least 28 of the 30.
+5. **The least history** is all 30 of them, each with a volume that can be read. The engine reads 449 closed candles, which is
+   74 days, so only a coin listed lately lacks them. 30 and not 60, since "lately" was ruled, and a month is enough for ten steps.
+6. **The line is named ACTIVITY.** The panel has a VOLUME line, which says what the volume looks like beside the price, and a
+   TRIGGER VOLUME line, which a gate reads. That gate compares with the 20 candles before, whatever their hour, so the two
+   can disagree, and both be right.
+7. **The count of the scheduled runs goes on** (Claude's reading of "Ruling, 25 December 2026 — the paper year's count
+   continues …"; this point was written after the replay). The old code and the new decided 4,214 candles again: all 1,934
+   archived runs, in the bridge's shell, and every 29th candle of the ten pairs from 2019 to 2023, in the cloud sandbox, 1,113 of them under a
+   rising daily trend and nine of them a LONG. Nothing in any record differs but the new block. With a gate planted that reads
+   the number, the same comparison failed on both. And the change is not one to what happens when data is missing: a number that
+   cannot be worked out degrades nothing and refuses nothing.
+
+**What it weakens.** Nothing shows that the number says anything about what the price does next. It is a description, and the
+panel says that no gate reads it. It also takes room in Ergo's package.
+
+## Ruling, 31 December 2026 — Phase-7 stays on 4h and is finished as it is; a copy of it becomes Epsilon-7, for 30 minutes, 1 hour and 4 hours
+
+*Viktor's, 05:17 and 05:20 on 31 December. The three rules in point 2 are Claude's, and he agreed to them.*
+
+1. **Phase-7 stays 4h only, keeps its name and is finished as it is:** the tester, Ergo's audit, the fixes, the backtest. After
+   the fixes and before the backtest is built, a solid copy is made. From it comes a separate project, Epsilon-7, which runs
+   30 minutes, 1 hour and 4 hours, in its own folder with its own logs.
+2. **Three rules.** (a) The copy is made when Ergo has confirmed the fixes, and that version gets a tag. (b) A fault in code
+   they share is fixed in both, and new features go only into Epsilon-7. (c) Proof does not carry over: 30 minutes and 1 hour
+   are analysis only until they have limits and a backtest of their own.
+3. **The name** was checked on 27 December: free on PyPI and npm, and no company or trading software of exactly that name
+   found. It is always written with the -7. Trademark registers and web domains are not checked, and are before that project
+   is made public.
+4. **What Viktor wants of it.** 30 minutes and 1 hour are for guidance before he decides on a trade. Volume and the order book,
+   the orders waiting, are shown as two separate numbers from 1 to 10, each with its word. Claude's suggestion, not answered:
+   all three timeframes shown together, with 4 hours at the top.
+5. **Why 4h.** The repository opens on 24 August 2026, and the setting is 4h in its first `core/config.py`, `83a9425`, two days
+   later. No reason was recorded, Viktor does not remember one, and it has never been compared with another timeframe.
+
 ## Working practice
 
 - **Deliver as a `.patch`, never a zip.** `git apply --check <file>.patch` first, then

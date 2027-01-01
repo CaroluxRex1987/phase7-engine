@@ -174,6 +174,7 @@ ENGINE_MODULES = [
     "data.validation",
     "indicators.indicators",
     "indicators.trend_readings",
+    "indicators.activity",
     "indicators.volume_profile",
     "models.bias_engine",
     "models.btc_context",

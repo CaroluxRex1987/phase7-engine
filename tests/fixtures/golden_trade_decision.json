@@ -1,4 +1,10 @@
 {
+  "activity": {
+    "above": 26,
+    "compared_with": 30,
+    "number": 9,
+    "problem": null
+  },
   "bias": {
     "detailed": "BULLISH",
     "raw": "BULLISH",

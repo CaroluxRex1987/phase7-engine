@@ -152,6 +152,7 @@ ALLOWED = {
         # as the top-level macro_note, printed on the MACRO NOTE line.
         ("render_panel", "decision.get('macro_note')", "<or>",
          "'No macro note was produced for this run.'"): (1, HONEST),
+        ("_activity_line", "activity.get('problem')", "<or>", "'it was not worked out'"): (1, HONEST),
         # the decision and its reasons
         ("render_panel", "exit_data", "'action'", "'UNKNOWN'"): (1, UNKNOWN_LABEL),
         ("render_panel", "explanation", "'reasons'", "[]"): (
@@ -311,6 +312,7 @@ EXPECTED_WHEN_ABSENT = {
     # TREND line left this list at stage 4 for another reason. Both are gone.
     # The MACRO NOTE line is new, and it is the honest-sentence case rather
     # than an UNKNOWN label: there is no word for an absent note.
+    "ACTIVITY   :": "ACTIVITY   : no number -- it was not worked out",
     "VOLATILITY :": "VOLATILITY : UNKNOWN",
     "RISK REGIME:": "RISK REGIME: UNKNOWN RISK",
     "MACRO TREND:": "MACRO TREND: UNKNOWN",

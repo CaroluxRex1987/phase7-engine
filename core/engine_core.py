@@ -13,6 +13,7 @@ from data import validation
 from indicators.indicators import add_technical_indicators, unbacked_candle
 from structure.structure import calculate_structure
 from indicators.trend_readings import compute_trend_readings
+from indicators.activity import read_activity
 from models.bias_engine import (
     calculate_dynamic_regime,
     direction_from_emas,
@@ -1991,6 +1992,11 @@ class Phase7Engine:
                 # bias against. It decides nothing; the panel prints it under
                 # MACRO TREND, and gate 6 is what acts on the macro.
                 "macro_note": macro_note,
+                # 1 January 2027: how much the decision candle traded, 1 to
+                # 10, on the candles as they arrived. For the panel alone: it
+                # is worked out here, after the decision's parts are finished,
+                # and never joins `degradation` (indicators/activity.py).
+                "activity": read_activity(raw_struct),
                 "bias": bias,
                 "trend": trend,
                 "structure": structure,

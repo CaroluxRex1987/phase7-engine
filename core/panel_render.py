@@ -5,6 +5,7 @@ from decimal import Decimal
 
 from . import config
 from .threshold_text import compared_value_text
+from indicators.activity import activity_word
 
 logger = logging.getLogger(__name__)
 
@@ -147,6 +148,22 @@ except ImportError:
     Back = DummyColor()
     Fore = DummyColor()
     Style = DummyColor()
+
+
+def _activity_line(activity):
+    """
+    How much the decision candle traded, 1 to 10, with the word made from the
+    number (indicators/activity.py; Viktor's ruling of 31 December 2026). It is
+    not called volume: VOLUME above it says what the volume looks like beside
+    the price, and TRIGGER VOLUME is the one that a gate reads. Printed without
+    a colour, since a busy candle is neither good nor bad.
+    """
+    activity = activity if isinstance(activity, dict) else {}
+    word = activity_word(activity.get("number"))
+    if word is None:
+        return f"ACTIVITY   : no number -- {activity.get('problem') or 'it was not worked out'}\n"
+    return (f"ACTIVITY   : {activity['number']}/10 ({word}) -- traded more than on {activity.get('above')} of the "
+            f"{activity.get('compared_with')} days before, same hours; no gate reads it\n")
 
 
 def render_panel(decision):
@@ -1127,6 +1144,7 @@ def render_panel(decision):
             # EMAs' since stage 2; what the macro says about it is the MACRO
             # NOTE line below, and the gates are in Decision Reasoning.
             f"VOLUME     : {colorize_val(structure.get('volume_sentiment', 'UNKNOWN VOLUME'))}\n"
+            f"{_activity_line(decision.get('activity'))}"
             f"VOLATILITY : {colorize_val(bias.get('volatility', 'UNKNOWN'))}\n"
             # ITEM 14 RE-AUDIT (Finding 5): the independent risk classification
             # that now caps the AGGRESSIVE action label -- see

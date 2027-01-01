@@ -83,6 +83,7 @@ None of these changes the action, the entry, the stop or the targets. The tests 
 | Exit Watch, with the 4h SuperTrend and the LVN | Warnings for a trade already open | `test_golden_path.py`, `test_a_reading_no_gate_uses_refuses_nothing.py`, the file above |
 | Structure regime, with its dead band | Says whether the last 5 closes lie above or below the last 15; a gate read it until 28 December 2026 (R10) | `test_a_reading_no_gate_uses_refuses_nothing.py`, `test_round8_f9_claims_match_the_code.py` |
 | Swing sequence and level, volume sentiment | Describe the 4h market (R21) | `test_golden_path.py`, `test_swing_structure_is_not_invented.py`, `test_b4_labels_say_what_is_measured.py` |
+| Activity, 1 to 10 | Says how much the decision candle traded beside the same hours of the 30 days before (R21) | `test_activity_is_shown_and_read_by_nothing.py` |
 | Daily-trend note | Says whether the daily trend agrees | `test_macro_agreement.py` |
 | Bitcoin section | Reference beside the asset (R27) | `test_btc_is_reference_only.py`, `test_btc_correlation_alignment.py` |
 | Decision log, failure log | Every run leaves a record (R32) | `test_traceability.py`, `test_a_failed_run_is_recorded.py` |

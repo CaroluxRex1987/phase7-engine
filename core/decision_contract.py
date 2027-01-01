@@ -138,6 +138,19 @@ class StructureBlock(TypedDict):
     swing_struct: float
 
 
+class ActivityBlock(TypedDict):
+    """
+    1 January 2027: how much the decision candle traded against the candles of
+    the same time of day on the 30 days before, from 1 to 10
+    (indicators/activity.py). The panel shows it and nothing that decides
+    reads it, which is why it is a block of its own and not in `entry`.
+    """
+    number: Any                   # int 1-10, or None when there is none
+    above: Any                    # int, how many of them traded less, or None
+    compared_with: int            # how many there were to compare with
+    problem: Any                  # None, or str: why there is no number
+
+
 class EntryBlock(TypedDict):
     zone_lower: float
     zone_upper: float
@@ -483,6 +496,7 @@ class DecisionObject(TypedDict):
     # about. It is what survives risk.validation_note, and it decides
     # nothing: gate 6 is what acts on the macro.
     macro_note: str
+    activity: ActivityBlock                # shown only, 1 January 2027
     bias: BiasBlock
     trend: TrendBlock
     structure: StructureBlock
@@ -516,6 +530,7 @@ class EngineOutput(TypedDict):
     timeframe: str
     macro_bias: str
     macro_note: str                        # stage 5 of the redesign
+    activity: Dict[str, Any]               # shown only
     bias: Dict[str, Any]
     trend: Dict[str, Any]
     structure: Dict[str, Any]

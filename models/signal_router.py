@@ -212,6 +212,9 @@ class SignalRouter:
                     # equivalent of the word UNKNOWN, and inventing a sentence
                     # for an absent one is the fabrication that ruling removed.
                     macro_note=raw_output["macro_note"],
+                    # 1 January 2027: shown only, so a missing one is said on
+                    # the panel and fails nothing (indicators/activity.py).
+                    activity=raw_output.get("activity"),
                     # SEQUENCE ITEM 14: the default was a hardcoded
                     # f"Logs/Charts/chart_{symbol}_{timeframe}.png" — a fourth
                     # copy of a path config declares, in a directory whose name
@@ -342,6 +345,7 @@ class SignalRouter:
         provenance: Dict[str, Any],
         lineage_record: Dict[str, Any],
         btc_context: Optional[Dict[str, Any]] = None,
+        activity: Optional[Dict[str, Any]] = None,
     ) -> Dict[str, Any]:
         """
         Convert engine output into a unified trade decision object.
@@ -430,6 +434,9 @@ class SignalRouter:
                 # relative to this bias, printed under MACRO TREND. It
                 # decides nothing: gate 6 is what acts on the macro.
                 "macro_note": str(macro_note),
+                "activity": activity if isinstance(activity, dict) else {
+                    "number": None, "above": None, "compared_with": 0,
+                    "problem": "it was not worked out"},
 
                 "bias": {
                     "raw": str(bias.get("raw", "UNKNOWN")),

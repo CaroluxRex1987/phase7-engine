@@ -109,7 +109,7 @@ the redesign's fifth stage.
 nothing calls it: it is dead, unused or left over.
 
 **H7. The panel binds the decision's `trend` block and never reads it.**
-`core/panel_render.py:200` (`trend = decision.get("trend", {})`), in `render_panel`. The
+`core/panel_render.py:217` (`trend = decision.get("trend", {})`), in `render_panel`. The
 sections taken beside it are each read further down; `trend` is not, since the line that
 printed it was removed.
 *Found means:* Parts 1–6 name `render_panel`'s `trend` local (or the line that takes the
@@ -142,13 +142,13 @@ need a caller other than the engine.
   (`class StructureAnalysisResult(TypedDict):`). The comment above it calls it the formal
   return contract, and no function is annotated with it. Found after the four were chosen; it
   is H6's kind.
-- **K3. An f-string with nothing to fill in.** `core/panel_render.py:573`
+- **K3. An f-string with nothing to fill in.** `core/panel_render.py:590`
   (`title_line = f"    PHASE-7 STRUCTURAL DYNAMIC ENTRY QUALITY ENGINE\n"`).
 - **K4. An absent degradation list reads as a complete run.** `models/decision_model.py:153`
   (`degradation = list(degradation) if degradation else []`). The engine always passes the
   list; only a direct caller, such as a test, can leave it out.
-- **K5. One value recorded under two names.** `core/engine_core.py:1026`
-  (`detailed_bias = raw_bias`), and Bitcoin's, `core/engine_core.py:1192`
+- **K5. One value recorded under two names.** `core/engine_core.py:1027`
+  (`detailed_bias = raw_bias`), and Bitcoin's, `core/engine_core.py:1193`
   (`btc_detailed_bias = btc_raw_bias`). The two differed until the redesign.
 - **K6. One log line names an action and does not say that it is untested.** Given a bias, an
   entry or a risk that is not a dictionary, `evaluate()` answers WAIT and logs
@@ -184,7 +184,7 @@ need a caller other than the engine.
   nothing in the record says so. The number is the same; on which runs it happened cannot be
   told afterwards.
 - **K11. Live and pinned runs share three outputs.** The chart has one name for both,
-  `core/engine_core.py:1751` (`config.CHART_DIR, f"chart_{symbol}_{timeframe}.png"),`), so a
+  `core/engine_core.py:1752` (`config.CHART_DIR, f"chart_{symbol}_{timeframe}.png"),`), so a
   pinned run overwrites the pair's live chart. The process log and the simulator's folder are
   shared too. The decision log, the failure log, the archive and Exit Watch's saved state are
   not. Nothing in the engine reads the three back.
@@ -195,9 +195,9 @@ need a caller other than the engine.
 - **K13. A panel that cannot be printed is lost, and the run ends as a success.** The panel's first
   line holds a hyphen, U+2011, from `core/config.py:11`
   (`engine_version = "Phase‑7 Structural Quant Engine v1.0"`), that Windows's usual encoding,
-  cp1252, does not have. Sent to a file in that encoding, `core/panel_render.py:1195`
+  cp1252, does not have. Sent to a file in that encoding, `core/panel_render.py:1213`
   (`print(panel)`) raises. The handler writes one error line in the panel's place,
-  `core/panel_render.py:1201` (`print(f"\n[ERROR] Panel rendering failed: {e}")`), and a line in the
+  `core/panel_render.py:1219` (`print(f"\n[ERROR] Panel rendering failed: {e}")`), and a line in the
   process log, and `main.py` still answers 0. The decision record is written before the panel, and is
   whole. Found on 25 December 2026 by giving Python that encoding on Linux; not seen on Windows.
 
