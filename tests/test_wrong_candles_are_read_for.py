@@ -159,6 +159,23 @@ def test_a_decision_close_nothing_confirms_is_still_decided_on():
     assert out.attrs["candles"]["forming_candles_dropped"] == 0
 
 
+def test_a_forming_candle_without_a_readable_open_confirms_nothing_and_is_refused():
+    """
+    2 January 2027. NaN is over no tolerance, so the
+    comparison let it pass where it refused every wrong number. Its other
+    fields are not asked: nothing that decides reads them.
+    """
+    for unreadable in (None, "NaN", "Infinity"):
+        rows = _replies()
+        rows[30][1] = unreadable
+        error = _error(rows)
+        assert "came without an open that can be read" in error, (unreadable, error)
+        assert str(BOUNDARY) in error and "close of 1.3." in error, error
+    rows = _replies()
+    rows[30][2] = rows[30][3] = rows[30][4] = None
+    assert not isinstance(_fetch(rows), dict)
+
+
 def test_a_missing_candle_is_named_as_missing_and_not_as_a_broken_chain():
     """Each defect validation names also breaks the chain; its name comes first."""
     rows = _replies()
@@ -242,6 +259,22 @@ def test_volume_and_turnover_come_together_or_not_at_all():
         reason = validate_ohlcv(_frame(**changed), timeframe="4h")
         assert reason and "turnover does not fit their prices" in reason, (
             changed, reason)
+
+
+def test_a_small_one_of_the_two_alone_is_refused_as_a_large_one_is():
+    """
+    Entry 86, 2 January 2027. Within the rounding of the two figures the check
+    let one pass without the other: 1,000 USDT on no volume at a price of
+    100,000, or a hundredth of a coin for nothing.
+    """
+    dear = {"open": 100000.0, "high": 110000.0, "low": 90000.0, "close": 100000.0,
+            "volume": 0.0, "quote_volume": 1000.0}
+    for changed in (dear, {"volume": 0.01, "quote_volume": 0.0},
+                    {"volume": 0.0, "quote_volume": 0.02}):
+        reason = validate_ohlcv(_frame(**changed), timeframe="4h")
+        assert reason and "has both figures or neither" in reason, (changed, reason)
+        assert "first at index 7" in reason, reason
+    assert validate_ohlcv(_frame(volume=0.01, quote_volume=0.01), timeframe="4h") is None
 
 
 def test_a_frame_without_turnover_is_not_asked_about_it():
@@ -377,7 +410,8 @@ def _route(frames, move=1.0):
     made from them, each with its forming candle, five minutes after the last
     4h candle closed. The forming candle opens at the last close, or where
     frames["forming_open"] puts it, and stands at `move` times that. A pair
-    named in frames["unmarked"] has no mark on its last closed candles. A run
+    named in frames["unmarked"] has no mark on its last closed candles, and one
+    in frames["none_forming"] comes without its forming candle. A run
     recorded before the floor was read from the USDC pair has no such frame,
     and its own 4h candles stand in, as they do in the backtest; with None in
     its place OKX does not trade the pair. Nothing reaches the network, and the
@@ -400,9 +434,10 @@ def _route(frames, move=1.0):
             rows[-1][8] = "0"
         opened = frames.get("forming_open", {}).get(symbol, df["close"].iloc[-1])
         stands = opened * move
-        rows.append(okx.candle(int(df["timestamp"].iloc[-1]) + okx.BAR[bar], opened,
-                               max(opened, stands), min(opened, stands), stands, 1.0, stands,
-                               closed=False))
+        if symbol not in frames.get("none_forming", ()):
+            rows.append(okx.candle(int(df["timestamp"].iloc[-1]) + okx.BAR[bar], opened,
+                                   max(opened, stands), min(opened, stands), stands, 1.0, stands,
+                                   closed=False))
         series[(f"{symbol[:-4]}-{symbol[-4:]}", bar)] = rows
 
     work = tempfile.mkdtemp(prefix="phase7_entry2_run_")
@@ -508,3 +543,35 @@ def test_on_the_engine_path_a_broken_btc_chain_costs_only_btcs_section():
     assert decision["btc_context"]["available"] is False
     assert decision["degradation"]["degraded"] is False, decision["degradation"]
     assert decision["exit"]["action"] == "CONSERVATIVE LONG"
+
+
+def test_on_the_engine_path_a_forming_open_that_cannot_be_read_stops_the_run():
+    pytest.importorskip("pandas_ta")
+    decision = _route(dict(_trade_set(), forming_open={"TESTUSDT": float("nan")}))
+    assert "came without an open that can be read" in (decision.get("error") or ""), decision
+
+
+def test_on_the_engine_path_a_forming_close_that_cannot_be_read_is_said_to_be_that():
+    """Shown only, so the trade stands; the panel said that no candle was sent."""
+    pytest.importorskip("pandas_ta")
+    from core.panel_render import render_panel
+    decision = _route(_trade_set(), move=float("nan"))
+    assert decision["exit"]["action"] == "CONSERVATIVE LONG"
+    candle = decision["provenance"]["decision_candles"]["struct"]
+    assert (candle["forming_candles_dropped"], candle["live_price"]) == (1, None), candle
+    with contextlib.redirect_stdout(io.StringIO()):
+        panel = render_panel(decision)
+    assert "sent the forming candle without a price that can be read" in panel
+    assert "sent no forming candle" not in panel
+
+
+def test_on_the_engine_path_a_reply_without_a_forming_candle_leaves_no_candle_too_many():
+    """The floor's 31 asked for were 31 closed ones then, where 30 were decided."""
+    pytest.importorskip("pandas_ta")
+    for missing, dropped in (((), 1), (("TESTUSDC",), 0)):
+        decision = _route(dict(_trade_set(), none_forming=missing))
+        provenance = decision["provenance"]
+        assert provenance["fetch"]["effective_rows"]["floor"] == 30, missing
+        candle = provenance["decision_candles"]["floor"]
+        assert (candle["forming_candles_dropped"], candle["basis"]) == (dropped, "live"), candle
+        assert decision["exit"]["action"] == "CONSERVATIVE LONG", missing

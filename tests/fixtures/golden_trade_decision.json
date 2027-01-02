@@ -75,7 +75,7 @@
   },
   "lineage": {
     "archive": {
-      "path": "logs/pinned/archive/testusdt_4h_946688f2bf087ed0.json.gz",
+      "path": "logs/pinned/archive/testusdt_4h_644642d6d2086f44.json.gz",
       "pruned_this_run": 0,
       "retention_days": 90
     },
@@ -127,10 +127,10 @@
           "quote_volume",
           "volume"
         ],
-        "first_candle": "2025-03-11 20:00:00",
+        "first_candle": "2025-03-12 00:00:00",
         "last_candle": "2025-03-16 20:00:00",
-        "rows": 31,
-        "sha256": "259b8a01dc7dddf67718e8c06cd15c344a8f61dcac62cc22c5349ace393ef932"
+        "rows": 30,
+        "sha256": "3de79caece985ea4b225bb6733eda853efc017e1b49eba509d3a2c1c7270da2f"
       },
       "macro": {
         "columns": [
@@ -168,13 +168,13 @@
       "side": "LONG",
       "volatility_state": "HIGH VOLATILITY"
     },
-    "run_hash": "946688f2bf087ed0fa6fc20a83a6e9efad0205cb6943c8cb50cc9a996846cc95",
+    "run_hash": "644642d6d2086f443d003df6b5158ecf580d97f1e7103121645fa10ee66de5f8",
     "struct_unread": []
   },
   "macro_bias": "BULLISH",
   "macro_note": "The higher timeframe agrees with this bias.",
   "provenance": {
-    "archive_path": "logs/pinned/archive/testusdt_4h_946688f2bf087ed0.json.gz",
+    "archive_path": "logs/pinned/archive/testusdt_4h_644642d6d2086f44.json.gz",
     "canonical_format": 1,
     "decision_candles": {
       "btc": {
@@ -214,7 +214,7 @@
     "fetch": {
       "effective_rows": {
         "btc": 450,
-        "floor": 31,
+        "floor": 30,
         "macro": 75,
         "struct": 450
       },
@@ -225,7 +225,7 @@
     },
     "input_hashes": {
       "btc": "a8682fb535924fe2c06d1ab742d5c8e4cc6adc42480b8ed2aae4694bd03bbeed",
-      "floor": "259b8a01dc7dddf67718e8c06cd15c344a8f61dcac62cc22c5349ace393ef932",
+      "floor": "3de79caece985ea4b225bb6733eda853efc017e1b49eba509d3a2c1c7270da2f",
       "macro": "dfcf2779410e52bc23d6ae40907d54d3c77efc1967d3a9ee69e1dab368890bdd",
       "struct": "5f08f5375b857ebb42c2f6c2fb2a7e8ae36bfed3815b8774d330c0a55f668335"
     },
@@ -281,7 +281,7 @@
     },
     "prior_state": {},
     "row_count": 450,
-    "run_hash": "946688f2bf087ed0fa6fc20a83a6e9efad0205cb6943c8cb50cc9a996846cc95",
+    "run_hash": "644642d6d2086f443d003df6b5158ecf580d97f1e7103121645fa10ee66de5f8",
     "source": "pinned"
   },
   "risk": {

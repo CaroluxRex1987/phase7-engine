@@ -1,6 +1,6 @@
 # Next step — read this first
 
-*2 January 2027, by the commit after `e3e6b42`. This file is the entry point: what is true now,
+*2 January 2027, by the commit after `7ed335c`. This file is the entry point: what is true now,
 what is next, what is Viktor's, and what is open. It is rewritten each session and kept to a few
 pages. What a rewrite removes is in git and nowhere else (DECISIONS, "Ruling, 24 December 2026 —
 less paperwork …").*
@@ -36,10 +36,14 @@ that list's.*
 - **The panel shows ACTIVITY** since the commit after `77ac007`: how much the decision candle traded, from 1 to 10, against
   the same hours of the 30 days before (`indicators/activity.py`; DECISIONS, "Ruling, 31 December 2026 — the panel shows how
   much …"). Shown only. It is the last new feature before Ergo's audit; new ones go into Epsilon-7.
-- **`code_hash`** is `de375e92a5922a02386914e3f2c31c239bf8012a219693c9fbe888a3716963e2`, under
-  Python 3.12.10, since the commit after `77ac007`. Before it, since `3ec9cab`, `019eba75…`.
-- **Test suite:** 1339 tests. With `pandas_ta` 1339 passed; without it 1068 passed and 258 skipped;
-  `run_tests.py` 1261 passed, 0 failed, 0 errors, 31 not run. This is the one place the not-run
+- **`code_hash`** is `4a275d7486246cd41351742585285d2c554be6604ae05d01bb78aafdad3ddecf`, under
+  Python 3.12.10, since the commit after `7ed335c`. Before it, since `7769dff`, `de375e92…`.
+- **Six small defects and entry 86 are mended** by that commit (DECISIONS, "Decision, 2 January 2027 — the second outside check
+  is in …"; what changed: its row in `docs/audit_change_list.md`). No candle there is to read has volume without turnover or the
+  reverse: none of 20,843 in the archives on Viktor's disk on 2 January, and none of 139,907 in the OKX measurements. The asset's and
+  Bitcoin's 4h series are not cut: they are 449 candles, or 450 when no forming one is sent. No ruling gives them a number.
+- **Test suite:** 1346 tests. With `pandas_ta` 1346 passed; without it 1071 passed and 262 skipped;
+  `run_tests.py` 1268 passed, 0 failed, 0 errors, 31 not run. This is the one place the not-run
   count is written. One test needs the tag `round7-sent-2026-09-30`, which a full clone has.
 - **A delivery lands by `docs/build/land.py`** since `0abd247`: one command, which applies, tests with
   four workers, commits and pushes, and stops at the first difference.
@@ -60,11 +64,9 @@ that list's.*
 - **The forward measurement:** ten pairs, by `phase7-forward.timer`, at 02:05, 06:05, 10:05, 14:05,
   18:05 and 22:05 Swedish time, logging only. A missed run is not made up and means that the PC was
   off. Counted by `docs/build/count_forward_measurement.py`; how is in DECISIONS, 17 October. **The count
-  started from zero with `3ec9cab`,** landed at 05:47 on 29 December, and goes on over the new `code_hash`: by the ruling of
-  25 December on the paper year's count, since a replay decided the same. The script reads one `code_hash` at a time, so the
-  two parts are counted apart and added. The last run on the old one is that of 22:05 on 1 January 2027, and the first on the
-  new one that of 02:05 on 2 January, ten of ten pairs.
-- **The scheduled runs are read to 10:05 on 2 January 2027.** The count holds thirteen, the first at 18:05 on 29 December, by
+  starts from zero with the commit after `7ed335c`,** whatever a replay says, since what happens on missing data changes (ruling of
+  25 December on the paper year's count). The count before it began at 18:05 on 29 December, on two values of `code_hash`.
+- **The scheduled runs are read to 10:05 on 2 January 2027.** The count before this one holds thirteen, the first at 18:05 on 29 December, by
   the counting script: ten of ten pairs in each, none degraded, no trade, and each decided the same when its rules are read
   again. Ten of the twenty-three starts since then were not made. NEAR's run of 10:05
   was reported as read differently: the reading was wrong and not the engine, and is mended. **A session reads on from there with
@@ -83,8 +85,8 @@ that list's.*
   with the export, and two corrections: it does not say that Grok wrote engine code (DECISIONS, "Correction,
   27 December 2026 …"), and it says that Fable has not been used, where twelve commits of 10 to 15 November name
   Fable 5.2, three stages of the redesign among them. No lab moves.
-- **The landings of `92edbba` to `e3e6b42`** were checked on 25 December to 2 January, off his disk and on GitHub, and hold.
-  GitHub's tests passed on `5521919` and every commit since, the last run #26; `install` #12, on `5e6c63a`, is green on all five, and #13, on `e3e6b42`, on four: GitHub had no Apple Mac free. `install` on `77ac007`: #7 was red only because
+- **The landings of `92edbba` to `7ed335c`** were checked on 25 December to 2 January, off his disk and on GitHub, and hold.
+  GitHub's tests passed on `5521919` and every commit since, the last run #27; `install` #12, on `5e6c63a`, is green on all five, and #13, on `e3e6b42`, on four: GitHub had no Apple Mac free. `install` on `77ac007`: #7 was red only because
   GitHub had no Apple Mac free; #8 and #9 are green on all five machines, so the test that failed on ARM is mended.
 - **The documentation pass is done.** README and the AI-Attribution Statement were read against the code and the record at
   `e3d118a`, and the Portfolio Document at `31603fc`: written anew, twelve pages where it had fifteen. Its sentence on an outside tester,
@@ -134,16 +136,15 @@ that list's.*
 2, Amazon's report; 3, what opens backtesting; 4, the paper year's date and his yes to the price.*
 
 1. **Before Amazon's send.** The second outside check is in and was checked against the code (DECISIONS, "Decision, 2 January 2027 —
-   the second outside check is in …"). **First, one engine patch:** the six defects that entry names and entry 86. `code_hash`
-   moves, the live run comes before the commit, and the forward count starts again. What else moves with it: entry 86 and K9 leave
-   their lists, `tests/second_reading.py` is read against it, and rev 10's list of changed files. **Then rev 10 and the Part 7 document,** point by point from the reply's
-   Part 2 and Part 3, at the repaired engine; and rev 10's Section 5, which says that the corrected text has not been back to the
+   the second outside check is in …"). The engine patch it asked for is made ("Where things stand"), K9 is out of the Part 7
+   document, and both texts cite the repaired code's lines. **First, rev 10 and the Part 7 document,** point by point from the reply's
+   Part 2 and Part 3, at the repaired engine, where what the patch mended needs no caveat; and rev 10's Section 5, which says that the corrected text has not been back to the
    reviewer, is made true. **The rest** was prepared on 25 December (DECISIONS, "Decision,
    25 December 2026 — round 9's package …") and checked again at `31603fc` and at each commit from `3ec9cab` to `1c54294`:
    rev 10 and the Part 7 document cite the code as it is and have followed the move to OKX (R2, R3, R15, R16, K12), the
    structure gate (R8, R10, R26) and the four named numbers (R12, R23), entry 89 is in the second as K13, the four held-back
    defects (H3, H6, H7, H8) are as described, and the package fits with about 16,600 tokens to spare, counted by `1c54294`
-   (DECISIONS, "Decision, 29 December 2026 — round 9's package …"), about 10,400 by `7769dff`, and 10,286 by `5e6c63a`, and 9,803 by `e3e6b42`. On 25 December it
+   (DECISIONS, "Decision, 29 December 2026 — round 9's package …"), about 10,400 by `7769dff`, 10,286 by `5e6c63a`, 9,803 by `e3e6b42`, and about 6,100 by the commit after `7ed335c`. On 25 December it
    was 38,000. A commit that changes the engine or adds a test takes up to 6,000, so the count is made again with each. The
    next cut, about 12,000, is named there.
    **Both probes went on 26 December,** and nothing more has to be built for the send: Ergo's reasoning
@@ -242,8 +243,7 @@ nothing waits on it; the one to read first is that a degraded run no longer caps
   asks whether the plan's stop and targets are numbers) in the file of H6 and H8.
 - Entry 1: the risk gate answers before the NEUTRAL direction does, so such a run says NO-TRADE (RISK
   TOO HIGH) where the ladder would say WAIT. No trade changes.
-- Entry 66, `StructureAnalysisResult`, which nothing refers to. Entry 86, a turnover check that passes
-  a very small candle with one figure at zero. Entry 87, a fallback that succeeds leaves no trace.
+- Entry 66, `StructureAnalysisResult`, which nothing refers to. Entry 87, a fallback that succeeds leaves no trace.
 - Entry 89, `main.py` sending its output to a file under Windows's usual encoding prints no panel and
   ends as a success. Simulated, not seen on Windows; `docs/TESTER.md` goes round it, and it is K13 of the
   Part 7 document.

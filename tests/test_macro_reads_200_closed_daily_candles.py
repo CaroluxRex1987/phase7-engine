@@ -7,8 +7,9 @@ THE ENGINE ASKS FOR 201 DAILY CANDLES, where it asked for 100. A live reply
 ends in the candle still forming, which the fetcher drops, so EMA_50 is
 computed over 200 closed candles instead of 99, and the mean of the first 50
 closes it starts from weighs about 0.25% in its last value instead of about
-14%. A pinned file has no forming candle, so a pinned run reads the last 201.
-A pair with fewer daily candles gets the ones there are.
+14%. A reply without a forming candle, and every pinned file, has none to drop:
+the engine cuts such a series to its last 200 itself, and the liquidity floor's to
+its last 30 (2 January 2027; until then those runs read 201 and 31). A pair with fewer daily candles gets the ones there are.
 
 No fixtures and no pytest import outside the skip: run_tests.py calls each
 test with no arguments (entry 35).
@@ -80,15 +81,29 @@ def test_the_engine_asks_for_201_daily_candles_and_records_it():
     _skip_without_pandas_ta()
     fetch = golden._run()["provenance"]["fetch"]
     assert (fetch["macro_requested_limit"], fetch["requested_limit"]) == (201, 450), fetch
-    assert fetch["effective_rows"] == {"struct": 450, "macro": 75, "btc": 450, "floor": 31}, fetch
+    assert fetch["effective_rows"] == {"struct": 450, "macro": 75, "btc": 450, "floor": 30}, fetch
 
 
-def test_a_pinned_daily_series_of_250_is_read_as_its_last_201():
+def test_a_pinned_daily_series_of_250_is_read_as_its_last_200():
     _skip_without_pandas_ta()
     decision = _run_with_daily(250)
     assert not decision.get("error"), decision.get("error")
-    assert decision["lineage"]["inputs"]["macro"]["rows"] == 201, (
+    assert decision["lineage"]["inputs"]["macro"]["rows"] == 200, (
         decision["lineage"]["inputs"]["macro"])
+    # What the fetcher said of the series survives the cut.
+    assert decision["provenance"]["decision_candles"]["macro"]["basis"] == "pinned"
+
+
+def test_the_cut_keeps_the_newest_and_leaves_a_shorter_frame_alone():
+    _skip_without_pandas_ta()
+    import pandas as pd
+    from core.engine_core import Phase7Engine
+    frame = pd.DataFrame({"close": [1.0, 2.0, 3.0]})
+    frame.attrs["candles"] = {"basis": "live"}
+    cut = Phase7Engine._last_closed(frame, 2)
+    assert cut["close"].tolist() == [2.0, 3.0] and cut.attrs == frame.attrs
+    assert Phase7Engine._last_closed(frame, 3) is frame
+    assert Phase7Engine._last_closed(None, 3) is None
 
 
 def test_a_shorter_series_is_read_whole():

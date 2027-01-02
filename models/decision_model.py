@@ -409,10 +409,10 @@ class DecisionModel:
 
         Fails safe: a distance that is absent or not a finite number is not
         one that clears the floor. That refuses with its own sentence, never
-        the sentence of a distance that was read and fell short. Gate 1
-        refuses a plan whose targets are not finite before this is reached,
-        so on the engine's path an unread distance here means a broken
-        record.
+        the sentence of a distance that was read and fell short. No gate
+        before this asks whether the plan's targets are numbers (gate 1 asks
+        for three dictionaries and the risk verdict), so a Target 1 that
+        cannot be read is refused here.
         """
         if not any(side in final_action for side in ("LONG", "SHORT")):
             return final_action

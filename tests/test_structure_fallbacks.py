@@ -147,6 +147,25 @@ def test_failed_labels_say_unknown_rather_than_neutral():
     assert out["volume_sentiment"] != "NEUTRAL VOLUME"
 
 
+def test_five_candles_without_volume_have_no_sentiment_and_it_is_recorded():
+    """
+    2 January 2027. There is no volume-weighted mean
+    of them; plain means were taken instead and nothing said so. Four without
+    volume still have one.
+    """
+    for silent in (slice(-5, None), slice(-10, -5)):
+        frame = _frame()
+        frame.iloc[silent, frame.columns.get_loc("volume")] = 0.0
+        out = StructureEngine().analyze(frame, current_price=100.0)
+        assert out["volume_sentiment"] == "UNKNOWN VOLUME", silent
+        assert len(out["unread"]) == 1 and out["unread"][0].startswith(
+            "volume sentiment detection failed: "), out["unread"]
+        assert out["degraded_inputs"] == [], out["degraded_inputs"]
+    frame = _frame()
+    frame.iloc[-4:, frame.columns.get_loc("volume")] = 0.0
+    assert StructureEngine().analyze(frame, current_price=100.0)["unread"] == []
+
+
 def test_a_clean_run_records_no_degradation():
     """
     The other direction. A degradation channel that reports something on a

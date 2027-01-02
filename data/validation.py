@@ -391,14 +391,17 @@ def validate_ohlcv(df, timeframe=None, now=None):
     # the frame carries it. See ROUNDING_STEP. Written as a product and not as
     # quote_volume / volume, so that a candle nothing traded on needs no case
     # of its own: zero volume with zero turnover passes, and either of the two
-    # without the other does not. It catches a volume, a turnover or a whole
+    # without the other does not. ENTRY 86, 2 January 2027: the rounding let a
+    # small one of the two pass alone, so that is asked beside it, with no
+    # rounding allowed. It catches a volume, a turnover or a whole
     # candle that is not the one the exchange recorded. It cannot catch a price
     # the exchange did record, however far off: that trade is in all three
     # figures. indicators.unbacked_candle reads for those.
     if QUOTE_VOLUME in df.columns:
         least = prices["low"] * (volume - ROUNDING_STEP) - ROUNDING_STEP
         most = prices["high"] * (volume + ROUNDING_STEP) + ROUNDING_STEP
-        apart = (quote_volume < least) | (quote_volume > most)
+        apart = ((quote_volume < least) | (quote_volume > most)
+                 | ((volume == 0) != (quote_volume == 0)))
         n_apart = int(apart.sum())
         if n_apart:
             i = int(apart.to_numpy().argmax())
@@ -408,7 +411,8 @@ def validate_ohlcv(df, timeframe=None, now=None):
                     f"{float(quote_volume.iloc[i])} on volume "
                     f"{float(volume.iloc[i])}, with low={row['low']} and "
                     f"high={row['high']}. Turnover divided by volume is the "
-                    f"average price paid, and must lie between the two.")
+                    f"average price paid, and must lie between the two; a "
+                    f"candle has both figures or neither.")
 
     # --- the time axis ---------------------------------------------------
     #

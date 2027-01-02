@@ -1001,6 +1001,12 @@ def render_panel(decision):
             )
         elif struct_candle.get("basis") == "pinned":
             live_price_line = "CURRENT PRICE : not available -- pinned data has no live candle\n"
+        elif (struct_candle.get("basis") == "live"
+              and struct_candle.get("forming_candles_dropped")):
+            live_price_line = (
+                "CURRENT PRICE : not available -- the exchange sent the forming "
+                "candle without a price that can be read\n"
+            )
         elif struct_candle.get("basis") == "live":
             live_price_line = (
                 "CURRENT PRICE : not available -- the exchange sent no forming "

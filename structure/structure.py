@@ -460,12 +460,13 @@ class StructureEngine:
         # vwma_recent, vwma_prev and vwma_slope -- the name of a different
         # calculation (see the docstring). Renamed only; every value is the
         # same.
-        try:
-            vw_mean_recent = np.average(c_recent, weights=v_recent)
-            vw_mean_prev = np.average(c_prev, weights=v_prev)
-        except ZeroDivisionError:
-            vw_mean_recent = c_recent.mean()
-            vw_mean_prev = c_prev.mean()
+        #
+        # 2 January 2027 (DECISIONS, that date, point 2): five candles
+        # without volume have no volume-weighted mean, and np.average raises.
+        # Both means were then taken without weights, and nothing said so. The
+        # error goes out now, and analyze() records it as a failed reading.
+        vw_mean_recent = np.average(c_recent, weights=v_recent)
+        vw_mean_prev = np.average(c_prev, weights=v_prev)
 
         vw_mean_slope = vw_mean_recent - vw_mean_prev
         price_slope = closes[-1] - closes[-5]

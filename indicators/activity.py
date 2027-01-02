@@ -11,7 +11,8 @@ the panel shows how much the decision candle traded ..."). The rule was written 
   - The same time of day, because against every hour the number tells the clock: the candle that opens
     at 12:00 UTC trades about 1.6 times as much as a coin's usual one.
   - Its place among them, from 0 (under all) to 1 (over all), an equal one counted as half, times ten
-    and rounded up, and never under 1. So 5 and 6 are the middle, and 10 is over at least 28 of the 30.
+    and rounded up, and never under 1. So 5 and 6 are the middle, and 10 is over at least 28 of the 30
+    when none is equal; 25 lower and 5 equal give 10 as well.
   - All ACTIVITY_DAYS candles have to be there and readable. With one missing there is no number, and
     `problem` says why. That is no degraded input: nothing was going to read it.
 

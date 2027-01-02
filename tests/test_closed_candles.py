@@ -320,5 +320,9 @@ def test_the_panel_says_why_there_is_no_live_price():
         "open_time": "2026-09-26 12:00:00", "live_price": None, "basis": "live"}}}),
         "CURRENT PRICE")
     assert "no forming candle" in none_sent and "$" not in none_sent, none_sent
+    unread = _line(_panel({"decision_candles": {"struct": {
+        "open_time": "2026-09-26 12:00:00", "live_price": None, "basis": "live",
+        "forming_candles_dropped": 1}}}), "CURRENT PRICE")
+    assert "without a price that can be read" in unread and "$" not in unread, unread
     absent = _line(_panel({}), "CURRENT PRICE")
     assert "not available" in absent and "$" not in absent, absent

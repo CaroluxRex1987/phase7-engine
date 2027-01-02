@@ -794,7 +794,7 @@ def test_on_the_engine_path_the_pinned_run_is_refused_by_the_floor_before_gate_8
     candles = decision["provenance"]["decision_candles"]
     assert candles["floor"]["open_time"] == candles["struct"]["open_time"]
     assert decision["provenance"]["fetch"]["floor_requested_limit"] == 31
-    assert decision["provenance"]["fetch"]["effective_rows"]["floor"] == 31
+    assert decision["provenance"]["fetch"]["effective_rows"]["floor"] == 30
     assert decision["lineage"]["inputs"]["floor"]["sha256"] == (
         decision["provenance"]["input_hashes"]["floor"])
     assert entry["trigger"] is False

@@ -45,6 +45,9 @@ def test_the_number_is_the_candles_place_among_the_thirty():
             "number": number, "above": over, "compared_with": 30, "problem": None}, over
     # Equal ones count as half: a coin that always trades the same is ordinary, and not quiet.
     assert read_activity(_ranked(7.0, [7.0] * 30))["number"] == 5
+    # So 10 does not say that 28 were lower.
+    assert read_activity(_ranked(50.0, list(range(25)) + [50.0] * 5)) == {
+        "number": 10, "above": 25, "compared_with": 30, "problem": None}
     assert ACTIVITY_DAYS == 30
 
 

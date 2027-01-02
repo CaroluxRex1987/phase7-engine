@@ -412,6 +412,24 @@ class Phase7Engine:
         }
 
     @staticmethod
+    def _last_closed(df, count):
+        """
+        The last `count` rows of a fetched frame, or all when it has fewer.
+
+        2 January 2027 (DECISIONS, that date, point 2). A series is
+        asked for with one candle more than is decided on, for the one still
+        forming, which the fetcher drops. A reply without it, and every pinned
+        file, has none to drop and left one closed candle too many: 201 daily
+        ones where 200 were decided, 31 of the floor's where 30 were. The
+        attributes are carried by hand; pandas does not promise to.
+        """
+        if df is None or len(df) <= count:
+            return df
+        cut = df.iloc[-count:].copy()
+        cut.attrs = dict(df.attrs)
+        return cut
+
+    @staticmethod
     def _decision_candle(df, timeframe) -> Optional[Dict[str, Any]]:
         """
         FINDING 16, 26 September 2026: which candle this series decided on.
@@ -436,7 +454,8 @@ class Phase7Engine:
                                    the question cannot be asked
           live_price               the forming candle's close -- information
                                    only, read by nothing that decides; None
-                                   when none was dropped
+                                   when none was dropped, or its close could
+                                   not be read
           basis                    "live" or "pinned"
 
         None for a series that never became usable, as its input hash is.
@@ -669,7 +688,8 @@ class Phase7Engine:
             # there are, and EMA_50 still needs 50. 201 is within one of the
             # exchange's replies (data/data_fetcher.py, OKX_PAGE).
             macro_limit = 201
-            df_macro = data_fetcher.get_tf(symbol, macro_tf, limit=macro_limit)
+            df_macro = self._last_closed(
+                data_fetcher.get_tf(symbol, macro_tf, limit=macro_limit), macro_limit - 1)
             macro_bias = "NEUTRAL"
             # ENTRIES 61 AND 67, 18 December 2026 (DECISIONS, "Ruling,
             # 17 December 2026 -- entries 61 and 67 ..."): what the daily
@@ -1291,7 +1311,8 @@ class Phase7Engine:
             floor_pair = symbol.upper()[:-4] + FLOOR_QUOTE
             floor_limit = 31
             floor_turnover = None
-            df_floor = data_fetcher.get_tf(floor_pair, timeframe, limit=floor_limit)
+            df_floor = self._last_closed(
+                data_fetcher.get_tf(floor_pair, timeframe, limit=floor_limit), floor_limit - 1)
             if self._validate_dataframe(df_floor, required_base_cols + ["quote_volume"],
                                         "liquidity floor data"):
                 raw_floor = df_floor.copy()  # AUDIT FINDING 6 -- see raw_struct above

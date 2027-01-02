@@ -72,7 +72,7 @@
   },
   "lineage": {
     "archive": {
-      "path": "logs/pinned/archive/testusdt_4h_e5f125aa9ff27dea.json.gz",
+      "path": "logs/pinned/archive/testusdt_4h_d8a5f79482e3c3cd.json.gz",
       "pruned_this_run": 0,
       "retention_days": 90
     },
@@ -124,10 +124,10 @@
           "quote_volume",
           "volume"
         ],
-        "first_candle": "2025-03-11 20:00:00",
+        "first_candle": "2025-03-12 00:00:00",
         "last_candle": "2025-03-16 20:00:00",
-        "rows": 31,
-        "sha256": "50097cbd6f2c02aa754877ec2044bacefaf9fa8f7b27f3d7008826c85f4da48d"
+        "rows": 30,
+        "sha256": "77c52a1c65269519d0eb3c2a4982edec19dd68574671d9843d136dd708e1d390"
       },
       "macro": {
         "columns": [
@@ -165,13 +165,13 @@
       "side": "LONG",
       "volatility_state": "MEDIUM VOLATILITY"
     },
-    "run_hash": "e5f125aa9ff27deacaa7174069b6f18a735f357e4577fb8afd3cf3bf9f2106c7",
+    "run_hash": "d8a5f79482e3c3cdf128c443201ffcfe36fb22170eef403b4165c206c3fa3202",
     "struct_unread": []
   },
   "macro_bias": "BULLISH",
   "macro_note": "The higher timeframe agrees with this bias.",
   "provenance": {
-    "archive_path": "logs/pinned/archive/testusdt_4h_e5f125aa9ff27dea.json.gz",
+    "archive_path": "logs/pinned/archive/testusdt_4h_d8a5f79482e3c3cd.json.gz",
     "canonical_format": 1,
     "decision_candles": {
       "btc": {
@@ -211,7 +211,7 @@
     "fetch": {
       "effective_rows": {
         "btc": 450,
-        "floor": 31,
+        "floor": 30,
         "macro": 75,
         "struct": 450
       },
@@ -222,7 +222,7 @@
     },
     "input_hashes": {
       "btc": "45aa632acf021dc68b6a995ff92ab0b6961c4691dfab8a5db31594e9e1dc6efc",
-      "floor": "50097cbd6f2c02aa754877ec2044bacefaf9fa8f7b27f3d7008826c85f4da48d",
+      "floor": "77c52a1c65269519d0eb3c2a4982edec19dd68574671d9843d136dd708e1d390",
       "macro": "c771c1af577f6f3f9a098ab5ba71abd0f4588002251001851571e0523279ac4d",
       "struct": "1c7082f07d54d43725f6a2c208f88848f62db2a4829a055906fbf82ed29b20a4"
     },
@@ -278,7 +278,7 @@
     },
     "prior_state": {},
     "row_count": 450,
-    "run_hash": "e5f125aa9ff27deacaa7174069b6f18a735f357e4577fb8afd3cf3bf9f2106c7",
+    "run_hash": "d8a5f79482e3c3cdf128c443201ffcfe36fb22170eef403b4165c206c3fa3202",
     "source": "pinned"
   },
   "risk": {

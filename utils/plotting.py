@@ -289,8 +289,8 @@ def plot_engine_chart(df, entry_data, risk_data, save_path="chart_output.png",
     # end at the last CLOSED one (finding 16), so the chart showed no price
     # newer than the last 4h close. live_price is the forming candle's close,
     # the number the panel prints as CURRENT PRICE, with the same decimals. A
-    # run without one -- pinned data, or no forming candle sent -- draws no
-    # line and logs nothing: the panel's line says which of the two it was.
+    # run without one -- pinned data, no forming candle sent, or one whose close
+    # cannot be read -- draws no line and logs nothing: the panel says which.
     if live_price is not None and np.isfinite(live_price):
         try:
             ax.axhline(live_price, color="#22d3ee", linestyle="-", linewidth=1.4,

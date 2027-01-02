@@ -126,8 +126,7 @@ parameters; it does not say that the docstring still names it.
 
 ### 3.2 Known, not scored
 
-None of these changes which trades the engine authorizes, with one possible exception: K9 lets
-a run go on that the rule's own words would refuse. K1 changes whether a run without a trade is
+None of these changes which trades the engine authorizes. K1 changes whether a run without a trade is
 labelled WAIT or a risk refusal, and K7 whether a trade is labelled AGGRESSIVE. K4, K6 and K8
 need a caller other than the engine.
 
@@ -147,8 +146,8 @@ need a caller other than the engine.
 - **K4. An absent degradation list reads as a complete run.** `models/decision_model.py:153`
   (`degradation = list(degradation) if degradation else []`). The engine always passes the
   list; only a direct caller, such as a test, can leave it out.
-- **K5. One value recorded under two names.** `core/engine_core.py:1027`
-  (`detailed_bias = raw_bias`), and Bitcoin's, `core/engine_core.py:1193`
+- **K5. One value recorded under two names.** `core/engine_core.py:1047`
+  (`detailed_bias = raw_bias`), and Bitcoin's, `core/engine_core.py:1213`
   (`btc_detailed_bias = btc_raw_bias`). The two differed until the redesign.
 - **K6. One log line names an action and does not say that it is untested.** Given a bias, an
   entry or a risk that is not a dictionary, `evaluate()` answers WAIT and logs
@@ -172,19 +171,13 @@ need a caller other than the engine.
   answers LONG. The engine does not get there: a price or an ATR that is not a finite number
   ends the run before there is a plan, and a Target 1 that cannot be read is refused by R16's
   floor.
-- **K9. The turnover check lets a very small one-sided candle through.** R3 allows each figure
-  0.01 of rounding, `data/validation.py:399`
-  (`least = prices["low"] * (volume - ROUNDING_STEP)`), so a candle with a turnover and no
-  volume, or the reverse, passes when the other figure is worth no more than about a hundredth
-  of one coin and a cent: 1,000 USDT for a coin at 100,000. The comment above it says that neither passes without
-  the other. None of the 10,543 different candles with a turnover in the project's own archives
-  on 23 December has a zero in either figure.
+- **K9** was mended in the engine on 2 January 2027, before this was sent; its number is not used again.
 - **K10. A fallback that succeeds is not recorded.** When `pandas_ta` fails, EMA, ATR and RSI are
   computed by hand, as in `indicators/indicators.py:549` (`df[name] = fallback_ema`), and
   nothing in the record says so. The number is the same; on which runs it happened cannot be
   told afterwards.
 - **K11. Live and pinned runs share three outputs.** The chart has one name for both,
-  `core/engine_core.py:1752` (`config.CHART_DIR, f"chart_{symbol}_{timeframe}.png"),`), so a
+  `core/engine_core.py:1773` (`config.CHART_DIR, f"chart_{symbol}_{timeframe}.png"),`), so a
   pinned run overwrites the pair's live chart. The process log and the simulator's folder are
   shared too. The decision log, the failure log, the archive and Exit Watch's saved state are
   not. Nothing in the engine reads the three back.
@@ -195,9 +188,9 @@ need a caller other than the engine.
 - **K13. A panel that cannot be printed is lost, and the run ends as a success.** The panel's first
   line holds a hyphen, U+2011, from `core/config.py:11`
   (`engine_version = "Phase‑7 Structural Quant Engine v1.0"`), that Windows's usual encoding,
-  cp1252, does not have. Sent to a file in that encoding, `core/panel_render.py:1213`
+  cp1252, does not have. Sent to a file in that encoding, `core/panel_render.py:1219`
   (`print(panel)`) raises. The handler writes one error line in the panel's place,
-  `core/panel_render.py:1219` (`print(f"\n[ERROR] Panel rendering failed: {e}")`), and a line in the
+  `core/panel_render.py:1225` (`print(f"\n[ERROR] Panel rendering failed: {e}")`), and a line in the
   process log, and `main.py` still answers 0. The decision record is written before the panel, and is
   whole. Found on 25 December 2026 by giving Python that encoding on Linux; not seen on Windows.
 

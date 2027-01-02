@@ -1,5 +1,6 @@
 import os
 
+import numpy as np
 import pandas as pd
 import requests
 from core import config
@@ -506,7 +507,9 @@ class DataFetcher:
         closed candle to confirm it, and the price the plan is measured from.
         When the exchange has sent no forming candle that close goes
         unconfirmed, and the record already says so: forming_candles_dropped
-        is 0.
+        is 0. One that was sent without a readable open is refused: NaN is over
+        no tolerance, so the comparison alone let it pass until 2 January 2027
+        (DECISIONS, that date, point 2).
 
         Asked of live candles alone, here where OKX's replies are read and not
         in validation.py: how close is close enough was read on OKX, and a
@@ -515,6 +518,11 @@ class DataFetcher:
         chain = pd.concat([closed, dropped.iloc[:1]])
         opens = chain["open"].to_numpy()
         closes = chain["close"].to_numpy()
+        if not np.isfinite(opens[-1]):
+            return (f"the candle still forming, opened {chain.index[-1]}, came "
+                    f"without an open that can be read ({opens[-1]}), so nothing "
+                    f"confirms the decision candle's close of "
+                    f"{closes[len(closed) - 1]}.")
         off = abs(opens[1:] - closes[:-1]) / closes[:-1] * 100.0
         apart = off > CHAIN_TOLERANCE_PCT
         if not apart.any():
@@ -605,11 +613,14 @@ class DataFetcher:
         # only. The candle still forming leaves the frame here, before
         # validation and before anything that decides can read it.
         closed, dropped = self._split_forming(df, timeframe, now_ts)
+        # A close that is not a finite number is no price: None, and the panel
+        # tells the two ways to have none apart by the count beside it.
+        live_price = float(dropped["close"].iloc[-1]) if len(dropped) else None
         candles = {
             "basis": "live",
             "forming_candles_dropped": int(len(dropped)),
-            "live_price": (float(dropped["close"].iloc[-1])
-                           if len(dropped) else None),
+            "live_price": (live_price if live_price is not None
+                           and np.isfinite(live_price) else None),
             "exchange_marked_closed": True,
         }
         df = closed[numbers].copy()
