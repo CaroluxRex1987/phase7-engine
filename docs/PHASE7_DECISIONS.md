@@ -14411,6 +14411,39 @@ past the same gap twice.
 **What is left after it.** Each point is checked against the code, as in December. Rev 10's Section 5 says that the corrected text
 has not been back to the reviewer; that sentence changes before Ergo's send.
 
+## Decision, 2 January 2027 — the second outside check is in: what holds of it, and what is repaired in the engine before Ergo's audit
+
+*Viktor said yes to the send at 10:54. The rest is Claude's, his to reverse. The reply is in
+`docs/audit_reports/round9-second-check_gpt-6-astra_2027-01-02/`: 265,399 tokens in, as counted, 29,761 out, 4.81 USD. The first
+try was refused for missing credits and cost only its probe.*
+
+1. **What was checked, and how.** Its nineteen points on rev 10, its four on the Part 7 document and its six engine defects, against
+   the code at `e3e6b42`. The first five defects were run (cloud sandbox, made-up candles), and the sixth read. The points on the
+   texts were read. **None is wrong.** The four held-back defects are as described, and it found nothing in rev 10 that names them.
+2. **The six engine defects.** No decision on record is touched: each of the 132 records since 29 December had exactly one
+   forming candle in every series.
+   - A forming candle whose open is null or NaN passes the 1% chain check, which a wrong number does not.
+   - A forming candle whose close cannot be read is reported as "the exchange sent no forming candle".
+   - Five candles in a row without volume make the volume sentiment use plain means, and nothing records it.
+   - A reply without a forming candle gives 201 closed daily candles, and 31 of the floor's, where 200 and 30 were decided.
+   - "10 is over at least 28 of the 30", in `indicators/activity.py` and in the ruling of 31 December, is false with ties: 25
+     lower and 5 equal give 10. The rule is as ruled; the sentence about it is wrong, and this corrects it.
+   - The docstring of `_apply_target_floor_gate`, and point 3 of "Decision, 20 December 2026 — what the patch of entries 9, 71, 72,
+     25 and 4 read into their rulings", say that gate 1 refuses targets that are not finite. It does not; this corrects it too.
+3. **They are repaired before Ergo's audit, in one patch,** with entry 86 (K9): the ruling of 17 December refuses a candle with
+   volume and no turnover, or the reverse, and the code lets a small one through. An auditor should not be paid to find what is
+   known and quickly mended. `code_hash` moves, and **the forward count starts again**, whatever a replay says, since what
+   happens on missing data changes (ruling of 25 December on the paper year's count).
+4. **Then the two texts are corrected** to the repaired engine, in Claude's words: R1, R2, R3, R5, R8, R10, R14, R15, R21, R26 to
+   R30 and R32; Sections 4a, 5, 6 and 8; and K7 to K10. The one that matters most is Section 8: the auditor is asked
+   whether the release gate is met, and it cannot know that without the earlier findings, which it is not given. It is to say
+   whether its own findings stand in the way.
+5. **No third check is asked for.** Its remark that H3's sentence could divide two scorers is answered by "Decision, 23 December
+   2026 — the outside review's Part 3 …": the words after "so" need not be stated.
+
+**What it weakens.** The corrected texts go to Ergo with no outside reader after Claude. R18 and R19 could not be confirmed in
+full: the design's version 13 was not sent. Claude read both against it on 22 December.
+
 ## Working practice
 
 - **Deliver as a `.patch`, never a zip.** `git apply --check <file>.patch` first, then

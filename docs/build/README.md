@@ -151,7 +151,7 @@ module. It was sent on 24 December 2026 and refuses a second look.
 check …") sends the same reviewer what has changed in rev 10 and the Part 7 document since its
 review, with the engine's source, once, from the commit tagged `round9-second-check-sent-<date>`.
 Its size is counted: the script holds the count beside the SHA-256 of the text it is of, and sends
-no other text. Its docstring says how to count again. Its tests are in the same module.
+no other text. It was sent on 2 January 2027 and refuses another. Its tests are in the same module.
 
 Every send script asks for the OpenRouter key itself, through `_openrouter_key.py`, once the
 checks that cost nothing have passed: paste it and press Enter, and nothing is shown. None reads

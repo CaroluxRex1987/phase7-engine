@@ -1,0 +1,253 @@
+{
+  "model_requested": "openai/gpt-6-astra-20260903",
+  "checkpoint_pinned": "openai/gpt-6-astra-20260903",
+  "provider_pinned": "openai",
+  "max_output_tokens": 64000,
+  "reasoning_requested": {
+    "effort": "high"
+  },
+  "data_collection": "deny",
+  "commit": "e3e6b42f736960df6d5702d54a20ae44b23ddd5a",
+  "tag": "round9-second-check-sent-2027-01-02",
+  "files": [
+    {
+      "name": "docs/audit_package/round9_second_check_instruction.md",
+      "bytes": 7196,
+      "sha256": "4cad35c91857d87cafd883a23985284fe4ab25ba91ea0e557eeef58b27b9e636"
+    },
+    {
+      "name": "docs/audit_package/item16_review_instruction_rev10.md",
+      "bytes": 81910,
+      "sha256": "3ca12be013abfc03c422ed2d6d813088cf4dbec22ad4df85d33cfce251559879"
+    },
+    {
+      "name": "docs/audit_package/part7_material_round9_PART7_ONLY.md",
+      "bytes": 17156,
+      "sha256": "7bf8ee8943e308d35c12d4b85d7edb617df7577c541bd9e1bb9df056861285a4"
+    },
+    {
+      "name": "WHAT CHANGED (made by docs/build/send_second_check.py)",
+      "bytes": 10106,
+      "sha256": "0aef1092b2ae7bc58b486437db21e82bd575039e9c3e1812bfe1068cd930b703"
+    },
+    {
+      "name": "docs/PHASE7_DECISIONS.md (44 entries, each whole; the others are left out)",
+      "bytes": 219611,
+      "sha256": "7e2284657fe0348461af65d4fde8ccd820e61fccb92148e30f61c60f3f92c5e7"
+    },
+    {
+      "name": "docs/audit_package/Phase7_Constitution_v1.1_RATIFIED_AUDITCOPY.txt (5 passages; the rest is left out)",
+      "bytes": 12898,
+      "sha256": "bf7b8dd0b91aa93bf195b0e674c18f6eddca0a912fa7a0c16c4b19f66bc6229c"
+    },
+    {
+      "name": "docs/audit_package/phase7_parts_list.md",
+      "bytes": 9311,
+      "sha256": "c454e87323c842b91525852155fa82160019d9a8be3f15c924211ec8cf8c9715"
+    },
+    {
+      "name": "core/code_fingerprint.py",
+      "bytes": 13179,
+      "sha256": "2cb0e7596c800b850dc0fa044383a3682723041ff07ddfba996c9411208556f3"
+    },
+    {
+      "name": "core/config.py",
+      "bytes": 6379,
+      "sha256": "fe2cf0a430926adbacc6db9877faf87782a652d328002fefbc919a0ae2fa937e"
+    },
+    {
+      "name": "core/decision_contract.py",
+      "bytes": 28893,
+      "sha256": "512e48f5d8e1f4463dbffea52aebf226b9b1fe935c855b316c894bbf5a285dd6"
+    },
+    {
+      "name": "core/decision_log.py",
+      "bytes": 38670,
+      "sha256": "0f68e83e5039232d017fbf681abe1e82830135f1e40045ebbc9349b46384cb83"
+    },
+    {
+      "name": "core/engine_core.py",
+      "bytes": 119931,
+      "sha256": "07613ffa72a4e97b8365be00a770bdd8314e7b370fb2052238d9e0a76d974803"
+    },
+    {
+      "name": "core/lineage.py",
+      "bytes": 20989,
+      "sha256": "723f5fc7fbed12e2a2399eb6ab29aca40c7a4b1bfbed6652ba1b643b36b940ec"
+    },
+    {
+      "name": "core/panel_render.py",
+      "bytes": 63899,
+      "sha256": "37939d5f619048956acbc61a46a4b9b92add41da149e129c5f66c129c3acc288"
+    },
+    {
+      "name": "core/threshold_text.py",
+      "bytes": 4741,
+      "sha256": "0aaa59cfc09fafe974632e0cd6ce561f31d40b8e8712c3149f5d34c74ae9e64b"
+    },
+    {
+      "name": "data/data_fetcher.py",
+      "bytes": 32478,
+      "sha256": "324718586e8331f01ff1137666f7af9ac75615b513f42c269b395eddba9e7753"
+    },
+    {
+      "name": "data/validation.py",
+      "bytes": 26798,
+      "sha256": "3536af875de800c67f949abfc0c0b190fb03b8bac2ffa79719e7a3d3ceac66ab"
+    },
+    {
+      "name": "indicators/activity.py",
+      "bytes": 3548,
+      "sha256": "f0f500f85a1848614398a81dc00e317e714244f12877e08bd79e83fc52cdc519"
+    },
+    {
+      "name": "indicators/indicators.py",
+      "bytes": 58710,
+      "sha256": "3beaae33936ea1aaae5c56b0ec72b8fdda81e415ee0949207608cdd22985947e"
+    },
+    {
+      "name": "indicators/trend_readings.py",
+      "bytes": 12703,
+      "sha256": "bfd2f9dc7c0bea88d3b8dd873920145d8eec8af31978919e63de2de74d207bf4"
+    },
+    {
+      "name": "indicators/volume_profile.py",
+      "bytes": 11434,
+      "sha256": "60fc3faf30f798dacd5aa919696c5c47d769a017853c53522b8efbcd5774297a"
+    },
+    {
+      "name": "live_trading.py",
+      "bytes": 12026,
+      "sha256": "563ae316877992de1d0a50925b165c2bf98c13ba20504aa9ceb1dd6688b89c17"
+    },
+    {
+      "name": "main.py",
+      "bytes": 9338,
+      "sha256": "835bc4e0dcfd5e0e6bb287a8a1b06221ce8bf8c589c27fb1e5ee8c703c0b5256"
+    },
+    {
+      "name": "models/bias_engine.py",
+      "bytes": 10439,
+      "sha256": "a91228dda53ab64fc0e161b9f0d40c466445b6199fabed1d0011afeab3007be4"
+    },
+    {
+      "name": "models/btc_context.py",
+      "bytes": 11593,
+      "sha256": "087f5bc51c7e96fb419ccaaec398e27b4a3bba041804a9146f69976f84b3ceac"
+    },
+    {
+      "name": "models/decision_model.py",
+      "bytes": 58278,
+      "sha256": "8702b84aebe68d95afd61e939a8919c53a142b887f4f327a9d194565e36eb048"
+    },
+    {
+      "name": "models/entry_model.py",
+      "bytes": 37966,
+      "sha256": "0185af31ea6de6cf72bae7fe2e0b8b74f63069e5ccbbdb1612eada8adb0f37b6"
+    },
+    {
+      "name": "models/exit_model.py",
+      "bytes": 14842,
+      "sha256": "c9963a5db3e8f7b6055f155029543dd29061ec40dfbcd658d8192526ee60b12f"
+    },
+    {
+      "name": "models/risk_model.py",
+      "bytes": 45276,
+      "sha256": "4a2df4ce1eb9ac32d154c9512d024934c41f29be677b75e51646289c58d1bc7d"
+    },
+    {
+      "name": "models/signal_router.py",
+      "bytes": 50737,
+      "sha256": "07a0d2192b41bc033c9b34d67b9ac348ebc3d29db53f7f8f5e8223fe9a641f1c"
+    },
+    {
+      "name": "structure/structure.py",
+      "bytes": 29489,
+      "sha256": "44dab2dd352f508a2f67bcf8de1f219b054d55022843198a056f9908cab5eefb"
+    },
+    {
+      "name": "utils/plotting.py",
+      "bytes": 15973,
+      "sha256": "218923b5a3b374b127143fe11566192cd09a46880cc9f6aa211d8c1cc948b97c"
+    }
+  ],
+  "payload_sha256": "d7f75efc3a146b77d0a4b82a51be9f8e6b4431a7ebe68bfac137bb007cf5fdbe",
+  "payload_bytes": 1100060,
+  "prompt_tokens_counted": 265399,
+  "cost_at_most_usd": 6.73,
+  "probes": [
+    {
+      "model_requested": "openai/gpt-6-astra-20260903",
+      "http_status": 200,
+      "generation_id": "gen-1798884064-IMSJHpz3YLCe6yAmvzyu",
+      "usage": {
+        "prompt_tokens": 21,
+        "completion_tokens": 17,
+        "total_tokens": 38,
+        "cost": 0.00106,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": 0.00106,
+          "upstream_inference_prompt_cost": 0.00021,
+          "upstream_inference_completions_cost": 0.00085
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 10,
+          "image_tokens": 0,
+          "audio_tokens": 0
+        }
+      },
+      "answer": "408",
+      "finish_reason": "stop",
+      "model_reported": "openai/gpt-6-astra-20260903",
+      "provider_reported": "OpenAI"
+    }
+  ],
+  "started_utc": "2027-01-02T10:01:17.051570+00:00",
+  "finished_utc": "2027-01-02T10:10:00.594218+00:00",
+  "generation_id": "gen-1798884077-L7YezFNDaJprgOwPmwAo",
+  "finish_reason": "stop",
+  "usage": {
+    "prompt_tokens": 265399,
+    "completion_tokens": 29761,
+    "total_tokens": 295160,
+    "cost": 4.80553,
+    "is_byok": false,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 265396,
+      "audio_tokens": 0,
+      "video_tokens": 0,
+      "cache_write_tokens_details": {
+        "ttl_12h_tokens": 0,
+        "ttl_30m_tokens": 265396
+      }
+    },
+    "cost_details": {
+      "upstream_inference_cost": 4.80553,
+      "upstream_inference_prompt_cost": 3.31748,
+      "upstream_inference_completions_cost": 1.48805
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 16949,
+      "image_tokens": 0,
+      "audio_tokens": 0
+    }
+  },
+  "stream_error": null,
+  "report_chars": 58228,
+  "reasoning_chars": 0,
+  "report_sha256": "ef412c38473cf41928583d88ef5a715e3a4cd0ad8d0ab5f2d6d69ee9a164db05",
+  "reasoning_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "model_reported": "openai/gpt-6-astra-20260903",
+  "provider_reported": "OpenAI",
+  "native_tokens_prompt": 265399,
+  "native_tokens_completion": 29761,
+  "total_cost_usd": 4.80553
+}
