@@ -14361,6 +14361,25 @@ panel says that no gate reads it. It also takes room in Ergo's package.
 5. **Why 4h.** The repository opens on 24 August 2026, and the setting is 4h in its first `core/config.py`, `83a9425`, two days
    later. No reason was recorded, Viktor does not remember one, and it has never been compared with another timeframe.
 
+## Ruling, 2 January 2027 — nothing waits for the tester: Ergo's audit comes next, and a tester who comes runs whatever is finished then
+
+*Viktor's, 08:00 on 2 January 2027. Points 2 to 4 are Claude's, his to reverse. Filed by the commit after `7769dff`.*
+
+1. **What was ruled.** The project goes on without the tester. If the tester comes, the tester runs whatever is finished by
+   then. The order is now Ergo's audit, the fixes, the backtest. That takes the first place out of "Ruling, 29 December 2026
+   — the order of what comes next …", and the date out of "Ruling, 19 December 2026 — the tester gets a version on 10 January
+   2027 …".
+2. **No tag is made on 10 January.** It would freeze a version for nobody. When a tester starts, a tag is made then, on a
+   commit whose tests and install runs are finished, and its name says what has been audited. `install` still runs on a
+   `tester-` tag.
+3. **`docs/TESTER.md` stays,** since GitHub installs by it on five machines. Its step 3 fetches the newest version: it named
+   the tag that is not made. What tells of known faults is now last on the page, so that a tester can look without it first.
+4. **Nothing is mended for the tester's sake.** The three tests that fail on a Mac stay as they are, known and named on the
+   page. What a tester finds is filed against the version it was found in, and goes with the other fixes.
+
+**What it weakens.** Ergo's audit is the first look from outside at the rebuilt engine, and nobody but Viktor has run it by
+hand. A fault that a person sees at once, such as a panel that cannot be understood, is not what an auditor of code looks for.
+
 ## Working practice
 
 - **Deliver as a `.patch`, never a zip.** `git apply --check <file>.patch` first, then

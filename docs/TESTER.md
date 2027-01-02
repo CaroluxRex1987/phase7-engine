@@ -1,4 +1,4 @@
-# Phase-7, the tester's version
+# Phase-7, for a tester
 
 > **NOT YET RE-AUDITED.** No independent auditor has read this version. The last one to read the
 > whole engine did so on 4 October 2026, and the engine was rebuilt on 22 November. The rebuild fixed
@@ -11,9 +11,8 @@ it on a computer that has none of it, and how to run it.
 
 ## What you have
 
-- **One version that does not change:** the tag `tester-2027-01-10-not-yet-re-audited`. The project
-  goes on being changed after it. Viktor makes the tag on 10 January 2027; before that, step 3 below
-  finds nothing.
+- **The newest version,** which goes on being changed. Write down which one you have, since a finding is about
+  that one and not about a later one: `git rev-parse HEAD`, in the folder, prints its name.
 - **An engine that reads and reports.** It reads the closed 4-hour candles of one crypto pair from the
   exchange OKX and prints a panel: LONG, SHORT, WAIT or NO-TRADE, the entry, the stop, three targets,
   and the reasons. It is for the spot market, where SHORT means sell and wait.
@@ -23,10 +22,8 @@ it on a computer that has none of it, and how to run it.
   [`decision_log_backups/`](../decision_log_backups/). Until the end of December 2026 it read another
   exchange, MEXC.
 
-Worth reading first: the [README](../README.md) for the state of the project, and
-[what each part is for](audit_package/phase7_parts_list.md). Behind them are
-[the rules it is held to](Phase7_Constitution_v1.1_full_text.txt) and
-[what is open or already known](PHASE7_NEXT.md).
+To find faults, look on your own first: the last section on this page names the papers that tell what is
+known already.
 
 ## Installing it
 
@@ -55,10 +52,10 @@ curl -LsSf https://astral.sh/uv/install.sh | sh
 
 Then close the window and open a new one.
 
-**3. This version.** Git will say "detached HEAD", which is right: it means that the version is fixed.
+**3. The project.**
 
 ```
-git clone --branch tester-2027-01-10-not-yet-re-audited https://github.com/CaroluxRex1987/phase7-engine.git
+git clone https://github.com/CaroluxRex1987/phase7-engine.git
 ```
 
 **4. Its folder.** Every command from here on is given there.
@@ -151,3 +148,10 @@ uv python uninstall 3.12.10
 ```
 uv cache clean
 ```
+
+## Reading, when you have looked for yourself
+
+These describe faults that are known, so they come last: the [README](../README.md) for the state of the
+project, and [what is open or already known](PHASE7_NEXT.md). [What each part is
+for](audit_package/phase7_parts_list.md) and [the rules it is held to](Phase7_Constitution_v1.1_full_text.txt)
+can be read at any time.

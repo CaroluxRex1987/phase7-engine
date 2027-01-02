@@ -1,6 +1,6 @@
 # Next step — read this first
 
-*1 January 2027, by the commit after `77ac007`. This file is the entry point: what is true now,
+*2 January 2027, by the commit after `7769dff`. This file is the entry point: what is true now,
 what is next, what is Viktor's, and what is open. It is rewritten each session and kept to a few
 pages. What a rewrite removes is in git and nowhere else (DECISIONS, "Ruling, 24 December 2026 —
 less paperwork …").*
@@ -62,13 +62,13 @@ that list's.*
   off. Counted by `docs/build/count_forward_measurement.py`; how is in DECISIONS, 17 October. **The count
   started from zero with `3ec9cab`,** landed at 05:47 on 29 December, and goes on over the new `code_hash`: by the ruling of
   25 December on the paper year's count, since a replay decided the same. The script reads one `code_hash` at a time, so the
-  two parts are counted apart and added. The last run on the old one is that of 22:05 on 1 January 2027. The first on the new
-  one is written here when it has been read.
-- **The scheduled runs are read to 22:05 on 1 January 2027.** The count holds eleven, the first at 18:05 on 29 December, by
+  two parts are counted apart and added. The last run on the old one is that of 22:05 on 1 January 2027, and the first on the
+  new one that of 02:05 on 2 January, ten of ten pairs.
+- **The scheduled runs are read to 06:05 on 2 January 2027.** The count holds twelve, the first at 18:05 on 29 December, by
   the counting script: ten of ten pairs in each, none degraded, no trade, and each decided the same when its rules are read
-  again. Nine of the twenty starts since then were not made. **A session reads on from there with
+  again. Ten of the twenty-two starts since then were not made. **A session reads on from there with
   `docs/build/read_forward_runs.py`,** in the bridge's shell as it is, from the repository's folder:
-  `python3 -B docs/build/read_forward_runs.py logs --after "2027-01-01 22:05"`. It names what is to be looked at, and ends
+  `python3 -B docs/build/read_forward_runs.py logs --after "2027-01-02 06:05"`. It names what is to be looked at, and ends
   with the start that the next reading goes on from, which is written here.
 - **Of the 436 runs scheduled** from 14:05 on 17 October to 02:05 on 29 December, 174 happened. The "161 of 393" in the ruling
   of 25 December on the paper year's count are those to 21 December, and not since the merge.
@@ -82,18 +82,19 @@ that list's.*
   with the export, and two corrections: it does not say that Grok wrote engine code (DECISIONS, "Correction,
   27 December 2026 …"), and it says that Fable has not been used, where twelve commits of 10 to 15 November name
   Fable 5.2, three stages of the redesign among them. No lab moves.
-- **The landings of `92edbba` to `77ac007`** were checked on 25 December to 1 January, off his disk and on GitHub, and hold.
-  GitHub's tests passed on `5521919` and every commit since, the last run #22. `install` on `77ac007`: #7 was red only because
+- **The landings of `92edbba` to `7769dff`** were checked on 25 December to 2 January, off his disk and on GitHub, and hold.
+  GitHub's tests passed on `5521919` and every commit since, the last run #23; `install` #10, on `7769dff`, is green on all five. `install` on `77ac007`: #7 was red only because
   GitHub had no Apple Mac free; #8 and #9 are green on all five machines, so the test that failed on ARM is mended.
 - **The documentation pass is done.** README and the AI-Attribution Statement were read against the code and the record at
-  `e3d118a`, and the Portfolio Document at `31603fc`: written anew, twelve pages where it had fifteen.
+  `e3d118a`, and the Portfolio Document at `31603fc`: written anew, twelve pages where it had fifteen. Its sentence on an outside tester,
+  10 January, is out of date since the ruling of 2 January, and goes at its next building, after Ergo's audit.
 - **The questions of 28 September are answered** (DECISIONS, the two decisions of 29 December 2026): where each number came
   from, whether the panel and the log say what the code decides, what the paths do that a healthy run never takes, and whether
   the tests would catch a change that is wrong but consistent. What that found is fixed. Any record with an archive can be
   decided again by the code of its `code_hash`; the 1,889 there were on 29 December came out the same. **A rule that changes is
   changed in `tests/second_reading.py` too,** from its ruling and not from the code.
-- **The tester's version is prepared** (DECISIONS, "Decision, 25 December 2026 — the tester's version
-  …"): the page `docs/TESTER.md`, and the tag `tester-2027-01-10-not-yet-re-audited`, not made yet.
+- **Nothing waits for the tester** (DECISIONS, "Ruling, 2 January 2027 …"). No tag is made on 10 January. `docs/TESTER.md`
+  installs the newest version, and GitHub goes on following it.
 - **Goal B is written for ten pairs** (DECISIONS, "Ruling, 25 December 2026 — Goal B for ten pairs …"):
   the years, the comparison with buy-and-hold, "clearly better" in numbers and the replay; the pairs, the
   candles and the costs are those of 26 December. The three versions compared are the engine as it is, the engine with the
@@ -128,22 +129,10 @@ that list's.*
 
 ## Next — Claude's, in this order
 
-*The order is Viktor's (DECISIONS, "Ruling, 29 December 2026 — the order of what comes next …"). What each waits for,
-1 January: 1, 10 January; 2, that the tester has finished, then his export and his yes; 3, Amazon's report; 4, what opens
-backtesting; 5, the paper year's date and his yes to the price. Until 10 January Claude can read `install`'s run on the
-commit after `77ac007`, and the scheduled runs.*
+*The order is Viktor's (DECISIONS, "Ruling, 2 January 2027 …"). What each waits for, 2 January: 1, his export and his yes;
+2, Amazon's report; 3, what opens backtesting; 4, the paper year's date and his yes to the price.*
 
-1. **The tester's version,** a tag that is made on 10 January on the newest commit on GitHub, when that commit's tests and
-   install runs are finished and show nothing beyond what `docs/TESTER.md` names. It is never moved: a serious fault found
-   later gets a new tag with a new name. Everything the tester is to have is pushed before it. **Before the tag:** the backup,
-   if none has been made since 4 January, since the hook stops the push of a tag too; a check that the install page
-   downloads the tag and not master; and the four steps in point 4 of "Decision, 25 December 2026 — the tester's version …".
-   **When the tester has answered,** the page gets what the tester needs from his instruction, and its link to this file goes
-   to the end. With a Mac, the three tests are mended before 10 January: the first compares real paths; the other two
-   get made-up Bitcoin prices of at most 15 digits, which re-baselines the Bitcoin part of both snapshots; and the page's box
-   and `install.yml`'s list of them go. Findings are filed against the tag, and never by the tester's name. No more faults are
-   planted: the four held-back ones serve.
-2. **Before Amazon's send,** which waits until the tester has finished. Prepared on 25 December (DECISIONS, "Decision,
+1. **Before Amazon's send.** Prepared on 25 December (DECISIONS, "Decision,
    25 December 2026 — round 9's package …") and checked again at `31603fc` and at each commit from `3ec9cab` to `1c54294`:
    rev 10 and the Part 7 document cite the code as it is and have followed the move to OKX (R2, R3, R15, R16, K12), the
    structure gate (R8, R10, R26) and the four named numbers (R12, R23), entry 89 is in the second as K13, the four held-back
@@ -161,13 +150,13 @@ commit after `77ac007`, and the scheduled runs.*
    `check_audit_instruction.py` with `--package`, the four defects and the count again; then the tag, the build
    and the dry run on Viktor's machine, whose Python needs `tokenizers` 0.23.2 for it (not checked there), and
    his yes.
-3. **After Amazon's report:** its score against the "Found means" sentences by GPT-6 Astra, which
+2. **After Amazon's report:** its score against the "Found means" sentences by GPT-6 Astra, which
    model exactly brought to Viktor first; the ledger's entry; one entry in the Engineering Notes; and
    DECISIONS compressed to the rulings in force, not before, since rev 10's check reads its titles.
    Then the second list of what can be deleted: the ruling of 25 December names what waits for it. Then the
    fixes: of what the audit found, each confirmed by the same auditor, and of the list below, "After Amazon's audit".
-4. **The backtest:** Goal B, written for ten pairs ("Where things stand"). What Viktor rules before it runs is below.
-5. **Before the paper year: the always-on machine.** The price was read on 26 December: UpCloud's smallest
+3. **The backtest:** Goal B, written for ten pairs ("Where things stand"). What Viktor rules before it runs is below.
+4. **Before the paper year: the always-on machine.** The price was read on 26 December: UpCloud's smallest
    server, 3.00 EUR a month before tax, paid by the hour, with one x86 core, 1 GB of memory and 10 GB of disk. A
    run of the ten pairs took about 250 MB of memory (cloud sandbox, made-up candles), and the project with a
    year of records takes about 1 GB of disk. Its help pages give a new customer seven free days, which is enough
@@ -188,17 +177,15 @@ default pair.
 **Ruled 28 December:** the structure gate goes, before Ergo's audit; the price/RSI gate and the HVN stay; the engine with
 the gate stays in the backtest as one of the three versions.
 **Ruled 29 December:** the order of what comes next: the tester, Ergo's audit, the fixes, the backtest.
+**Ruled 2 January:** nothing waits for the tester; Ergo's audit is next. That replaces the first place in the order of
+29 December.
 **Ruled 31 December:** the ACTIVITY line; and Phase-7 stays 4h and is finished as it is, while a copy made after the fixes,
 before the backtest is built, becomes Epsilon-7, for 30 minutes, 1 hour and 4 hours. DECISIONS, the two rulings of that date.
 
 **Open, not decided:**
 
-- **Before 10 January:** the tester's answers, which Viktor brings, among them what computer it is: the page does not cover
-  Windows on an ARM processor. Without them by 9 January Viktor is asked whether the tag waits.
 - **For Epsilon-7:** whether its panel shows all three timeframes together, with 4 hours at the top. Claude's suggestion.
-- **If the tester finds a fault in the engine:** whether it is mended before Ergo's send, or after it with the other fixes.
-  Asked when there is one. Claude's view: before it, if the fault can change a decision and is none of the four held back.
-- **Just before Ergo's send,** and not now, so that it covers everything up to it: OpenRouter's export of the account's
+- **Now, before Ergo's send,** which is next: OpenRouter's export of the account's
   activity from 14 September on, which only he can fetch. It goes in the Random Files folder, `Docs/04_Data`. By OpenRouter's
   documentation its Activity page gives totals now, by model, where the export of 29 September had a row for each request.
   Totals by model are enough. Not seen on his account. The other question is answered: no Amazon model has seen anything of
@@ -212,7 +199,7 @@ before the backtest is built, becomes Epsilon-7, for 30 minutes, 1 hour and 4 ho
     enough for the floor on 26 December (`okx_measurements_2026-12-26/results_2026-12-26.md`, in the Random Files folder).
     None of them has OKX candles for all of January 2024 to May 2026, so the backtest does not test them. The floor is
     measured again then.
-  - The server, 3.00 EUR a month before tax ("Next", 5): yes or no.
+  - The server, 3.00 EUR a month before tax ("Next", 4): yes or no.
   - Whether the candles of its runs are kept the whole year and not 90 days (his ruling of 2 September). About 0.7 GB for ten
     pairs. Claude's view: yes, since every trade can then be decided again without asking the exchange. It is one number in
     `core/lineage.py`, changed before the year starts.
