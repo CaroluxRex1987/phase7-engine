@@ -1,6 +1,6 @@
 # Next step — read this first
 
-*2 January 2027, by the commit after `bf8a21a`. This file is the entry point: what is true now,
+*2 January 2027, by the commit after `5e6c63a`. This file is the entry point: what is true now,
 what is next, what is Viktor's, and what is open. It is rewritten each session and kept to a few
 pages. What a rewrite removes is in git and nowhere else (DECISIONS, "Ruling, 24 December 2026 —
 less paperwork …").*
@@ -38,8 +38,8 @@ that list's.*
   much …"). Shown only. It is the last new feature before Ergo's audit; new ones go into Epsilon-7.
 - **`code_hash`** is `de375e92a5922a02386914e3f2c31c239bf8012a219693c9fbe888a3716963e2`, under
   Python 3.12.10, since the commit after `77ac007`. Before it, since `3ec9cab`, `019eba75…`.
-- **Test suite:** 1338 tests. With `pandas_ta` 1338 passed; without it 1068 passed and 258 skipped;
-  `run_tests.py` 1260 passed, 0 failed, 0 errors, 31 not run. This is the one place the not-run
+- **Test suite:** 1339 tests. With `pandas_ta` 1339 passed; without it 1068 passed and 258 skipped;
+  `run_tests.py` 1261 passed, 0 failed, 0 errors, 31 not run. This is the one place the not-run
   count is written. One test needs the tag `round7-sent-2026-09-30`, which a full clone has.
 - **A delivery lands by `docs/build/land.py`** since `0abd247`: one command, which applies, tests with
   four workers, commits and pushes, and stops at the first difference.
@@ -64,11 +64,12 @@ that list's.*
   25 December on the paper year's count, since a replay decided the same. The script reads one `code_hash` at a time, so the
   two parts are counted apart and added. The last run on the old one is that of 22:05 on 1 January 2027, and the first on the
   new one that of 02:05 on 2 January, ten of ten pairs.
-- **The scheduled runs are read to 06:05 on 2 January 2027.** The count holds twelve, the first at 18:05 on 29 December, by
+- **The scheduled runs are read to 10:05 on 2 January 2027.** The count holds thirteen, the first at 18:05 on 29 December, by
   the counting script: ten of ten pairs in each, none degraded, no trade, and each decided the same when its rules are read
-  again. Ten of the twenty-two starts since then were not made. **A session reads on from there with
+  again. Ten of the twenty-three starts since then were not made. NEAR's run of 10:05
+  was reported as read differently: the reading was wrong and not the engine, and is mended. **A session reads on from there with
   `docs/build/read_forward_runs.py`,** in the bridge's shell as it is, from the repository's folder:
-  `python3 -B docs/build/read_forward_runs.py logs --after "2027-01-02 06:05"`. It names what is to be looked at, and ends
+  `python3 -B docs/build/read_forward_runs.py logs --after "2027-01-02 10:05"`. It names what is to be looked at, and ends
   with the start that the next reading goes on from, which is written here.
 - **Of the 436 runs scheduled** from 14:05 on 17 October to 02:05 on 29 December, 174 happened. The "161 of 393" in the ruling
   of 25 December on the paper year's count are those to 21 December, and not since the merge.
@@ -82,8 +83,8 @@ that list's.*
   with the export, and two corrections: it does not say that Grok wrote engine code (DECISIONS, "Correction,
   27 December 2026 …"), and it says that Fable has not been used, where twelve commits of 10 to 15 November name
   Fable 5.2, three stages of the redesign among them. No lab moves.
-- **The landings of `92edbba` to `bf8a21a`** were checked on 25 December to 2 January, off his disk and on GitHub, and hold.
-  GitHub's tests passed on `5521919` and every commit since, the last run #24; `install` #11, on `bf8a21a`, is green on all five. `install` on `77ac007`: #7 was red only because
+- **The landings of `92edbba` to `5e6c63a`** were checked on 25 December to 2 January, off his disk and on GitHub, and hold.
+  GitHub's tests passed on `5521919` and every commit since, the last run #25; `install` #12, on `5e6c63a`, is green on all five. `install` on `77ac007`: #7 was red only because
   GitHub had no Apple Mac free; #8 and #9 are green on all five machines, so the test that failed on ARM is mended.
 - **The documentation pass is done.** README and the AI-Attribution Statement were read against the code and the record at
   `e3d118a`, and the Portfolio Document at `31603fc`: written anew, twelve pages where it had fifteen. Its sentence on an outside tester,
@@ -143,7 +144,7 @@ that list's.*
    rev 10 and the Part 7 document cite the code as it is and have followed the move to OKX (R2, R3, R15, R16, K12), the
    structure gate (R8, R10, R26) and the four named numbers (R12, R23), entry 89 is in the second as K13, the four held-back
    defects (H3, H6, H7, H8) are as described, and the package fits with about 16,600 tokens to spare, counted by `1c54294`
-   (DECISIONS, "Decision, 29 December 2026 — round 9's package …"), about 10,400 by `7769dff`, and 10,286 by the commit after `bf8a21a`. On 25 December it
+   (DECISIONS, "Decision, 29 December 2026 — round 9's package …"), about 10,400 by `7769dff`, and 10,286 by `5e6c63a`, and 9,803 by the commit after it. On 25 December it
    was 38,000. A commit that changes the engine or adds a test takes up to 6,000, so the count is made again with each. The
    next cut, about 12,000, is named there.
    **Both probes went on 26 December,** and nothing more has to be built for the send: Ergo's reasoning

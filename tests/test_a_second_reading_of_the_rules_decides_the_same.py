@@ -93,6 +93,7 @@ def _with_a_wick():
 CLOSE, DAY = _last_close("TESTUSDT_4h"), _last_close("TESTUSDT_1d")
 VOLUME = ("volume", "quote_volume")
 DIVERGED = "dogeusdt_4h_9cdc4f0b4f26dd76"
+EXTREME = parts.AERO
 PATHS = (  # the run, and what is moved in it, from where to where
     (parts.TRADE, (_all_prices, 0.05, 2.0), (CLOSE, 0.985, 1.015),
      (_times(None, *VOLUME), 0.0001, 0.1), (_times(1, *VOLUME), 0.2, 1.0),
@@ -153,3 +154,23 @@ def test_the_engine_turns_where_the_second_reading_does():
                     met.update(answer)
     # Every action that a run of clean candles can end in, and the four volatility states.
     assert len(met) == 16, met
+
+
+def test_a_risk_refusal_names_the_side_where_its_signal_did_not_hold_either():
+    """2 January 2027, 10:05: NEAR rose in EXTREME volatility against a BEARISH daily trend. The
+    record told both refusals, as R9 has it, and this reading had expected the risk's alone."""
+    told = {}
+    for turned in (False, True):
+        for name, move in (("neither", None), ("day", (DAY, 0.3)),
+                           ("thin", (_times(None, *VOLUME), 1e-6))):
+            frames = parts._frames(EXTREME)
+            if turned:
+                _upside_down(frames)
+            if move:
+                move[0](frames, move[1])
+            read = _read(frames)
+            assert read["action"] == "NO-TRADE (RISK TOO HIGH)"
+            assert not _differences(frames), (turned, name)
+            told[turned, name] = read["told"]
+    assert told == {(False, "neither"): "", (False, "day"): "", (False, "thin"): "SHORT",
+                    (True, "neither"): "", (True, "day"): "LONG", (True, "thin"): "LONG"}

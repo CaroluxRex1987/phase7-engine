@@ -100,20 +100,23 @@ def decide(four, daily, turnover):
                for i in range(len(c) - 20, len(c)))
     unsure = wide or max(v[-20:]) > 10 * _median(v[-20:])
 
+    # R9: what keeps the side's signal from holding, whatever the risk verdict says.
+    unheld = ("NO-TRADE (SIGNAL UNCONFIRMED)" if adx < 20 or against
+              else "NO-TRADE (MACRO AGAINST)" if side == "LONG" and daily[-1] < day
+              else "NO-TRADE (THIN MARKET)" if turnover < 10000 else None)
     # R8: the gates in their order; the first that refuses gives the action.
     out["action"] = (
         "NO-TRADE (RISK TOO HIGH)" if move > 0.04 or not 0.2 <= away / close * 100 <= 8
         else "WAIT" if side is None
-        else "NO-TRADE (SIGNAL UNCONFIRMED)" if adx < 20 or against
-        else "NO-TRADE (MACRO AGAINST)" if side == "LONG" and daily[-1] < day
-        else "NO-TRADE (THIN MARKET)" if turnover < 10000
+        else unheld if unheld
         else "NO-TRADE (TARGET TOO CLOSE)" if out["net"] < 3
         else "NO-TRADE (HVN IN THE WAY)" if 0 < way * (hvn - close) <= away
         else "WAIT" if not beyond or not v[-1] > out["usual"] or score < 50
         else "NO-TRADE (DEGRADED INPUT)" if unsure
         else side if score >= 70 else f"CONSERVATIVE {side}")
-    # The sentences speak of this side alone; with none, of what each would need.
-    out["told"] = ("" if "RISK" in out["action"] else side or "LONG SHORT")
+    # The sentences speak of this side alone; with none, of what each would need. A risk
+    # refusal names the side only where its signal did not hold either: R9 has both told.
+    out["told"] = ((side if side and unheld else "") if "RISK" in out["action"] else side or "LONG SHORT")
     return out
 
 
