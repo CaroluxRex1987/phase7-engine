@@ -1,6 +1,6 @@
 # Next step — read this first
 
-*2 January 2027, by the commit after `7769dff`. This file is the entry point: what is true now,
+*2 January 2027, by the commit after `bf8a21a`. This file is the entry point: what is true now,
 what is next, what is Viktor's, and what is open. It is rewritten each session and kept to a few
 pages. What a rewrite removes is in git and nowhere else (DECISIONS, "Ruling, 24 December 2026 —
 less paperwork …").*
@@ -38,8 +38,8 @@ that list's.*
   much …"). Shown only. It is the last new feature before Ergo's audit; new ones go into Epsilon-7.
 - **`code_hash`** is `de375e92a5922a02386914e3f2c31c239bf8012a219693c9fbe888a3716963e2`, under
   Python 3.12.10, since the commit after `77ac007`. Before it, since `3ec9cab`, `019eba75…`.
-- **Test suite:** 1333 tests. With `pandas_ta` 1333 passed; without it 1063 passed and 258 skipped;
-  `run_tests.py` 1255 passed, 0 failed, 0 errors, 31 not run. This is the one place the not-run
+- **Test suite:** 1338 tests. With `pandas_ta` 1338 passed; without it 1068 passed and 258 skipped;
+  `run_tests.py` 1260 passed, 0 failed, 0 errors, 31 not run. This is the one place the not-run
   count is written. One test needs the tag `round7-sent-2026-09-30`, which a full clone has.
 - **A delivery lands by `docs/build/land.py`** since `0abd247`: one command, which applies, tests with
   four workers, commits and pushes, and stops at the first difference.
@@ -82,8 +82,8 @@ that list's.*
   with the export, and two corrections: it does not say that Grok wrote engine code (DECISIONS, "Correction,
   27 December 2026 …"), and it says that Fable has not been used, where twelve commits of 10 to 15 November name
   Fable 5.2, three stages of the redesign among them. No lab moves.
-- **The landings of `92edbba` to `7769dff`** were checked on 25 December to 2 January, off his disk and on GitHub, and hold.
-  GitHub's tests passed on `5521919` and every commit since, the last run #23; `install` #10, on `7769dff`, is green on all five. `install` on `77ac007`: #7 was red only because
+- **The landings of `92edbba` to `bf8a21a`** were checked on 25 December to 2 January, off his disk and on GitHub, and hold.
+  GitHub's tests passed on `5521919` and every commit since, the last run #24; `install` #11, on `bf8a21a`, is green on all five. `install` on `77ac007`: #7 was red only because
   GitHub had no Apple Mac free; #8 and #9 are green on all five machines, so the test that failed on ARM is mended.
 - **The documentation pass is done.** README and the AI-Attribution Statement were read against the code and the record at
   `e3d118a`, and the Portfolio Document at `31603fc`: written anew, twelve pages where it had fifteen. Its sentence on an outside tester,
@@ -132,12 +132,18 @@ that list's.*
 *The order is Viktor's (DECISIONS, "Ruling, 2 January 2027 …"). What each waits for, 2 January: 1, his export and his yes;
 2, Amazon's report; 3, what opens backtesting; 4, the paper year's date and his yes to the price.*
 
-1. **Before Amazon's send.** Prepared on 25 December (DECISIONS, "Decision,
+1. **Before Amazon's send. First, the second outside check,** built and not sent (DECISIONS, "Decision, 2 January 2027 — the second
+   outside check …"): GPT-6 Astra reads what has changed in rev 10 and the Part 7 document since 21 December. One request of
+   265,399 tokens, at most 6.73 USD. It waits for Viktor's yes: then the tag `round9-second-check-sent-<date>` on the
+   landed commit, and `docs/build/send_second_check.py --send` on his machine. After a commit that changes the engine, either text
+   or an entry they name, it refuses until it is counted again; its docstring says how. Then each point of the reply is checked
+   against the code, the texts are corrected, and rev 10's Section 5, which says that the corrected text has not been back to the
+   reviewer, is made true. **The rest** was prepared on 25 December (DECISIONS, "Decision,
    25 December 2026 — round 9's package …") and checked again at `31603fc` and at each commit from `3ec9cab` to `1c54294`:
    rev 10 and the Part 7 document cite the code as it is and have followed the move to OKX (R2, R3, R15, R16, K12), the
    structure gate (R8, R10, R26) and the four named numbers (R12, R23), entry 89 is in the second as K13, the four held-back
    defects (H3, H6, H7, H8) are as described, and the package fits with about 16,600 tokens to spare, counted by `1c54294`
-   (DECISIONS, "Decision, 29 December 2026 — round 9's package …"), and about 10,400 by the commit after `77ac007`. On 25 December it
+   (DECISIONS, "Decision, 29 December 2026 — round 9's package …"), about 10,400 by `7769dff`, and 10,286 by the commit after `bf8a21a`. On 25 December it
    was 38,000. A commit that changes the engine or adds a test takes up to 6,000, so the count is made again with each. The
    next cut, about 12,000, is named there.
    **Both probes went on 26 December,** and nothing more has to be built for the send: Ergo's reasoning
@@ -185,7 +191,9 @@ before the backtest is built, becomes Epsilon-7, for 30 minutes, 1 hour and 4 ho
 **Open, not decided:**
 
 - **For Epsilon-7:** whether its panel shows all three timeframes together, with 4 hours at the top. Claude's suggestion.
-- **Now, before Ergo's send,** which is next: OpenRouter's export of the account's
+- **Now: yes or no to the second outside check,** at most 6.73 USD ("Next", 1). Claude's view: yes, since all the changed text is
+  Claude's own and a wrong sentence in rev 10 costs a round.
+- **Before Ergo's send:** OpenRouter's export of the account's
   activity from 14 September on, which only he can fetch. It goes in the Random Files folder, `Docs/04_Data`. By OpenRouter's
   documentation its Activity page gives totals now, by model, where the export of 29 September had a row for each request.
   Totals by model are enough. Not seen on his account. The other question is answered: no Amazon model has seen anything of
@@ -205,7 +213,6 @@ before the backtest is built, becomes Epsilon-7, for 30 minutes, 1 hour and 4 ho
     `core/lineage.py`, changed before the year starts.
   - With what account. With its size: F, the liquidity floor of 10,000, against his slice. A book's own cost too: buying for
     1,000 USDC and selling at once lost 0.01% (ETH) to 0.22% (PEPE) on one quiet Saturday, on top of the fee.
-- Whether rev 10's changed text goes back to an outside reviewer. Claude's view: yes, priced first.
 - Entry 81 (AGGRESSIVE cannot be reached, since only HIGH volatility trades) and entry 88 (the stop
   limits of 8% and 15% cannot change an outcome; the fee, its third, can since `c59958e`). With 81, whether the
   three tier labels are kept. Claude's view: leave them until the paper year.

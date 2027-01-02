@@ -14380,6 +14380,37 @@ panel says that no gate reads it. It also takes room in Ergo's package.
 **What it weakens.** Ergo's audit is the first look from outside at the rebuilt engine, and nobody but Viktor has run it by
 hand. A fault that a person sees at once, such as a panel that cannot be understood, is not what an auditor of code looks for.
 
+## Decision, 2 January 2027 — the second outside check: GPT-6 Astra reads what has changed in rev 10 and the Part 7 document since its review, in one request under 272,000 tokens, counted and not estimated
+
+*Viktor asked for it to be prepared on 2 January 2027. How is Claude's, each point his to reverse. Nothing was sent and
+nothing was paid: the send waits for his yes. Filed by the commit after `bf8a21a`.*
+
+1. **Why.** The review of 21 December read both texts at `d28ca18`. Since then 108 of their passages are new or reworded and
+   122 are not; of R1 to R32, only R6, R9, R11, R13, R17, R22 and R24 kept their words. All of it is Claude's wording. This is a third
+   request to the reviewer beside the two of "Ruling, 20 December 2026 — entry 23's outside reviewer is GPT-6 Astra …"; the
+   score check after Ergo's report stays.
+2. **What is sent,** by `docs/build/send_second_check.py`, from the commit tagged `round9-second-check-sent-<date>`: the
+   instruction (`docs/audit_package/round9_second_check_instruction.md`), both texts, a list made by the script of what changed
+   in them, the 44 entries that the changed passages rest on, five passages of the Constitution, the list of parts, and the
+   engine's source.
+3. **What is left out, to stay under the line where the price doubles:** every test, `run_tests.py`, `test_live.py` and
+   `utils/decision_log_backup.py`; the eight entries that only unchanged passages name; and four that changed ones name: three
+   on how the held-back defects were chosen, and that of 15 November on what the redesign removed. The list names all twelve.
+4. **The size is counted.** OpenAI's public tokenizer `o200k_base`, and 6 tokens more, gives OpenRouter's count exactly for the
+   three requests there are to compare: 313,078, 33,173 and the probe's 21, the first two on texts built again with the recorded
+   SHA-256. By it this request is 265,399 tokens. The script sends only the text that was counted, by its SHA-256.
+5. **The price,** read on 2 January from OpenRouter's endpoints API and as it was on 21 December: under 272,000 tokens 12.50 USD
+   a million in and 50 out. The checkpoint `openai/gpt-6-astra-20260903` is still served by OpenAI. The reply is capped at 64,000
+   tokens, twice what the longer review took. **At most 6.73 USD,** the probe included; what OpenRouter takes for buying
+   credits is not in that.
+
+**What it weakens.** The reviewer cannot check what rev 10 says of the tests, or of the Constitution beyond the five passages. A
+reply that needs more than 64,000 tokens is cut off, and the script refuses another. A lab that has read a text once may read
+past the same gap twice.
+
+**What is left after it.** Each point is checked against the code, as in December. Rev 10's Section 5 says that the corrected text
+has not been back to the reviewer; that sentence changes before Ergo's send.
+
 ## Working practice
 
 - **Deliver as a `.patch`, never a zip.** `git apply --check <file>.patch` first, then

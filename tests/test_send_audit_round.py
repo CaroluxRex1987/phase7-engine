@@ -156,6 +156,14 @@ session. As in test_package_token_check.py, no real
 tokenizer is loaded: a counter of whitespace-separated words stands in, so the
 arithmetic, the refusals and what is sent are what is asserted. No test takes a
 fixture, so `run_tests.py` runs every one.
+
+From 2 January 2027 (PHASE7_DECISIONS.md, "Decision, 2 January 2027 -- the second outside
+check ...", docs/build/send_second_check.py). Added:
+
+  * the request carries the engine, a list of what changed in the two texts and the entries
+    the changed passages rest on, and names every entry it leaves out;
+  * only the text that was counted is sent, from its one dated tag, under the price line,
+    and once.
 """
 
 import base64
@@ -2190,6 +2198,155 @@ def test_the_look_goes_from_its_one_tag_pinned_and_capped_and_only_once():
         shutil.rmtree(tmp, ignore_errors=True)
 
 
+# --- the second outside check (docs/build/send_second_check.py), 2 January 2027 ---------
+#
+# PHASE7_DECISIONS.md, "Decision, 2 January 2027 -- the second outside check ...". Here
+# for the reason the outside review's tests are: this module never reaches the auditor.
+
+ssc = _load("phase7_send_second_check", "send_second_check.py")
+
+
+def _second_package(read=_working_tree):
+    repo = Path(REPO_ROOT)
+    return ssc.build_package(read, lambda p: ssc.tools.blob(repo, ssc.REVIEWED, p),
+                             ssc.tools.engine_files(repo, "HEAD"))
+
+
+def test_the_second_check_carries_the_engine_what_changed_and_the_entries_it_rests_on():
+    files = dict(_second_package())
+    names = list(files)
+    assert names[:4] == [ssc.INSTRUCTION, ssc.REV10, ssc.PART7, ssc.CHANGED_NAME]
+    engine = set(ssc.tools.engine_files(Path(REPO_ROOT), "HEAD"))
+    held = {p for p in engine if _working_tree(p)}
+    assert held & set(names) == held - set(ssc.NOT_SENT) and len(held) > 20
+    assert not [n for n in names if n.startswith("tests/")]
+    changed, entries, rules = (files[n].decode("utf-8") for n in names[3:6])
+    # R2 speaks of OKX since 27 December; R6 has only had its line numbers moved.
+    assert "- **R2.**" in changed and "- **R6.**" not in changed
+    assert "Requirements not reworded: R6, " in changed
+    heads = [line[3:] for line in entries.splitlines() if line.startswith("## ")]
+    assert any(h.startswith("Ruling, 28 December 2026 \u2014 the structure gate") for h in heads)
+    for start in ssc.LEFT_OUT:
+        assert not any(h.startswith(start) for h in heads), start
+        assert f"\n  - {start}" in changed, start
+    # No entry is dropped in silence: a title either text names is here or listed.
+    texts = [_working_tree(p).decode("utf-8") for p in (ssc.REV10, ssc.PART7)]
+    named = sor.cited_entries(texts, _working_tree(sor.DECISIONS).decode("utf-8"))
+    assert len(named) == len(heads) + changed.split("Entries of the decision")[1].count("\n  - ")
+    for words in ("No Unsupported Predictive Claims", "Complexity Must Provide Demonstrated",
+                  "how a finding gets recorded", "Amended \u2014 one", "stands unresolved."):
+        assert rules.count(words) == 1, words
+    for words in ("Epistemic Honesty10", "two working rules", "v1.1, repair 1", "Glossary &"):
+        assert words not in rules, words
+
+
+def test_a_passage_counts_as_changed_by_its_words_and_not_by_a_moved_line_number():
+    before = "## 1. A\n\none `a.py:3` (`x`)\ntwo\n\n- **R1.** b\n- **R2.** c\n"
+    now = "## 1. A\n\none `a.py:41` (`x`) two\n\n- **R1.** b, not c\n- **R2.** c\n\n---\n"
+    changed, same = ssc.changed_passages(before, now)
+    assert changed == [("1. A", "- **R1.** b, not c")]
+    assert [p for _, p in same] == ["one `a.py:41` (`x`) two", "- **R2.** c"]
+    quoted_anew = now.replace("(`x`)", "(`y`)")
+    assert len(ssc.changed_passages(before, quoted_anew)[0]) == 2
+
+
+def test_the_second_check_is_refused_when_something_it_rests_on_has_moved():
+    def altered(path, old, new):
+        def read(p):
+            raw = _working_tree(p)
+            assert p != path or old in raw
+            return raw.replace(old, new) if p == path else raw
+        return read
+
+    for read, said in (
+            (altered("models/risk_model.py", b"ATR_STOP_MULT = 1.2", b"ATR_STOP_MULT = 1.3"),
+             "models/risk_model.py:36"),
+            (altered(ssc.CONSTITUTION, b" two working rules for the audit", b" rules"),
+             "not found once"),
+            (altered(sor.DECISIONS, "stage 5 of the redesign\u2019s".replace("\u2019", "'")
+                     .encode("utf-8"), b"stage V of the redesign's"), "stage 5")):
+        with pytest.raises(SystemExit) as info:
+            _second_package(read)
+        assert said in str(info.value) and "Nothing was sent" in str(info.value)
+
+
+def test_the_second_checks_price_is_of_a_counted_text_and_holds_under_272000_tokens():
+    # 12.50 a million in, 50 a million out, and a probe at its own cap.
+    assert ssc.cost_at_most(200_000) == round(2.5 + 3.2 + 0.0125 + 0.2048, 2)
+    for tokens in (0, 272_000, 300_000):
+        with pytest.raises(SystemExit) as info:
+            ssc.cost_at_most(tokens)
+        assert "Nothing was sent" in str(info.value)
+    assert re.fullmatch("[0-9a-f]{64}", ssc.COUNTED["sha256"])
+    assert 0 < ssc.COUNTED["tokens"] < 272_000
+
+
+def test_the_second_check_goes_from_its_one_tag_counted_pinned_and_only_once():
+    tmp = Path(tempfile.mkdtemp(prefix="phase7_second_"))
+    sent, asked, counted = [], [], dict(ssc.COUNTED)
+
+    def git(*args):
+        subprocess.run(["git", "-C", str(tmp), "-c", "user.name=t", "-c", "user.email=t@t",
+                        "-c", "commit.gpgsign=false", "-c", "core.autocrlf=false", *args],
+                       check=True, capture_output=True)
+
+    def build(read, read_before, engine):
+        return [(ssc.INSTRUCTION, b"ask"), ("main.py", read("main.py"))]
+
+    def main(*argv):
+        with contextlib.redirect_stdout(io.StringIO()) as out:
+            code = ssc.main(list(argv), repo_root=tmp, build=build,
+                            probe=lambda key: (sor.CHECKPOINT, [{"probe": key}]),
+                            send=lambda *a: sent.append(a) or 0,
+                            key_fn=lambda: asked.append(1) or "k")
+        return code, out.getvalue()
+
+    try:
+        (tmp / "main.py").write_bytes(b"one = 1\n")
+        (tmp / "core").mkdir()
+        (tmp / "core" / "code_fingerprint.py").write_bytes(
+            _working_tree("core/code_fingerprint.py"))
+        git("init")
+        git("add", ".")
+        git("commit", "-m", "x")
+        code, said = main("--write", str(tmp / "message.txt"))
+        assert code == 0 and "by estimate" in said and "Dry run. Nothing was sent." in said
+        with pytest.raises(SystemExit) as info:
+            main("--send")
+        assert "no tag round9-second-check-sent-<date>" in str(info.value)
+        git("tag", "round9-second-check-sent-2027-01-02")
+        # A text that was not counted has no price, and no key is asked for.
+        with pytest.raises(SystemExit) as info:
+            main("--send")
+        assert "changed since it was counted" in str(info.value) and not asked and not sent
+        raw = (tmp / "message.txt").read_bytes()
+        ssc.COUNTED.update(sha256=hashlib.sha256(raw).hexdigest(), tokens=200_000)
+        assert "200,000 tokens, counted" in main()[1]
+        # The working tree moves on; what the tag names is what goes.
+        (tmp / "main.py").write_bytes(b"two = 2\n")
+        assert main("--send")[0] == 0 and asked == [1]
+        body, used, run_dir, metadata = sent.pop()
+        assert body["messages"][0]["content"].encode("utf-8") == raw and b"one = 1" in raw
+        assert body["model"] == "openai/gpt-6-astra-20260903" and used == "k"
+        assert body["max_tokens"] == 64_000 and body["provider"]["only"] == ["openai"]
+        assert metadata["prompt_tokens_counted"] == 200_000
+        assert run_dir.name.startswith("round9-second-check_gpt-6-astra_")
+        # A reply on record, whole or cut off: never again.
+        run_dir.mkdir(parents=True)
+        (run_dir / "report.md").write_text("half", encoding="utf-8")
+        with pytest.raises(SystemExit) as info:
+            main("--send")
+        assert run_dir.name in str(info.value) and not sent and asked == [1]
+        git("tag", "round9-second-check-sent-2027-01-03")
+        with pytest.raises(SystemExit):
+            ssc.find_tag(tmp)
+    finally:
+        ssc.COUNTED.clear()
+        ssc.COUNTED.update(counted)
+        # Git's object files are read-only, which stops rmtree on Windows.
+        shutil.rmtree(tmp, ignore_errors=True)
+
+
 # --- the key (docs/build/_openrouter_key.py), 24 December 2026 -------------------------
 
 ork = _load("phase7_openrouter_key", "_openrouter_key.py")
@@ -2243,7 +2400,7 @@ def test_the_key_is_asked_for_hidden_and_never_repeated():
 def test_every_send_script_asks_and_none_reads_the_shell():
     build = Path(REPO_ROOT) / "docs" / "build"
     senders = sorted(p.name for p in build.glob("send_*.py"))
-    assert len(senders) == 5, senders
+    assert len(senders) == 6, senders
     for name in senders:
         text = (build / name).read_text(encoding="utf-8")
         assert "ask_key" in text, name

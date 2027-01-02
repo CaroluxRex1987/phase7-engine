@@ -147,6 +147,12 @@ second look, once. Its text is `docs/Phase7_Constitution_v1.0_full_text.txt`, ma
 `pdftotext -layout`, not the auditor's copy, which stops at page 29. Its tests are in the same
 module. It was sent on 24 December 2026 and refuses a second look.
 
+`send_second_check.py` (PHASE7_DECISIONS.md, "Decision, 2 January 2027 — the second outside
+check …") sends the same reviewer what has changed in rev 10 and the Part 7 document since its
+review, with the engine's source, once, from the commit tagged `round9-second-check-sent-<date>`.
+Its size is counted: the script holds the count beside the SHA-256 of the text it is of, and sends
+no other text. Its docstring says how to count again. Its tests are in the same module.
+
 Every send script asks for the OpenRouter key itself, through `_openrouter_key.py`, once the
 checks that cost nothing have passed: paste it and press Enter, and nothing is shown. None reads
 it from the shell (PHASE7_DECISIONS.md, "Decision, 24 December 2026 — v1.1 is built …").
